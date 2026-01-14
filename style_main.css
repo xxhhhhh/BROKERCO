@@ -46,7 +46,7 @@ html {
 }
 
 body {
-    background-color: #0d0d0d;
+    background-color: #0f0f0f;
     font-family: TTNormsPro;
     overflow: hidden;
     margin: 0 auto;
@@ -3406,7 +3406,7 @@ h3 {
 .ssiodox:not(:has(.boxreview)) .criteria-descriptions {
     display: block;
     column-count: 2;
-    width: 60%;
+    width: var(--centralized);
     margin: 0 auto;
     margin-top: 18px;
     
@@ -4324,7 +4324,7 @@ nav img {
 }
 
 .category-selector.notexist {
-    max-width: 82.5%;
+    max-width: var(--centralized);
     overflow: unset;
     position: relative;
     left: unset;
@@ -6218,8 +6218,7 @@ nav img:active,
     width: calc(100% - 18px);
     margin-bottom: 9px;
     border-radius: var(--main-border);
-    background: var(--main-theme);
-    background: linear-gradient(-45deg, var(--darkygray), var(--main-theme));
+    background: linear-gradient(-45deg, var(--darkgray), var(--darkygray));
     bottom: 0;
     z-index: 2;
     display: flex;
@@ -6693,7 +6692,7 @@ footer {
 }
 
 footer .centralizer {
-    width: 65%;
+    width: var(--centralized);
     margin: 0 auto;
     padding-bottom: 30px;
 }
@@ -6771,6 +6770,7 @@ footer .centralizer .footer-content {
 
 .copyright #logo {
     justify-content: flex-start;
+    position: relative;
 }
 
 .copyright #logo:hover {
@@ -6783,7 +6783,7 @@ footer .centralizer .footer-content {
 
 .copyright img {
     height: auto;
-    width: auto;
+    width: 100%;
     transition: all .15s ease-in-out;
     opacity: .25;
     filter: grayscale(1) brightness(5);
@@ -9102,7 +9102,7 @@ ul .big-category.active .submenu2 {
     align-items: center;
     box-shadow: 0 0 6px 0 rgba(0, 0, 0, .6);
     border-bottom: 2px solid rgba(0, 0, 0, .2);
-    background-color: #0a0a0a;
+    background-color: var(--darkgray);
     border-radius: 5px;
     margin-bottom: unset;
     color: rgba(255, 255, 255, .35);
@@ -9248,7 +9248,7 @@ ul .big-category.active .submenu2 {
     list-style: none;
     text-align: left;
     display: flex;
-    background-color: #0a0a0a;
+    background-color: var(--darkgray);
     justify-content: flex-start;
     box-shadow: 0 0 8px 0 rgba(0, 0, 0, .6);
 }
@@ -14625,6 +14625,7 @@ header {
 
     .category-selector {
         top: 82px;
+        min-width: unset;
     }
 
     .category-selector.current {
@@ -15733,7 +15734,6 @@ header {
     }
 
     .category-selector {
-        min-width: unset !important;
         justify-content: flex-start;
     }
 
