@@ -285,6 +285,170 @@ function escapeHtml(s=""){ return s.replace(/</g,"&lt;").replace(/>/g,"&gt;").re
 function escapeAttr(s=""){ return escapeHtml(s).replace(/'/g,"&#39;"); }
 function collapseWS(s){ return s.replace(/[ \t]+$/gm,"").replace(/\r?\n{3,}/g,"\n\n"); }
 
+/* ======================================================================= */
+/* === NEW: BONUSES-BLOCK (wrap .best + .best-alt from site-infos codes) === */
+/* ======================================================================= */
+
+function setClassAttrInTag(tagText, classesSet){
+  const clsStr = Array.from(classesSet).filter(Boolean).join(" ").trim();
+  const re = /\bclass\s*=\s*(["'])([^"']*)\1/i;
+
+  if (re.test(tagText)){
+    return tagText.replace(re, (_m, q) => `class=${q}${escapeAttr(clsStr)}${q}`);
+  }
+  return tagText.replace(/>$/, ` class="${escapeAttr(clsStr)}">`);
+}
+
+function reindentBlock(block, newIndent, nl){
+  const s = String(block || "");
+  const lines = s.split(nl);
+  if (!lines.length) return s;
+
+  // текущий отступ берём по первой непустой строке (или по первой)
+  const firstNonEmpty = lines.find(l => l.trim().length > 0) ?? lines[0];
+  const curIndent = (firstNonEmpty.match(/^[\t ]*/)?.[0]) ?? "";
+
+  if (curIndent === newIndent) return s;
+
+  const esc = curIndent.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const rx = new RegExp("^" + esc);
+  return lines.map(l => l.replace(rx, newIndent)).join(nl);
+}
+
+function patchBestDivClasses(bestHtml, addClass, removeClasses = []){
+  const open = readTag(bestHtml, 0);
+  const cls = parseClassAttr(open.attrs);
+
+  cls.add("best");
+  if (addClass) cls.add(addClass);
+  for (const r of removeClasses) cls.delete(r);
+
+  const newOpen = setClassAttrInTag(open.tagText, cls);
+  return newOpen + bestHtml.slice(open.end);
+}
+
+function renderBestAltBlock(entries, bindingMap, href, indent, nl){
+  const extra = entries.length - 1;
+  if (extra <= 0) return "";
+
+  const lines = [];
+  lines.push(`${indent}<div class="best-alt"><span>+${extra}</span>`);
+  lines.push(`${indent}  <div class="best-alt-centralizer">`);
+
+  for (const [codeName, codeDisplay] of entries){
+    const bound = (bindingMap && bindingMap[codeName]) ? String(bindingMap[codeName]) : "";
+    const cls = ["best-alt-unit", bound].filter(Boolean).join(" ").trim();
+
+    // делаем ссылкой на review (логично и похоже на твой пример)
+    lines.push(
+      `${indent}    <a class="${escapeAttr(cls)}" href="${escapeAttr(href)}"><span>${escapeHtml(String(codeDisplay || ""))}</span></a>`
+    );
+  }
+
+  lines.push(`${indent}  </div>`);
+  lines.push(`${indent}</div>`);
+  return lines.join(nl);
+}
+
+function lineInfoAt(s, idx, nl){
+  const ls = s.lastIndexOf(nl, idx - 1);
+  const lineStart = (ls === -1) ? 0 : ls + nl.length;
+  const indent = (s.slice(lineStart, idx).match(/^[\t ]*/)?.[0]) ?? "";
+  return { lineStart, indent };
+}
+
+function upsertBonusesBlockInBoxHtml(boxHtml, data, siteKey, lang, reviewSettings, nl){
+  if (!boxHtml || !data || !siteKey) return boxHtml;
+
+  const codesObj = (data && typeof data.codes === "object") ? data.codes : null;
+  const entries = codesObj
+    ? Object.entries(codesObj).filter(([k,v]) => String(v ?? "").trim().length > 0)
+    : [];
+
+  const masked = maskSegments(boxHtml);
+
+  const best = findFirstByClass(masked, "best");
+  if (!best) return boxHtml;
+
+  const bbList = findAllDivByClass(masked, "bonuses-block");
+  const wrapper = bbList.find(bb => bb.openStart <= best.openStart && bb.closeEnd >= best.closeEnd) || null;
+
+  const bindingMap = reviewSettings?.codesBinding || {};
+  const boundClassesAll = Array.from(new Set([
+    ...Object.values(bindingMap).map(String),
+    "default-bonus"
+  ]));
+
+  const reviewHref = withLangForReview(`/reviews/${siteKey}`, lang);
+
+  // ---------------------------
+  // CASE A: codes <= 1 → unwrap
+  // ---------------------------
+  if (entries.length <= 1){
+    if (!wrapper) return boxHtml;
+
+    const wrapInfo = lineInfoAt(boxHtml, wrapper.openStart, nl);
+    const wrapperHtml = boxHtml.slice(wrapper.openStart, wrapper.closeEnd);
+    const wm = maskSegments(wrapperHtml);
+    const bestInside = findFirstByClass(wm, "best");
+    if (!bestInside) return boxHtml;
+
+    let bestHtml = wrapperHtml.slice(bestInside.openStart, bestInside.closeEnd);
+
+    // убрать бонус-классы, если остались
+    bestHtml = patchBestDivClasses(bestHtml, /*addClass*/"", /*remove*/boundClassesAll);
+
+    // выровнять best под отступ строки wrapper (НЕ childIndent)
+    bestHtml = reindentBlock(bestHtml, wrapInfo.indent, nl);
+
+    // ✅ ВАЖНО: заменяем с lineStart, чтобы не копить отступы
+    return boxHtml.slice(0, wrapInfo.lineStart) + bestHtml + boxHtml.slice(wrapper.closeEnd);
+  }
+
+  // ---------------------------
+  // CASE B: codes > 1 → insert/update bonuses-block
+  // ---------------------------
+  const primaryCodeName = entries[0]?.[0] || "";
+  const primaryBound = (bindingMap && bindingMap[primaryCodeName]) ? String(bindingMap[primaryCodeName]) : "default-bonus";
+
+  // берём best (если внутри wrapper — именно внутренний)
+  let bestHtmlRaw = boxHtml.slice(best.openStart, best.closeEnd);
+  if (wrapper){
+    const wrapperHtml = boxHtml.slice(wrapper.openStart, wrapper.closeEnd);
+    const wm = maskSegments(wrapperHtml);
+    const bestInside = findFirstByClass(wm, "best");
+    if (bestInside){
+      bestHtmlRaw = wrapperHtml.slice(bestInside.openStart, bestInside.closeEnd);
+    }
+  }
+
+  // где будем заменять: wrapper если есть, иначе best
+  const anchorOpenStart = wrapper ? wrapper.openStart : best.openStart;
+  const anchorCloseEnd  = wrapper ? wrapper.closeEnd  : best.closeEnd;
+  const info = lineInfoAt(boxHtml, anchorOpenStart, nl);
+
+  const wrapperIndent = info.indent;
+  const childIndent   = wrapperIndent + "  ";
+
+  let bestHtml = patchBestDivClasses(bestHtmlRaw, primaryBound, /*remove*/[]);
+  bestHtml = reindentBlock(bestHtml, childIndent, nl);
+
+  const bestAlt = renderBestAltBlock(entries, bindingMap, reviewHref, childIndent, nl);
+
+  const newWrapper = [
+    `${wrapperIndent}<div class="bonuses-block">`,
+    bestAlt,
+    bestHtml,
+    `${wrapperIndent}</div>`
+  ].filter(Boolean).join(nl);
+
+  // ✅ ВАЖНО: заменяем с начала строки (lineStart), чтобы блок не “уезжал”
+  const oldRegion = boxHtml.slice(info.lineStart, anchorCloseEnd);
+  if (collapseWS(oldRegion) === collapseWS(newWrapper)) return boxHtml;
+
+  return boxHtml.slice(0, info.lineStart) + newWrapper + boxHtml.slice(anchorCloseEnd);
+}
+
 /* --------- WS HELPERS --------- */
 function lstripBlankLines(s, nl){
   let i=0;
@@ -1171,6 +1335,13 @@ async function processListingsGlobal(html, urlPath, lang, root, presets, nl, sit
       const key = getPageKeyFromHref(href); if (!key) continue;
 
       const data = await siteJson(root, key); if (!data) continue;
+
+      if (!/\/(reviews|mirrors)\//.test(String(urlPath))) {
+        const before = boxHtml;
+        boxHtml = upsertBonusesBlockInBoxHtml(boxHtml, data, key, lang, presets.review, nl);
+        if (collapseWS(boxHtml) !== collapseWS(before)) {
+        }
+      }
 
       if (data["Main Mode"]) {
         const rebuilt = rebuildMainModeInMainBox(boxHtml, logobg, data["Main Mode"], lang, nl);
@@ -2851,29 +3022,40 @@ function ensureTGButtonInMainBox(html, data, lang, nl){
 }
 
 /* ---- liverating в .box.main ---- */
-function computeLiveratingPercent(ratings){
+function formatRating2(n){
+  const x = Number(n);
+  if (!Number.isFinite(x)) return "0.00";
+  return (Math.round(x*100)/100).toFixed(2);
+}
+
+function computeMainBoxRatingMetrics(ratings){
   if (!ratings || typeof ratings !== "object") return null;
-  const nums = Object.values(ratings).map(Number).filter(n => Number.isFinite(n));
+  const nums = Object.values(ratings).map(Number).filter(Number.isFinite);
   if (!nums.length) return null;
+
   const take = nums.slice(0, 4);
-  const avg  = take.reduce((a,b)=>a+b,0) / take.length;
-  const pct  = Math.max(0, Math.min(100, (avg / 5) * 100));
-  return Math.round(pct * 100) / 100;
+  const avg = take.reduce((a,b)=>a+b,0) / take.length;     // рейтинг (sum/4)
+  const pct = Math.max(0, Math.min(100, (avg / 5) * 100));  // % для заливки
+  return { avg, percent: Math.round(pct * 100) / 100 };
 }
-function upsertWidthInOpenTag(tagOpen, percent){
-  const pct = String(percent).replace(/%$/,"");
-  if (!/style\s*=/.test(tagOpen)) {
-    return tagOpen.replace(/>$/, ` style="width: ${pct}%;">`);
-  }
-  return tagOpen.replace(/style\s*=\s*(["'])(.*?)\1/i, (m,q,css)=>{
-    const noWidth = css.replace(/(^|;)\s*width\s*:[^;]*;?/gi, '$1').replace(/;;+/g,';').replace(/^\s*;\s*|\s*;\s*$/g,'');
-    const merged = (noWidth ? noWidth + '; ' : '') + `width: ${pct}%;`;
-    return `style=${q}${merged}${q}`;
-  });
+
+function renderMainBoxRatingBlock(indent, nl, percent, avg){
+  return [
+    `${indent}<div class="rating">`,
+    `${indent}  <div class="star_rating"></div>`,
+    `${indent}  <div class="liverating fadein">`,
+    `${indent}    <div class="star_rating" style="height: ${percent}%;"></div>`,
+    `${indent}  </div>`,
+    `${indent}  <div class="star_total"><span>${formatRating2(avg)}</span></div>`,
+    `${indent}</div>`
+  ].join(nl);
 }
+
 function ensureMainBoxLiverating(html, ratings, nl){
-  const percent = computeLiveratingPercent(ratings);
-  if (percent == null) return html;
+  const m = computeMainBoxRatingMetrics(ratings);
+  if (!m) return html;
+
+  const { percent, avg } = m;
 
   let out = html;
   const masked = maskSegments(out);
@@ -2890,82 +3072,49 @@ function ensureMainBoxLiverating(html, ratings, nl){
     const logobg = findFirstByClass(bm, "logobg");
     if (!logobg) return out;
 
-    const lbAbsOpenEnd   = b.openStart + logobg.openEnd;
-    const lbAbsCloseStart= b.openStart + logobg.closeStart;
+    const lbAbsOpenEnd    = b.openStart + logobg.openEnd;
+    const lbAbsCloseStart = b.openStart + logobg.closeStart;
     let logSeg = out.slice(lbAbsOpenEnd, lbAbsCloseStart);
 
     const lm = maskSegments(logSeg);
     const rating = findFirstByClass(lm, "rating");
 
+    // --- FIX 1: если rating уже есть — заменяем с нормальным lineStart/indent ---
     if (rating){
-      const rOpen = rating.openEnd, rClose = rating.closeStart;
-      let rBody = logSeg.slice(rOpen, rClose);
+      const ls = logSeg.lastIndexOf(nl, rating.openStart - 1);
+      const lineStart = (ls === -1) ? 0 : (ls + nl.length);
+      const indent = (logSeg.slice(lineStart, rating.openStart).match(/^[\t ]*/)?.[0]) ?? "";
 
-      const rm = maskSegments(rBody);
-      const lv = findFirstByClass(rm, "liverating");
+      const block = renderMainBoxRatingBlock(indent, nl, percent, avg);
 
-      if (lv){
-        const lvOpen = lv.openEnd, lvClose = lv.closeStart;
-        let lvBody = rBody.slice(lvOpen, lvClose);
+      const before = logSeg.slice(0, lineStart);
+      const after  = logSeg.slice(rating.closeEnd);
 
-        const m = lvBody.match(/<div\b([^>]*\bclass\s*=\s*["'][^"']*\bstar_rating\b[^"']*["'][^>]*)>/i);
-        if (m){
-          const start = m.index;
-          const openTag = m[0];
-          const updatedOpen = upsertWidthInOpenTag(openTag, percent);
-          if (updatedOpen !== openTag){
-            lvBody = lvBody.slice(0, start) + updatedOpen + lvBody.slice(start + openTag.length);
-            rBody  = rBody.slice(0, lvOpen) + lvBody + rBody.slice(lvClose);
-            logSeg = logSeg.slice(0, rOpen) + rBody + logSeg.slice(rClose);
-            out    = out.slice(0, lbAbsOpenEnd) + logSeg + out.slice(lbAbsCloseStart);
-          }
-          return out;
-        } else {
-          const baseIndent = indentBefore(logSeg, rOpen, nl) + "    ";
-          const inject = `${baseIndent}<div class="star_rating" style="width: ${percent}%;"></div>`;
-          const before = logSeg.slice(0, rOpen + lvOpen);
-          const after  = logSeg.slice(rOpen + lvOpen);
-          logSeg = before + inject + nl + after;
-          out = out.slice(0, lbAbsOpenEnd) + logSeg + out.slice(lbAbsCloseStart);
-          return out;
-        }
-      } else {
-        const indent = indentBefore(logSeg, rOpen, nl) + "  ";
-        const block =
-          `${indent}<div class="star_rating"></div>${nl}` +
-          `${indent}<div class="liverating fadein">${nl}` +
-          `${indent}  <div class="star_rating" style="width: ${percent}%;"></div>${nl}` +
-          `${indent}</div>`;
-        logSeg = logSeg.slice(0, rOpen) + block + logSeg.slice(rClose);
-        out = out.slice(0, lbAbsOpenEnd) + logSeg + out.slice(lbAbsCloseStart);
-        return out;
-      }
+      const newLogSeg = joinBlocksNoBlank(before, block, after, nl);
+      out = out.slice(0, lbAbsOpenEnd) + newLogSeg + out.slice(lbAbsCloseStart);
+      return out;
     }
 
+    // --- FIX 2: если rating нет — вставляем после </a>, но indent берём с ЛИНИИ <a> ---
     const aMatch = /<a\b[^>]*>[\s\S]*?<\/a>/i.exec(logSeg);
     const insPos = aMatch ? (aMatch.index + aMatch[0].length) : 0;
-    const baseIndent = indentBefore(logSeg, insPos, nl) + "  ";
-    const block = [
-      `${baseIndent}<div class="rating">`,
-      `${baseIndent}  <div class="star_rating"></div>`,
-      `${baseIndent}  <div class="liverating fadein">`,
-      `${baseIndent}    <div class="star_rating" style="width: ${percent}%;"></div>`,
-      `${baseIndent}  </div>`,
-      `${baseIndent}</div>`
-    ].join(nl);
+
+    // ✅ ВАЖНО: indent = отступ строки, где начинается <a>, а НЕ от insPos
+    const anchorIndent = aMatch
+      ? indentBefore(logSeg, aMatch.index, nl)
+      : indentBefore(logSeg, insPos, nl);
+
+    const block = renderMainBoxRatingBlock(anchorIndent, nl, percent, avg);
 
     const before = logSeg.slice(0, insPos);
     const after  = logSeg.slice(insPos);
+
     const newLogSeg = joinBlocksNoBlank(before, block, after, nl);
     out = out.slice(0, lbAbsOpenEnd) + newLogSeg + out.slice(lbAbsCloseStart);
     return out;
   }
-  return out;
-}
 
-function removeAttrInTag(tagText, name){
-  const re = new RegExp(`\\s+${name}\\s*=\\s*(['"]).*?\\1`, 'i');
-  return tagText.replace(re, '');
+  return out;
 }
 
 function upsertAttrInTag(tagText, name, value){

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="/code-parts/jquery-3.7.1.min.js"></script>
+    <title>Ответственная Игра и Редакционная Политика</title>
+    <link rel="canonical" href="https://csgobroker.org/ru/responsibility">
+    <link rel="icon" type="image/png" href="/img/favicon.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/img/favicon180px.png" sizes="180x180">
+    <link rel="icon" type="image/png" href="/img/favicon192px.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/favicon192px.png">
+    <meta name="msapplication-TileImage" content="/img/favicon192px.png"> 
+    <script>
+    (function () {
+      try {
+        let theme = localStorage.getItem('theme');
+        if (!theme) { theme = 'dark'; }
+
+        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.classList.add('transitions-disabled');
+
+        const link = document.getElementById('theme-style');
+        if (link) {
+          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
+          else { link.href = ''; link.disabled = true; }
+        }
+      } catch (e) {}
+    })();
+    </script>    
+    <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link id="theme-style" rel="stylesheet" href="" disabled>
+    <link rel="alternate" hreflang="en" href="https://csgobroker.org/responsibility">
+    <link rel="alternate" hreflang="ru" href="https://csgobroker.org/ru/responsibility">
+    <meta name="description" content="Информация об ответственной игре, рисках, методологии рейтингов и редакционной политике CSGOBROKER.">
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://csgobroker.org/ru/responsibility">
+    <meta property="og:locale" content="ru">
+    <meta property="og:title" content="Ответственная Игра и Редакционная Политика">
+    <meta property="og:description" content="Информация об ответственной игре, рисках, методологии рейтингов и редакционной политике CSGOBROKER.">
+    <meta property="og:site_name" content="CSGOBROKER">
+    <meta property="og:image" content="https://csgobroker.org/img/banners/gamblingbanner.png">
+    <meta property="og:image:secure_url" content="https://csgobroker.org/img/banners/gamblingbanner.png">
+    <meta property="og:image:width" content="1728">
+    <meta property="og:image:height" content="1080">
+    <meta property="og:image:alt" content="Ответственная Игра и Редакционная Политика">
+    <meta property="og:image:type" content="image/png">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#0d0d0d">
+    <meta name="msapplication-navbutton-color" content="#0d0d0d">
+    <script defer src="/tech-scripts.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2/dist/fuse.min.js"></script>
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a11687be24f7402dbdc337d5094ad450"}'></script>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://csgobroker.org/img/banners/gamblingbanner.png">
+    <meta name="twitter:title" content="Ответственная Игра и Редакционная Политика">
+    <meta name="twitter:description" content="Информация об ответственной игре, рисках, методологии рейтингов и редакционной политике CSGOBROKER.">
+    <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="a6d43664075ba48ac709e4fbb0cadeeb5705cbaf">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://csgobroker.org/ru/responsibility",
+      "url": "https://csgobroker.org/ru/responsibility",
+      "name": "Ответственная Игра и Редакционная Политика",
+      "isPartOf": {
+        "@id": "https://csgobroker.org/#website"
+      },
+      "primaryImageOfPage": {
+        "@id": "https://csgobroker.org/ru/responsibility#primaryimage"
+      },
+      "image": {
+        "@id": "https://csgobroker.org/ru/responsibility#primaryimage"
+      },
+      "thumbnailUrl": "https://csgobroker.org/img/banners/gamblingbanner.png",
+      "datePublished": "2023-07-01T00:00:00+00:00",
+      "description": "Информация об ответственной игре, рисках, методологии рейтингов и редакционной политике CSGOBROKER.",
+      "breadcrumb": {
+        "@id": "https://csgobroker.org/ru/responsibility#breadcrumb"
+      },
+      "inLanguage": "ru-RU",
+      "potentialAction": [
+        {
+          "@type": "ReadAction",
+          "target": [
+            "https://csgobroker.org/ru/responsibility"
+          ]
+        }
+      ],
+      "dateModified": "2026-02-03T03:49:21.475Z"
+    },
+    {
+      "@type": "ImageObject",
+      "inLanguage": "ru-RU",
+      "@id": "https://csgobroker.org/ru/responsibility#primaryimage",
+      "url": "https://csgobroker.org/img/banners/gamblingbanner.png",
+      "contentUrl": "https://csgobroker.org/img/banners/gamblingbanner.png",
+      "width": 1728,
+      "height": 1080,
+      "caption": "Ответственная Игра и Редакционная Политика"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://csgobroker.org/ru/responsibility#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://csgobroker.org/ru"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Ответственная Игра и Редакционная Политика",
+          "item": "https://csgobroker.org/ru/responsibility"
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://csgobroker.org/#website",
+      "url": "https://csgobroker.org",
+      "name": "CSGOBroker",
+      "description": "We conduct thorough hands-on testing of each site before publishing a review, ensuring accuracy and fairness. Our evaluations are regularly updated to reflect any changes, focusing on reliability and user trust.",
+      "publisher": {
+        "@id": "https://csgobroker.org/#organization"
+      },
+      "inLanguage": "ru-RU",
+      "potentialAction": [
+        {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://csgobroker.org/?s={search_term_string}"
+          },
+          "query-input": {
+            "@type": "PropertyValueSpecification",
+            "valueRequired": true,
+            "valueName": "search_term_string"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://csgobroker.org/#organization",
+      "name": "CSGOBroker",
+      "url": "https://csgobroker.org",
+      "logo": {
+        "@type": "ImageObject",
+        "inLanguage": "ru-RU",
+        "@id": "https://csgobroker.org/#/schema/logo/image/",
+        "url": "https://csgobroker.org/img/logo.svg",
+        "contentUrl": "https://csgobroker.org/img/logo.svg",
+        "width": 515,
+        "height": 100,
+        "caption": "CSGOBroker"
+      },
+      "image": {
+        "@id": "https://csgobroker.org/#/schema/logo/image/"
+      }
+    }
+  ]
+}
+</script>
+
+</head>
+
+<body>
+    <div class="ssiodox nondef">
+    <header>
+        <nav>
+            <div class="main-nav-content">
+        <div class="logospace">
+        <a href="/ru" id="logo"><img src="/img/logo.svg" draggable="false" alt="logo"></a>
+        </div>
+        <div class="pages">
+            <h1 id="PageTitle">Ответственная Игра и Редакционная Политика</h1>
+        </div>
+    </div>
+                <div class="nav-content">
+            <div id="particles-toggle">
+                <i class="officon effect-on"></i>
+            </div>
+            <div id="theme-toggle">
+                <i class="officon lightbulb-off"></i>
+            </div>
+            <div class="search-container" id="filter-container">
+                <button class="search-enabler" aria-label="Open Search"><i class="officon search"></i></button>
+            </div> 
+        <div class="lang-menu">
+            <div class="selected-lang">
+                Ru
+            </div>
+            <ul>
+                <li>
+                    <a href="/responsibility" class="lang-switch lang-en" data-lang="en"><i class="flagbox"></i></a>
+                </li>
+            </ul>
+        </div>
+        </div>
+    </nav>
+    </header>
+    <div class="spaceblock"></div>
+    <div id="particleflakeContainer">
+        <span class="particleflake"></span>
+      </div>
+    <div class="sitepage ptype lang-ru">
+    <div class="boxdefaultpage">
+        <div class="main-col-info">
+            <div class="main-col-info-upd">
+                <p>Последнее обновление: 3 Февраля 2026 года.</p>
+            </div>
+        </div>
+        <div class="main-col-info">
+            <div class="theme-col-info">
+                <h3>Ответственная Игра и Редакционная Политика</h3>
+            </div>
+            <ol class="text-col-info-box">
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">О назначении этой страницы</div>
+                    <ul>
+                        <li>
+                            <p>
+                                Данная страница описывает принципы ответственного использования информации,
+                                редакционную методологию CSGOBROKER и риски, связанные с использованием сторонних
+                                платформ.
+                                Информация на сайте носит исключительно ознакомительный характер.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Кто мы и чем не являемся</div>
+                    <ul>
+                        <li>
+                            <p>
+                                CSGOBROKER является независимым информационным ресурсом. Мы не являемся оператором
+                                азартных игр,
+                                букмекером, криптоплатформой или торговой площадкой и не принимаем участие в транзакциях
+                                пользователей.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Как формируются Обзоры и Рейтинги</div>
+                    <ul>
+                        <li>
+                            <p>
+                                Рейтинги и обзоры формируются на основе анализа публично доступной информации,
+                                пользовательского опыта и проверки ключевых параметров платформ, включая:
+                            </p>
+                            <div class="instruction points">
+                                <ol>
+                                    <li><strong>условия депозитов и вывода средств</strong></li>
+                                    <li><strong>наличие комиссий и лимитов</strong></li>
+                                    <li><strong>требования KYC/AML</strong></li>
+                                    <li><strong>качество службы поддержки</strong></li>
+                                    <li><strong>прозрачность правил и условий</strong></li>
+                                </ol>
+                            </div>
+                            <p>
+                                Мы регулярно обновляем обзоры, однако не гарантируем актуальность информации
+                                в каждый момент времени.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Партнерские Ссылки и Независимость</div>
+                    <ul>
+                        <li>
+                            <p>
+                                Некоторые ссылки на сайте могут быть партнерскими.
+                                CSGOBROKER может получать комиссию за переходы или регистрации,
+                                однако это не влияет на методологию оценки и порядок размещения платформ.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Риски и Ответственность Пользователя</div>
+                    <ul>
+                        <li>
+                            <p>
+                                Использование сайтов третьих сторон может быть связано с финансовыми рисками,
+                                ограничениями по регионам, требованиями верификации и возможными потерями.
+                                Пользователь несет полную ответственность за свои действия.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Ответственная Игра (Азартные Платформы)</div>
+                    <ul>
+                        <li>
+                            <p>
+                                Мы призываем пользователей подходить к использованию азартных платформ
+                                ответственно,
+                                устанавливать лимиты и не использовать средства, потеря которых может повлиять на
+                                качество жизни.
+                            </p>
+                            <p>
+                                Если вы считаете, что у вас возникают проблемы с контролем,
+                                рекомендуем обратиться в специализированные организации, такие как
+                                <a href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">BeGambleAware</a>.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li id="skins" class="text-col-info">
+                    <div class="text-col-info-theme">
+                        Использование Сервисов Торговли и Обмена Скинов
+                    </div>
+                    <ul>
+                        <li>
+                            <p>
+                                Торговля виртуальными предметами связана с рыночными рисками,
+                                волатильностью цен и правилами платформы Steam.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Отсутствие Гарантий</div>
+                    <ul>
+                        <li>
+                            <p>
+                                CSGOBROKER не гарантирует доходность, выигрыш или успешный вывод средств на сторонних
+                                платформах.
+                                Все условия использования определяются правилами соответствующих сервисов.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+                <li class="text-col-info">
+                    <div class="text-col-info-theme">Контактная Информация</div>
+                    <ul>
+                        <li>
+                            <p>
+                                По вопросам, связанным с редакционной политикой или ответственным использованием сайта,
+                                вы можете связаться с нами через страницу
+                                <a href="/ru/contact-us">Связь с Нами</a>.
+                            </p>
+                        </li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+    </div>
+    </div>        
+    <footer>
+    <div class="centralizer">
+        <div class="footer-content">
+            <div class="copyright">
+                <a href="/ru" id="logo" aria-label="Главная страница">
+                    <img src="/img/logo.svg" draggable="false" alt="logo">
+                </a>
+                <span>© Copyright 2026 csgobroker.org</span>
+            </div>
+            <a class="credits" aria-label="Перейти на BeGambleAware" href="https://www.begambleaware.org/" rel="nofollow noopener" target="_blank">
+                <img src="/img/icons/begambleaware.png" alt="Be Gamble Aware" loading="lazy" draggable="false">
+            </a>
+            <div class="contact">
+                <div class="contact-content">
+              <a href="/ru/contact-us" class="contact-box" id="contact">
+                  <span>Contact Us</span>
+              </a>
+              <a href="/ru/responsibility" class="contact-box" id="privacy"><span>Responsibility</span></a>
+              <a href="/ru/terms-of-service" class="contact-box" id="tos">
+                  <span>Terms of Service</span>
+              </a>
+              <a href="/ru/privacy-policy" class="contact-box" id="privacy">
+                  <span>Privacy Policy</span>
+              </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+    
+
+<script defer src="/godofscript.js"></script>
+<script defer src="/code-parts/third-party-scripts/slick.min.js"></script>
+</body></html>
