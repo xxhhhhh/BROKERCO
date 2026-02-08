@@ -48,8 +48,8 @@ const DEFAULT_EXCLUDE_GIT_IN_SRC = true;
 const FROM_DOMAIN = 'csgobroker.org';
 const TO_DOMAIN = 'csgobroker.org';
 
-const CF_TOKEN_CC = 'a11687be24f7402dbdc337d5094ad450';
-const CF_TOKEN_CO = 'a11687be24f7402dbdc337d5094ad450';
+const CF_TOKEN_CC = '6dbb92f811f54ff2979ff620bcf682f6';
+const CF_TOKEN_CO = '6dbb92f811f54ff2979ff620bcf682f6';
 
 // --- CLI --------------------------------------------------------------------
 function parseArgs(argv) {
