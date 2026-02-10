@@ -310,7 +310,7 @@ function fileExistsForPath(pathArray) {
 function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
   const items = [];
   const isDefaultLang = langCode === 'en';
-  const base = isDefaultLang ? 'https://csgobroker.org' : `https://csgobroker.org/${langCode}`;
+  const base = isDefaultLang ? 'https://csgobroker.me' : `https://csgobroker.me/${langCode}`;
   const homeName = langCode === 'ru' ? 'Главная' : 'Main Page';
 
   items.push({ "@type": "ListItem", position: 1, name: homeName, item: base });
@@ -325,7 +325,7 @@ function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
     if (cs2File) {
       const html = readHtmlCached(cs2File);
       const cs2Name = extractMeta(html, 'og:image:alt') || 'CS2 Gambling Sites';
-      const cs2Url = `https://csgobroker.org/${isDefaultLang ? '' : langCode + '/'}cs2`;
+      const cs2Url = `https://csgobroker.me/${isDefaultLang ? '' : langCode + '/'}cs2`;
       items.push({ "@type": "ListItem", position: breadcrumbPos++, name: cs2Name, item: cs2Url });
     }
   }
@@ -382,7 +382,7 @@ function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
 
     const html = readHtmlCached(targetFile);
     const name = extractMeta(html, 'og:image:alt') || labelParts[labelParts.length - 1];
-    const itemUrl = `https://csgobroker.org/${(isDefaultLang ? '' : langCode + '/')}${labelParts.join('/')}`;
+    const itemUrl = `https://csgobroker.me/${(isDefaultLang ? '' : langCode + '/')}${labelParts.join('/')}`;
 
     items.push({ "@type": "ListItem", position: breadcrumbPos++, name, item: itemUrl });
   }
@@ -439,7 +439,7 @@ function injectMainSchema(pAbs) {
   pagePath = pagePath.replace(/\/+$/g, '');
   if (pagePath === '') pagePath = '/';
 
-  const pageUrl = `https://csgobroker.org${pagePath === '/' ? '' : pagePath}`;
+  const pageUrl = `https://csgobroker.me${pagePath === '/' ? '' : pagePath}`;
   const urlParts = pagePath.split('/').filter(Boolean);
 
   const breadcrumbItems = generateBreadcrumbList(pageUrl, imageAlt || name, urlParts, langCode);
@@ -453,7 +453,7 @@ function injectMainSchema(pAbs) {
         "@id": pageUrl,
         "url": pageUrl,
         "name": name,
-        "isPartOf": { "@id": "https://csgobroker.org/#website" },
+        "isPartOf": { "@id": "https://csgobroker.me/#website" },
         "primaryImageOfPage": { "@id": `${pageUrl}#primaryimage` },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": image,
@@ -480,17 +480,17 @@ function injectMainSchema(pAbs) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://csgobroker.org/#website",
-        "url": "https://csgobroker.org",
+        "@id": "https://csgobroker.me/#website",
+        "url": "https://csgobroker.me",
         "name": "CSGOBroker",
         "description":
           "We conduct thorough hands-on testing of each site before publishing a review, ensuring accuracy and fairness. Our evaluations are regularly updated to reflect any changes, focusing on reliability and user trust.",
-        "publisher": { "@id": "https://csgobroker.org/#organization" },
+        "publisher": { "@id": "https://csgobroker.me/#organization" },
         "inLanguage": langFull,
         "potentialAction": [
           {
             "@type": "SearchAction",
-            "target": { "@type": "EntryPoint", "urlTemplate": "https://csgobroker.org/?s={search_term_string}" },
+            "target": { "@type": "EntryPoint", "urlTemplate": "https://csgobroker.me/?s={search_term_string}" },
             "query-input": {
               "@type": "PropertyValueSpecification",
               "valueRequired": true,
@@ -501,20 +501,20 @@ function injectMainSchema(pAbs) {
       },
       {
         "@type": "Organization",
-        "@id": "https://csgobroker.org/#organization",
+        "@id": "https://csgobroker.me/#organization",
         "name": "CSGOBroker",
-        "url": "https://csgobroker.org",
+        "url": "https://csgobroker.me",
         "logo": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.org/#/schema/logo/image/",
-          "url": "https://csgobroker.org/img/logo.svg",
-          "contentUrl": "https://csgobroker.org/img/logo.svg",
+          "@id": "https://csgobroker.me/#/schema/logo/image/",
+          "url": "https://csgobroker.me/img/logo.svg",
+          "contentUrl": "https://csgobroker.me/img/logo.svg",
           "width": 515,
           "height": 100,
           "caption": "CSGOBroker"
         },
-        "image": { "@id": "https://csgobroker.org/#/schema/logo/image/" }
+        "image": { "@id": "https://csgobroker.me/#/schema/logo/image/" }
       }
     ]
   };
@@ -593,7 +593,7 @@ function findLogoImage(siteKey) {
   const extensions = ['webp', 'png', 'svg'];
   for (const ext of extensions) {
     const imgPath = path.join(IMAGE_DIR, `${siteKey}-logo.${ext}`);
-    if (fs.existsSync(imgPath)) return `https://csgobroker.org/img/${siteKey}-logo.${ext}`;
+    if (fs.existsSync(imgPath)) return `https://csgobroker.me/img/${siteKey}-logo.${ext}`;
   }
   return null;
 }
@@ -650,7 +650,7 @@ function injectReviewSchema(pAbs) {
     "author": {
       "@type": "Person",
       "name": "CSGOBroker",
-      "url": "https://csgobroker.org"
+      "url": "https://csgobroker.me"
     },
     "reviewRating": {
       "@type": "Rating",
@@ -782,7 +782,7 @@ function injectGuideSchema(pAbs) {
   let pagePath = '/' + rel.replace(/\/index\.html$/i, '').replace(/\.html$/i, '');
   pagePath = pagePath.replace(/\/+$/g, '');
   if (pagePath === '') pagePath = '/';
-  const pageUrl = `https://csgobroker.org${pagePath === '/' ? '' : pagePath}`;
+  const pageUrl = `https://csgobroker.me${pagePath === '/' ? '' : pagePath}`;
 
   const image = extractMeta(html, 'og:image') || jsonData.thumbnail;
   const imageWidth = parseInt(extractMeta(html, 'og:image:width')) || 1728;
@@ -791,8 +791,8 @@ function injectGuideSchema(pAbs) {
 
   const caption = `${title} - Guide by ${jsonData.author.name}`;
   const breadcrumb = [
-    { "@type": "ListItem", position: 1, name: "CSGOBroker", item: "https://csgobroker.org" },
-    { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.org/topic/guides/" },
+    { "@type": "ListItem", position: 1, name: "CSGOBroker", item: "https://csgobroker.me" },
+    { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.me/topic/guides/" },
     { "@type": "ListItem", position: 3, name: title }
   ];
 
@@ -805,14 +805,14 @@ function injectGuideSchema(pAbs) {
         "isPartOf": { "@id": pageUrl },
         "author": {
           "@type": "Person",
-          "@id": `https://csgobroker.org/#/schema/person/${jsonData.author.id}`,
+          "@id": `https://csgobroker.me/#/schema/person/${jsonData.author.id}`,
           "name": jsonData.author.name
         },
         "headline": headline,
         "datePublished": datePublished,
         "mainEntityOfPage": { "@id": pageUrl },
         "wordCount": wordCount,
-        "publisher": { "@id": "https://csgobroker.org/#organization" },
+        "publisher": { "@id": "https://csgobroker.me/#organization" },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": jsonData.thumbnail,
         "keywords": keywords,
@@ -824,7 +824,7 @@ function injectGuideSchema(pAbs) {
         "@id": pageUrl,
         "url": pageUrl,
         "name": `${headline} | CSGOBROKER`,
-        "isPartOf": { "@id": "https://csgobroker.org/#website" },
+        "isPartOf": { "@id": "https://csgobroker.me/#website" },
         "primaryImageOfPage": { "@id": `${pageUrl}#primaryimage` },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": jsonData.thumbnail,
@@ -851,38 +851,38 @@ function injectGuideSchema(pAbs) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://csgobroker.org/#website",
-        "url": "https://csgobroker.org",
+        "@id": "https://csgobroker.me/#website",
+        "url": "https://csgobroker.me",
         "name": "CSGOBroker",
         "description": websiteDescription,
-        "publisher": { "@id": "https://csgobroker.org/#organization" },
+        "publisher": { "@id": "https://csgobroker.me/#organization" },
         "inLanguage": langFull
       },
       {
         "@type": "Organization",
-        "@id": "https://csgobroker.org/#organization",
+        "@id": "https://csgobroker.me/#organization",
         "name": "CSGOBroker",
-        "url": "https://csgobroker.org",
+        "url": "https://csgobroker.me",
         "logo": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.org/#/schema/logo/image/",
+          "@id": "https://csgobroker.me/#/schema/logo/image/",
           "url": jsonData.author.avatar,
           "contentUrl": jsonData.author.avatar,
           "width": 512,
           "height": 512,
           "caption": "CSGOBroker"
         },
-        "image": { "@id": "https://csgobroker.org/#/schema/logo/image/" }
+        "image": { "@id": "https://csgobroker.me/#/schema/logo/image/" }
       },
       {
         "@type": "Person",
-        "@id": `https://csgobroker.org/#/schema/person/${jsonData.author.id}`,
+        "@id": `https://csgobroker.me/#/schema/person/${jsonData.author.id}`,
         "name": jsonData.author.name,
         "image": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.org/#/schema/person/image/",
+          "@id": "https://csgobroker.me/#/schema/person/image/",
           "url": jsonData.author.avatar,
           "contentUrl": jsonData.author.avatar,
           "caption": jsonData.author.name
