@@ -1353,42 +1353,42 @@ function renderEditorialNoteBlock(indent, nl, lang){
  */
 function upsertEditorialNoteInBoxreview(html, boxreview, lang, nl, data, urlPath){
   if (!html || !boxreview) return html;
-
-  // Only for specific Main Modes
   if (!shouldShowEditorialNote(data)) return html;
 
   const isMirrors = /\/mirrors\//.test(String(urlPath));
 
   const { inner } = sliceBoxreviewInner(html, boxreview);
-  let content = removeNestedBoxreview(inner);
-
-  // remove old notes (idempotent)
-  content = removeAllBlocksByClass(content, "editorial-note");
-
+  const content = removeNestedBoxreview(inner);
   const masked = maskSegments(content);
+
+  // ✅ если editorial-note уже есть — ничего не трогаем
+  if (findFirstByClass(masked, "editorial-note")) {
+    return html;
+  }
 
   let anchor = null;
 
   if (isMirrors){
-    // Mirrors: after .instruction-mirrors
     anchor = findFirstByClass(masked, "instruction-mirrors");
   } else {
-    // Reviews: after criteria or ratings
     const criteria = findFirstByClass(masked, "criteria-descriptions");
     const ratings = findFirstByClass(masked, "ratingsumm");
     anchor = criteria || ratings;
   }
 
-  if (!anchor) return replaceBoxreviewInner(html, boxreview, content);
+  if (!anchor) return html;
 
   const insertPos = anchor.closeEnd;
   const indent = indentBefore(content, insertPos, nl);
   const block = renderEditorialNoteBlock(indent, nl, lang);
 
   const before = content.slice(0, insertPos);
-  const after = content.slice(insertPos);
+  const after  = content.slice(insertPos);
 
-  const newInner = joinBlocksNoBlank(before, block, after, nl);
+  // ✅ без joinBlocksNoBlank, без лишней "нормализации"
+  const needsNl = !before.endsWith(nl);
+  const newInner = before + (needsNl ? nl : "") + block + nl + after;
+
   return replaceBoxreviewInner(html, boxreview, newInner);
 }
 
@@ -1556,9 +1556,6 @@ async function processReviewMirrors(html, urlPath, lang, root, presets, ratingsM
   out = ensureCopyButtonInMainBox(out, data.code ?? "", nl, lang);
 
   out = cleanupNestedBoxreview(out);
-  out = normalizeIntertagSpaces(out);
-  out = compressLooseWhitespace(out);
-
   return out;
 }
 
@@ -3762,50 +3759,58 @@ function stripAllInfoboxes(html){
  * – иначе → сразу после первого .boxes-holder
  * – если .boxreview нет, но есть .criteria-descriptions → после него
  */
+
 function upsertMainInfobox(html, urlPath, lang, nl, translations){
   if (!translations || !INFOBOX_LANGS.has(lang)) return html;
 
   const texts = translations[lang] || translations["en"];
   if (!texts) return html;
 
-  let out = stripAllInfoboxes(html);
-  const masked = maskSegments(out);
+  const masked = maskSegments(html);
   const isReviewLike = /\/(reviews|mirrors)\//.test(String(urlPath));
+
+  // если уже есть хоть один инфобокс — вообще ничего не трогаем
+  if (findFirstByClass(masked, "main-infobox")) {
+    return html;
+  }
+
+  const blockFor = (indent) => buildInfoboxHtml(texts, indent, nl);
 
   if (isReviewLike) {
     const boxreview = findFirstByClass(masked, "boxreview");
-    if (boxreview){
-      const beforeOpen = out.slice(0, boxreview.openEnd);
-      const inner      = out.slice(boxreview.openEnd, boxreview.closeStart);
-      const after      = out.slice(boxreview.closeStart);
+    if (!boxreview) return html;
 
-      const cleanedInner = removeAllBlocksByClass(inner, "main-infobox");
-      const indent = indentBefore(out, boxreview.closeStart, nl);
-      const block  = buildInfoboxHtml(texts, indent, nl);
+    const inner = html.slice(boxreview.openEnd, boxreview.closeStart);
+    const innerMasked = maskSegments(inner);
 
-      return joinBeforeCloseKeepIndent(beforeOpen + cleanedInner, block, after, nl);
+    if (findFirstByClass(innerMasked, "main-infobox")) {
+      return html;
     }
 
-    const criteria = findFirstByClass(masked, "criteria-descriptions");
-    if (criteria){
-      const indent = indentBefore(out, criteria.openStart, nl);
-      const block  = buildInfoboxHtml(texts, indent, nl);
-      const before = out.slice(0, criteria.closeEnd);
-      const after  = out.slice(criteria.closeEnd);
-      return joinBlocksNoBlank(before, block, after, nl);
-    }
-    return out;
+    const indent = indentBefore(html, boxreview.closeStart, nl);
+    const closeIndent = indent;
+    const block = buildInfoboxHtml(texts, indent, nl);
+
+    const beforeTrimmed = inner.replace(/[ \t]+$/g, "");
+    const sepBefore = beforeTrimmed.endsWith(nl) ? "" : nl;
+
+    const newInner = beforeTrimmed + sepBefore + block + nl + closeIndent;
+
+    return html.slice(0, boxreview.openEnd) + newInner + html.slice(boxreview.closeStart);
   }
 
   const holders = findAllDivByClass(masked, "boxes-holder");
   if (holders.length){
-    const h      = holders[0];
-    const indent = indentBefore(out, h.openStart, nl);
-    const block  = buildInfoboxHtml(texts, indent, nl);
-    const before = out.slice(0, h.closeEnd);
-    const after  = out.slice(h.closeEnd);
-    return joinBlocksNoBlank(before, block, after, nl);
+    const h = holders[0];
+    const indent = indentBefore(html, h.openStart, nl);
+    const block = blockFor(indent);
+
+    const before = html.slice(0, h.closeEnd);
+    const after  = html.slice(h.closeEnd);
+
+    const needsNl = !before.endsWith(nl);
+    return before + (needsNl ? nl : "") + block + nl + after;
   }
 
-  return out;
+  return html;
 }
