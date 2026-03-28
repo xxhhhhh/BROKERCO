@@ -1966,6 +1966,50 @@ function renderTopicNavMobileHtml(categories, { indent, nl, isRu }){
   return lines.join(nl);
 }
 
+function isSkinsTopicPage(urlPath){
+  return /^\/(?:ru\/)?topic\/skins(?:\/|$)/i.test(urlPath);
+}
+
+function findDesktopTopicNavContainer(html, urlPath){
+  const masked = maskSegments(html);
+  const centralizers = findAllTagsByClass(masked, "topic-centralizer", ["div", "section"]);
+
+  if (!centralizers.length) return null;
+
+  const skinsPage = isSkinsTopicPage(urlPath);
+
+  for (const c of centralizers){
+    if (skinsPage) {
+      return c; // /topic/skins* -> вставляем в .topic-centralizer
+    }
+
+    const boxSkins = findAllTagsByClass(masked, "box-skins", ["div", "section"], c.openEnd, c.closeStart);
+    if (boxSkins.length) {
+      return boxSkins[0]; // обычные страницы -> вставляем в .topic-centralizer .box-skins
+    }
+  }
+
+  return null;
+}
+
+function renderDesktopTopicNavPanel({ categories, indent, nl, isRu }){
+  const navIndent = indent + "  ";
+
+  const built = renderTopicNavDesktopHtml(categories, {
+    indent: navIndent + "  ",
+    nl,
+    isRu,
+  });
+
+  const inner = replaceAutoBlock("", "topic-nav-desktop", built, nl, navIndent);
+
+  return [
+    `${indent}<div class="sitetoppannel">`,
+    inner,
+    `${indent}</div>`
+  ].join(nl);
+}
+
 function findDesktopTopicNavTarget(html){
   const masked = maskSegments(html);
   const centralizers = findAllTagsByClass(masked, "topic-centralizer", ["div", "section"]);
@@ -1996,7 +2040,8 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
     normalizedPath.includes("/cases/") ||
     normalizedPath.includes("/charms/") ||
     normalizedPath.includes("/stickers/") ||
-    normalizedPath.includes("/collections/");
+    normalizedPath.includes("/collections/") ||
+    normalizedPath.includes("/skins/");
 
   if (!shouldInjectNav) return { html, changed:false };
 
@@ -2010,28 +2055,62 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
 
   // ================= DESKTOP =================
   {
-    const target = findDesktopTopicNavTarget(out);
+    const container = findDesktopTopicNavContainer(out, urlPath);
 
-    if (target){
-      const openEnd = target.openEnd;
-      const closeStart = target.closeStart;
+    if (container){
+      const openEnd = container.openEnd;
+      const closeStart = container.closeStart;
       const baseIndent = indentBefore(out, openEnd, nl);
       const innerIndent = baseIndent + "  ";
 
-      const built = renderTopicNavDesktopHtml(categories, {
-        indent: innerIndent,
-        nl,
-        isRu,
-      });
+      const currentMasked = maskSegments(out);
+      const panels = findAllTagsByClass(currentMasked, "sitetoppannel", ["div", "section"], openEnd, closeStart);
 
-      const inner = out.slice(openEnd, closeStart);
-      const rebuiltInner = replaceAutoBlock(inner, "topic-nav-desktop", built, nl, baseIndent);
-      const next = out.slice(0, openEnd) + rebuiltInner + out.slice(closeStart);
+      let next = out;
+
+      if (panels.length){
+        // если sitetoppannel уже есть внутри нужного контейнера — просто обновляем его
+        const panel = panels[0];
+        const panelOpenEnd = panel.openEnd;
+        const panelCloseStart = panel.closeStart;
+        const panelIndent = indentBefore(out, panelOpenEnd, nl);
+        const navIndent = panelIndent + "  ";
+
+        const built = renderTopicNavDesktopHtml(categories, {
+          indent: navIndent + "  ",
+          nl,
+          isRu,
+        });
+
+        const inner = out.slice(panelOpenEnd, panelCloseStart);
+        const rebuiltInner = replaceAutoBlock(inner, "topic-nav-desktop", built, nl, panelIndent);
+
+        next = out.slice(0, panelOpenEnd) + rebuiltInner + out.slice(panelCloseStart);
+      } else {
+        // если sitetoppannel нет — вставляем первым элементом в контейнер
+        const panelHtml = renderDesktopTopicNavPanel({
+          categories,
+          indent: innerIndent,
+          nl,
+          isRu,
+        });
+
+        const inner = out.slice(openEnd, closeStart).replace(/^(?:[ \t]*\r?\n)+/, "");
+        const replacementInner = inner
+          ? (nl + panelHtml + nl + inner.replace(/^\r?\n+/, ""))
+          : (nl + panelHtml + nl + baseIndent);
+
+        next = out.slice(0, openEnd) + replacementInner + out.slice(closeStart);
+      }
 
       if (next !== out){
         out = next;
         changed = true;
-        if (verbose) console.log(`[OK] ${path.relative(root, file)} :: desktop topic nav safe`);
+        if (verbose) {
+          console.log(
+            `[OK] ${path.relative(root, file)} :: desktop topic nav inserted/updated in ${isSkinsTopicPage(urlPath) ? ".topic-centralizer" : ".topic-centralizer .box-skins"}`
+          );
+        }
       }
     }
   }
@@ -2275,6 +2354,172 @@ async function processItemsNavStaticFill({ root, file, html, verbose }){
   return { html, changed:false };
 }
 
+// ---------------- HEADER BACK BUTTON (/topic/* only) ----------------
+function normalizeUrlPathForMatch(urlPath){
+  if (!urlPath) return "";
+  return urlPath === "/" ? "/" : urlPath.replace(/\/+$/, "");
+}
+
+function getTopicBackHref(urlPath){
+  const p = normalizeUrlPathForMatch(urlPath);
+
+  const isRu = p.startsWith("/ru/topic");
+  const base = isRu ? "/ru/topic" : "/topic";
+
+  // только /topic/* и /ru/topic/*
+  if (!p.startsWith(base)) return null;
+  if (p === base) return null;
+
+  // более специфичные правила — выше
+  if (new RegExp(`^${base}/items-type/[^/]+$`, "i").test(p)) {
+    return `${base}/items`;
+  }
+
+  if (new RegExp(`^${base}/items/[^/]+$`, "i").test(p)) {
+    return `${base}/items`;
+  }
+
+  if (new RegExp(`^${base}/skins/[^/]+$`, "i").test(p)) {
+    return `${base}/skins`;
+  }
+
+  if (new RegExp(`^${base}/stickers/[^/]+$`, "i").test(p)) {
+    return `${base}/items`;
+  }
+
+  if (new RegExp(`^${base}/sticker-crafts/[^/]+$`, "i").test(p)) {
+    return `${base}/sticker-crafts`;
+  }
+
+  if (new RegExp(`^${base}/charms/[^/]+$`, "i").test(p)) {
+    return `${base}/items`;
+  }
+
+  if (new RegExp(`^${base}/collections/[^/]+$`, "i").test(p)) {
+    return `${base}/items-type/collections`;
+  }
+
+  if (new RegExp(`^${base}/cases/[^/]+$`, "i").test(p)) {
+    return `${base}/items-type/cases`;
+  }
+
+  // fallback для одноуровневых страниц
+  if (new RegExp(`^${base}/[^/]+$`, "i").test(p)) {
+    return base;
+  }
+
+  return null;
+}
+
+function renderTopicBackButtonHtml({ indent, nl, href }){
+  return [
+    `${indent}<div class="singlemod-box">`,
+    `${indent}  <a href="${escapeAttrDblNoApos(href)}" class="singlemod-select back-button">`,
+    `${indent}    <img src="/img/icons/back.webp" alt="Back Button">`,
+    `${indent}  </a>`,
+    `${indent}</div>`
+  ].join(nl);
+}
+
+function stripBackButtonBlocks(inner){
+  return inner.replace(
+    /(?:^[ \t]*\r?\n)?[ \t]*<div\b[^>]*class\s*=\s*(?:"[^"]*\bsinglemod-box\b[^"]*"|'[^']*\bsinglemod-box\b[^']*')[^>]*>\s*[\s\S]*?<a\b[^>]*class\s*=\s*(?:"[^"]*\bback-button\b[^"]*"|'[^']*\bback-button\b[^']*')[^>]*>[\s\S]*?<\/a>\s*<\/div>[ \t]*(?:\r?\n)?/gi,
+    ""
+  );
+}
+
+function findFirstTagInRange(masked, tag, from = 0, to = masked.length){
+  const needle = `<${String(tag).toLowerCase()}`;
+  let idx = from;
+
+  while (idx < to){
+    const pos = masked.toLowerCase().indexOf(needle, idx);
+    if (pos === -1 || pos >= to) return null;
+
+    const { end } = readTag(masked, pos);
+    const closeStart = findMatchingClose(masked, end, tag);
+    if (closeStart === -1) {
+      idx = end;
+      continue;
+    }
+
+    return {
+      tag,
+      openStart: pos,
+      openEnd: end,
+      closeStart,
+      closeEnd: closeStart + (`</${tag}>`).length,
+    };
+  }
+
+  return null;
+}
+
+function findHeaderNavTarget(html){
+  const masked = maskSegments(html);
+  const header = findFirstTagInRange(masked, "header");
+  if (!header) return null;
+
+  const nav = findFirstTagInRange(masked, "nav", header.openEnd, header.closeStart);
+  return nav || null;
+}
+
+async function processTopicHeaderBackButton({ root, file, html, verbose }){
+  const urlPath = fileToUrlPath(root, file);
+  const normalized = normalizeUrlPathForMatch(urlPath);
+
+  // только /topic/* и /ru/topic/*
+  if (!normalized.startsWith("/topic") && !normalized.startsWith("/ru/topic")) {
+    return { html, changed:false };
+  }
+
+  const nl = html.includes("\r\n") ? "\r\n" : "\n";
+  const target = findHeaderNavTarget(html);
+  if (!target) return { html, changed:false };
+
+  const href = getTopicBackHref(normalized);
+
+  const openEnd = target.openEnd;
+  const closeStart = target.closeStart;
+  const baseIndent = indentBefore(html, openEnd, nl);
+  const itemIndent = baseIndent + "  ";
+
+  const inner = html.slice(openEnd, closeStart);
+  const cleanedInner = stripBackButtonBlocks(inner).replace(/^(?:[ \t]*\r?\n)+/, "");
+
+  let replacementInner = "";
+
+  // если для страницы кнопка не нужна — просто удаляем старую, если была
+  if (!href) {
+    replacementInner = cleanedInner
+      ? (nl + cleanedInner.replace(/^\r?\n+/, ""))
+      : (nl + baseIndent);
+  } else {
+    const buttonHtml = renderTopicBackButtonHtml({
+      indent: itemIndent,
+      nl,
+      href,
+    });
+
+    replacementInner = cleanedInner
+      ? (nl + buttonHtml + nl + cleanedInner.replace(/^\r?\n+/, ""))
+      : (nl + buttonHtml + nl + baseIndent);
+  }
+
+  const next = html.slice(0, openEnd) + replacementInner + html.slice(closeStart);
+
+  if (next !== html){
+    if (verbose) {
+      console.log(
+        `[OK] ${path.relative(root, file)} :: header back-button ${href ? `inserted (${href})` : "removed"}`
+      );
+    }
+    return { html: next, changed:true };
+  }
+
+  return { html, changed:false };
+}
+
 // ---------------- MAIN ----------------
 (async function main(){
   const { root, dry, verbose, prices, paths } = parseArgs(process.argv.slice(2));
@@ -2347,6 +2592,12 @@ async function processItemsNavStaticFill({ root, file, html, verbose }){
       // 8) topic-filter вставка/ремонт
       {
         const res = await processTopicFilters({ root, file, html, verbose });
+        if (res.changed) html = res.html;
+      }
+
+      // 8.5) back-button в header nav только для /topic/*
+      {
+        const res = await processTopicHeaderBackButton({ root, file, html, verbose });
         if (res.changed) html = res.html;
       }
 

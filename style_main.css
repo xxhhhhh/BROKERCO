@@ -21,7 +21,7 @@
     --defbuttonbg_hover: linear-gradient(180deg, rgb(27 27 27) 0%, rgb(24 24 24) 100%);
     --icongradient: linear-gradient(-45deg, var(--darkgray), var(--main-theme));
     --icongradient2: linear-gradient(-45deg, var(--darkgray), var(--darkygray));
-    --icongradient3: linear-gradient(-45deg, var(--darkgray) 50%, var(--darkygray) 100%);
+    --icongradient3: linear-gradient(-45deg, var(--darkgray) 50%, rgb(14, 14, 14) 100%);
     --centralized: 1272px; /* 66.528% */
     --buttons-container-w: max(50vw, min(98vw, 1344px));
     --centralized-inner: calc(var(--centralized) - 18px);
@@ -147,15 +147,18 @@ header {
 .nondef header {
     width: 81.8%;
     max-width: 2000px;
+    width: calc(65.715% + 8px + 300px );
 }
 
 .nondef.review header {
     max-width: 1340px;
 }
-
-.review header,
 .nondef:has(.topic-craft) header {
-    width: 69.6%;
+    width: calc(1000px + 8px + 300px );
+}
+
+.review header {
+    width: calc(1022px + 8px + 300px );
 }
 
 .nondef:has(.ptype) header {
@@ -163,7 +166,7 @@ header {
 }
 
 .nondef:has(.boxdefaultpage) header {
-    width: 1120px;
+    width: 1100px;
 }
 
 nav {
@@ -373,7 +376,7 @@ nav .pages {
     align-items: center;
     justify-content: center;
     position: relative;
-    background: var(--icongradient);
+    background: var(--icongradient2);
     border-radius: var(--main-border);
     margin-left: 11px;
     transition: all .15s ease-in-out;
@@ -657,7 +660,7 @@ nav .pages {
 .skininspect-placeholder .skin-text {
     width: 300px;
     border-radius: 5px 0 0 5px;
-    background-color: rgb(9 9 9);
+    background: rgb(11, 11, 11);
 }
 
 .skininspect-placeholder .skin-text {
@@ -716,7 +719,7 @@ nav .pages {
 }
 
 .email-copy button {
-    background-color: rgb(8 8 8);
+    background: rgb(10, 10, 10);
 }
 
 .email-copy button:hover::after,
@@ -2028,7 +2031,7 @@ nav .pages {
 }
 
 .box-skins-nav .navigation-weapon-name {
-    margin: 8px 5px;
+    margin: 10px 5px 8px 5px;
     text-wrap: nowrap;
     color: var(--text-darkgray);
     background: unset;
@@ -3048,12 +3051,16 @@ h3 {
     height: 50px;
     width: 100%;
     margin: 0 auto;
-    z-index: 1000;
+    z-index: 1002;
     display: flex;
     flex-direction: row;
     justify-content: center;
     background: var(--darkgray);
     padding: 6px 2px 6px 2px;
+}
+
+.topicpage:has(.box-skins-nav) .sitetoppannel {
+    margin-bottom: 8px;
 }
 
 .weapon-selection {
@@ -7392,6 +7399,12 @@ footer .centralizer .footer-content {
     z-index: 1;
 }
 
+header .singlemod-box {
+    flex-grow: unset;
+    position: absolute;
+    left: -64px;
+}
+
 .singlemod-box[data-title]:after {
     content: attr(data-title);
     position: absolute;
@@ -7532,22 +7545,6 @@ footer .centralizer .footer-content {
 
 .mods-box.topic .singlemod-select img {
     width: 50%;
-}
-
-.mods-box:has(.back-button) {
-    top: 18px;
-    left: 260px;
-}
-
-.siteleftpannel .mods-box:has(.back-button) {
-    left: unset;
-    margin-left: -69px;
-    position: fixed;
-    top: 18px;
-}
-
-.nondef:has(.topic-craft) .siteleftpannel .mods-box:has(.back-button) {
-    margin-left: -79px;
 }
 
 .singlemod-select {
@@ -13702,7 +13699,7 @@ header {
     }
 
     .topic-box .content {
-        background-color: rgba(0, 0, 0, .25);
+        background-color: rgba(0, 0, 0, .1);
     }
 
     .box .logobg img {
@@ -13784,12 +13781,11 @@ header {
     }
 
     body {
-        background: unset;
-        background-color: rgb(22 22 22);
+        background: rgb(17 17 17);
     }
 
     .redirect-loader .redirect-card {
-        background-color: rgb(22 22 22);
+        background: rgb(17 17 17);
     }
 
     .mods-box {
@@ -15082,6 +15078,11 @@ header {
 
     nav {
         width: 96%;
+        justify-content: flex-start;
+    }
+
+    .nav-content {
+        margin-left: auto;
     }
 
     .category-selector {
@@ -16451,6 +16452,7 @@ header {
     justify-content: center;
     background: rgba(0, 0, 0, .2);
     border-radius: var(--main-border);
+    flex-direction: column;
     margin-bottom: 8px;
 }
 
@@ -16924,6 +16926,20 @@ header {
 }
 
 @media screen and (max-width: 1280px) {
+
+    header .singlemod-box {
+        position: relative;
+        left: unset;
+        margin-right: 4px;
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+    }
+
+    header .singlemod-box .singlemod-select img {
+        max-height: 40%;
+        max-width: 50%;
+    }
 
     .skins-category-switch {
         margin: 0 65px;
