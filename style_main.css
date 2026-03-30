@@ -17,11 +17,11 @@
     --darkygray: rgb(15, 15, 15);
     --main-theme: rgb(17, 17, 17);
     --buttonbg: linear-gradient(180deg, var(--main-color) 0%, #b11d35 100%);
-    --defbuttonbg: linear-gradient(180deg, rgb(23 23 23) 0%, rgb(21 21 21) 100%);
+    --defbuttonbg: linear-gradient(180deg, rgb(21 21 21) 0%, rgb(19 19 19) 100%);
     --defbuttonbg_hover: linear-gradient(180deg, rgb(27 27 27) 0%, rgb(24 24 24) 100%);
     --icongradient: linear-gradient(-45deg, var(--darkgray), var(--main-theme));
     --icongradient2: linear-gradient(-45deg, var(--darkgray), var(--darkygray));
-    --icongradient3: linear-gradient(-45deg, var(--darkgray) 50%, rgb(14, 14, 14) 100%);
+    --icongradient3: linear-gradient(-45deg, var(--darkgray) 50%, var(--darkygray) 100%);
     --centralized: 1272px; /* 66.528% */
     --buttons-container-w: max(50vw, min(98vw, 1344px));
     --centralized-inner: calc(var(--centralized) - 18px);
@@ -330,7 +330,7 @@ nav .pages {
     right: 4px;
     top: 4px;
     bottom: 4px;
-    background: var(--icongradient3);
+    background: linear-gradient(-45deg, var(--darkgray) 50%, rgb(14, 14, 14) 100%);
     opacity: .8;
     border-radius: var(--main-border);
 }
@@ -1396,6 +1396,28 @@ nav .pages {
     opacity: 0;
 }
 
+.skin-amount {
+    display: flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    position: absolute;
+    text-wrap: nowrap;
+    right: 15px;
+    top: 15px;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--main-border);
+    background: var(--darkgray);
+    transition: all .15s ease-in-out;
+    justify-content: center;
+}
+
+.skin-amount::before {
+    content: 'x';
+    position: relative;
+}
+
 @keyframes PriceAppear {
     0% {
         transform: translateX(-50%) scale(1.05);
@@ -1408,8 +1430,16 @@ nav .pages {
     }
 }
 
-.skin-price-info .souvenir-price-info {
+.skin:hover .skin-price-info .souvenir-price-info {
     color: #ffd700;
+}
+
+.skin:hover .skin-price-info.stattrak {
+    color: #f89406; 
+}
+
+.showprice .skin-price-info.stattrak {
+    opacity: 1 !important;
 }
 
 .box-skins.solo .box-skins-list .skin .skin-price-info {
@@ -4680,6 +4710,11 @@ nav img {
     user-select: none;
 }
 
+.inventories .item-topic-grandbox .logobg img {
+    height: 210%;
+    margin-top: 100px;
+}
+
 .sitepage.items .topic-grandbox {
     height: auto;
     min-height: unset;
@@ -5154,7 +5189,7 @@ nav img {
     align-items: center;
     margin: 0 4px;
     margin-right: 18px;
-    background: var(--icongradient);
+    background: var(--icongradient2);
     box-shadow: 0 1px 2px 0 rgba(13, 13, 13, .4);
     transition: all .15s ease-in-out;
 }
@@ -7195,21 +7230,6 @@ footer .centralizer .footer-content {
     content: unset;
 }
 
-.sitepage .content .review-button:first-child,
-.sitepage .content .review-button:first-child::after,
-.sitepage .content .review-button:first-child::before {
-    background-color: rgb(18 18 18);
-}
-
-.sitepage .content .review-button:hover:first-child,
-.sitepage .content .review-button:hover:first-child::after,
-.sitepage .content .review-button:hover:first-child::before,
-.sitepage.topic .content .review-button:first-child,
-.sitepage.topic .content .review-button:first-child::after,
-.sitepage.topic .content .review-button:first-child::before {
-    background-color: rgb(22 22 22);
-}
-
 .content .review-button.visit::after,
 .content .review-button.visit::before {
     background-color: var(--main-color);
@@ -7403,6 +7423,10 @@ header .singlemod-box {
     flex-grow: unset;
     position: absolute;
     left: -64px;
+}
+
+header .singlemod-box .singlemod-select img {
+    width: 45%;
 }
 
 .singlemod-box[data-title]:after {
