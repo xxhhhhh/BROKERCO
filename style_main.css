@@ -1411,6 +1411,7 @@ nav .pages {
     background: var(--darkgray);
     transition: all .15s ease-in-out;
     justify-content: center;
+    opacity: .75;
 }
 
 .skin-amount::before {
