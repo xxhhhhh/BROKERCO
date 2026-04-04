@@ -245,6 +245,7 @@ function looksLikeAgentItem(item){
     "swat",
     "fbi",
     "seal team 6",
+    "nzsas",
     "ksk",
     "gendarmerie nationale",
     "sas",
@@ -269,9 +270,11 @@ function normalizeAgentGroupSlug(groupName = ""){
     "SWAT": "fbi",
     "FBI": "fbi",
 
+
     "SEAL Team 6": "seal-team-6",
     "KSK": "ksk",
     "Gendarmerie Nationale": "gendarmerie-nationale",
+    "nzsas": "sas",
     "SAS": "sas",
     "NSWC SEAL": "nswc-seal",
   };
@@ -1029,17 +1032,113 @@ function slugifyNickname(nickname = ""){
 }
 
 function normalizePlayersList(raw){
-  if (Array.isArray(raw)) return raw;
+  const rawPlayers =
+    Array.isArray(raw) ? raw :
+    Array.isArray(raw?.players) ? raw.players :
+    Array.isArray(raw?.items) ? raw.items :
+    [];
 
-  if (raw && Array.isArray(raw.players)) {
-    return raw.players.map(p => ({
-      nickname: p.nickname,
-      slug: p.slug || slugifyNickname(p.nickname || ""),
-      steamid64: p.steamid64 || "",
-    }));
-  }
+  return rawPlayers.map((p) => {
+    const nickname =
+      String(
+        p?.nickname ||
+        p?.nick ||
+        p?.player_nickname ||
+        ""
+      ).trim();
 
-  return [];
+    const slug =
+      String(
+        p?.slug ||
+        p?.player_slug ||
+        slugifyNickname(nickname)
+      ).trim();
+
+    const steamid64 =
+      String(
+        p?.steamid64 ||
+        p?.steam_id_64 ||
+        p?.steamId64 ||
+        p?.steamid ||
+        ""
+      ).trim();
+
+    const realName =
+      String(
+        p?.real_name ||
+        p?.realName ||
+        p?.name ||
+        p?.player_name ||
+        ""
+      ).trim();
+
+    const rawTeam =
+      String(
+        p?.team ||
+        p?.organization ||
+        p?.org ||
+        ""
+      ).trim();
+
+    const isContentCreator =
+      p?.isContentCreator === true ||
+      p?.is_content_creator === true;
+
+    const team = rawTeam || (isContentCreator ? "Content Creator" : "");
+
+    const image =
+      String(
+        p?.photo ||
+        p?.image ||
+        p?.avatar ||
+        p?.img ||
+        `/img/skins/players/${slug}.webp`
+      ).trim();
+
+    const steam =
+      String(
+        p?.links?.steam ||
+        p?.steam_url ||
+        p?.steam ||
+        ""
+      ).trim();
+
+    // FACEIT: берем готовую полную ссылку как есть
+    const faceit =
+      String(
+        p?.faceit ||
+        p?.links?.faceit ||
+        p?.faceit_url ||
+        ""
+      ).trim();
+
+    // TWITCH: берем только username
+    const twitch =
+      String(
+        p?.twitch ||
+        p?.links?.twitch ||
+        p?.twitch_url ||
+        ""
+      ).trim()
+        .replace(/^https?:\/\/(?:www\.)?twitch\.tv\//i, "")
+        .replace(/^@/, "")
+        .replace(/\/+$/, "");
+
+    return {
+      nickname,
+      slug,
+      steamid64,
+      realName,
+      team,
+      isContentCreator,
+      image,
+      links: {
+        steam,
+        faceit,
+        twitch,
+      },
+    };
+  }).filter(p => p.nickname && p.slug);
 }
 
 async function loadPlayersList(root){
@@ -1145,12 +1244,11 @@ function buildResolvedDisplayName(rawName, resolvedSkinId){
   const exteriorMatch = raw.match(/\s+\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)\s*$/i);
   const exterior = exteriorMatch ? exteriorMatch[0] : "";
 
-  const { hasStar, hasStatTrak, hasSouvenir } = getInventoryNamePrefixes(raw);
+  const { hasStatTrak, hasSouvenir } = getInventoryNamePrefixes(raw);
 
   let left = weaponName;
   if (hasSouvenir) left = `Souvenir ${left}`;
   if (hasStatTrak) left = `StatTrak™ ${left}`;
-  if (hasStar) left = `★ ${left}`;
 
   let right = String(resolvedSkinId || "").trim();
 
@@ -1413,6 +1511,29 @@ function getResolvedCategoryRank(renderData){
   return 10; // etc
 }
 
+async function buildInventoryStats(root, items, pricesState){
+  let totalItems = 0;
+  let totalValue = 0;
+
+  for (const item of items){
+    if (!isRenderableSkinLikeItem(item)) continue;
+
+    const renderData = await buildPlayerSkinRenderData(root, item);
+
+    const priceSourceName =
+      renderData?.skinData?.name ||
+      String(item?.market_hash_name || item?.name || "").trim();
+
+    const priceMeta = computePriceHtml(priceSourceName, pricesState);
+    const amount = Number(item?.amount || 1) || 1;
+
+    totalItems += amount;
+    totalValue += (Number(priceMeta?.sortPrice || 0) * amount);
+  }
+
+  return { totalItems, totalValue };
+}
+
 async function buildPlayerSkinsHtml(root, items, pricesState, nl, baseIndent){
   const indent = baseIndent + "  ";
   const resolved = [];
@@ -1513,6 +1634,297 @@ async function fillBoxSkinsListInHtml(root, html, items, pricesState){
   return { html: out, changed };
 }
 
+function formatInventoryTotal(value, lang = "ru"){
+  const num = Number(value || 0);
+
+  const formatted = new Intl.NumberFormat(
+    lang === "en" ? "en-US" : "ru-RU",
+    {
+      maximumFractionDigits: 0,
+    }
+  ).format(num);
+
+  return `${formatted}$`;
+}
+
+function buildInventorySummary(items, pricesState, lang = "ru"){
+  let totalItems = 0;
+  let totalValue = 0;
+
+  for (const item of items){
+    if (!isRenderableSkinLikeItem(item)) continue;
+
+    const amount = Number(item?.amount || 1) || 1;
+    totalItems += amount;
+
+    const priceSourceName = String(item?.market_hash_name || item?.name || "").trim();
+    const priceMeta = computePriceHtml(priceSourceName, pricesState);
+
+    const itemPrice = Number(priceMeta?.sortPrice || 0);
+    if (itemPrice > 0) {
+      totalValue += itemPrice * amount;
+    }
+  }
+
+  const labelItems = lang === "en" ? "Total Items" : "Всего Предметов";
+  const labelValue = lang === "en" ? "Total Value" : "Общая Стоимость";
+
+  return `<div class="topic-extra-info">${labelItems}: <span>${escapeHtml(String(totalItems))}</span>, ${labelValue}: <span>${escapeHtml(formatInventoryTotal(totalValue, lang))}</span></div>`;
+}
+
+function upsertTopicExtraInfo(html, summaryHtml){
+  const nl = html.includes("\r\n") ? "\r\n" : "\n";
+  const masked = maskSegments(html);
+  const centralizers = findAllTagsByClass(masked, "topic-centralizer", ["div", "section"]);
+
+  if (!centralizers.length) return { html, changed: false };
+
+  const target = centralizers[0];
+  const innerStart = target.openEnd;
+  const innerEnd = target.closeStart;
+
+  const innerHtml = html.slice(innerStart, innerEnd);
+  const innerMasked = maskSegments(innerHtml);
+
+  const existing = findAllTagsByClass(innerMasked, "topic-extra-info", ["div"]);
+
+  let nextInner;
+  if (existing.length) {
+    const info = existing[0];
+    nextInner =
+      innerHtml.slice(0, info.openStart) +
+      summaryHtml +
+      innerHtml.slice(info.closeEnd);
+  } else {
+    const baseIndent = indentBefore(html, innerStart, nl) + "  ";
+    nextInner = rstripBlankLinesToOne(innerHtml, nl) + `${baseIndent}${summaryHtml}${nl}`;
+  }
+
+  const nextHtml =
+    html.slice(0, innerStart) +
+    nextInner +
+    html.slice(innerEnd);
+
+  return {
+    html: nextHtml,
+    changed: nextHtml !== html,
+  };
+}
+
+function setOrReplaceAttr(tagHtml, attrName, attrValue){
+  const escapedValue = escapeAttrDblNoApos(attrValue);
+
+  const dblRe = new RegExp(`\\b${attrName}\\s*=\\s*"[^"]*"`, "i");
+  const sglRe = new RegExp(`\\b${attrName}\\s*=\\s*'[^']*'`, "i");
+
+  if (dblRe.test(tagHtml)) {
+    return tagHtml.replace(dblRe, `${attrName}="${escapedValue}"`);
+  }
+
+  if (sglRe.test(tagHtml)) {
+    return tagHtml.replace(sglRe, `${attrName}="${escapedValue}"`);
+  }
+
+  return tagHtml.replace(/<a\b/i, `<a ${attrName}="${escapedValue}"`);
+}
+
+function escapeRegExp(s = ""){
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function buildPlayerSteamUrl(player){
+  if (player?.links?.steam) return String(player.links.steam).trim();
+
+  const id = String(player?.steamid64 || "").trim();
+  if (!id) return "";
+  return `https://steamcommunity.com/profiles/${id}`;
+}
+
+function resolvePlayerImage(player){
+  const img = String(player?.image || "").trim();
+  if (img) return img;
+
+  const slug = String(player?.slug || "").trim();
+  if (slug) return `/img/skins/players/${slug}.webp`;
+
+  return "";
+}
+
+function resolvePlayerRealName(player){
+  return String(player?.realName || "").trim();
+}
+
+function resolvePlayerTeam(player){
+  const rawTeam = String(player?.team || "").trim();
+  const isContentCreator = player?.isContentCreator === true;
+
+  if (rawTeam) return rawTeam;
+  if (isContentCreator) return "Content Creator";
+
+  return "";
+}
+
+function resolvePlayerStatusMeta(player){
+  const isContentCreator = player?.isContentCreator === true;
+  const team = String(player?.team || "").trim();
+
+  if (!team && isContentCreator) {
+    return {
+      className: "content-creator",
+      src: "/img/skins/teams/content-creator.webp",
+      alt: "Content Creator",
+    };
+  }
+
+  if (!team) return null;
+
+  const teamSlug = toSlug(team);
+
+  return {
+    className: teamSlug,
+    src: `/img/skins/teams/${teamSlug}.webp`,
+    alt: team,
+  };
+}
+
+function resolvePlayerStatus(player, indent, nl){
+  const meta = resolvePlayerStatusMeta(player);
+  if (!meta) return "";
+
+  return [
+    `${indent}<div class="player-status">`,
+    `${indent}  <img class="${escapeAttrDblNoApos(meta.className)}" src="${escapeAttrDblNoApos(meta.src)}" alt="${escapeAttrDblNoApos(meta.alt)}">`,
+    `${indent}</div>`
+  ].join(nl);
+}
+
+function buildPlayerLinksHtml(player, indent, nl){
+  const nickname = String(player?.nickname || "").trim();
+  const steamUrl = buildPlayerSteamUrl(player);
+  const faceitUrl = String(player?.links?.faceit || "").trim();
+
+  const twitchUsername = String(player?.links?.twitch || "").trim()
+    .replace(/^https?:\/\/(?:www\.)?twitch\.tv\//i, "")
+    .replace(/^@/, "")
+    .replace(/\/+$/, "");
+
+  const twitchUrl = twitchUsername
+    ? `https://www.twitch.tv/${twitchUsername}`
+    : "";
+
+  const links = [];
+
+  if (steamUrl) {
+    links.push(
+      `${indent}  <a rel="noopener" target="_blank" href="${escapeAttrDblNoApos(steamUrl)}" alt="Visit ${escapeAttrDblNoApos(nickname)} Steam Profile" class="media-link steam-link"></a>`
+    );
+  }
+
+  if (faceitUrl) {
+    links.push(
+      `${indent}  <a rel="noopener" target="_blank" href="${escapeAttrDblNoApos(faceitUrl)}" alt="Visit ${escapeAttrDblNoApos(nickname)} FACEIT Profile" class="media-link faceit-link"></a>`
+    );
+  }
+
+  if (twitchUrl) {
+    links.push(
+      `${indent}  <a rel="noopener" target="_blank" href="${escapeAttrDblNoApos(twitchUrl)}" alt="Visit ${escapeAttrDblNoApos(nickname)} Twitch Channel" class="media-link twitch-link"></a>`
+    );
+  }
+
+  if (!links.length) return "";
+
+  return [
+    `${indent}<div class="player-links">`,
+    ...links,
+    `${indent}</div>`
+  ].join(nl);
+}
+
+function buildPlayerBioHtml(player, indent, nl){
+  const nickname = String(player?.nickname || "").trim();
+  const realName = String(player?.realName || "").trim();
+  const team = resolvePlayerTeam(player);
+  const statusHtml = resolvePlayerStatus(player, indent + "  ", nl);
+
+  const lines = [];
+  lines.push(`${indent}<div class="player-bio">`);
+  lines.push(`${indent}  <span class="player-nickname">${escapeHtml(nickname)}</span>`);
+
+  if (realName) {
+    lines.push(`${indent}  <span class="player-name">${escapeHtml(realName)}</span>`);
+  }
+
+  if (team) {
+    lines.push(`${indent}  <span class="player-team">${escapeHtml(team)}</span>`);
+  }
+
+  if (statusHtml) {
+    lines.push(statusHtml);
+  }
+
+  lines.push(`${indent}</div>`);
+
+  return lines.join(nl);
+}
+
+function buildLogobgInnerHtml(player, baseIndent, nl){
+  const nickname = String(player?.nickname || "").trim();
+  const image = resolvePlayerImage(player);
+
+  const innerIndent = baseIndent + "  ";
+  const blocks = [];
+
+  if (image) {
+    blocks.push(
+      `${innerIndent}<img alt="${escapeAttrDblNoApos(nickname)} Photo" draggable="false" src="${escapeAttrDblNoApos(image)}">`
+    );
+  }
+
+  const linksHtml = buildPlayerLinksHtml(player, innerIndent, nl);
+  if (linksHtml) {
+    blocks.push(linksHtml);
+  }
+
+  blocks.push(buildPlayerBioHtml(player, innerIndent, nl));
+
+  return blocks.join(nl);
+}
+
+function updateLogobgBlock(html, player){
+  const nickname = String(player?.nickname || "").trim();
+  if (!nickname) {
+    return { html, changed: false };
+  }
+
+  const nl = html.includes("\r\n") ? "\r\n" : "\n";
+  const masked = maskSegments(html);
+  const logobgs = findAllTagsByClass(masked, "logobg", ["div"]);
+
+  if (!logobgs.length) {
+    return { html, changed: false };
+  }
+
+  const target = logobgs[0];
+  const innerStart = target.openEnd;
+  const innerEnd = target.closeStart;
+  const baseIndent = indentBefore(html, target.openStart, nl);
+
+  const newInner = nl +
+    buildLogobgInnerHtml(player, baseIndent, nl) +
+    nl + baseIndent;
+
+  const nextHtml =
+    html.slice(0, innerStart) +
+    newInner +
+    html.slice(innerEnd);
+
+  return {
+    html: nextHtml,
+    changed: nextHtml !== html,
+  };
+}
+
 async function generatePlayerPagesForVersion({
   root,
   dry,
@@ -1521,6 +1933,7 @@ async function generatePlayerPagesForVersion({
   pricesState,
   templatePath,
   outputDirPath,
+  lang,
 }) {
   const templateFile = abs(root, templatePath);
   const outputDir = abs(root, outputDirPath);
@@ -1581,6 +1994,23 @@ async function generatePlayerPagesForVersion({
 
     {
       const res = await fillBoxSkinsListInHtml(root, html, inventory, pricesState);
+      if (res.changed) html = res.html;
+    }
+
+    {
+      const stats = await buildInventoryStats(root, inventory, pricesState);
+
+      const labelItems = lang === "en" ? "Total Items" : "Всего Предметов";
+      const labelValue = lang === "en" ? "Total Value" : "Общая Стоимость";
+
+      const summaryHtml = `<div class="topic-extra-info">${labelItems}: <span>${escapeHtml(String(stats.totalItems))}</span>, ${labelValue}: <span>${escapeHtml(formatInventoryTotal(stats.totalValue, lang))}</span></div>`;
+
+      const res = upsertTopicExtraInfo(html, summaryHtml);
+      if (res.changed) html = res.html;
+    }
+
+    {
+      const res = updateLogobgBlock(html, player);
       if (res.changed) html = res.html;
     }
 
@@ -1645,6 +2075,7 @@ async function generatePlayerPagesForVersion({
     pricesState,
     templatePath: templateRu,
     outputDirPath: OUTPUT_DIR_RU,
+    lang: "ru",
   });
 
   const enStats = await generatePlayerPagesForVersion({
@@ -1655,6 +2086,7 @@ async function generatePlayerPagesForVersion({
     pricesState,
     templatePath: templateEn,
     outputDirPath: OUTPUT_DIR_EN,
+    lang: "en",
   });
 
   console.log(

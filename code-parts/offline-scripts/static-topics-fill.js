@@ -33,6 +33,7 @@
 
 const fs = require("fs/promises");
 const path = require("path");
+const { performance } = require("perf_hooks");
 
 const TOPIC_NAV_ITEMS_FILE = "/code-parts/topics/topics-nav-items.json";
 const ITEMS_NAV_FILE = "/code-parts/topics/items-nav.json";
@@ -63,6 +64,7 @@ function parseArgs(argv){
     return i >= 0 ? argv[i + 1] : null;
   };
 
+
   const root    = path.resolve(get("--root") ?? process.cwd());
   const dry     = argv.includes("--dry-run");
   const verbose = argv.includes("--verbose");
@@ -74,6 +76,27 @@ function parseArgs(argv){
 
   return { root, dry, verbose, prices, paths };
 }
+
+  async function mapLimit(items, limit, worker){
+    const results = new Array(items.length);
+    let cursor = 0;
+
+    async function runner(){
+      while (true){
+        const i = cursor++;
+        if (i >= items.length) break;
+        results[i] = await worker(items[i], i);
+      }
+    }
+
+    const workers = Array.from(
+      { length: Math.min(limit, items.length || 1) },
+      () => runner()
+    );
+
+    await Promise.all(workers);
+    return results;
+  }
 
 // ---------------- FS / CACHES ----------------
 const jsonCache = new Map();
@@ -107,6 +130,10 @@ async function readTextCached(file){
 async function writeTextCached(file, content){
   await fs.writeFile(file, content, "utf8");
   textCache.set(file, content);
+}
+
+function isPlayersInventoryPage(urlPath){
+  return /^\/(?:ru\/)?topic\/players\/inventories\/[^\/]+\/?$/i.test(urlPath);
 }
 
 async function safeJsonCached(file){
@@ -198,23 +225,28 @@ function findMatchingClose(masked, from, tag){
   let i = from;
 
   while (i < masked.length){
-    const nOpen = masked.slice(i).search(openRe);
-    const nClose = masked.slice(i).search(closeRe);
+    openRe.lastIndex = i;
+    closeRe.lastIndex = i;
 
-    if (nClose === -1) return -1;
+    const openMatch = openRe.exec(masked);
+    const closeMatch = closeRe.exec(masked);
 
-    if (nOpen !== -1 && nOpen < nClose){
-      const absPos = i + nOpen;
-      const { end } = readTag(masked, absPos);
+    const openPos = openMatch ? openMatch.index : -1;
+    const closePos = closeMatch ? closeMatch.index : -1;
+
+    if (closePos === -1) return -1;
+
+    if (openPos !== -1 && openPos < closePos){
+      const { end } = readTag(masked, openPos);
       depth++;
       i = end;
       continue;
     }
 
-    const cabs = i + nClose;
     depth--;
-    if (depth === 0) return cabs;
-    i = cabs + (`</${tag}>`).length;
+    if (depth === 0) return closePos;
+
+    i = closePos + closeMatch[0].length;
   }
 
   return -1;
@@ -272,12 +304,20 @@ function indentBefore(s, idx, nl){
   return m ? m[0] : "";
 }
 
-function replaceWithin(s, a, b, repl){
-  return s.slice(0, a) + repl + s.slice(b);
+function localizeAutoTopicNavDesktopBlock(innerHtml, isRu){
+  if (!isRu || !innerHtml) return innerHtml;
+
+  return innerHtml.replace(
+    /<!-- AUTO:topic-nav-desktop:start -->[\s\S]*?<!-- AUTO:topic-nav-desktop:end -->/g,
+    (block) => block.replace(
+      /\bhref="\/(?!ru\/)([^"]*)"/gi,
+      'href="/ru/$1"'
+    )
+  );
 }
 
-function collapseWS(s){
-  return s.replace(/[ \t]+$/gm, "").replace(/\r?\n{3,}/g, "\n\n");
+function replaceWithin(s, a, b, repl){
+  return s.slice(0, a) + repl + s.slice(b);
 }
 
 function rstripBlankLinesToOne(s, nl){
@@ -1212,7 +1252,7 @@ function replaceBoxTitleSpan(innerHtml, ruTitle){
   );
 }
 
-async function processRuMirrorPages({ root, file, html, urlToFile, verbose }){
+async function processRuMirrorPages({ root, file, html, urlToFile, verbose, processedHtmlByFile }){
   const urlPath = fileToUrlPath(root, file);
 
   const mirrorMatch = urlPath.match(/^\/ru\/topic\/(skins|items)(?:\/([^\/]+))?(?:\/|$)/i);
@@ -1231,7 +1271,9 @@ async function processRuMirrorPages({ root, file, html, urlToFile, verbose }){
 
   let srcHtml;
   try {
-    srcHtml = await readTextCached(srcFile);
+    srcHtml =
+      processedHtmlByFile?.get(srcFile)?.html ??
+      await readTextCached(srcFile);
   } catch {
     return { html, changed:false };
   }
@@ -1306,6 +1348,8 @@ async function processRuMirrorPages({ root, file, html, urlToFile, verbose }){
         srcInnerRaw = replaceBoxTitleSpan(srcInnerRaw, ruTitle);
       }
     }
+
+    srcInnerRaw = localizeAutoTopicNavDesktopBlock(srcInnerRaw, true);
 
     const boxIndent = indentBefore(out, dstOpenAbs, nl);
     const innerIndent = boxIndent + "  ";
@@ -1996,30 +2040,50 @@ function renderTopicNavMobileHtml(categories, { indent, nl, isRu }){
   return lines.join(nl);
 }
 
-function isSkinsTopicPage(urlPath){
-  return /^\/(?:ru\/)?topic\/skins(?:\/|$)/i.test(urlPath);
+function findAllDesktopTopicNavPanels(html){
+  const masked = maskSegments(html);
+  return findAllTagsByClass(masked, "sitetoppannel", ["div", "section"]);
 }
 
-function findDesktopTopicNavContainer(html, urlPath){
+function getInnerHtmlByTagRange(html, tagRange){
+  return html.slice(tagRange.openEnd, tagRange.closeStart);
+}
+
+function normalizeHtmlForCompare(s){
+  return String(s || "")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function isManagedDesktopTopicNavPanel(panelInnerHtml){
+  const s = String(panelInnerHtml || "");
+  return (
+    s.includes("<!-- AUTO:topic-nav-desktop:start -->") ||
+    s.includes("<!-- AUTO:topic-nav-desktop:end -->")
+  );
+}
+
+function removeRangesFromHtml(html, ranges){
+  if (!Array.isArray(ranges) || !ranges.length) return html;
+
+  const sorted = [...ranges]
+    .filter(r => r && Number.isFinite(r.start) && Number.isFinite(r.end) && r.end > r.start)
+    .sort((a, b) => b.start - a.start);
+
+  let out = html;
+  for (const r of sorted){
+    out = out.slice(0, r.start) + out.slice(r.end);
+  }
+  return out;
+}
+
+function findDesktopTopicNavContainer(html){
   const masked = maskSegments(html);
   const centralizers = findAllTagsByClass(masked, "topic-centralizer", ["div", "section"]);
-
-  if (!centralizers.length) return null;
-
-  const skinsPage = isSkinsTopicPage(urlPath);
-
-  for (const c of centralizers){
-    if (skinsPage) {
-      return c; // /topic/skins* -> вставляем в .topic-centralizer
-    }
-
-    const boxSkins = findAllTagsByClass(masked, "box-skins", ["div", "section"], c.openEnd, c.closeStart);
-    if (boxSkins.length) {
-      return boxSkins[0]; // обычные страницы -> вставляем в .topic-centralizer .box-skins
-    }
-  }
-
-  return null;
+  return centralizers.length ? centralizers[0] : null;
 }
 
 function renderDesktopTopicNavPanel({ categories, indent, nl, isRu }){
@@ -2038,21 +2102,6 @@ function renderDesktopTopicNavPanel({ categories, indent, nl, isRu }){
     inner,
     `${indent}</div>`
   ].join(nl);
-}
-
-function findDesktopTopicNavTarget(html){
-  const masked = maskSegments(html);
-  const centralizers = findAllTagsByClass(masked, "topic-centralizer", ["div", "section"]);
-
-  for (const c of centralizers){
-    const boxSkins = findAllTagsByClass(masked, "box-skins", ["div", "section"], c.openEnd, c.closeStart);
-    for (const b of boxSkins){
-      const panels = findAllTagsByClass(masked, "sitetoppannel", ["div", "section"], b.openEnd, b.closeStart);
-      if (panels.length) return panels[0];
-    }
-  }
-
-  return null;
 }
 
 function findMobileTopicNavTarget(html){
@@ -2086,61 +2135,156 @@ async function processTopicNavStaticFill({ root, file, html, verbose }){
 
   // ================= DESKTOP =================
   {
-    const container = findDesktopTopicNavContainer(out, urlPath);
+    let container = findDesktopTopicNavContainer(out);
 
     if (container){
-      const openEnd = container.openEnd;
-      const closeStart = container.closeStart;
-      const baseIndent = indentBefore(out, openEnd, nl);
-      const innerIndent = baseIndent + "  ";
+      const desiredPanelHtml = renderDesktopTopicNavPanel({
+        categories,
+        indent: indentBefore(out, container.openStart, nl) + "  ",
+        nl,
+        isRu,
+      });
 
-      const currentMasked = maskSegments(out);
-      const panels = findAllTagsByClass(currentMasked, "sitetoppannel", ["div", "section"], openEnd, closeStart);
+      // 1) Удаляем управляемые desktop-nav панели вне .topic-centralizer
+      {
+        const allPanels = findAllDesktopTopicNavPanels(out);
+        const rangesToRemove = [];
 
-      let next = out;
+        for (const panel of allPanels){
+          const insideContainer =
+            panel.openStart >= container.openEnd &&
+            panel.closeEnd <= container.closeStart;
 
-      if (panels.length){
-        // если sitetoppannel уже есть внутри нужного контейнера — просто обновляем его
-        const panel = panels[0];
-        const panelOpenEnd = panel.openEnd;
-        const panelCloseStart = panel.closeStart;
-        const panelIndent = indentBefore(out, panelOpenEnd, nl);
-        const navIndent = panelIndent + "  ";
+          if (insideContainer) continue;
 
-        const built = renderTopicNavDesktopHtml(categories, {
-          indent: navIndent + "  ",
-          nl,
-          isRu,
-        });
+          const panelInner = getInnerHtmlByTagRange(out, panel);
+          if (isManagedDesktopTopicNavPanel(panelInner)){
+            rangesToRemove.push({
+              start: panel.openStart,
+              end: panel.closeEnd,
+            });
+          }
+        }
 
-        const inner = out.slice(panelOpenEnd, panelCloseStart);
-        const rebuiltInner = replaceAutoBlock(inner, "topic-nav-desktop", built, nl, panelIndent);
+        if (rangesToRemove.length){
+          out = removeRangesFromHtml(out, rangesToRemove);
+          changed = true;
 
-        next = out.slice(0, panelOpenEnd) + rebuiltInner + out.slice(panelCloseStart);
-      } else {
-        // если sitetoppannel нет — вставляем первым элементом в контейнер
-        const panelHtml = renderDesktopTopicNavPanel({
-          categories,
-          indent: innerIndent,
-          nl,
-          isRu,
-        });
+          if (verbose){
+            console.log(
+              `[OK] ${path.relative(root, file)} :: removed legacy desktop topic nav panels outside .topic-centralizer (${rangesToRemove.length})`
+            );
+          }
 
-        const inner = out.slice(openEnd, closeStart).replace(/^(?:[ \t]*\r?\n)+/, "");
-        const replacementInner = inner
-          ? (nl + panelHtml + nl + inner.replace(/^\r?\n+/, ""))
-          : (nl + panelHtml + nl + baseIndent);
-
-        next = out.slice(0, openEnd) + replacementInner + out.slice(closeStart);
+          container = findDesktopTopicNavContainer(out);
+        }
       }
 
-      if (next !== out){
-        out = next;
-        changed = true;
-        if (verbose) {
-          console.log(
-            `[OK] ${path.relative(root, file)} :: desktop topic nav inserted/updated in ${isSkinsTopicPage(urlPath) ? ".topic-centralizer" : ".topic-centralizer .box-skins"}`
-          );
+      // 2) Работаем только с панелями внутри .topic-centralizer
+      if (container){
+        const containerInnerMasked = maskSegments(out.slice(container.openEnd, container.closeStart));
+        const innerPanelsRel = findAllTagsByClass(containerInnerMasked, "sitetoppannel", ["div", "section"]);
+        const innerPanels = innerPanelsRel.map(p => ({
+          ...p,
+          openStart: p.openStart + container.openEnd,
+          openEnd: p.openEnd + container.openEnd,
+          closeStart: p.closeStart + container.openEnd,
+          closeEnd: p.closeEnd + container.openEnd,
+        }));
+
+        const managedPanels = innerPanels.filter(panel => {
+          const panelInner = getInnerHtmlByTagRange(out, panel);
+          return isManagedDesktopTopicNavPanel(panelInner);
+        });
+
+        // 2a) Если managed-панелей несколько — оставляем первую, остальные удаляем
+        if (managedPanels.length > 1){
+          const dupRanges = managedPanels.slice(1).map(panel => ({
+            start: panel.openStart,
+            end: panel.closeEnd,
+          }));
+
+          out = removeRangesFromHtml(out, dupRanges);
+          changed = true;
+
+          if (verbose){
+            console.log(
+              `[OK] ${path.relative(root, file)} :: removed duplicate desktop topic nav panels in .topic-centralizer (${dupRanges.length})`
+            );
+          }
+
+          container = findDesktopTopicNavContainer(out);
+        }
+
+        // перечитываем после удаления дублей
+        if (container){
+          const refreshedInnerMasked = maskSegments(out.slice(container.openEnd, container.closeStart));
+          const refreshedPanelsRel = findAllTagsByClass(refreshedInnerMasked, "sitetoppannel", ["div", "section"]);
+          const refreshedPanels = refreshedPanelsRel.map(p => ({
+            ...p,
+            openStart: p.openStart + container.openEnd,
+            openEnd: p.openEnd + container.openEnd,
+            closeStart: p.closeStart + container.openEnd,
+            closeEnd: p.closeEnd + container.openEnd,
+          }));
+
+          const currentManaged = refreshedPanels.find(panel => {
+            const panelInner = getInnerHtmlByTagRange(out, panel);
+            return isManagedDesktopTopicNavPanel(panelInner);
+          });
+
+          // 2b) Если панели нет — вставляем первой
+          if (!currentManaged){
+            const openEnd = container.openEnd;
+            const closeStart = container.closeStart;
+            const baseIndent = indentBefore(out, openEnd, nl);
+
+            const inner = out.slice(openEnd, closeStart).replace(/^(?:[ \t]*\r?\n)+/, "");
+            const replacementInner = inner
+              ? (nl + desiredPanelHtml + nl + inner.replace(/^\r?\n+/, ""))
+              : (nl + desiredPanelHtml + nl + baseIndent);
+
+            const next = out.slice(0, openEnd) + replacementInner + out.slice(closeStart);
+
+            if (next !== out){
+              out = next;
+              changed = true;
+
+              if (verbose){
+                console.log(
+                  `[OK] ${path.relative(root, file)} :: desktop topic nav inserted into .topic-centralizer`
+                );
+              }
+            }
+          } else {
+            // 2c) Панель уже есть — сравниваем и заменяем только если отличается
+            const currentHtml = out.slice(currentManaged.openStart, currentManaged.closeEnd);
+
+            if (
+              normalizeHtmlForCompare(currentHtml) !==
+              normalizeHtmlForCompare(desiredPanelHtml)
+            ){
+              const next =
+                out.slice(0, currentManaged.openStart) +
+                desiredPanelHtml +
+                out.slice(currentManaged.closeEnd);
+
+              if (next !== out){
+                out = next;
+                changed = true;
+
+                if (verbose){
+                  console.log(
+                    `[OK] ${path.relative(root, file)} :: desktop topic nav updated in .topic-centralizer (content changed)`
+                  );
+                }
+              }
+            } else if (verbose) {
+              console.log(
+                `[SKIP] ${path.relative(root, file)} :: desktop topic nav already up to date`
+              );
+            }
+          }
         }
       }
     }
@@ -2206,7 +2350,7 @@ async function loadItemsNav(root){
 }
 
 function detectItemsNavContext(urlPath){
-  const m = urlPath.match(/^\/(ru\/)?topic\/(items|stickers|cases|charms|collections)(?:\/|$)/i);
+  const m = urlPath.match(/^\/(ru\/)?topic\/((items|stickers|cases|charms|collections)|players\/inventories)(?:\/|$)/i);
   if (!m) return null;
 
   return {
@@ -2273,8 +2417,7 @@ function getItemsNavFilterTitle(filter, isRu){
 }
 
 function renderItemsNavFirstSection(types, { indent, nl, isRu, section, availableSkinTypes = null }){
-  const lines = [];
-  lines.push(`${indent}<div class="section first">`);
+  const items = [];
 
   for (const type of types){
     const cls = String(type?.class || "").trim();
@@ -2288,8 +2431,32 @@ function renderItemsNavFirstSection(types, { indent, nl, isRu, section, availabl
 
     const stateClass = exists ? "enabled" : "notexist";
 
+    items.push({
+      cls,
+      title,
+      exists,
+      stateClass,
+    });
+  }
+
+  const enabledCount = items.filter(item => item.exists).length;
+
+  const lines = [];
+  lines.push(`${indent}<div class="section first">`);
+
+  for (const item of items){
+    const extraClasses = [
+      "navigation-weapon-type",
+      item.cls,
+      item.stateClass,
+    ];
+
+    if (enabledCount === 1 && item.exists) {
+      extraClasses.push("solo-category");
+    }
+
     lines.push(
-      `${indent}  <div class="navigation-weapon-type ${escapeAttrDblNoApos(cls)} ${stateClass}">${escapeHtml(title)}</div>`
+      `${indent}  <div class="${escapeAttrDblNoApos(extraClasses.join(" "))}">${escapeHtml(item.title)}</div>`
     );
   }
 
@@ -2568,103 +2735,144 @@ async function processTopicHeaderBackButton({ root, file, html, verbose }){
   let updated = 0;
   let skipped = 0;
 
-  for (const file of files){
-    const urlPath = fileToUrlPath(root, file);
-    const allowed = paths.some(p => urlPath.toLowerCase().startsWith(p.toLowerCase()));
+const processedHtmlByFile = new Map();
 
-    if (!allowed){
-      skipped++;
-      continue;
-    }
+const CONCURRENCY = 10;
 
-    try {
-      const origHtml = await readTextCached(file);
-      let html = origHtml;
+await mapLimit(files, CONCURRENCY, async (file) => {
+  const urlPath = fileToUrlPath(root, file);
+  const lowerUrlPath = urlPath.toLowerCase();
+  const allowed = paths.some(p => lowerUrlPath.startsWith(p.toLowerCase()));
 
-      // 1) .box-skins-list
-      {
-        const res = await processBoxSkinsLists({ root, file, html, pricesState, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 2) loadout pages
-      {
-        const res = await processLoadoutPages({ root, file, html, pricesState, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 3) price-sorter inside .box-skins-list for /topic/skins/*
-      {
-        const res = await processSkinsPriceSorter({ root, file, html, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 4) extra-list блоки на /topic/cases/<slug> -> <slug>-gloves / <slug>-knives
-      {
-        const res = await processCaseExtraVariantLinks({ root, file, html, urlToFile, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 5) одиночные плейсхолдеры .skin (+ ремонт уже записанных блоков)
-      {
-        const res = await processSkinPlaceholders({ root, html, pricesState, verbose, file });
-        if (res.changed) html = res.html;
-      }
-
-      // 6) items-type pages:
-      //    /items-type/cases
-      //    /items-type/charms
-      //    /items-type/collections
-      //    /items-type/sticker-capsules
-      //    /items-type/autograph-capsules
-      {
-        const res = await processItemsTypeTopicBoxesPages({ root, file, html, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 7) topic-filter вставка/ремонт
-      {
-        const res = await processTopicFilters({ root, file, html, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 7.5) back-button в header nav только для /topic/*
-      {
-        const res = await processTopicHeaderBackButton({ root, file, html, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 8) static topic nav from topics-nav-items.json
-      {
-        const res = await processTopicNavStaticFill({ root, file, html, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 9) items-nav static fill in .topic-grandbox
-      {
-        const res = await processItemsNavStaticFill({ root, file, html, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      // 10) зеркалирование /topic/skins/* и /topic/items/* -> /ru/topic/*
-      {
-        const res = await processRuMirrorPages({ root, file, html, urlToFile, verbose });
-        if (res.changed) html = res.html;
-      }
-
-      const finalChanged = html !== origHtml;
-
-      if (finalChanged){
-        if (!dry) await writeTextCached(file, html);
-        updated++;
-      } else {
-        skipped++;
-      }
-    } catch (e){
-      console.error(`[ERR] ${path.relative(root, file)}:`, e.message);
-      skipped++;
-    }
+  if (!allowed){
+    processedHtmlByFile.set(file, { allowed: false });
+    return;
   }
+
+  try {
+    const origHtml = await readTextCached(file);
+    let html = origHtml;
+
+    const isTopicPage = lowerUrlPath.startsWith("/topic") || lowerUrlPath.startsWith("/ru/topic");
+    const isSkinsPage = lowerUrlPath.includes("/skins/");
+    const isCasesPage = lowerUrlPath.includes("/cases/");
+    const isItemsTypePage = lowerUrlPath.includes("/items-type/");
+    const isItemsOrRelatedPage =
+      lowerUrlPath.includes("/items/") ||
+      lowerUrlPath.includes("/stickers/") ||
+      lowerUrlPath.includes("/cases/") ||
+      lowerUrlPath.includes("/charms/") ||
+      lowerUrlPath.includes("/collections/") ||
+      lowerUrlPath.includes("/players/inventories/");
+
+    {
+      const res = await processBoxSkinsLists({ root, file, html, pricesState, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isSkinsPage){
+      const res = await processLoadoutPages({ root, file, html, pricesState, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isSkinsPage){
+      const res = await processSkinsPriceSorter({ root, file, html, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isCasesPage){
+      const res = await processCaseExtraVariantLinks({ root, file, html, urlToFile, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (!isPlayersInventoryPage(urlPath) && html.includes('class="skin"')){
+      const res = await processSkinPlaceholders({ root, html, pricesState, verbose, file });
+      if (res.changed) html = res.html;
+    }
+
+    if (isItemsTypePage){
+      const res = await processItemsTypeTopicBoxesPages({ root, file, html, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isTopicPage){
+      const res = await processTopicFilters({ root, file, html, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isTopicPage){
+      const res = await processTopicHeaderBackButton({ root, file, html, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isSkinsPage || isItemsOrRelatedPage){
+      const res = await processTopicNavStaticFill({ root, file, html, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    if (isItemsOrRelatedPage){
+      const res = await processItemsNavStaticFill({ root, file, html, verbose });
+      if (res.changed) html = res.html;
+    }
+
+    processedHtmlByFile.set(file, {
+      origHtml,
+      html,
+      allowed: true,
+    });
+
+  } catch (e){
+    console.error(`[ERR] ${path.relative(root, file)}:`, e.message);
+    processedHtmlByFile.set(file, {
+      origHtml: null,
+      html: null,
+      allowed: true,
+      error: true,
+    });
+  }
+});
+
+  updated = 0;
+  skipped = 0;
+
+await mapLimit(files, CONCURRENCY, async (file) => {
+  const saved = processedHtmlByFile.get(file);
+
+  if (!saved?.allowed || saved?.error || typeof saved.html !== "string"){
+    skipped++;
+    return;
+  }
+
+  try {
+    let html = saved.html;
+    const origHtml = saved.origHtml;
+    const urlPath = fileToUrlPath(root, file);
+
+    if (urlPath.startsWith("/ru/")){
+      const res = await processRuMirrorPages({
+        root,
+        file,
+        html,
+        urlToFile,
+        verbose,
+        processedHtmlByFile,
+      });
+      if (res.changed) html = res.html;
+    }
+
+    const finalChanged = html !== origHtml;
+
+    if (finalChanged){
+      if (!dry) await writeTextCached(file, html);
+      updated++;
+    } else {
+      skipped++;
+    }
+  } catch (e){
+    console.error(`[ERR] ${path.relative(root, file)}:`, e.message);
+    skipped++;
+  }
+});
 
   console.log(`\nDone. Updated: ${updated}, skipped: ${skipped}, total: ${files.length}`);
 })().catch(e => {
