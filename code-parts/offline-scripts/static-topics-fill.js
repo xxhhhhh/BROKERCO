@@ -1,7 +1,7 @@
 // ============================================================================
-// File: scripts/static-skins-fill.js
+// File: scripts/static-topics-fill.js
 // Usage:
-//   node scripts/static-skins-fill.js \
+//   node scripts/static-topics-fill.js \
 //     [--root path] [--dry-run] [--verbose] \
 //     [--prices pathOrUrl] [--paths "/topic,/ru/topic"]
 // Features:
@@ -2737,7 +2737,7 @@ async function processTopicHeaderBackButton({ root, file, html, verbose }){
 
 const processedHtmlByFile = new Map();
 
-const CONCURRENCY = 10;
+const CONCURRENCY = 30;
 
 await mapLimit(files, CONCURRENCY, async (file) => {
   const urlPath = fileToUrlPath(root, file);
@@ -2802,11 +2802,6 @@ await mapLimit(files, CONCURRENCY, async (file) => {
 
     if (isTopicPage){
       const res = await processTopicHeaderBackButton({ root, file, html, verbose });
-      if (res.changed) html = res.html;
-    }
-
-    if (isSkinsPage || isItemsOrRelatedPage){
-      const res = await processTopicNavStaticFill({ root, file, html, verbose });
       if (res.changed) html = res.html;
     }
 

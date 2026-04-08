@@ -43,6 +43,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const puppeteer = require("puppeteer-extra");
+const __steamProfilePrivacyCache = new Map();
 
 const APP_ID = 730;
 const CONTEXT_ID = 2;
@@ -105,6 +106,8 @@ function parseArgs(argv) {
 
     liquipediaOnly: argv.includes("--liquipedia-only"),
     teamsOnly: argv.includes("--teams-only"),
+    skipLiquipedia: argv.includes("--skip-liquipedia"),
+
     noRetries: argv.includes("--no-retries"),
     writeFinalLists: argv.includes("--write-final-lists"),
 
@@ -392,6 +395,137 @@ async function fetchJson(url) {
   }
 }
 
+async function fetchTextDirect(url, extraHeaders = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+  const { signal, clear } = withTimeoutSignal(timeoutMs);
+
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent":
+          "Mozilla/5.0 (compatible; CS2InventoryFetcherWorkflow/1.0; +https://example.local)",
+        Accept: "text/html, text/plain, */*",
+        "Cache-Control": "no-cache",
+        Pragma: "no-cache",
+        ...extraHeaders,
+      },
+      signal,
+    });
+
+    const text = await res.text();
+
+    return {
+      ok: res.ok,
+      status: res.status,
+      text,
+      networkError: false,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      text: "",
+      networkError: true,
+      errorMessage:
+        err?.name === "AbortError"
+          ? "Request timeout"
+          : `${err?.name || "Error"}: ${String(err?.message || err)}`,
+      cause: err?.cause ? String(err.cause) : "",
+    };
+  } finally {
+    clear();
+  }
+}
+
+function parseSteamProfilePrivacyFromXml(xmlText) {
+  const xml = String(xmlText || "");
+  if (!xml) {
+    return {
+      known: false,
+      isPrivate: false,
+      reason: "",
+    };
+  }
+
+  const privacyState =
+    xml.match(/<privacyState><!\[CDATA\[([^\]]+)\]\]><\/privacyState>/i)?.[1] ||
+    xml.match(/<privacyState>([^<]+)<\/privacyState>/i)?.[1] ||
+    "";
+
+  const visibilityState =
+    xml.match(/<visibilityState><!\[CDATA\[([^\]]+)\]\]><\/visibilityState>/i)?.[1] ||
+    xml.match(/<visibilityState>([^<]+)<\/visibilityState>/i)?.[1] ||
+    "";
+
+  const hasPrivateMarker =
+    /<privacyState><!\[CDATA\[private\]\]><\/privacyState>/i.test(xml) ||
+    /<privacyState>private<\/privacyState>/i.test(xml);
+
+  const isPrivate =
+    hasPrivateMarker ||
+    String(privacyState).trim().toLowerCase() === "private";
+
+  const known = Boolean(privacyState || visibilityState || hasPrivateMarker);
+
+  return {
+    known,
+    isPrivate,
+    reason: isPrivate
+      ? `Steam profile is private${privacyState ? ` (${privacyState})` : ""}`
+      : "",
+    privacyState: String(privacyState || "").trim(),
+    visibilityState: String(visibilityState || "").trim(),
+  };
+}
+
+async function checkSteamProfilePrivacy(steamid64, { verbose = false } = {}) {
+  const key = String(steamid64 || "").trim();
+  if (!key) {
+    return {
+      known: false,
+      isPrivate: false,
+      reason: "Missing steamid64",
+      source: "none",
+    };
+  }
+
+  if (__steamProfilePrivacyCache.has(key)) {
+    return __steamProfilePrivacyCache.get(key);
+  }
+
+  const xmlUrl = `https://steamcommunity.com/profiles/${key}/?xml=1`;
+  const res = await fetchTextDirect(xmlUrl, {}, REQUEST_TIMEOUT_MS);
+
+  let result = {
+    known: false,
+    isPrivate: false,
+    reason: "",
+    source: "xml",
+    status: res.status || 0,
+  };
+
+  if (res.ok && res.text) {
+    const parsed = parseSteamProfilePrivacyFromXml(res.text);
+
+    result = {
+      ...result,
+      known: parsed.known,
+      isPrivate: parsed.isPrivate,
+      reason: parsed.reason,
+      privacyState: parsed.privacyState || "",
+      visibilityState: parsed.visibilityState || "",
+    };
+  }
+
+  if (verbose) {
+    console.log(
+      `[PROFILE PRIVACY] ${steamid64} :: status=${result.status || "ERR"}, known=${result.known}, private=${result.isPrivate}, privacyState=${result.privacyState || "-"}, visibilityState=${result.visibilityState || "-"}`
+    );
+  }
+
+  __steamProfilePrivacyCache.set(key, result);
+  return result;
+}
+
 async function fetchText(url, extraHeaders = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
   const { signal, clear } = withTimeoutSignal(timeoutMs);
 
@@ -517,11 +651,21 @@ function isValidGeneratedInspectLink(link) {
 }
 
 function isInspectableMarketItem(item) {
-  const type = String(item?.type || "").toLowerCase();
-  const name = String(item?.market_hash_name || item?.name || "").toLowerCase();
+  const type = String(item?.type || "").toLowerCase().trim();
+  const name = String(item?.market_hash_name || item?.name || "").toLowerCase().trim();
+
+  const blockedExactTypes = new Set([
+    "base grade container",
+    "extraordinary collectible",
+  ]);
+
+  if (blockedExactTypes.has(type)) {
+    return false;
+  }
 
   const blocked = [
     "case",
+    "container",
     "capsule",
     "package",
     "pass",
@@ -538,6 +682,10 @@ function isInspectableMarketItem(item) {
     "gift",
     "collectible",
     "coin",
+    "medal",
+    "trophy",
+    "pin",
+    "viewer pass",
   ];
 
   if (blocked.some((x) => type.includes(x) || name.includes(x))) {
@@ -907,14 +1055,144 @@ async function fetchJsonWithRetry(url, { verbose = false, noRetries = false } = 
       return result;
     }
 
-    const backoff = 1200 * attempt + Math.floor(Math.random() * 500);
+    const backoff = getRetryDelayMs(result.status, attempt);
     await sleep(backoff);
   }
 
   return lastResult;
 }
 
+function getRetryDelayMs(status, attempt) {
+  if (status === 429) {
+    return 35000 * attempt + Math.floor(Math.random() * 1500);
+  }
+
+  return 1200 * attempt + Math.floor(Math.random() * 500);
+}
+
+async function waitForSteamInventoryReady(page, {
+  timeoutMs = 30000,
+  verbose = false,
+  logLabel = "",
+} = {}) {
+  const started = Date.now();
+
+  while (Date.now() - started < timeoutMs) {
+    try {
+      const state = await page.evaluate(() => {
+        const anchors = Array.from(document.querySelectorAll('a[href^="#730_2_"]'));
+        const bodyText = document.body?.innerText || "";
+
+        const inventoryRoot =
+          document.querySelector("#inventories") ||
+          document.querySelector(".inventory_page") ||
+          document.querySelector(".games_list_tabs") ||
+          document.querySelector("#inventory_page");
+
+        const hasErrorText =
+          /inventory unavailable|this inventory is not available|private profile|error/i.test(bodyText);
+
+        const hasSteamInventoryGlobals =
+          typeof window.g_rgAppContextData !== "undefined" ||
+          typeof window.UserYou !== "undefined" ||
+          typeof window.CInventory !== "undefined";
+
+        return {
+          anchorsCount: anchors.length,
+          hasInventoryRoot: Boolean(inventoryRoot),
+          hasSteamInventoryGlobals,
+          hasErrorText,
+          url: location.href,
+          readyState: document.readyState,
+        };
+      });
+
+      if (verbose) {
+        console.log(
+          `[INVENTORY UI READY CHECK] ${logLabel} :: anchors=${state.anchorsCount}, root=${state.hasInventoryRoot}, globals=${state.hasSteamInventoryGlobals}, readyState=${state.readyState}`
+        );
+      }
+
+      if (state.anchorsCount > 0) {
+        return { ok: true, reason: "anchors_ready" };
+      }
+
+      if (state.hasErrorText) {
+        return { ok: false, reason: "inventory_error_text" };
+      }
+
+      await sleep(500);
+    } catch (err) {
+      const msg = String(err?.message || err);
+      if (/Execution context was destroyed/i.test(msg)) {
+        await sleep(250);
+        continue;
+      }
+      await sleep(500);
+    }
+  }
+
+  return { ok: false, reason: "timeout_waiting_inventory_items" };
+}
+
+async function openSteamInventoryPage(page, inventoryUrl, { verbose = false, logLabel = "" } = {}) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await page.goto(inventoryUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 60000,
+      });
+
+      await sleep(2500);
+
+      const ready = await waitForSteamInventoryReady(page, {
+        timeoutMs: 20000,
+        verbose,
+        logLabel,
+      });
+
+      if (ready.ok) {
+        if (verbose) {
+          console.log(`[INVENTORY UI OPEN OK] ${logLabel} :: attempt=${attempt}`);
+        }
+        return true;
+      }
+
+      if (verbose) {
+        console.log(`[INVENTORY UI OPEN MISS] ${logLabel} :: attempt=${attempt}, reason=${ready.reason}`);
+      }
+    } catch (err) {
+      if (verbose) {
+        console.log(`[INVENTORY UI OPEN FAIL] ${logLabel} :: attempt=${attempt}, err=${err?.message || err}`);
+      }
+    }
+
+    if (attempt < 3) {
+      await sleep(2500 * attempt);
+      try {
+        await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
+      } catch {}
+    }
+  }
+
+  return false;
+}
+
 async function fetchFullInventory(steamid64, { verbose = false, noRetries = false } = {}) {
+  const profilePrivacy = await checkSteamProfilePrivacy(steamid64, { verbose });
+
+  if (profilePrivacy.known && profilePrivacy.isPrivate) {
+    return {
+      ok: false,
+      status: 403,
+      error: profilePrivacy.reason || "Steam profile is private",
+      isPrivate: true,
+      pages: 0,
+      assets: [],
+      descriptions: [],
+    };
+  }
+
   let startAssetId = null;
   let page = 0;
 
@@ -928,13 +1206,24 @@ async function fetchFullInventory(steamid64, { verbose = false, noRetries = fals
     page++;
 
     if (!res.ok || !res.json) {
+      const privateFlag = isDefinitelyPrivateInventoryResponse(res);
+
       return {
         ok: false,
         status: res.status,
-        error: res.networkError
-          ? (res.errorMessage || "Network error")
-          : `HTTP ${res.status}`,
-        isPrivate: false,
+        error: privateFlag
+          ? (
+              res.json?.Error ||
+              res.json?.error ||
+              res.json?.message ||
+              `HTTP ${res.status} (inventory private or unavailable)`
+            )
+          : (
+              res.networkError
+                ? (res.errorMessage || "Network error")
+                : `HTTP ${res.status}`
+            ),
+        isPrivate: privateFlag,
         pages: page,
         assets: [],
         descriptions: [],
@@ -2001,7 +2290,7 @@ async function buildTeamsDocument(
 
 async function resolveSteamInventoryPageUrl(steamid64) {
   const url = `https://steamcommunity.com/profiles/${steamid64}/?xml=1`;
-  const res = await fetchText(url, {}, REQUEST_TIMEOUT_MS);
+  const res = await fetchTextDirect(url, {}, REQUEST_TIMEOUT_MS);
 
   if (res.ok && res.text) {
     const customUrlMatch = res.text.match(
@@ -2027,21 +2316,41 @@ async function getInventoryAssetAnchors(page) {
 }
 
 async function selectInventoryAssetByHash(page, hash) {
-  return await page.evaluate((hash) => {
+  return await page.evaluate(async (hash) => {
     if (!hash || !/^#730_2_\d+$/.test(hash)) {
       return { ok: false, reason: "bad_hash" };
     }
 
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
     try {
-      window.location.hash = hash;
-      try {
-        window.dispatchEvent(new HashChangeEvent("hashchange"));
-      } catch {}
+      const anchor = document.querySelector(`a[href="${hash}"]`);
+
+      if (anchor) {
+        anchor.scrollIntoView({ block: "center", inline: "center" });
+
+        anchor.dispatchEvent(new MouseEvent("mouseover", { bubbles: true, cancelable: true, view: window }));
+        anchor.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, view: window }));
+        anchor.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, cancelable: true, view: window }));
+        anchor.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      }
+
+      const prevHash = String(window.location.hash || "").trim();
+
+      if (prevHash !== hash) {
+        window.location.hash = hash;
+
+        try {
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        } catch {}
+      }
+
+      await wait(150);
 
       return {
         ok: true,
-        reason: "hash_set",
-        hash: window.location.hash,
+        reason: anchor ? "anchor_click+hash_set" : "hash_set",
+        hash: String(window.location.hash || "").trim(),
       };
     } catch (err) {
       return {
@@ -2094,25 +2403,74 @@ async function readInventoryRightPanel(page) {
   });
 }
 
-async function waitForInventoryPanelUpdate(page, previousTitle = "", timeoutMs = 4000) {
+async function waitForInventoryPanelUpdate(page, targetHash = "", timeoutMs = 5000) {
   const started = Date.now();
 
   while (Date.now() - started < timeoutMs) {
     try {
-      const panel = await readInventoryRightPanel(page);
+      const state = await page.evaluate((targetHash) => {
+        const panel =
+          document.querySelector(".inventory_iteminfo") ||
+          document.getElementById("iteminfo0") ||
+          document.querySelector("[class*='iteminfo']");
 
-      const title = String(panel?.title || "").trim();
-      const inspectLink = String(panel?.inspectLink || "").trim();
+        const title =
+          panel?.querySelector(".item_desc_name")?.textContent?.trim() ||
+          panel?.querySelector("#iteminfo0_item_name")?.textContent?.trim() ||
+          "";
 
-      const titleChanged = title && title !== previousTitle;
-      const inspectReady = inspectLink && isValidGeneratedInspectLink(inspectLink);
+        const inspectAnchor = panel
+          ? Array.from(panel.querySelectorAll("a[href], button")).find((el) => {
+              const href = String(el.getAttribute?.("href") || el.href || "").trim();
+              const text = String(el.textContent || "").trim();
+              return href.includes("csgo_econ_action_preview") || /inspect|osмотреть|осмотреть/i.test(text);
+            })
+          : null;
 
-      if (titleChanged || inspectReady) {
+        const inspectLink = String(
+          inspectAnchor?.getAttribute?.("href") ||
+          inspectAnchor?.href ||
+          ""
+        ).trim();
+
+        const activeAnchor = targetHash
+          ? document.querySelector(`a[href="${targetHash}"]`)
+          : null;
+
+        const activeClass = activeAnchor
+          ? String(activeAnchor.className || "").toLowerCase()
+          : "";
+
         return {
-          ok: true,
+          currentHash: String(window.location.hash || "").trim(),
           title,
           inspectLink,
+          hasPanel: Boolean(panel),
+          hasActiveAnchor: Boolean(activeAnchor),
+          activeLooksSelected:
+            activeClass.includes("active") ||
+            activeClass.includes("selected"),
         };
+      }, targetHash);
+
+      const inspectReady =
+        state.inspectLink && isValidGeneratedInspectLink(state.inspectLink);
+
+      if (inspectReady) {
+        return {
+          ok: true,
+          title: state.title || "",
+          inspectLink: state.inspectLink,
+        };
+      }
+
+      if (
+        targetHash &&
+        state.currentHash === targetHash &&
+        state.hasPanel &&
+        state.hasActiveAnchor
+      ) {
+        // панель активна, но inspect ещё дорисовывается
       }
     } catch (err) {
       const msg = String(err?.message || err);
@@ -2122,7 +2480,7 @@ async function waitForInventoryPanelUpdate(page, previousTitle = "", timeoutMs =
       }
     }
 
-    await sleep(150);
+    await sleep(300);
   }
 
   return {
@@ -2317,7 +2675,9 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
   const missingTargets = getMissingInspectTargets(rawItems);
 
   const neededAssetIds = new Set(
-    missingTargets.map((x) => String(x?.assetid || "").trim()).filter(Boolean)
+    missingTargets
+      .map((x) => String(x?.assetid || "").trim())
+      .filter(Boolean)
   );
 
   if (!missingTargets.length) {
@@ -2345,15 +2705,21 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
     );
 
-    await page.goto(inventoryUrl, {
-      waitUntil: "networkidle2",
-      timeout: 60000,
+    const opened = await openSteamInventoryPage(page, inventoryUrl, {
+      verbose,
+      logLabel,
     });
 
-    await sleep(5000);
+    if (!opened) {
+      if (verbose) {
+        console.log(`[INVENTORY UI RESOLVER FAIL] ${logLabel} :: inventory items did not render`);
+      }
+      return rawItems;
+    }
 
     const byAssetId = new Map();
     const seenHashes = new Set();
+
     let pageIndex = 0;
 
     while (true) {
@@ -2364,9 +2730,7 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
         anchors = await getInventoryAssetAnchors(page);
       } catch (err) {
         if (verbose) {
-          console.log(
-            `[INVENTORY UI PAGE FAIL] ${logLabel} :: pageIndex=${pageIndex} :: ${err?.message || err}`
-          );
+          console.log(`[INVENTORY UI PAGE FAIL] ${logLabel} :: pageIndex=${pageIndex} :: ${err?.message || err}`);
         }
         break;
       }
@@ -2387,6 +2751,13 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
           continue;
         }
 
+        const assetIdMatch = hash.match(/^#730_2_(\d+)$/);
+        const assetid = assetIdMatch ? assetIdMatch[1] : "";
+
+        if (!assetid || !neededAssetIds.has(assetid)) {
+          continue;
+        }
+
         seenHashes.add(hash);
 
         let before = { title: "", inspectLink: "" };
@@ -2395,16 +2766,20 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
         } catch {}
 
         const selected = await selectInventoryAssetByHash(page, hash);
+
         if (!selected?.ok) {
           if (verbose) {
-            console.log(
-              `[INVENTORY UI SELECT FAIL] ${logLabel} :: hash=${hash} :: ${selected?.reason || "-"}`
-            );
+            console.log(`[INVENTORY UI SELECT FAIL] ${logLabel} :: hash=${hash} :: ${selected?.reason || "-"}`);
           }
           continue;
         }
 
-        const resolved = await waitForInventoryPanelUpdate(page, before.title, 4500);
+        if (verbose) {
+          console.log(`[INVENTORY UI SELECT] ${logLabel} :: hash=${hash}`);
+        }
+
+        const resolved = await waitForInventoryPanelUpdate(page, hash, 3000);
+
         if (!resolved.ok) {
           if (verbose) {
             console.log(`[INVENTORY UI RESOLVE MISS] ${logLabel} :: hash=${hash}`);
@@ -2412,12 +2787,13 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
           continue;
         }
 
+        const title = String(resolved.title || "").trim();
         const inspectLink = normalizeInspectLink(String(resolved.inspectLink || "").trim());
-        const assetIdMatch = hash.match(/^#730_2_(\d+)$/);
-        const assetid = assetIdMatch ? assetIdMatch[1] : "";
 
-        if (!assetid || !neededAssetIds.has(assetid)) {
-          continue;
+        if (verbose) {
+          console.log(
+            `[INVENTORY UI ITEM] ${logLabel} :: hash=${hash}, assetid=${assetid || "-"}, title=${title || "-"}, inspect=${inspectLink ? "yes" : "no"}`
+          );
         }
 
         if (assetid && inspectLink && isValidGeneratedInspectLink(inspectLink)) {
@@ -2426,6 +2802,7 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
       }
 
       const pager = await readInventoryPagerState(page);
+
       if (pager.total && pager.current >= pager.total) {
         break;
       }
@@ -2436,10 +2813,11 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
         moved = await goToNextInventoryPage(page, { verbose, logLabel });
 
         if (!moved && pager.current && pager.total && pager.current < pager.total) {
-          moved = await goToInventoryPageNumber(page, pager.current + 1, {
-            verbose,
-            logLabel,
-          });
+          moved = await goToInventoryPageNumber(
+            page,
+            pager.current + 1,
+            { verbose, logLabel }
+          );
         }
       } catch (err) {
         if (verbose) {
@@ -2452,7 +2830,7 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
         break;
       }
 
-      await sleep(1500);
+      await sleep(1800);
     }
 
     for (const item of rawItems) {
@@ -2462,10 +2840,52 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
       }
 
       const assetid = String(item?.assetid || "").trim();
-      if (!assetid) continue;
+      if (!assetid) {
+        continue;
+      }
 
       if (byAssetId.has(assetid)) {
         item.inspectLink = byAssetId.get(assetid) || "";
+      }
+    }
+
+    const unresolved = rawItems.filter((item) => {
+      if (!isInspectableMarketItem(item)) return false;
+
+      const inspectLink = String(item?.inspectLink || "").trim();
+      return !inspectLink || !isValidGeneratedInspectLink(inspectLink);
+    });
+
+    if (unresolved.length) {
+      if (verbose) {
+        console.log(`[INVENTORY UI RETRY PASS] ${logLabel} :: unresolved=${unresolved.length}`);
+      }
+
+      for (const item of unresolved) {
+        const assetid = String(item?.assetid || "").trim();
+        if (!assetid) continue;
+
+        const hash = `#730_2_${assetid}`;
+        if (!/^#730_2_\d+$/.test(hash)) continue;
+
+        const selected = await selectInventoryAssetByHash(page, hash);
+        if (!selected?.ok) continue;
+
+        await sleep(600);
+
+        const resolved = await waitForInventoryPanelUpdate(page, hash, 6000);
+        const inspectLink = normalizeInspectLink(String(resolved.inspectLink || "").trim());
+
+        if (inspectLink && isValidGeneratedInspectLink(inspectLink)) {
+          item.inspectLink = inspectLink;
+          byAssetId.set(assetid, inspectLink);
+
+          if (verbose) {
+            console.log(`[INVENTORY UI RETRY SELECT] ${logLabel} :: assetid=${assetid}, reason=${selected?.reason || "-"}`);
+          }
+        } else if (verbose) {
+          console.log(`[INVENTORY UI RETRY MISS] ${logLabel} :: assetid=${assetid}`);
+        }
       }
     }
 
@@ -2476,6 +2896,7 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
       }).length;
 
       const total = rawItems.filter((x) => isInspectableMarketItem(x)).length;
+
       console.log(`[INVENTORY UI RESOLVER DONE] ${logLabel} :: attached=${attached}/${total}`);
     }
 
@@ -3149,6 +3570,7 @@ async function main() {
     refetchLiquipedia,
     liquipediaOnly,
     teamsOnly,
+    skipLiquipedia,
     retryVisibleFailed,
     retryVisibleFailedDelay,
     noRetries,
@@ -3191,24 +3613,29 @@ async function main() {
     });
   }
 
-  const playersForLiquipedia = selectedPlayers;
-  const enrichedPlayers = await enrichPlayersWithLiquipedia(playersForLiquipedia, {
-    verbose,
-    refetchLiquipedia,
-  });
+  let playersAfterLiquipedia = selectedPlayers;
 
-  if (!only.length && !onlyFailedFetch) {
-    await savePlayersSource(playersSourceFile, enrichedPlayers);
-  } else {
-    const allPlayersMap = new Map(
-      PLAYERS_SOURCE.map((p) => [safeSlug(p.nickname), { ...p }])
-    );
+  if (!skipLiquipedia) {
+    playersAfterLiquipedia = await enrichPlayersWithLiquipedia(selectedPlayers, {
+      verbose,
+      refetchLiquipedia,
+    });
 
-    for (const p of enrichedPlayers) {
-      allPlayersMap.set(safeSlug(p.nickname), p);
+    if (!only.length && !onlyFailedFetch) {
+      await savePlayersSource(playersSourceFile, playersAfterLiquipedia);
+    } else {
+      const allPlayersMap = new Map(
+        PLAYERS_SOURCE.map((p) => [safeSlug(p.nickname), { ...p }])
+      );
+
+      for (const p of playersAfterLiquipedia) {
+        allPlayersMap.set(safeSlug(p.nickname), p);
+      }
+
+      await savePlayersSource(playersSourceFile, [...allPlayersMap.values()]);
     }
-
-    await savePlayersSource(playersSourceFile, [...allPlayersMap.values()]);
+  } else if (verbose) {
+    console.log("[LIQUIPEDIA] skipped by --skip-liquipedia");
   }
 
   const FULL_PLAYERS_SOURCE = await loadPlayersSource(playersSourceFile);

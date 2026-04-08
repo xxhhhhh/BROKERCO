@@ -117,6 +117,8 @@
 const fs = require("fs/promises");
 const path = require("path");
 
+const __steamProfilePrivacyCache = new Map();
+
 const APP_ID = 730;
 const CONTEXT_ID = 2;
 const LANGUAGE = "english";
@@ -125,6 +127,16 @@ const REQUEST_TIMEOUT_MS = 20000;
 const MAX_FETCH_RETRIES = 4;
 const puppeteer = require('puppeteer-extra');
 const CSFLOAT_CHECKER_URL = "https://csfloat.com/checker";
+
+const PROXY_ENABLED = true;
+
+// Лучше начни с http/https-прокси:
+const PROXY_SCHEME = "http"; // "http" или "socks5"
+const PROXY_HOST = "46.174.108.167";
+const PROXY_PORT = 64558; // для socks5 будет 64559
+const PROXY_USERNAME = "3D5zgyAQ";
+const PROXY_PASSWORD = "3giL9Jp7";
+
 const CSFLOAT_CHECKER_CONCURRENCY = Number(process.env.CSFLOAT_CHECKER_CONCURRENCY || 1) || 1;
 // const CSFLOAT_CHECKER_ENABLED = String(process.env.CSFLOAT_CHECKER_ENABLED || "").trim() === "1";
 const CSFLOAT_CHECKER_ENABLED = "1";
@@ -180,6 +192,32 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function buildChromeProxyArgs() {
+  if (!PROXY_ENABLED) {
+    return [];
+  }
+
+  const args = [
+    `--proxy-server=${PROXY_SCHEME}://${PROXY_HOST}:${PROXY_PORT}`,
+  ];
+
+  // Для SOCKS5 это часто полезно, чтобы DNS тоже шёл через прокси
+  if (PROXY_SCHEME === "socks5") {
+    args.push(`--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE ${PROXY_HOST}`);
+  }
+
+  return args;
+}
+
+async function applyProxyAuth(page) {
+  if (!PROXY_ENABLED) return;
+
+  await page.authenticate({
+    username: PROXY_USERNAME,
+    password: PROXY_PASSWORD,
+  });
+}
+
 function safeSlug(input) {
   return String(input || "")
     .trim()
@@ -212,7 +250,9 @@ async function readJsonSafe(file) {
 
 function normalizePlayer(player) {
   return {
-    nickname: String(player?.nickname || "").trim(),
+    nickname: String(player?.nickname || "").trim(), // уникальный id
+    real_nickname: String(player?.real_nickname || "").trim(), // отображаемый ник
+
     steamid64: String(player?.steamid64 || "").trim(),
     team: String(player?.team || "").trim(),
 
@@ -275,30 +315,11 @@ function extractCurrentTeamFromTeamHistoryRaw(raw) {
     };
   }
 
-  const cs2HeaderMatch = text.match(/'''Counter-Strike 2'''/i);
-  if (!cs2HeaderMatch) {
-    return {
-      teamName: "",
-      teamLiquipediaUrl: "",
-      teamLiquipediaSlug: "",
-    };
-  }
-
-  const startIndex = cs2HeaderMatch.index;
-  const afterCs2 = text.slice(startIndex);
-
-  const endCandidates = [
-    afterCs2.indexOf("\n|"),
-    afterCs2.indexOf("\n}}"),
-    afterCs2.indexOf("\r\n|"),
-    afterCs2.indexOf("\r\n}}"),
-  ].filter((i) => i > 0);
-
-  const endIndex = endCandidates.length ? Math.min(...endCandidates) : afterCs2.length;
-  const cs2Section = afterCs2.slice(0, endIndex);
+  const teamHistoryField = extractWikitextField(text, "team_history");
+  const source = teamHistoryField || text;
 
   const thRegex = /\{\{TH\|([^}]*)\}\}/gi;
-  const matches = [...cs2Section.matchAll(thRegex)];
+  const matches = [...source.matchAll(thRegex)];
 
   if (!matches.length) {
     return {
@@ -312,6 +333,7 @@ function extractCurrentTeamFromTeamHistoryRaw(raw) {
     .map((m) => {
       const full = m[1] || "";
       const parts = full.split("|").map((s) => String(s || "").trim());
+
       return {
         raw: full,
         datePart: parts[0] || "",
@@ -329,10 +351,20 @@ function extractCurrentTeamFromTeamHistoryRaw(raw) {
     };
   }
 
+  // Берём ТОЛЬКО текущую команду, если в датах есть Present
   const presentRows = parsed.filter((x) => /present/i.test(x.datePart));
-  const selected = (presentRows.length ? presentRows : parsed)[(presentRows.length ? presentRows : parsed).length - 1];
 
+  if (!presentRows.length) {
+    return {
+      teamName: "",
+      teamLiquipediaUrl: "",
+      teamLiquipediaSlug: "",
+    };
+  }
+
+  const selected = presentRows[presentRows.length - 1];
   const cleanedTeam = cleanWikitextValue(selected.teamPart).trim();
+
   if (!cleanedTeam) {
     return {
       teamName: "",
@@ -345,6 +377,85 @@ function extractCurrentTeamFromTeamHistoryRaw(raw) {
     teamName: cleanedTeam,
     teamLiquipediaUrl: `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(cleanedTeam)}`,
     teamLiquipediaSlug: cleanedTeam.replace(/ /g, "_"),
+  };
+}
+
+function extractStatusFromRaw(raw) {
+  return normalizeWhitespace(
+    cleanWikitextValue(extractWikitextField(raw, "status"))
+  );
+}
+
+function extractYearsActiveFromRaw(raw) {
+  return normalizeWhitespace(
+    cleanWikitextValue(extractWikitextField(raw, "years_active"))
+  );
+}
+
+function isSpecialPlayerTeamLabel(team) {
+  const value = String(team || "").trim().toLowerCase();
+  return (
+    value === "free agent" ||
+    value === "content creator" ||
+    value === "retired"
+  );
+}
+
+function resolveLiquipediaPlayerTeamState(raw) {
+  const historyTeamLink = extractCurrentTeamFromTeamHistoryRaw(raw);
+  const rawTeamLink = extractTeamLinkFromRaw(raw);
+
+  const explicitTeam = extractTeamFromRaw(raw);
+  const linkedTeam = historyTeamLink.teamName
+    ? historyTeamLink
+    : rawTeamLink;
+
+  const finalTeamName = linkedTeam.teamName || explicitTeam || "";
+
+  const status = extractStatusFromRaw(raw);
+  const yearsActive = extractYearsActiveFromRaw(raw);
+
+  const statusLower = status.toLowerCase();
+  const hasPresent = /\bpresent\b/i.test(yearsActive);
+
+  if (finalTeamName) {
+    return {
+      team: finalTeamName,
+      teamLiquipediaUrl: linkedTeam.teamLiquipediaUrl || "",
+      teamLiquipediaSlug: linkedTeam.teamLiquipediaSlug || "",
+      isContentCreator: false,
+    };
+  }
+
+  if (/\bretired\b/i.test(statusLower)) {
+    return {
+      team: "Retired",
+      teamLiquipediaUrl: "",
+      teamLiquipediaSlug: "",
+      isContentCreator: false,
+    };
+  }
+
+  if (
+    /\bcontent\s*creator\b/i.test(statusLower) ||
+    /\bstreamer\b/i.test(statusLower)
+  ) {
+    return {
+      team: "Content Creator",
+      teamLiquipediaUrl: "",
+      teamLiquipediaSlug: "",
+      isContentCreator: true,
+    };
+  }
+
+  // Нет команды, нет current team в history:
+  // и при Present, и без Present — считаем Free Agent,
+  // если это не Content Creator и не Retired
+  return {
+    team: "Free Agent",
+    teamLiquipediaUrl: "",
+    teamLiquipediaSlug: "",
+    isContentCreator: false,
   };
 }
 
@@ -604,42 +715,6 @@ async function fetchJson(url) {
   }
 }
 
-async function fetchText(url, extraHeaders = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
-  const { signal, clear } = withTimeoutSignal(timeoutMs);
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; CS2InventoryFetcher/1.2; +https://example.local)",
-        "Accept": "text/html, text/plain, */*",
-        "Cache-Control": "no-cache",
-        "Pragma": "no-cache",
-        ...extraHeaders,
-      },
-      signal,
-    });
-
-    const text = await res.text();
-
-    return {
-      ok: res.ok,
-      status: res.status,
-      text,
-      networkError: false,
-    };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 0,
-      text: "",
-      networkError: true,
-      errorMessage: err?.name === "AbortError" ? "Request timeout" : String(err?.message || err),
-    };
-  } finally {
-    clear();
-  }
-}
-
 function isValidGeneratedInspectLink(link) {
   const value = normalizeInspectLink(link);
   if (!value) return false;
@@ -709,11 +784,21 @@ function decodeJsEscapes(input) {
 }
 
 function isInspectableMarketItem(item) {
-  const type = String(item?.type || "").toLowerCase();
-  const name = String(item?.market_hash_name || item?.name || "").toLowerCase();
+  const type = String(item?.type || "").toLowerCase().trim();
+  const name = String(item?.market_hash_name || item?.name || "").toLowerCase().trim();
+
+  const blockedExactTypes = new Set([
+    "base grade container",
+    "extraordinary collectible",
+  ]);
+
+  if (blockedExactTypes.has(type)) {
+    return false;
+  }
 
   const blocked = [
     "case",
+    "container",
     "capsule",
     "package",
     "pass",
@@ -730,6 +815,10 @@ function isInspectableMarketItem(item) {
     "gift",
     "collectible",
     "coin",
+    "medal",
+    "trophy",
+    "pin",
+    "viewer pass",
   ];
 
   if (blocked.some((x) => type.includes(x) || name.includes(x))) {
@@ -876,7 +965,11 @@ async function getSharedCsfloatBrowser() {
   __csfloatBrowser = await puppeteer.launch({
     headless: true,
     executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      ...buildChromeProxyArgs(),
+    ],
     defaultViewport: { width: 1600, height: 1200 },
   });
 
@@ -890,6 +983,8 @@ async function getSharedCsfloatWarmPage() {
 
   const browser = await getSharedCsfloatBrowser();
   const page = await browser.newPage();
+
+  await applyProxyAuth(page);
 
   await page.setViewport({ width: 1600, height: 1200 });
   await page.setUserAgent(
@@ -926,6 +1021,135 @@ async function closeSharedCsfloatBrowser() {
   __csfloatBrowser = null;
 }
 
+let __liquipediaBrowser = null;
+
+async function getSharedLiquipediaBrowser() {
+  if (__liquipediaBrowser) return __liquipediaBrowser;
+
+  __liquipediaBrowser = await puppeteer.launch({
+    headless: true,
+    executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    args: [
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      ...buildChromeProxyArgs(),
+    ],
+    defaultViewport: { width: 1400, height: 1000 },
+  });
+
+  return __liquipediaBrowser;
+}
+
+async function closeSharedLiquipediaBrowser() {
+  try {
+    if (__liquipediaBrowser) {
+      await __liquipediaBrowser.close();
+    }
+  } catch {}
+
+  __liquipediaBrowser = null;
+}
+
+async function fetchTextViaBrowser(url, { verbose = false, timeoutMs = REQUEST_TIMEOUT_MS } = {}) {
+  let page = null;
+
+  try {
+    const browser = await getSharedLiquipediaBrowser();
+    page = await browser.newPage();
+
+    await applyProxyAuth(page);
+
+    await page.setViewport({ width: 1400, height: 1000 });
+    await page.setUserAgent(
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    );
+
+    const response = await page.goto(url, {
+      waitUntil: "domcontentloaded",
+      timeout: timeoutMs,
+    });
+
+    const text = await page.evaluate(() => document.documentElement.outerHTML || document.body?.innerText || "");
+
+    return {
+      ok: Boolean(response?.ok?.()),
+      status: response?.status?.() || 0,
+      text,
+      networkError: false,
+      via: "browser",
+    };
+  } catch (err) {
+    if (verbose) {
+      console.log(`[BROWSER FETCH FAIL] ${url} :: ${err?.message || err}`);
+    }
+
+    return {
+      ok: false,
+      status: 0,
+      text: "",
+      networkError: true,
+      errorMessage: `${err?.name || "Error"}: ${String(err?.message || err)}`,
+      via: "browser",
+    };
+  } finally {
+    if (page) {
+      try {
+        await page.close();
+      } catch {}
+    }
+  }
+}
+
+async function fetchLiquipediaRawViaBrowser(pageTitle, { verbose = false } = {}) {
+  let page = null;
+
+  try {
+    const browser = await getSharedLiquipediaBrowser();
+    page = await browser.newPage();
+
+    await applyProxyAuth(page);
+
+    await page.setViewport({ width: 1400, height: 1000 });
+    await page.setUserAgent(
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
+    );
+
+    const url = `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}?action=raw`;
+
+    const response = await page.goto(url, {
+      waitUntil: "domcontentloaded",
+      timeout: LIQUIPEDIA_TIMEOUT_MS,
+    });
+
+    const text = await page.evaluate(() => document.body?.innerText || "");
+
+    return {
+      ok: Boolean(response?.ok?.()),
+      status: response?.status?.() || 0,
+      text,
+      networkError: false,
+      url,
+      via: "browser",
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      text: "",
+      networkError: true,
+      errorMessage: `${err?.name || "Error"}: ${String(err?.message || err)}`,
+      url: `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}?action=raw`,
+      via: "browser",
+    };
+  } finally {
+    if (page) {
+      try {
+        await page.close();
+      } catch {}
+    }
+  }
+}
+
 function toNumberOrNull(value) {
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
@@ -949,6 +1173,9 @@ async function fetchInspectDataViaCsfloatChecker(inspectLink, { verbose = false 
     const warmPage = await getSharedCsfloatWarmPage();
 
     page = await warmPage.browser().newPage();
+
+    await applyProxyAuth(page);
+
     await page.setViewport({ width: 1600, height: 1200 });
     await page.setUserAgent(
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
@@ -1347,14 +1574,36 @@ async function fetchJsonWithRetry(url, { verbose = false, noRetries = false } = 
       return result;
     }
 
-    const backoff = 1200 * attempt + Math.floor(Math.random() * 500);
+    const backoff = getRetryDelayMs(result.status, attempt);
     await sleep(backoff);
   }
 
   return lastResult;
 }
 
+function getRetryDelayMs(status, attempt) {
+  if (status === 429) {
+    return 120000 * attempt + Math.floor(Math.random() * 1000);
+  }
+
+  return 1200 * attempt + Math.floor(Math.random() * 500);
+}
+
 async function fetchFullInventory(steamid64, { verbose = false, noRetries = false } = {}) {
+  const profilePrivacy = await checkSteamProfilePrivacy(steamid64, { verbose });
+
+  if (profilePrivacy.known && profilePrivacy.isPrivate) {
+    return {
+      ok: false,
+      status: 403,
+      error: profilePrivacy.reason || "Steam profile is private",
+      isPrivate: true,
+      pages: 0,
+      assets: [],
+      descriptions: [],
+    };
+  }
+
   let startAssetId = null;
   let page = 0;
 
@@ -1368,11 +1617,24 @@ async function fetchFullInventory(steamid64, { verbose = false, noRetries = fals
     page++;
 
     if (!res.ok || !res.json) {
+      const privateFlag = isDefinitelyPrivateInventoryResponse(res);
+
       return {
         ok: false,
         status: res.status,
-        error: res.networkError ? (res.errorMessage || "Network error") : `HTTP ${res.status}`,
-        isPrivate: false,
+        error: privateFlag
+          ? (
+              res.json?.Error ||
+              res.json?.error ||
+              res.json?.message ||
+              `HTTP ${res.status} (inventory private or unavailable)`
+            )
+          : (
+              res.networkError
+                ? (res.errorMessage || "Network error")
+                : `HTTP ${res.status}`
+            ),
+        isPrivate: privateFlag,
         pages: page,
         assets: [],
         descriptions: [],
@@ -1470,8 +1732,16 @@ function normalizeWhitespace(input) {
   return String(input || "").replace(/\s+/g, " ").trim();
 }
 
+function escapeRegExp(input) {
+  return String(input || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function extractWikitextField(raw, fieldName) {
-  const re = new RegExp(`\\|\\s*${fieldName}\\s*=\\s*([^\\n\\r]*)`, "i");
+  const re = new RegExp(
+    `^\\s*\\|\\s*${escapeRegExp(fieldName)}\\s*=[ \\t]*([^\\r\\n]*)`,
+    "im"
+  );
+
   const m = String(raw || "").match(re);
   return m ? m[1].trim() : "";
 }
@@ -1718,28 +1988,24 @@ function extractHtmlInfoboxCell(html, label) {
 }
 
 async function fetchLiquipediaRawPage(pageTitle, { verbose = false } = {}) {
-  const url = `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}?action=raw`;
-  const res = await fetchText(url, {}, LIQUIPEDIA_TIMEOUT_MS);
+  const res = await fetchLiquipediaRawViaBrowser(pageTitle, { verbose });
 
   if (verbose) {
     console.log(
-      `[LIQUIPEDIA RAW] ${pageTitle} -> ${res.status || "ERR"}${res.errorMessage ? ` :: ${res.errorMessage}` : ""}`
+      `[LIQUIPEDIA RAW] ${pageTitle} -> ${res.status || "ERR"}${res.errorMessage ? ` :: ${res.errorMessage}` : ""} :: via=browser`
     );
   }
 
-  return {
-    ...res,
-    url,
-  };
+  return res;
 }
 
 async function fetchLiquipediaHtmlPage(pageTitle, { verbose = false } = {}) {
   const url = `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}`;
-  const res = await fetchText(url, {}, LIQUIPEDIA_TIMEOUT_MS);
+  const res = await fetchTextViaBrowser(url, { verbose, timeoutMs: LIQUIPEDIA_TIMEOUT_MS });
 
   if (verbose) {
     console.log(
-      `[LIQUIPEDIA HTML] ${pageTitle} -> ${res.status || "ERR"}${res.errorMessage ? ` :: ${res.errorMessage}` : ""}`
+      `[LIQUIPEDIA HTML] ${pageTitle} -> ${res.status || "ERR"}${res.errorMessage ? ` :: ${res.errorMessage}` : ""} :: via=browser`
     );
   }
 
@@ -1764,11 +2030,11 @@ function hasEnoughLiquipediaFields(player) {
 
 function candidateLiquipediaTitles(player) {
   const manual = String(player?.liquipedia || "").trim();
-  const nickname = String(player?.nickname || "").trim();
+  const nickname = String(player?.nickname || "").trim(); // internal id
+  const realNickname = String(player?.real_nickname || "").trim(); // display nickname
 
   const set = new Set();
 
-  // если задан ручной liquipedia и это не "none"
   if (manual && manual.toLowerCase() !== "none") {
     set.add(manual);
     set.add(manual.replace(/_/g, " "));
@@ -1776,7 +2042,16 @@ function candidateLiquipediaTitles(player) {
     set.add(manual.replace(/-/g, " "));
   }
 
-  // fallback по nickname
+  // сначала пробуем реальный ник
+  if (realNickname) {
+    set.add(realNickname);
+    set.add(realNickname.replace(/ /g, "_"));
+    set.add(realNickname.toLowerCase());
+    set.add(safeSlug(realNickname).replace(/-/g, " "));
+    set.add(safeSlug(realNickname));
+  }
+
+  // fallback на internal id
   if (nickname) {
     set.add(nickname);
     set.add(nickname.replace(/ /g, "_"));
@@ -1801,15 +2076,8 @@ async function fetchLiquipediaPlayerData(player, { verbose = false } = {}) {
       const name = extractPlayerNameFromRaw(raw);
       const nationality = extractNationalityFromRaw(raw);
       const born = parseBirthDateFromRaw(raw);
-      const historyTeamLink = extractCurrentTeamFromTeamHistoryRaw(raw);
-      const rawTeamLink = extractTeamLinkFromRaw(raw);
-
-      const finalTeamLink =
-        historyTeamLink.teamName
-          ? historyTeamLink
-          : rawTeamLink;
-
-      const team = finalTeamLink.teamName || extractTeamFromRaw(raw);
+      const teamState = resolveLiquipediaPlayerTeamState(raw);
+      const team = teamState.team;
 
       const twitchRaw = extractLinkFieldFromRaw(raw, "twitch");
       const faceitRaw = extractLinkFieldFromRaw(raw, "faceit");
@@ -1841,8 +2109,11 @@ async function fetchLiquipediaPlayerData(player, { verbose = false } = {}) {
           nationality,
           born,
           team,
+          teamLiquipediaUrl: teamState.teamLiquipediaUrl,
+          teamLiquipediaSlug: teamState.teamLiquipediaSlug,
           twitch,
           faceit,
+          isContentCreator: teamState.isContentCreator,
         };
       }
     }
@@ -2012,7 +2283,6 @@ function mergeLiquipediaDataIntoPlayer(player, lpData, { force = false } = {}) {
     }
   };
 
-  // steamid64 подтягиваем только если его не было
   if (!String(merged.steamid64 || "").trim() && String(lpData.steamid64 || "").trim()) {
     merged.steamid64 = String(lpData.steamid64).trim();
   }
@@ -2023,6 +2293,12 @@ function mergeLiquipediaDataIntoPlayer(player, lpData, { force = false } = {}) {
   assign("team", lpData.team);
   assign("twitch", lpData.twitch);
   assign("faceit", lpData.faceit);
+  assign("teamLiquipediaUrl", lpData.teamLiquipediaUrl);
+  assign("teamLiquipediaSlug", lpData.teamLiquipediaSlug);
+
+  if (typeof lpData.isContentCreator === "boolean") {
+    merged.isContentCreator = lpData.isContentCreator;
+  }
 
   return merged;
 }
@@ -2032,11 +2308,15 @@ async function savePlayersSource(playersSourceFile, players) {
     updatedAt: new Date().toISOString(),
     players: players.map((p) => {
       const out = {
-        nickname: p.nickname,
+        nickname: p.nickname, // уникальный id
         steamid64: p.steamid64,
         team: p.team || "",
         isContentCreator: Boolean(p.isContentCreator),
       };
+
+      if (String(p.real_nickname || "").trim()) {
+        out.real_nickname = String(p.real_nickname).trim();
+      }
 
       const liquipediaValue = String(p.liquipedia || "").trim();
 
@@ -2222,6 +2502,10 @@ async function buildTeamsDocument(players, root, { verbose = false, existingTeam
     const teamLiquipediaSlug = String(player?.teamLiquipediaSlug || "").trim();
     const liquipediaMode = String(player?.liquipedia || "").trim().toLowerCase();
 
+    if (isSpecialPlayerTeamLabel(teamName)) {
+      continue;
+    }
+
     if (!teamName && !teamLiquipediaSlug) continue;
 
     const teamKey = safeSlug(teamLiquipediaSlug || teamName);
@@ -2247,7 +2531,8 @@ async function buildTeamsDocument(players, root, { verbose = false, existingTeam
     }
 
     group.players.push({
-      nickname: player.nickname,
+      nickname: player.nickname, // internal id
+      real_nickname: player.real_nickname || player.nickname,
       slug: safeSlug(player.nickname),
       steamid64: player.steamid64,
     });
@@ -2321,9 +2606,139 @@ async function buildTeamsDocument(players, root, { verbose = false, existingTeam
 // Inventory documents
 // ============================================================================
 
+async function fetchTextDirect(url, extraHeaders = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
+  const { signal, clear } = withTimeoutSignal(timeoutMs);
+
+  try {
+    const res = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; CS2InventoryFetcher/1.2; +https://example.local)",
+        "Accept": "text/html, text/plain, */*",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+        ...extraHeaders,
+      },
+      signal,
+    });
+
+    const text = await res.text();
+
+    return {
+      ok: res.ok,
+      status: res.status,
+      text,
+      networkError: false,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      status: 0,
+      text: "",
+      networkError: true,
+      errorMessage:
+        err?.name === "AbortError"
+          ? "Request timeout"
+          : `${err?.name || "Error"}: ${String(err?.message || err)}`,
+      cause: err?.cause ? String(err.cause) : "",
+    };
+  } finally {
+    clear();
+  }
+}
+
+function parseSteamProfilePrivacyFromXml(xmlText) {
+  const xml = String(xmlText || "");
+  if (!xml) {
+    return {
+      known: false,
+      isPrivate: false,
+      reason: "",
+    };
+  }
+
+  const privacyState =
+    xml.match(/<privacyState><!\[CDATA\[([^\]]+)\]\]><\/privacyState>/i)?.[1] ||
+    xml.match(/<privacyState>([^<]+)<\/privacyState>/i)?.[1] ||
+    "";
+
+  const visibilityState =
+    xml.match(/<visibilityState><!\[CDATA\[([^\]]+)\]\]><\/visibilityState>/i)?.[1] ||
+    xml.match(/<visibilityState>([^<]+)<\/visibilityState>/i)?.[1] ||
+    "";
+
+  const hasPrivateMarker =
+    /<privacyState><!\[CDATA\[private\]\]><\/privacyState>/i.test(xml) ||
+    /<privacyState>private<\/privacyState>/i.test(xml);
+
+  const isPrivate =
+    hasPrivateMarker ||
+    String(privacyState).trim().toLowerCase() === "private";
+
+  const known = Boolean(privacyState || visibilityState || hasPrivateMarker);
+
+  return {
+    known,
+    isPrivate,
+    reason: isPrivate
+      ? `Steam profile is private${privacyState ? ` (${privacyState})` : ""}`
+      : "",
+    privacyState: String(privacyState || "").trim(),
+    visibilityState: String(visibilityState || "").trim(),
+  };
+}
+
+async function checkSteamProfilePrivacy(steamid64, { verbose = false } = {}) {
+  const key = String(steamid64 || "").trim();
+  if (!key) {
+    return {
+      known: false,
+      isPrivate: false,
+      reason: "Missing steamid64",
+      source: "none",
+    };
+  }
+
+  if (__steamProfilePrivacyCache.has(key)) {
+    return __steamProfilePrivacyCache.get(key);
+  }
+
+  const xmlUrl = `https://steamcommunity.com/profiles/${key}/?xml=1`;
+  const res = await fetchTextDirect(xmlUrl, {}, REQUEST_TIMEOUT_MS);
+
+  let result = {
+    known: false,
+    isPrivate: false,
+    reason: "",
+    source: "xml",
+    status: res.status || 0,
+  };
+
+  if (res.ok && res.text) {
+    const parsed = parseSteamProfilePrivacyFromXml(res.text);
+
+    result = {
+      ...result,
+      known: parsed.known,
+      isPrivate: parsed.isPrivate,
+      reason: parsed.reason,
+      privacyState: parsed.privacyState || "",
+      visibilityState: parsed.visibilityState || "",
+    };
+  }
+
+  if (verbose) {
+    console.log(
+      `[PROFILE PRIVACY] ${steamid64} :: status=${result.status || "ERR"}, known=${result.known}, private=${result.isPrivate}, privacyState=${result.privacyState || "-"}, visibilityState=${result.visibilityState || "-"}`
+    );
+  }
+
+  __steamProfilePrivacyCache.set(key, result);
+  return result;
+}
+
 async function resolveSteamInventoryPageUrl(steamid64) {
   const url = `https://steamcommunity.com/profiles/${steamid64}/?xml=1`;
-  const res = await fetchText(url, {}, REQUEST_TIMEOUT_MS);
+  const res = await fetchTextDirect(url, {}, REQUEST_TIMEOUT_MS);
 
   if (res.ok && res.text) {
     const customUrlMatch = res.text.match(/<customURL><!\[CDATA\[([^\]]+)\]\]><\/customURL>/i);
@@ -2347,22 +2762,41 @@ async function getInventoryAssetAnchors(page) {
 }
 
 async function selectInventoryAssetByHash(page, hash) {
-  return await page.evaluate((hash) => {
+  return await page.evaluate(async (hash) => {
     if (!hash || !/^#730_2_\d+$/.test(hash)) {
       return { ok: false, reason: "bad_hash" };
     }
 
-    try {
-      window.location.hash = hash;
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-      try {
-        window.dispatchEvent(new HashChangeEvent("hashchange"));
-      } catch {}
+    try {
+      const anchor = document.querySelector(`a[href="${hash}"]`);
+
+      if (anchor) {
+        anchor.scrollIntoView({ block: "center", inline: "center" });
+
+        anchor.dispatchEvent(new MouseEvent("mouseover", { bubbles: true, cancelable: true, view: window }));
+        anchor.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, view: window }));
+        anchor.dispatchEvent(new MouseEvent("mouseup", { bubbles: true, cancelable: true, view: window }));
+        anchor.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      }
+
+      const prevHash = String(window.location.hash || "").trim();
+
+      if (prevHash !== hash) {
+        window.location.hash = hash;
+
+        try {
+          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        } catch {}
+      }
+
+      await wait(150);
 
       return {
         ok: true,
-        reason: "hash_set",
-        hash: window.location.hash,
+        reason: anchor ? "anchor_click+hash_set" : "hash_set",
+        hash: String(window.location.hash || "").trim(),
       };
     } catch (err) {
       return {
@@ -2373,37 +2807,84 @@ async function selectInventoryAssetByHash(page, hash) {
   }, hash);
 }
 
-async function waitForInventoryPanelUpdate(page, previousTitle = "", timeoutMs = 4000) {
+async function waitForInventoryPanelUpdate(page, targetHash = "", timeoutMs = 5000) {
   const started = Date.now();
 
   while (Date.now() - started < timeoutMs) {
     try {
-      const panel = await readInventoryRightPanel(page);
+      const state = await page.evaluate((targetHash) => {
+        const panel =
+          document.querySelector(".inventory_iteminfo") ||
+          document.getElementById("iteminfo0") ||
+          document.querySelector("[class*='iteminfo']");
 
-      const title = String(panel?.title || "").trim();
-      const inspectLink = String(panel?.inspectLink || "").trim();
+        const title =
+          panel?.querySelector(".item_desc_name")?.textContent?.trim() ||
+          panel?.querySelector("#iteminfo0_item_name")?.textContent?.trim() ||
+          "";
 
-      const titleChanged = title && title !== previousTitle;
-      const inspectReady = inspectLink && isValidGeneratedInspectLink(inspectLink);
+        const inspectAnchor = panel
+          ? Array.from(panel.querySelectorAll("a[href], button")).find((el) => {
+              const href = String(el.getAttribute?.("href") || el.href || "").trim();
+              const text = String(el.textContent || "").trim();
+              return href.includes("csgo_econ_action_preview") || /inspect|osмотреть|осмотреть/i.test(text);
+            })
+          : null;
 
-      if (titleChanged || inspectReady) {
+        const inspectLink = String(
+          inspectAnchor?.getAttribute?.("href") ||
+          inspectAnchor?.href ||
+          ""
+        ).trim();
+
+        const activeAnchor = targetHash
+          ? document.querySelector(`a[href="${targetHash}"]`)
+          : null;
+
+        const activeClass = activeAnchor
+          ? String(activeAnchor.className || "").toLowerCase()
+          : "";
+
         return {
-          ok: true,
+          currentHash: String(window.location.hash || "").trim(),
           title,
           inspectLink,
+          hasPanel: Boolean(panel),
+          hasActiveAnchor: Boolean(activeAnchor),
+          activeLooksSelected:
+            activeClass.includes("active") ||
+            activeClass.includes("selected"),
         };
+      }, targetHash);
+
+      const inspectReady =
+        state.inspectLink && isValidGeneratedInspectLink(state.inspectLink);
+
+      if (inspectReady) {
+        return {
+          ok: true,
+          title: state.title || "",
+          inspectLink: state.inspectLink,
+        };
+      }
+
+      if (
+        targetHash &&
+        state.currentHash === targetHash &&
+        state.hasPanel &&
+        state.hasActiveAnchor
+      ) {
+        // панель активна, но inspect ещё дорисовывается
       }
     } catch (err) {
       const msg = String(err?.message || err);
-
-      // Для hash-навигации иногда Puppeteer кратко теряет execution context
       if (/Execution context was destroyed/i.test(msg)) {
         await sleep(150);
         continue;
       }
     }
 
-    await sleep(150);
+    await sleep(300);
   }
 
   return {
@@ -2615,6 +3096,114 @@ async function goToNextInventoryPage(page, { verbose = false, logLabel = "" } = 
   return false;
 }
 
+async function waitForSteamInventoryReady(page, {
+  timeoutMs = 30000,
+  verbose = false,
+  logLabel = "",
+} = {}) {
+  const started = Date.now();
+
+  while (Date.now() - started < timeoutMs) {
+    try {
+      const state = await page.evaluate(() => {
+        const anchors = Array.from(document.querySelectorAll('a[href^="#730_2_"]'));
+        const bodyText = document.body?.innerText || "";
+
+        const inventoryRoot =
+          document.querySelector("#inventories") ||
+          document.querySelector(".inventory_page") ||
+          document.querySelector(".games_list_tabs") ||
+          document.querySelector("#inventory_page");
+
+        const hasErrorText =
+          /inventory unavailable|this inventory is not available|private profile|error/i.test(bodyText);
+
+        const hasSteamInventoryGlobals =
+          typeof window.g_rgAppContextData !== "undefined" ||
+          typeof window.UserYou !== "undefined" ||
+          typeof window.CInventory !== "undefined";
+
+        return {
+          anchorsCount: anchors.length,
+          hasInventoryRoot: Boolean(inventoryRoot),
+          hasSteamInventoryGlobals,
+          hasErrorText,
+          url: location.href,
+          readyState: document.readyState,
+        };
+      });
+
+      if (verbose) {
+        console.log(
+          `[INVENTORY UI READY CHECK] ${logLabel} :: anchors=${state.anchorsCount}, root=${state.hasInventoryRoot}, globals=${state.hasSteamInventoryGlobals}, readyState=${state.readyState}`
+        );
+      }
+
+      if (state.anchorsCount > 0) {
+        return { ok: true, reason: "anchors_ready" };
+      }
+
+      if (state.hasErrorText) {
+        return { ok: false, reason: "inventory_error_text" };
+      }
+
+      await sleep(500);
+    } catch (err) {
+      const msg = String(err?.message || err);
+      if (/Execution context was destroyed/i.test(msg)) {
+        await sleep(250);
+        continue;
+      }
+      await sleep(500);
+    }
+  }
+
+  return { ok: false, reason: "timeout_waiting_inventory_items" };
+}
+
+async function openSteamInventoryPage(page, inventoryUrl, { verbose = false, logLabel = "" } = {}) {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      await page.goto(inventoryUrl, {
+        waitUntil: "domcontentloaded",
+        timeout: 60000,
+      });
+
+      await sleep(2500);
+
+      const ready = await waitForSteamInventoryReady(page, {
+        timeoutMs: 20000,
+        verbose,
+        logLabel,
+      });
+
+      if (ready.ok) {
+        if (verbose) {
+          console.log(`[INVENTORY UI OPEN OK] ${logLabel} :: attempt=${attempt}`);
+        }
+        return true;
+      }
+
+      if (verbose) {
+        console.log(`[INVENTORY UI OPEN MISS] ${logLabel} :: attempt=${attempt}, reason=${ready.reason}`);
+      }
+    } catch (err) {
+      if (verbose) {
+        console.log(`[INVENTORY UI OPEN FAIL] ${logLabel} :: attempt=${attempt}, err=${err?.message || err}`);
+      }
+    }
+
+    if (attempt < 3) {
+      await sleep(2500 * attempt);
+      try {
+        await page.reload({ waitUntil: "domcontentloaded", timeout: 60000 });
+      } catch {}
+    }
+  }
+
+  return false;
+}
+
 async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbose = false } = {}) {
   const steamid64 = String(player?.steamid64 || "").trim();
   const logLabel = getPlayerLogLabel(player, steamid64);
@@ -2642,22 +3231,32 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
       browser = await puppeteer.launch({
         headless: true,
         executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-        args: ["--no-sandbox", "--disable-setuid-sandbox"],
+        args: [
+          "--no-sandbox",
+          "--disable-setuid-sandbox",
+          ...buildChromeProxyArgs(),
+        ],
         defaultViewport: { width: 1600, height: 1200 },
       });
 
     page = await browser.newPage();
+    await applyProxyAuth(page);
     await page.setViewport({ width: 1600, height: 1200 });
     await page.setUserAgent(
       "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
     );
 
-    await page.goto(inventoryUrl, {
-      waitUntil: "domcontentloaded",
-      timeout: 60000,
+    const opened = await openSteamInventoryPage(page, inventoryUrl, {
+      verbose,
+      logLabel,
     });
 
-    await page.waitForSelector('a[href^="#730_2_"]', { timeout: 15000 });
+    if (!opened) {
+      if (verbose) {
+        console.log(`[INVENTORY UI RESOLVER FAIL] ${logLabel} :: inventory items did not render`);
+      }
+      return rawItems;
+    }
 
     const byAssetId = new Map();
     const seenHashes = new Set();
@@ -2693,6 +3292,13 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
           continue;
         }
 
+        const assetIdMatch = hash.match(/^#730_2_(\d+)$/);
+        const assetid = assetIdMatch ? assetIdMatch[1] : "";
+
+        if (!assetid || !neededAssetIds.has(assetid)) {
+          continue;
+        }
+
         seenHashes.add(hash);
 
         let before = { title: "", inspectLink: "" };
@@ -2713,7 +3319,7 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
           console.log(`[INVENTORY UI SELECT] ${logLabel} :: hash=${hash}`);
         }
 
-        const resolved = await waitForInventoryPanelUpdate(page, before.title, 4500);
+        const resolved = await waitForInventoryPanelUpdate(page, hash, 3000);
 
         if (!resolved.ok) {
           if (verbose) {
@@ -2724,13 +3330,6 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
 
         const title = String(resolved.title || "").trim();
         const inspectLink = normalizeInspectLink(String(resolved.inspectLink || "").trim());
-
-        const assetIdMatch = hash.match(/^#730_2_(\d+)$/);
-        const assetid = assetIdMatch ? assetIdMatch[1] : "";
-
-        if (!assetid || !neededAssetIds.has(assetid)) {
-          continue;
-        }
 
         if (verbose) {
           console.log(
@@ -2772,7 +3371,7 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
           break;
         }
 
-        await sleep(1500);
+        await sleep(1800);
       }
 
     for (const item of rawItems) {
@@ -2788,6 +3387,49 @@ async function attachInspectLinksFromSteamInventoryUi(player, rawItems, { verbos
 
       if (byAssetId.has(assetid)) {
         item.inspectLink = byAssetId.get(assetid) || "";
+      }
+    }
+
+    // ==========================
+    // SECOND PASS (retry unresolved)
+    // ==========================
+    const unresolved = rawItems.filter((item) => {
+      if (!isInspectableMarketItem(item)) return false;
+
+      const inspectLink = String(item?.inspectLink || "").trim();
+      return !inspectLink || !isValidGeneratedInspectLink(inspectLink);
+    });
+
+    if (unresolved.length) {
+      if (verbose) {
+        console.log(`[INVENTORY UI RETRY PASS] ${logLabel} :: unresolved=${unresolved.length}`);
+      }
+
+      for (const item of unresolved) {
+        const assetid = String(item?.assetid || "").trim();
+        if (!assetid) continue;
+
+        const hash = `#730_2_${assetid}`;
+        if (!/^#730_2_\d+$/.test(hash)) continue;
+
+        const selected = await selectInventoryAssetByHash(page, hash);
+        if (!selected?.ok) continue;
+
+        await sleep(600);
+
+        const resolved = await waitForInventoryPanelUpdate(page, hash, 6000);
+        const inspectLink = normalizeInspectLink(String(resolved.inspectLink || "").trim());
+
+        if (inspectLink && isValidGeneratedInspectLink(inspectLink)) {
+          item.inspectLink = inspectLink;
+          byAssetId.set(assetid, inspectLink);
+
+        if (verbose) {
+          console.log(`[INVENTORY UI RETRY SELECT] ${logLabel} :: assetid=${assetid}, reason=${selected?.reason || "-"}`);
+        }
+        } else if (verbose) {
+          console.log(`[INVENTORY UI RETRY MISS] ${logLabel} :: assetid=${assetid}`);
+        }
       }
     }
 
@@ -2898,7 +3540,8 @@ async function buildInventoryDocument(player, inventoryResult, { verbose = false
 
   if (!inventoryResult.ok) {
     return {
-      nickname: player.nickname,
+      nickname: player.nickname, // internal id
+      real_nickname: player.real_nickname || player.nickname, // display nickname
       slug: safeSlug(player.nickname),
       steamid64: player.steamid64,
 
@@ -2999,6 +3642,7 @@ async function buildInventoryDocument(player, inventoryResult, { verbose = false
 
   return {
     nickname: player.nickname,
+    real_nickname: player.real_nickname || player.nickname,
     slug: safeSlug(player.nickname),
     steamid64: player.steamid64,
 
@@ -3046,6 +3690,7 @@ function mergeFailedFetchWithExisting(existingDoc, failedDoc, player) {
       ...failedDoc,
       updatedAt: now,
       nickname: player.nickname,
+      real_nickname: player.real_nickname || failedDoc.real_nickname || existingDoc?.real_nickname || player.nickname,
       slug: safeSlug(player.nickname),
       steamid64: player.steamid64,
       team: player.team || "",
@@ -3065,6 +3710,7 @@ function mergeFailedFetchWithExisting(existingDoc, failedDoc, player) {
   return {
     ...existingDoc,
     nickname: player.nickname,
+    real_nickname: player.real_nickname || failedDoc.real_nickname || existingDoc?.real_nickname || player.nickname,
     slug: safeSlug(player.nickname),
     steamid64: player.steamid64,
 
@@ -3229,7 +3875,16 @@ async function main() {
   );
 
   let selectedPlayers = only.length
-    ? PLAYERS_SOURCE.filter((p) => only.includes(p.nickname) || only.includes(safeSlug(p.nickname)))
+    ? PLAYERS_SOURCE.filter((p) => {
+        const nickname = String(p.nickname || "");
+        const realNickname = String(p.real_nickname || "");
+        return (
+          only.includes(nickname) ||
+          only.includes(safeSlug(nickname)) ||
+          only.includes(realNickname) ||
+          only.includes(safeSlug(realNickname))
+        );
+      })
     : PLAYERS_SOURCE;
 
   if (onlyFailedFetch) {
@@ -3311,7 +3966,8 @@ async function main() {
       const inventoryDoc = mergeFailedFetchWithExisting(
         await readJsonSafe(invFile),
         {
-          nickname: player.nickname,
+          nickname: player.nickname, // internal id
+          real_nickname: player.real_nickname || player.nickname, // display nickname
           slug,
           steamid64: "",
           team: player.team || "",
@@ -3336,7 +3992,8 @@ async function main() {
       await writeJson(invFile, inventoryDoc);
 
       playersListOutput.push({
-        nickname: player.nickname,
+        nickname: player.nickname, // internal id
+        real_nickname: player.real_nickname || player.nickname, // display nickname
         slug,
         steamid64: "",
         team: player.team || "",
@@ -3383,6 +4040,7 @@ async function main() {
 
     playersListOutput.push({
       nickname: player.nickname,
+      real_nickname: player.real_nickname || player.nickname,
       slug,
       steamid64: player.steamid64,
       team: player.team || "",
@@ -3453,6 +4111,7 @@ async function main() {
   }
 
   await closeSharedCsfloatBrowser();
+  await closeSharedLiquipediaBrowser();
 
   console.log(`\nDone. Players: ${playersListOutput.length}, success: ${successCount}, failed: ${failedCount}`);
   console.log(`Players list written: ${playersListFile}`);
@@ -3461,6 +4120,7 @@ async function main() {
 
 main().catch(async (err) => {
   await closeSharedCsfloatBrowser();
+  await closeSharedLiquipediaBrowser();
   console.error("[FATAL]", err);
   process.exit(1);
 });

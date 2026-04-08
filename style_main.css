@@ -223,7 +223,7 @@ nav .pages {
     display: flex;
     align-items: center;
     position: relative;
-    margin-top: 3px;
+    margin-top: 6px;
     height: 16px;
 }
 
@@ -2636,6 +2636,7 @@ nav .pages {
     overflow-x: scroll;
     border-radius: 5px;
     user-select: none;
+    transition: all .15s ease-in-out;
 }
 
 .box-skins-list.sort-to-highest .skin .skin-price-info,
@@ -2720,6 +2721,10 @@ nav .pages {
     
 }
 
+.player-status.unknown img {
+    display: none;
+}
+
 .player-status img {
     opacity: .06;
 }
@@ -2762,7 +2767,7 @@ nav .pages {
 
 .player-bio span {
     color: var(--text-darkgray);
-    max-width: 125px;
+    max-width: 118px;
     white-space: nowrap;     /* запрещает перенос */
     overflow: hidden;        /* скрывает лишнее */
     text-overflow: ellipsis; /* добавляет ... */
@@ -4817,11 +4822,20 @@ nav img {
     font-size: 13px;
     font-weight: 600;
     text-transform: uppercase;
-    top: -35px;
+    top: -33px;
+}
+
+.topic-extra-info span:nth-child(2) {
+    opacity: 0;
+}
+
+.topic-extra-info.show span:nth-child(2) {
+    opacity: 1;
 }
 
 .topic-extra-info span {
-    color: var(--text-darkgray);
+    color: var(--text-lightgray);
+    transition: all .3s ease-in-out;
 }
 
 .sitepage.items .box-skins.solo .box-skins-list {
@@ -4833,6 +4847,16 @@ nav img {
     padding-bottom: 8px;
     min-height: 500px;
     gap: 8px;
+}
+
+.sitepage.items.inventories .box-skins.solo .box-skins-list {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.sitepage.items.inventories .box-skins.solo .box-skins-list.filtered {
+    opacity: 1;
+    transform: unset;
 }
 
 .item-topic-grandbox {
@@ -4910,6 +4934,14 @@ nav img {
 
 .sitepage.items .topic-grandbox:has(.navigation-weapon-type.solo-category) .section.searchers {
     gap: unset;
+}
+
+.sitepage.items .topic-grandbox:has(.navigation-weapon-type.solo-category) {
+    min-height: unset;
+}
+
+.sitepage.items.inventories .item-topic-grandbox:has(.navigation-weapon-type.solo-category) .logobg {
+    overflow: hidden;
 }
 
 .sitepage.items.inventories .topic-grandbox {
@@ -12456,7 +12488,8 @@ header {
 .instruction h2::before,
 .smallreview h2::before,
 .smallreview h3::before,
-.introduce-craft h2::before {
+.introduce-craft h2::before,
+nav .pages::before {
     content: "";
     position: relative;
     display: block;
@@ -12471,6 +12504,10 @@ header {
     transition: all .15s ease-in-out;
     border-radius: 40%;
     top: 7px;
+}
+
+nav .pages::before {
+    top: unset;
 }
 
 .ptype .main-infobox-mascotte {
