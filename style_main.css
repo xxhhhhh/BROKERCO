@@ -320,6 +320,7 @@ nav .pages {
     flex-direction: column;
     opacity: 0;
     z-index: 1;
+    order: 1;
 }
 
 .rec-box::before {
@@ -343,7 +344,8 @@ nav .pages {
     left: 0;
 }
 
-.rec-box.active {
+.rec-box.active,
+.players-box.recs {
   animation: fadeIn .2s ease-in-out forwards;
 }
 
@@ -4668,7 +4670,8 @@ nav img {
     font-size: 11px;
 }
 
-.topic-filter .singlemod-box[data-title]:hover::after {
+.topic-filter .singlemod-box[data-title]:hover::after,
+.player[data-title]:hover::after {
     content: attr(data-title);
     transform: translateX(-50%) translateY(100%) !important;
     transition: all .15s ease-in-out;
@@ -4925,6 +4928,127 @@ nav img {
     border-radius: 0 0 var(--main-border) var(--main-border);
     z-index: 10;
     position: unset;
+}
+
+.players-box {
+    border-radius: var(--main-border);
+    width: 300px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    background: var(--darkgray);
+    padding: 4px;
+    gap: 4px;
+    position: relative;
+    z-index: 10;
+}
+
+.players-box:hover {
+    z-index: 11 !important;
+}
+
+.players-box.recs {
+    opacity: 0;
+}
+
+.players-box:has(:nth-child(9)) {
+    justify-content: flex-end;
+}
+
+.players-sign {
+    font-size: 12px;
+    text-transform: uppercase;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    height: calc(100% - 8px);
+    max-height: 60px;
+    width: 33px;
+    justify-content: center;
+    transition: .2s all ease-in-out;
+    margin-left: 4px;
+    position: absolute;
+    z-index: 1;
+    left: 0;
+}
+
+.recs .players-sign {
+    max-height: unset;
+}
+
+.players-sign::after {
+    content: "TEAM";
+    color: var(--text-darkgray);
+    transform: rotate(90deg);
+    pointer-events: none;
+    user-select: none;
+}
+
+.recs .players-sign::after {
+    content: "Random Recs";
+    text-wrap: nowrap;
+}
+
+.players-box .player:nth-child(2) {
+    margin-left: 40px;
+}
+
+.players-sign::before {
+    content: '';
+    background: linear-gradient(180deg, rgb(26 26 26) 0%, rgb(18 18 18) 100%);
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    border-radius: var(--main-border);
+    z-index: -1;
+    /* top: 4px;
+    left: 4px;
+    bottom: 4px;
+    right: 4px; */
+    background: linear-gradient(150deg, var(--darkygray) 0%, var(--darkgray) 100%);
+    border-radius: var(--main-border) 5px 5px var(--main-border);
+}
+
+.player {
+    height: 60px;
+    width: 60px;
+    background: rgba(0, 0, 0, .1);
+    border-radius: var(--main-border);
+    position: relative;
+}
+
+.player-photo {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--main-border);
+}
+
+/* .player .player-photo img {
+    margin-top: 2px;
+    width: 100%;
+    height: auto;
+    position: absolute;
+    scale: 1.9;
+    top: 30px;
+    pointer-events: none;
+    user-select: none;
+    transition: all .15s ease-in-out;
+} */
+
+.player .player-photo img {
+    width: auto;
+    height: 100%;
+    pointer-events: none;
+    user-select: none;
+    transition: all .15s ease-in-out;
+}
+
+.player:hover .player-photo img {
+    transform: scale(1.06);
 }
 
 .sitepage.items .topic-grandbox:has(.navigation-weapon-type.solo-category) .section.first,
@@ -7650,7 +7774,8 @@ header .singlemod-box .singlemod-select img {
     width: 45%;
 }
 
-.singlemod-box[data-title]:after {
+.singlemod-box[data-title]:after,
+.player[data-title]:after {
     content: attr(data-title);
     position: absolute;
     display: flex;
@@ -7672,6 +7797,27 @@ header .singlemod-box .singlemod-select img {
     right: 60px;
     width: auto;
     text-wrap: nowrap;
+}
+
+.player[data-title]::after {
+    right: 50%;
+    bottom: -6px;
+    transform: translateY(70%) translateX(50%);
+    filter: unset;
+    padding: unset;
+    background: unset;
+}
+
+.recs .player[data-title]:nth-child(2):after,
+.recs .player[data-title]:nth-child(3):after,
+.recs .player[data-title]:nth-child(4):after,
+.recs .player[data-title]:nth-child(5):after {
+    bottom: unset;
+    top: -24px;
+}
+
+.player[data-title]:hover::after {
+    transform: translateY(100%) translateX(50%) !important;
 }
 
 .mods-box.skins-box .singlemod-box[data-title]:after {
@@ -12489,7 +12635,7 @@ header {
 .smallreview h2::before,
 .smallreview h3::before,
 .introduce-craft h2::before,
-nav .pages::before {
+.ssiodox:has(.sitepage.topic) nav .pages::before {
     content: "";
     position: relative;
     display: block;
@@ -12506,7 +12652,7 @@ nav .pages::before {
     top: 7px;
 }
 
-nav .pages::before {
+.ssiodox:has(.sitepage.topic) nav .pages::before {
     top: unset;
 }
 

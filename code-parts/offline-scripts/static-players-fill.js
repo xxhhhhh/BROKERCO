@@ -21,6 +21,7 @@ const PLAYERS_LIST_DIR = "/code-parts/topics/players-data/players-list";
 const PLAYERS_INV_DIR  = "/code-parts/topics/players-data/players-inventories";
 
 const PLAYER_UNKNOWN_IMAGE = "/img/skins/players/unknown.webp";
+const PLAYER_UNKNOWN_IMAGE_CROP = "/img/skins/players/crop/unknown.webp";
 const PLAYER_UNKNOWN_ALT = "CSGOBROKER Mascotte";
 
 const DEFAULT_TEMPLATE_RU = "/ru/topic/players/inventories/zywoo.html";
@@ -968,7 +969,12 @@ function normalizePlayersList(raw){
       p?.isContentCreator === true ||
       p?.is_content_creator === true;
 
-    const team = rawTeam || (isContentCreator ? "Content Creator" : "");
+    const nationality =
+      String(
+        p?.nationality ||
+        p?.country ||
+        ""
+      ).trim();
 
     const image =
       String(
@@ -1007,12 +1013,13 @@ function normalizePlayersList(raw){
         .replace(/\/+$/, "");
 
     return {
-      nickname, // internal id
-      realNickname, // display nickname
+      nickname,
+      realNickname,
       slug,
       steamid64,
       realName,
-      team,
+      team: rawTeam, // <-- ВАЖНО: без автоподмены на "Content Creator"
+      nationality,
       isContentCreator,
       image,
       links: {
@@ -1710,6 +1717,258 @@ async function resolvePlayerImage(root, player){
   };
 }
 
+function toCroppedPlayerImagePath(src = ""){
+  const value = String(src || "").trim();
+  if (!value) return value;
+
+  if (!value.startsWith("/")) return value;
+  if (value.includes("/img/skins/players/crop/")) return value;
+  if (!value.startsWith("/img/skins/players/")) return value;
+
+  return value.replace("/img/skins/players/", "/img/skins/players/crop/");
+}
+
+async function resolvePlayersBoxImage(root, player){
+  const candidateRaw = String(player?.image || "").trim();
+  const slug = String(player?.slug || "").trim();
+  const displayNickname = String(player?.realNickname || player?.nickname || "").trim();
+
+  const baseCandidates = [
+    candidateRaw,
+    slug ? `/img/skins/players/${slug}.webp` : "",
+  ].filter(Boolean);
+
+  const candidates = [];
+
+  for (const img of baseCandidates){
+    const cropped = toCroppedPlayerImagePath(img);
+
+    if (cropped && cropped !== img) {
+      candidates.push(cropped);
+    }
+
+    candidates.push(img);
+  }
+
+  for (const img of candidates){
+    if (img.startsWith("/")) {
+      const fullPath = abs(root, img);
+      if (await fileExists(fullPath)) {
+        return {
+          src: img,
+          alt: `${displayNickname} Photo`,
+          isFallback: false,
+        };
+      }
+      continue;
+    }
+
+    return {
+      src: img,
+      alt: `${displayNickname} Photo`,
+      isFallback: false,
+    };
+  }
+
+  return {
+    src: PLAYER_UNKNOWN_IMAGE_CROP,
+    alt: PLAYER_UNKNOWN_ALT,
+    isFallback: true,
+  };
+}
+
+function pickTeamPlayers(currentPlayer, allPlayers, limit = 8){
+  const currentNickname = String(currentPlayer?.nickname || "").trim().toLowerCase();
+
+  const withoutSelf = (Array.isArray(allPlayers) ? allPlayers : []).filter(p => {
+    const nick = String(p?.nickname || "").trim().toLowerCase();
+    return nick && nick !== currentNickname;
+  });
+
+  return withoutSelf
+    .filter(p => isSameTeamPlayer(currentPlayer, p))
+    .slice(0, limit);
+}
+
+async function canGeneratePlayerPage(root, player){
+  const slug = String(player?.slug || slugifyNickname(player?.nickname || "")).trim();
+  if (!slug) return false;
+
+  const inventory = await loadPlayerInventory(root, slug);
+  if (!inventory || !inventory.length) return false;
+
+  return hasRenderableInventoryItems(inventory);
+}
+
+async function filterPlayersWithPages(root, players){
+  const result = [];
+
+  for (const player of (Array.isArray(players) ? players : [])){
+    if (await canGeneratePlayerPage(root, player)) {
+      result.push(player);
+    }
+  }
+
+  return result;
+}
+
+function isSameTeamPlayer(basePlayer, candidate){
+  const baseTeam = String(basePlayer?.team || "").trim().toLowerCase();
+  const candidateTeam = String(candidate?.team || "").trim().toLowerCase();
+
+  if (!baseTeam || !candidateTeam) return false;
+  if (baseTeam === "free agent" || candidateTeam === "free agent") return false;
+  if (baseTeam === "content creator" || candidateTeam === "content creator") return false;
+
+  return baseTeam === candidateTeam;
+}
+
+async function buildPlayersTeamBoxHtml(root, currentPlayer, allPlayers, indent, nl, lang = "en"){
+  const teamPlayers = pickTeamPlayers(currentPlayer, allPlayers, 8);
+
+  if (!teamPlayers.length) {
+    return "";
+  }
+
+  const normalized = [];
+
+  for (const teammate of teamPlayers){
+    const imageMeta = await resolvePlayersBoxImage(root, teammate);
+    const nickname = String(teammate?.nickname || "").trim();
+    const slug = String(teammate?.slug || slugifyNickname(nickname)).trim();
+
+    const hrefPrefix = lang === "ru" ? "/ru" : "";
+    const href = `${hrefPrefix}/topic/players/inventories/${slug}`;
+
+    normalized.push({
+      nickname,
+      slug,
+      href,
+      src: imageMeta?.src || PLAYER_UNKNOWN_IMAGE,
+      alt: imageMeta?.isFallback
+        ? PLAYER_UNKNOWN_ALT
+        : `${nickname} Photo`,
+    });
+  }
+
+  const lines = [];
+  lines.push(`${indent}<div class="players-box team">`);
+  lines.push(`${indent}  <div class="players-sign"></div>`);
+
+  for (const teammate of normalized){
+    lines.push(
+      `${indent}  <a href="${escapeAttrDblNoApos(teammate.href)}" class="player" data-title="${escapeAttrDblNoApos(teammate.nickname)}"><div class="player-photo"><img src="${escapeAttrDblNoApos(teammate.src)}" alt="${escapeAttrDblNoApos(teammate.alt)}"></div></a>`
+    );
+  }
+
+  lines.push(`${indent}</div>`);
+
+  return lines.join(nl);
+}
+
+function escapeRegExp(s = ""){
+  return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normalizeComparableHtml(s = ""){
+  return String(s)
+    .replace(/\r\n/g, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .trim();
+}
+
+async function upsertPlayersTeamBlockAfterGrandbox(root, html, currentPlayer, allPlayers, lang = "en"){
+  const nl = html.includes("\r\n") ? "\r\n" : "\n";
+  const masked = maskSegments(html);
+
+  const grandboxBlocks = findAllTagsByClass(masked, "item-topic-grandbox", ["div", "section"]);
+  if (!grandboxBlocks.length){
+    return { html, changed: false };
+  }
+
+  const targetGrandbox = grandboxBlocks[0];
+  const baseIndent = indentBefore(html, targetGrandbox.openStart, nl);
+
+  const teamBoxHtml = await buildPlayersTeamBoxHtml(
+    root,
+    currentPlayer,
+    allPlayers,
+    baseIndent,
+    nl,
+    lang
+  );
+
+  // ищем новый блок .players-box.team
+  const teamBlocks = findAllTagsByClass(masked, "team", ["div"]).filter(block => {
+    const fragment = html.slice(block.openStart, block.openEnd);
+    return /\bplayers-box\b/.test(fragment);
+  });
+
+  // legacy fallback: старый .player-teammates тоже считаем заменяемым
+  const legacyBlocks = findAllTagsByClass(masked, "player-teammates", ["div"]);
+
+  const existingBlocks = [...teamBlocks, ...legacyBlocks].sort((a, b) => a.openStart - b.openStart);
+
+  if (existingBlocks.length){
+    const existing = existingBlocks[0];
+
+    let replaceStart = existing.openStart;
+    let replaceEnd = existing.closeEnd;
+
+    while (
+      replaceStart > 0 &&
+      (html[replaceStart - 1] === " " || html[replaceStart - 1] === "\t")
+    ) {
+      replaceStart--;
+    }
+
+    if (replaceStart >= nl.length && html.slice(replaceStart - nl.length, replaceStart) === nl) {
+      replaceStart -= nl.length;
+    }
+
+    if (html.slice(replaceEnd, replaceEnd + nl.length) === nl) {
+      replaceEnd += nl.length;
+    }
+
+    if (!teamBoxHtml) {
+      const nextHtml =
+        html.slice(0, replaceStart) +
+        html.slice(replaceEnd);
+
+      return {
+        html: nextHtml,
+        changed: normalizeComparableHtml(nextHtml) !== normalizeComparableHtml(html),
+      };
+    }
+
+    const replacement = `${nl}${teamBoxHtml}${nl}`;
+    const nextHtml =
+      html.slice(0, replaceStart) +
+      replacement +
+      html.slice(replaceEnd);
+
+    return {
+      html: nextHtml,
+      changed: normalizeComparableHtml(nextHtml) !== normalizeComparableHtml(html),
+    };
+  }
+
+  if (!teamBoxHtml) {
+    return { html, changed: false };
+  }
+
+  const insertPos = targetGrandbox.closeEnd;
+  const before = html.slice(0, insertPos).replace(/[ \t]*$/, "");
+  const after = html.slice(insertPos).replace(/^[ \t]*(\r?\n)?/, nl);
+
+  const nextHtml = `${before}${nl}${teamBoxHtml}${after}`;
+
+  return {
+    html: nextHtml,
+    changed: normalizeComparableHtml(nextHtml) !== normalizeComparableHtml(html),
+  };
+}
+
 function resolvePlayerTeam(player){
   const rawTeam = String(player?.team || "").trim();
   const isContentCreator = player?.isContentCreator === true;
@@ -1891,6 +2150,7 @@ async function generatePlayerPagesForVersion({
   dry,
   verbose,
   players,
+  allPlayers,
   templatePath,
   outputDirPath,
   lang,
@@ -1899,6 +2159,7 @@ async function generatePlayerPagesForVersion({
   const outputDir = abs(root, outputDirPath);
 
   const templateHtml = await readTextCached(templateFile);
+  const playersWithPages = await filterPlayersWithPages(root, allPlayers);
 
   const templateBaseName = path.basename(templateFile, ".html");
   const templateNicknameMatch = templateHtml.match(/ZywOo/);
@@ -1977,6 +2238,11 @@ async function generatePlayerPagesForVersion({
       if (res.changed) html = res.html;
     }
 
+    {
+      const res = await upsertPlayersTeamBlockAfterGrandbox(root, html, player, playersWithPages, lang);
+      if (res.changed) html = res.html;
+    }
+
     let prevHtml = null;
 
     if (existsAlready) {
@@ -2038,6 +2304,7 @@ async function generatePlayerPagesForVersion({
     dry,
     verbose,
     players,
+    allPlayers,
     templatePath: templateRu,
     outputDirPath: OUTPUT_DIR_RU,
     lang: "ru",
@@ -2048,6 +2315,7 @@ async function generatePlayerPagesForVersion({
     dry,
     verbose,
     players,
+    allPlayers,
     templatePath: templateEn,
     outputDirPath: OUTPUT_DIR_EN,
     lang: "en",
