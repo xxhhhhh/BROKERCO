@@ -454,21 +454,67 @@ function getSkinAltName(skinEl) {
     return Number.isFinite(value) && value > 0 ? value : 1;
   }
 
-  function updateTopicTotalValue(totalValue) {
-    const info = document.querySelector(".topic-extra-info");
-    if (!info) return;
+function formatInventoryUpdatedAt(value) {
+  if (!value) return "";
 
-    const spans = info.querySelectorAll("span");
-    if (!spans[1]) return;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
 
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const year = date.getFullYear();
+
+  return `${day}.${month}.${year}`;
+}
+
+async function updateTopicTotalValue(totalValue) {
+  const info = document.querySelector(".topic-extra-info");
+  if (!info) return;
+
+  const summarySpans = info.querySelectorAll(".topic-inventory-summary span");
+  const updateSpan = info.querySelector(".topic-inventory-update span");
+
+  if (summarySpans[1]) {
     if (Number.isFinite(totalValue) && totalValue > 0) {
-      spans[1].textContent = `${totalValue.toFixed(2)}$`;
-      info.classList.add("show"); // <-- добавлено
+      summarySpans[1].textContent = `${totalValue.toFixed(2)}$`;
+      info.classList.add("show");
     } else {
-      spans[1].textContent = "";
+      summarySpans[1].textContent = "";
       info.classList.remove("show");
     }
   }
+
+  if (!isPlayersInventoryTopicPath() || !updateSpan) return;
+
+  try {
+    const slug = window.location.pathname
+      .split("/")
+      .pop()
+      .replace(/\.html$/i, "")
+      .trim()
+      .toLowerCase();
+
+    if (!slug) {
+      updateSpan.textContent = "";
+      return;
+    }
+
+    const res = await fetch(
+      `/code-parts/topics/players-data/players-inventories/${slug}.json`,
+      { cache: "no-store" }
+    );
+
+    if (!res.ok) {
+      updateSpan.textContent = "";
+      return;
+    }
+
+    const data = await res.json();
+    updateSpan.textContent = formatInventoryUpdatedAt(data?.updatedAt);
+  } catch {
+    updateSpan.textContent = "";
+  }
+}
 
   function ensureOriginalTopicSkinOrder($list) {
     $list.children(".skin").each(function (index) {
@@ -499,7 +545,7 @@ function getSkinAltName(skinEl) {
 
     ensureOriginalTopicSkinOrder($list);
 
-    const skins = $list.children(".skin").get();
+    const skins = $list.children(".skin").not(".expander").get();
     if (!skins.length) return;
 
     if (direction === "original") {
@@ -558,6 +604,126 @@ function getSkinAltName(skinEl) {
     }
 
     updateNavigationReset?.();
+  }
+
+  const INVENTORY_EXPAND_PRICE_LIMIT = 1.0;
+  const INVENTORY_EXPAND_BATCH_SIZE = 24;
+
+  function getInventoryExpanderWord(count) {
+    if (typeof languageTag !== "undefined" && languageTag === "ru") {
+      const mod10 = count % 10;
+      const mod100 = count % 100;
+
+      if (mod10 === 1 && mod100 !== 11) return "предмет";
+      if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "предмета";
+      return "предметов";
+    }
+
+    return count === 1 ? "item" : "items";
+  }
+
+  function createInventoryExpander(remainingCount) {
+    const el = document.createElement("div");
+    el.className = "skin expander";
+    el.setAttribute("data-no-preview", "1");
+
+    const word = getInventoryExpanderWord(remainingCount);
+    const belowText =
+      typeof languageTag !== "undefined" && languageTag === "ru"
+        ? `до ${INVENTORY_EXPAND_PRICE_LIMIT.toFixed(2)}$`
+        : `below ${INVENTORY_EXPAND_PRICE_LIMIT.toFixed(2)}$`;
+
+    el.innerHTML = `
+      <i class="officon click"></i>
+      <div class="skin-expander-text">
+        <span>${remainingCount} ${word}</span>
+        <span>${belowText}</span>
+      </div>
+    `;
+
+    return el;
+  }
+
+  function updateInventoryExpanderState(listEl) {
+    if (!listEl || !isPlayersInventoryTopicPath()) return;
+
+    const cheapItems = Array.from(
+      listEl.querySelectorAll('.skin.inventory-hidden-cheap:not(.expander)')
+    );
+
+    let expander = listEl.querySelector('.skin.expander');
+    const hiddenCheapItems = cheapItems.filter((el) => el.classList.contains("disabled"));
+    const remainingCount = hiddenCheapItems.length;
+
+    if (!cheapItems.length) {
+      if (expander) expander.remove();
+      return;
+    }
+
+    if (!expander) {
+      expander = createInventoryExpander(remainingCount);
+    }
+
+    const word = getInventoryExpanderWord(remainingCount);
+    const textSpans = expander.querySelectorAll(".skin-expander-text span");
+
+    if (textSpans[0]) {
+      textSpans[0].textContent = `${remainingCount} ${word}`;
+    }
+
+    expander.classList.toggle("disabled", remainingCount <= 0);
+
+    const visibleSkins = Array.from(
+      listEl.querySelectorAll('.skin:not(.disabled):not(.expander)')
+    );
+
+    const lastVisibleSkin = visibleSkins[visibleSkins.length - 1];
+
+    if (remainingCount <= 0) {
+      if (!expander.parentNode) {
+        listEl.appendChild(expander);
+      } else {
+        listEl.appendChild(expander);
+      }
+      return;
+    }
+
+    if (!expander.parentNode) {
+      listEl.appendChild(expander);
+    }
+
+    if (lastVisibleSkin && lastVisibleSkin !== expander.previousElementSibling) {
+      lastVisibleSkin.insertAdjacentElement("afterend", expander);
+    } else if (!lastVisibleSkin) {
+      listEl.prepend(expander);
+    }
+  }
+
+  function initInventoryCheapItemsExpander() {
+    if (!isPlayersInventoryTopicPath()) return;
+
+    const listEl = document.querySelector(".box-skins-list");
+    if (!listEl) return;
+
+    const skins = Array.from(listEl.querySelectorAll(".skin:not(.expander)"));
+
+    const cheapPricedItems = skins.filter((skinEl) => {
+      const price = getTopicSkinPriceValue(skinEl);
+      if (price === null) return false; // без цены не учитываем
+      return price < INVENTORY_EXPAND_PRICE_LIMIT;
+    });
+
+    if (!cheapPricedItems.length) {
+      listEl.querySelector(".skin.expander")?.remove();
+      return;
+    }
+
+    cheapPricedItems.forEach((skinEl) => {
+      skinEl.classList.add("inventory-hidden-cheap", "disabled");
+      skinEl.setAttribute("data-no-preview", "1");
+    });
+
+    updateInventoryExpanderState(listEl);
   }
 
   async function fetchSkinPrices() {
@@ -1285,8 +1451,8 @@ function getSkinAltName(skinEl) {
       }
     }
 
-    function finalize() {
-      updateTopicTotalValue(totalValue);
+    async function finalize() {
+      await updateTopicTotalValue(totalValue);
 
       $(".skin img").each(function () {
         if (this.complete) {
@@ -1300,6 +1466,7 @@ function getSkinAltName(skinEl) {
 
       if (isPlayersInventoryTopicPath()) {
         applyDefaultInventoryPriceSort();
+        initInventoryCheapItemsExpander();
       }
 
       if (location.pathname.includes("/topic/sticker-crafts/")) {
@@ -1313,6 +1480,28 @@ function getSkinAltName(skinEl) {
   if ($(".skin").length) {
     priceSkinsOnPage();
   }
+  $(document).on("click", ".skin.expander", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if ($(this).hasClass("disabled")) return;
+
+    const listEl = this.closest(".box-skins-list");
+    if (!listEl) return;
+
+    const batchSize = 24;
+
+    const hiddenCheapItems = Array.from(
+      listEl.querySelectorAll(".skin.inventory-hidden-cheap.disabled:not(.expander)")
+    ).slice(0, batchSize);
+
+    hiddenCheapItems.forEach((skinEl) => {
+      skinEl.classList.remove("disabled");
+      skinEl.removeAttribute("data-no-preview");
+    });
+
+    updateInventoryExpanderState(listEl);
+  });
 })();
 
     // ---------- КРАФТЫ: работа только с уже существующими .skin ----------
@@ -1521,7 +1710,11 @@ function getSkinAltName(skinEl) {
 
     async function showPreviewWindow(element) {
       if (!element) return;
-      if ($(element).hasClass("extra-list") || element.getAttribute("data-no-preview") === "1") return;
+      if (
+        $(element).hasClass("extra-list") ||
+        $(element).hasClass("expander") ||
+        element.getAttribute("data-no-preview") === "1"
+      ) return;
 
       const previewWindow = $("#preview-window");
       const previewContent = $("#preview-content");
@@ -1536,7 +1729,7 @@ function getSkinAltName(skinEl) {
       }
 
       const skinBox = $(element).closest("[data-box-id]");
-      const visibleItems = skinBox.find('.skin:not(.disabled):not(.none):not(.extra-list):not([data-no-preview="1"])');
+      const visibleItems = skinBox.find('.skin:not(.disabled):not(.none):not(.extra-list):not(.expander):not([data-no-preview="1"])');
       const totalItems = visibleItems.length;
       const itemName = element?.querySelector(".skin-desc-name")?.textContent.trim() || "";
       const weaponName = itemName.split("|")[0].trim();
@@ -1785,7 +1978,7 @@ function getSkinAltName(skinEl) {
           }
         } else {
           const currentBox = $("[data-box-id='" + currentBoxId + "']");
-          const visibleItems = currentBox.find('.skin:not(.disabled):not(.none):not(.extra-list):not([data-no-preview="1"])');
+          const visibleItems = currentBox.find('.skin:not(.disabled):not(.none):not(.extra-list):not(.expander):not([data-no-preview="1"])');
           const total = visibleItems.length;
           const currentIndex = +$previewWindow.attr("data-current-index");
 
@@ -1807,12 +2000,17 @@ function getSkinAltName(skinEl) {
     }
 
     $(document).on("click", ".skin", function (e) {
-      if ($(this).hasClass("extra-list") || $(this).attr("data-no-preview") === "1") {
+      if (
+        $(this).hasClass("extra-list") ||
+        $(this).hasClass("expander") ||
+        $(this).attr("data-no-preview") === "1"
+      ) {
         return;
       }
 
       showPreviewWindow(this);
     });
+
     $(document).on("click", ".preview-close-button", function () {
       closePreviewWindow();
     });
@@ -1869,7 +2067,7 @@ function getSkinAltName(skinEl) {
     function sortSkinsInList($list, direction) {
       ensureOriginalSkinOrder($list);
 
-      const skins = $list.children(".skin").get();
+      const skins = $list.children(".skin").not(".expander").get();
 
       if (!skins.length) return;
 
@@ -2126,7 +2324,7 @@ function getSkinAltName(skinEl) {
 
         ensureTopicOriginalOrder($list);
 
-        const skins = $list.children(".skin").get();
+        const skins = $list.children(".skin").not(".expander").get();
         if (!skins.length) return;
 
         if (sortState === "original") {
@@ -2173,7 +2371,7 @@ function getSkinAltName(skinEl) {
 
         ensureTopicOriginalOrder($list);
 
-        const skins = $list.children(".skin").get();
+        const skins = $list.children(".skin").not(".expander").get();
         const sortOrder = ["white", "lblue", "blue", "purple", "pink", "red", "gold"];
 
         if (sortState === "original") {
