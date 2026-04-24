@@ -292,6 +292,23 @@ async function readJsonSafe(file) {
   }
 }
 
+function stableStringify(value) {
+  return JSON.stringify(value, null, 2);
+}
+
+function buildComparableInventoryDoc(doc) {
+  if (!doc || typeof doc !== "object") return null;
+
+  const copy = JSON.parse(JSON.stringify(doc));
+  delete copy.updatedAt;
+  return copy;
+}
+
+function inventoryDocChanged(existingDoc, nextDoc) {
+  return stableStringify(buildComparableInventoryDoc(existingDoc)) !==
+         stableStringify(buildComparableInventoryDoc(nextDoc));
+}
+
 function normalizePlayer(player) {
   return {
     nickname: String(player?.nickname || "").trim(),
@@ -2328,7 +2345,7 @@ async function buildInventoryDocument(player, inventoryResult, { verbose = false
 
       appid: APP_ID,
       contextid: String(CONTEXT_ID),
-      updatedAt: now,
+      updatedAt: String(existingDoc?.updatedAt || now),
       inventoryVisible: !inventoryResult.isPrivate ? null : false,
       fetchOk: false,
       fetchStatus: inventoryResult.status,
@@ -2353,7 +2370,15 @@ async function buildInventoryDocument(player, inventoryResult, { verbose = false
     const normalized = normalizeItem(asset, desc);
     const assetid = String(normalized.assetid || "").trim();
 
-    if ((!normalized.inspectLink || !isValidGeneratedInspectLink(normalized.inspectLink)) && assetid) {
+    const shouldPreserveExistingInspect =
+      assetid &&
+      (
+        !isInspectableMarketItem(normalized) ||
+        !normalized.inspectLink ||
+        !isValidGeneratedInspectLink(normalized.inspectLink)
+      );
+
+    if (shouldPreserveExistingInspect) {
       const fromExisting = existingInspectMap.get(assetid);
       if (fromExisting && isValidGeneratedInspectLink(fromExisting)) {
         normalized.inspectLink = fromExisting;
@@ -2459,7 +2484,7 @@ async function buildInventoryDocument(player, inventoryResult, { verbose = false
 
     appid: APP_ID,
     contextid: String(CONTEXT_ID),
-    updatedAt: now,
+    updatedAt: String(existingDoc?.updatedAt || now),
     inventoryVisible: true,
     fetchOk: true,
     fetchStatus: inventoryResult.status,
@@ -2520,7 +2545,7 @@ function mergeFailedFetchWithExisting(existingDoc, failedDoc, player) {
   ) {
     return {
       ...failedDoc,
-      updatedAt: now,
+      updatedAt: String(existingDoc?.updatedAt || failedDoc?.updatedAt || now),
     };
   }
 
@@ -2541,7 +2566,7 @@ function mergeFailedFetchWithExisting(existingDoc, failedDoc, player) {
       player.isContentCreator ?? existingDoc.isContentCreator ?? false
     ),
 
-    updatedAt: now,
+    updatedAt: String(existingDoc?.updatedAt || failedDoc?.updatedAt || now),
     fetchOk: false,
     fetchStatus: failedDoc.fetchStatus,
     fetchError: failedDoc.fetchError,
@@ -2900,6 +2925,10 @@ function normalizeWhitespace(text) {
     .trim();
 }
 
+function escapeRegExp(input) {
+  return String(input || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 function stripTags(html) {
   return normalizeWhitespace(String(html || "").replace(/<[^>]*>/g, " "));
 }
@@ -2927,20 +2956,20 @@ function cleanWikitextValue(value) {
 }
 
 function extractWikitextField(raw, fieldName) {
-  const text = String(raw || "");
-  if (!text) return "";
+  const re = new RegExp(
+    `^\\s*\\|\\s*${escapeRegExp(fieldName)}\\s*=[ \\t]*([^\\r\\n]*)`,
+    "im"
+  );
 
-  const pattern = new RegExp(`\\|\\s*${fieldName}\\s*=([\\s\\S]*?)(?=\\n\\|\\s*[a-zA-Z0-9_]+\\s*=|$)`, "i");
-  const match = text.match(pattern);
-
-  return match ? String(match[1] || "").trim() : "";
+  const m = String(raw || "").match(re);
+  return m ? m[1].trim() : "";
 }
 
 function extractTeamFromRaw(raw) {
   return cleanWikitextValue(
     extractWikitextField(raw, "team") ||
     extractWikitextField(raw, "current_team") ||
-    extractWikitextField(raw, "team1")
+    extractWikitextField(raw, "team1")  
   );
 }
 
@@ -3291,6 +3320,12 @@ async function fetchLiquipediaPlayerData(player, { verbose = false, refetchLiqui
 
     let parsedTwitch = parseTwitchValue(twitchRaw);
     let parsedFaceit = parseFaceit(faceitRaw);
+    
+    if (verbose) {
+      console.log(
+        `[LIQUIPEDIA PARSE DONE] ${current.nickname} :: team=${teamState.team || "-"}, name=${current.name || "-"}`
+      );
+    }
 
     const rawExternalLinks = extractExternalLinksFromRaw(raw);
 
@@ -3431,6 +3466,12 @@ async function buildTeamsDocument(
 
   for (const [teamKey, group] of incomingByKey.entries()) {
     if (verbose) {
+      console.log(
+        `[TEAM META START] ${group.team} :: players=${group.players.length}`
+      );
+    }
+
+    if (verbose) {
       console.log(`[TEAM META] ${group.team} :: players=${group.players.length}`);
     }
     const meta = await fetchTeamMeta(
@@ -3442,6 +3483,12 @@ async function buildTeamsDocument(
       root,
       { verbose }
     );
+
+    if (verbose) {
+      console.log(
+        `[TEAM META DONE] ${group.team} :: region=${meta.region || "-"}, logoPath=${meta.logoPath || "-"}`
+      );
+    }
 
     group.players.sort((a, b) =>
       String(a.nickname || "").localeCompare(String(b.nickname || ""), "en", {
@@ -3678,28 +3725,76 @@ async function main() {
   }
 
   if (liquipediaOnly) {
-    const teamsDoc = await buildTeamsDocument(FULL_PLAYERS_SOURCE, {
+    const teamsPlayersSource = only.length || onlyFailedFetch
+      ? playersAfterLiquipedia
+      : FULL_PLAYERS_SOURCE;
+
+    const builtTeamsDoc = await buildTeamsDocument(teamsPlayersSource, {
       verbose,
       existingTeamsDoc,
-      mergeWithExisting: true,
+      mergeWithExisting: false,
     });
 
-  if (workflowMode) {
-    await writeWorkflowShardOutputs({
-      workflowShardsDir,
-      shardIndex,
-      shardTotal,
-      playersListDoc: {
-        updatedAt: new Date().toISOString(),
-        count: 0,
-        successCount: 0,
-        failedCount: 0,
-        players: [],
-      },
-      teamsDoc,
-      mode: "liquipedia-only",
-    });
-  }
+    let teamsToWrite = builtTeamsDoc?.teams || [];
+
+    if (only.length || onlyFailedFetch) {
+      const existingTeamsMap = new Map();
+
+      for (const team of Array.isArray(existingTeamsDoc?.teams) ? existingTeamsDoc.teams : []) {
+        const slug = String(team?.slug || safeSlug(team?.team || ""));
+        if (!slug) continue;
+        existingTeamsMap.set(slug, { ...team });
+      }
+
+      for (const incomingTeam of Array.isArray(builtTeamsDoc?.teams) ? builtTeamsDoc.teams : []) {
+        const slug = String(incomingTeam?.slug || safeSlug(incomingTeam?.team || ""));
+        if (!slug) continue;
+
+        const existingTeam = existingTeamsMap.get(slug);
+
+        if (!existingTeam) {
+          existingTeamsMap.set(slug, incomingTeam);
+          continue;
+        }
+
+        existingTeamsMap.set(slug, {
+          ...existingTeam,
+          ...incomingTeam,
+          players: mergeTeamPlayers(existingTeam.players || [], incomingTeam.players || []),
+          playerCount: mergeTeamPlayers(existingTeam.players || [], incomingTeam.players || []).length,
+        });
+      }
+
+      teamsToWrite = [...existingTeamsMap.values()].sort((a, b) =>
+        String(a?.team || "").localeCompare(String(b?.team || ""), "en", {
+          sensitivity: "base",
+          numeric: true,
+        })
+      );
+    }
+
+    const teamsDoc = {
+      updatedAt: new Date().toISOString(),
+      count: teamsToWrite.length,
+      teams: teamsToWrite,
+    };
+
+    if (workflowMode) {
+      await writeWorkflowShardOutputs({
+        workflowShardsDir,
+        shardIndex,
+        shardTotal,
+        playersListDoc: {
+          updatedAt: new Date().toISOString(),
+          count: 0,
+          successCount: 0,
+          failedCount: 0,
+          players: [],
+        },
+        teamsDoc,
+        mode: "liquipedia-only",
+      });
+    }
 
     if (!workflowMode || writeFinalLists) {
       await writeJson(teamsListFile, teamsDoc);
@@ -3708,7 +3803,7 @@ async function main() {
     console.log(`\nDone. Liquipedia only mode.`);
     console.log(`Players source updated: ${playersSourceFile}`);
     console.log(`Workflow shard outputs written: ${workflowShardsDir}`);
-    if (writeFinalLists) {
+    if (!workflowMode || writeFinalLists) {
       console.log(`Teams list written: ${teamsListFile}`);
     }
     return;
@@ -3821,7 +3916,21 @@ async function main() {
         player
       );
 
-      await writeJson(invFile, inventoryDoc);
+      const hasRealInventoryChanges = inventoryDocChanged(existingDoc, inventoryDoc);
+
+      const finalInventoryDoc = hasRealInventoryChanges
+        ? {
+            ...inventoryDoc,
+            updatedAt: new Date().toISOString(),
+          }
+        : {
+            ...inventoryDoc,
+            updatedAt: String(existingDoc?.updatedAt || inventoryDoc.updatedAt || new Date().toISOString()),
+          };
+
+      if (hasRealInventoryChanges || !existingDoc) {
+        await writeJson(invFile, finalInventoryDoc);
+      }
 
       playersListOutput.push({
         nickname: player.nickname,
@@ -3864,11 +3973,25 @@ async function main() {
       }
     );
 
-    const inventoryDoc = inventoryDocRaw.fetchOk
+    const inventoryDocBase = inventoryDocRaw.fetchOk
       ? inventoryDocRaw
       : mergeFailedFetchWithExisting(existingDoc, inventoryDocRaw, player);
 
-    await writeJson(invFile, inventoryDoc);
+    const hasRealInventoryChanges = inventoryDocChanged(existingDoc, inventoryDocBase);
+
+    const inventoryDoc = hasRealInventoryChanges
+      ? {
+          ...inventoryDocBase,
+          updatedAt: new Date().toISOString(),
+        }
+      : {
+          ...inventoryDocBase,
+          updatedAt: String(existingDoc?.updatedAt || inventoryDocBase.updatedAt || new Date().toISOString()),
+        };
+
+    if (hasRealInventoryChanges || !existingDoc) {
+      await writeJson(invFile, inventoryDoc);
+    }
 
     playersListOutput.push({
       nickname: player.nickname,
@@ -3911,7 +4034,7 @@ async function main() {
   const finalFailedCount = finalPlayers.filter((p) => !p?.fetchOk).length;
 
   const playersListDoc = {
-    updatedAt: new Date().toISOString(),
+    updatedAt: String(existingPlayersListDoc?.updatedAt || ""),
     count: finalPlayers.length,
     successCount: finalSuccessCount,
     failedCount: finalFailedCount,

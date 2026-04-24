@@ -2270,6 +2270,7 @@ nav .pages {
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    order: 1;
 }
 
 .sitepage.items .box-skins.solo .box-skins-list .skin.expander.disabled {
@@ -2322,7 +2323,8 @@ nav .pages {
     transition: all .35s ease-in-out !important;
 }
 
-.sitepage.items .skin.disabled {
+.sitepage.items .skin.disabled,
+.sitepage.items .skin.disabled-cheap {
     /* height: 0 !important;
     width: 0 !important;
     min-width: 0 !important;
@@ -4771,7 +4773,12 @@ nav img {
 .topic-boxes-holder {
     min-height: 718px;
     max-height: 718px;
+    margin-bottom: 50px;
     /* gap: 18px 9px; */
+}
+
+.topic-boxes-holder:has(.topic-box.maestro) {
+    justify-content: flex-start;
 }
 
 .topic-boxes-holder:has(.player-box) {
@@ -4780,16 +4787,8 @@ nav img {
 }
 
 .topic-boxes-holder.sticker-crafts {
-    min-height: 818px;
-    max-height: 818px;
-}
-
-.topic-boxes-holder:has(.pagination-holder) {
-    margin-bottom: 50px;
-}
-
-.topic-boxes-holder.sticker-crafts.pagination {
-    min-height: 812px;
+    min-height: 816px;
+    max-height: 816px;
 }
 
 .topic-filter {
@@ -6006,19 +6005,19 @@ nav img {
 } */
 
 .topic-boxes-holder .topic-box:not(.player-box):hover .logobg,
-.topic-boxes-holder .topic-grandbox:hover .topic-box .logobg,
-.topic-box.maestro:hover .logobg {
-    transform: scale(1.03) !important;
-    margin: 6px 8px 9px 8px !important;
-    margin: 4px 6px 4px 6px !important;
+.topic-boxes-holder .topic-grandbox:hover .topic-box .logobg {
+    transform: scale(1.03);
+    margin: 6px 8px 9px 8px;
+    margin: 4px 6px 4px 6px;
 }
 
 .item-topic-grandbox:hover .logobg img {
     transform: scale(1.03);
 }
 
-.topic-box.maestro:hover .logobg {
-    margin: 4px !important;
+.topic-boxes-holder .topic-box.maestro:not(.player-box):hover .logobg {
+    transform: unset;
+    margin: 4px;
 }
 
 .topic-boxes-holder .topic-box:not(.player-box) .logobg:hover img {
@@ -7491,8 +7490,10 @@ h2:has(.boxtitle) {
 
 footer {
     width: 100%;
-    height: 100%;
+    height: auto;
+    min-height: 100px;
     margin-top: 50px;
+    position: relative;
 }
 
 footer .centralizer {
@@ -8502,6 +8503,30 @@ input {
     font-size: 32px;
     cursor: pointer;
     transition: all .15s ease-in-out;
+}
+
+/* ДО инициализации slick для screenshots */
+.screens:not(.slick-initialized) {
+    aspect-ratio: 1022 / 574.88;
+    width: 1022px;
+}
+
+/* скрываем все слайды до инициализации */
+.screens:not(.slick-initialized) .slide {
+    display: none;
+}
+
+/* оставляем только первый */
+.screens:not(.slick-initialized) .slide:first-child {
+    display: block;
+    width: 100%;
+}
+
+/* картинка занимает всю ширину */
+.screens:not(.slick-initialized) .slide img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .screens button {
@@ -9676,17 +9701,11 @@ a[data-title]:after,
     margin-top: 18px;
 }
 
-.sitepage.topic-craft .slick-slider {
+.sitepage.topic-craft .slick-slider,
+.sitepage.topic-craft .slider-container,
+.sitepage.topic-craft .slider-container:not(.slick-initialized) {
     margin-top: unset;
     width: 98.5%;
-}
-
-.slick-slider {
-    width: 1050px;
-    margin: 0 auto;
-    overflow: hidden;
-    margin-top: 18px;
-    border-radius: var(--main-border);
 }
 
 .slider-container .slick-slide {
@@ -9695,6 +9714,8 @@ a[data-title]:after,
 
 .screens.slick-slider {
     margin-top: unset;
+    aspect-ratio: 1022 / 574.88;
+    width: 1022px;
 }
 
 .slick-slide img {
@@ -11196,10 +11217,10 @@ div#results {
 }
 
 .topic-box.maestro {
-    width: 30.3%;
-    height: fit-content;
+    /* width: 30.3%;
+    height: fit-content; */
+    flex: 0 0 calc((100% - 2 * 18px) / 3);
     border-radius: var(--main-border);
-    flex-grow: 1;
 }
 
 .topic-box.maestro:hover {
@@ -11220,7 +11241,7 @@ div#results {
 }
 
 .topic-box.maestro .logobg:hover img {
-    transform: scale(1.03) !important;
+    transform: unset !important;
 }
 
 .topic-box.maestro:hover .logobg {
@@ -11917,7 +11938,8 @@ header {
 /* EDIT */
 /* EDIT */
 
-.slick-slider {
+.slick-slider,
+.slider-container  {
     position: relative;
     display: block;
     box-sizing: border-box;
@@ -11929,7 +11951,49 @@ header {
     -khtml-user-select: none;
     -ms-touch-action: pan-y;
     touch-action: pan-y;
-    -webkit-tap-highlight-color: transparent
+    -webkit-tap-highlight-color: transparent;
+
+    width: 1050px;
+    margin: 0 auto;
+    overflow: hidden;
+    margin-top: 18px;
+    border-radius: var(--main-border);
+}
+
+/* ДО инициализации slick */
+.slider-container:not(.slick-initialized) {
+    position: relative;
+    display: block;
+    width: 1050px;
+    margin: 18px auto 0;
+    overflow: hidden;
+    border-radius: var(--main-border);
+    background: var(--darkgray);
+
+    aspect-ratio: 1050 / 229.25;
+}
+
+.boxreview .slider-container:not(.slick-initialized),
+.topicpage .slider-container:not(.slick-initialized) {
+    margin: 8px auto 0;
+}
+
+/* скрываем все слайды до инициализации */
+.slider-container:not(.slick-initialized) .slider-banner {
+    display: none;
+}
+
+/* оставляем только первый */
+.slider-container:not(.slick-initialized) .slider-banner:first-child {
+    display: block;
+    width: 100%;
+}
+
+/* картинка занимает всю ширину */
+.slider-container:not(.slick-initialized) .slider-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
 }
 
 .slick-list {
@@ -13257,10 +13321,6 @@ header {
     width: 100%;
 }
 
-.sticker-crafts .pagination-holder {
-    bottom: 8px;
-}
-
 .site-attention.event {
     overflow: hidden;
     line-height: 22px;
@@ -14538,7 +14598,8 @@ header {
         width: auto;
     }
 
-    .slider-container {
+    .slider-container,
+    .slider-container:not(.slick-initialized) {
         width: 85%;
     }
 
@@ -16458,9 +16519,7 @@ header {
     }
 
     .topic-box.maestro {
-        width: 45%;
-        max-width: 300px;
-        border-radius: var(--main-border);
+        flex: 0 0 calc((100% - 1 * 18px) / 2);
     }
 
     .site-attention span {
@@ -16646,7 +16705,8 @@ header {
 
     }
 
-    .slider-container {
+    .slider-container,
+    .slider-container:not(.slick-initialized) {
         width: 96%;
         margin-top: 2px;
     }
@@ -16949,8 +17009,7 @@ header {
         font-size: 18px;
     }
 
-    .topic-box,
-    .topic-box.maestro {
+    .topic-box {
         width: 48%;
     }
 
