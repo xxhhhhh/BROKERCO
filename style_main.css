@@ -6047,6 +6047,10 @@ nav img {
     background: linear-gradient(180deg, transparent, var(--darkgray));
 }
 
+.topic-box.maestro .content {
+    display: none;
+}
+
 .topic-box .content span {
     display: block;
     font-weight: 600;

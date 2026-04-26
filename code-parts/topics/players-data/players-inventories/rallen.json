@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/e05e2128-e0ab-459e-8ee5-4a0249ba508f",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-23T06:26:49.022Z",
+  "updatedAt": "2026-04-26T06:35:48.048Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 555,
-  "totalItemsGrouped": 454,
+  "totalItemsRaw": 565,
+  "totalItemsGrouped": 459,
   "items": [
     {
       "assetid": "2739098068",
@@ -4769,7 +4769,7 @@
       ]
     },
     {
-      "assetid": "50253785930",
+      "assetid": "50888924332",
       "classid": "5327976203",
       "instanceid": "188530139",
       "amount": 4,
@@ -4808,10 +4808,10 @@
         }
       ],
       "assetids": [
-        "50253785930",
         "50888924332",
         "50888923273",
-        "50888922804"
+        "50888922804",
+        "50253785930"
       ]
     },
     {
@@ -4912,7 +4912,7 @@
       "assetid": "50327516725",
       "classid": "4839650973",
       "instanceid": "188530139",
-      "amount": 1,
+      "amount": 3,
       "name": "Sticker | G2 Esports (Holo) | Antwerp 2022",
       "market_hash_name": "Sticker | G2 Esports (Holo) | Antwerp 2022",
       "type": "Exotic Sticker",
@@ -4948,7 +4948,9 @@
         }
       ],
       "assetids": [
-        "50327516725"
+        "50327516725",
+        "51064974942",
+        "51064974936"
       ]
     },
     {
@@ -6277,7 +6279,7 @@
       "assetid": "50180025461",
       "classid": "5799820118",
       "instanceid": "188530139",
-      "amount": 2,
+      "amount": 3,
       "name": "Sticker | The MongolZ (Gold) | Copenhagen 2024",
       "market_hash_name": "Sticker | The MongolZ (Gold) | Copenhagen 2024",
       "type": "Extraordinary Sticker",
@@ -6314,7 +6316,8 @@
       ],
       "assetids": [
         "50180025461",
-        "50113584418"
+        "50113584418",
+        "51050990267"
       ]
     },
     {
@@ -6607,10 +6610,10 @@
       ]
     },
     {
-      "assetid": "49499718863",
+      "assetid": "51048807541",
       "classid": "7545312654",
       "instanceid": "519977179",
-      "amount": 5,
+      "amount": 7,
       "name": "Charm | Lil' No. 2",
       "market_hash_name": "Charm | Lil' No. 2",
       "type": "High Grade Charm",
@@ -6634,11 +6637,13 @@
         }
       ],
       "assetids": [
+        "51048807541",
         "49499718863",
         "49391024962",
         "49367280355",
         "49344874883",
-        "49311667075"
+        "49311667075",
+        "51064736468"
       ]
     },
     {
@@ -6740,7 +6745,7 @@
       ]
     },
     {
-      "assetid": "49689135746",
+      "assetid": "50888413998",
       "classid": "7545309815",
       "instanceid": "519977179",
       "amount": 3,
@@ -6767,9 +6772,9 @@
         }
       ],
       "assetids": [
+        "50888413998",
         "49689135746",
-        "49560556876",
-        "50888413998"
+        "49560556876"
       ]
     },
     {
@@ -7297,6 +7302,42 @@
       ]
     },
     {
+      "assetid": "51050879407",
+      "classid": "7993036565",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Desert Eagle | Tilted",
+      "market_hash_name": "Desert Eagle | Tilted (Field-Tested)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49567891675",
       "classid": "7993036527",
       "instanceid": "302028390",
@@ -7557,6 +7598,42 @@
       "market_hash_name": "Tec-9 | Garter-9 (Factory New)",
       "type": "Industrial Grade Pistol",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20AABA6E17634D1DABB2B48A2CA082A89AAE9209263D46A9EAA2C2CADAB2C4E7C8B5",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51048813323",
+      "classid": "7993037205",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Tec-9 | Tiger Stencil",
+      "market_hash_name": "Tec-9 | Tiger Stencil (Field-Tested)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -8173,6 +8250,42 @@
       ]
     },
     {
+      "assetid": "51050878594",
+      "classid": "7993036824",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "P90 | Wash me",
+      "market_hash_name": "P90 | Wash me (Factory New)",
+      "type": "Industrial Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49894096261",
       "classid": "7993036050",
       "instanceid": "519977179",
@@ -8253,6 +8366,42 @@
       "market_hash_name": "P90 | Wash me (Field-Tested)",
       "type": "Industrial Grade SMG",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%202535B0EDE0B399243D3605A0240D2715211DD49182D7266599204DA5275532EAFF2F83",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51064734001",
+      "classid": "7993036050",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "P90 | Wash me",
+      "market_hash_name": "P90 | Wash me (Field-Tested)",
+      "type": "Industrial Grade SMG",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -12060,7 +12209,7 @@
       ]
     },
     {
-      "assetid": "49709522435",
+      "assetid": "50888888874",
       "classid": "7545315231",
       "instanceid": "519977179",
       "amount": 2,
@@ -12087,8 +12236,8 @@
         }
       ],
       "assetids": [
-        "49709522435",
-        "50888888874"
+        "50888888874",
+        "49709522435"
       ]
     },
     {
@@ -15005,7 +15154,7 @@
     {
       "assetid": "50589667139",
       "classid": "7993038769",
-      "instanceid": "8406744674",
+      "instanceid": "8414945197",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Redline",
       "market_hash_name": "StatTrak™ AK-47 | Redline (Minimal Wear)",
@@ -15171,6 +15320,50 @@
       ]
     },
     {
+      "assetid": "51032835276",
+      "classid": "7993043041",
+      "instanceid": "7448609685",
+      "amount": 1,
+      "name": "StatTrak™ M4A1-S | Nightmare",
+      "market_hash_name": "StatTrak™ M4A1-S | Nightmare (Field-Tested)",
+      "type": "StatTrak™ Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "6411952926",
       "classid": "7993043495",
       "instanceid": "909582653",
@@ -15317,7 +15510,7 @@
     {
       "assetid": "10987244968",
       "classid": "7993042460",
-      "instanceid": "8406601271",
+      "instanceid": "8411555368",
       "amount": 1,
       "name": "StatTrak™ AWP | Redline",
       "market_hash_name": "StatTrak™ AWP | Redline (Field-Tested)",
@@ -15529,7 +15722,7 @@
     {
       "assetid": "46149536084",
       "classid": "7993037775",
-      "instanceid": "480182252",
+      "instanceid": "480149949",
       "amount": 1,
       "name": "StatTrak™ M4A4 | The Emperor",
       "market_hash_name": "StatTrak™ M4A4 | The Emperor (Field-Tested)",
@@ -16521,7 +16714,7 @@
     {
       "assetid": "45573720169",
       "classid": "7993043403",
-      "instanceid": "188535088",
+      "instanceid": "188593988",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Rapid Transit",
       "market_hash_name": "StatTrak™ SSG 08 | Rapid Transit (Factory New)",
