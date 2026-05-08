@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:06:07.163Z -->
+  <!-- inventory-updated-at: 2026-05-08T06:02:17.507Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/brnz4n">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/brnz4n">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore brnz4n's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4228,6 +4240,11 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
+            <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="glock-18">
+              <img src="/img/skins/glock-18/gamma-doppler.webp" draggable="false" alt="Glock-18 | Gamma Doppler Emerald (Minimal Wear)">
+              <div class="skin-desc-name">Glock-18 | Gamma Doppler Emerald (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="glock-18">
               <img src="/img/skins/glock-18/gamma-doppler.webp" draggable="false" alt="Glock-18 | Gamma Doppler Phase 1 (Minimal Wear)">
               <div class="skin-desc-name">Glock-18 | Gamma Doppler Phase 1 (Minimal Wear)</div>
@@ -4347,6 +4364,12 @@
             <div class="skin purple" skin-id="XANTARES (Embroidered)" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/xantares-embroidered-budapest-2025.webp" draggable="false" alt="XANTARES (Embroidered) | Budapest 2025">
               <div class="skin-desc-name">XANTARES (Embroidered) | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Dead Weight" weapon="missing-link-community-charms">
+              <img src="/img/skins/charms/missing-link-community-charms/charm-dead-weight.png" draggable="false" alt="Charm | Dead Weight">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">Charm | Dead Weight</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Hot Rod" weapon="mp9">
@@ -4503,7 +4526,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>68</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>71</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

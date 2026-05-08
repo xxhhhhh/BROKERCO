@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:08:15.043Z -->
+  <!-- inventory-updated-at: 2026-05-05T06:20:08.283Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/banjo">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/banjo">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь Banjo в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4240,11 +4252,6 @@
               <div class="skin-desc-name">Stiletto Knife | Night Stripe (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Tiger Strike" weapon="specialist-gloves">
-              <img src="/img/skins/gloves/tiger-strike.webp" draggable="false" alt="Specialist Gloves | Tiger Strike (Field-Tested)">
-              <div class="skin-desc-name">Specialist Gloves | Tiger Strike (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Amphibious" weapon="sport-gloves">
               <img src="/img/skins/gloves/amphibious.webp" draggable="false" alt="Sport Gloves | Amphibious (Minimal Wear)">
               <div class="skin-desc-name">Sport Gloves | Amphibious (Minimal Wear)</div>
@@ -4319,11 +4326,6 @@
             <div class="skin red" skin-id="Team Spirit (Gold)" weapon="copenhagen-2024-legends-sticker-capsule">
               <img src="/img/skins/stickers/copenhagen-2024/sticker-team-spirit-gold-copenhagen-2024.png" draggable="false" alt="Team Spirit (Gold) | Copenhagen 2024">
               <div class="skin-desc-name">Team Spirit (Gold) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Panthera onca" weapon="ak-47">
-              <img src="/img/skins/ak-47/panthera-onca.webp" draggable="false" alt="AK-47 | Panthera onca (Minimal Wear)">
-              <div class="skin-desc-name">AK-47 | Panthera onca (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Redline" weapon="ak-47">
@@ -5885,6 +5887,11 @@
               <div class="skin-desc-name">MP9 | Multi-Terrain (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin white" skin-id="Pine" weapon="mp9">
+              <img src="/img/skins/mp9/pine.webp" draggable="false" alt="MP9 | Pine (Minimal Wear)">
+              <div class="skin-desc-name">MP9 | Pine (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Sand Dashed" weapon="mp9">
               <img src="/img/skins/mp9/sand-dashed.webp" draggable="false" alt="MP9 | Sand Dashed (Battle-Scarred)">
               <div class="skin-desc-name">MP9 | Sand Dashed (Battle-Scarred)</div>
@@ -6348,7 +6355,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>599</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>598</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

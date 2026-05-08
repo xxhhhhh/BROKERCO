@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T05:55:34.771Z -->
+  <!-- inventory-updated-at: 2026-05-03T06:27:46.627Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/lake">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/lake">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore Lake's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4233,6 +4245,11 @@
               <div class="skin-desc-name">Butterfly Knife | Lore (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Urban Masked" weapon="butterfly-knife">
+              <img src="/img/skins/knives/butterfly-urban-masked.webp" draggable="false" alt="Butterfly Knife | Urban Masked (Field-Tested)">
+              <div class="skin-desc-name">Butterfly Knife | Urban Masked (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Lore" weapon="m9-bayonet">
               <img src="/img/skins/knives/m9-lore.webp" draggable="false" alt="M9 Bayonet | Lore (Minimal Wear)">
               <div class="skin-desc-name">M9 Bayonet | Lore (Minimal Wear)</div>
@@ -4998,6 +5015,11 @@
               <div class="skin-desc-name">Zyphon | Antwerp 2022</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Half Sleeve" weapon="famas">
+              <img src="/img/skins/famas/half-sleeve.webp" draggable="false" alt="FAMAS | Half Sleeve (Minimal Wear)">
+              <div class="skin-desc-name">FAMAS | Half Sleeve (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Orange Peel" weapon="five-seven">
               <img src="/img/skins/five-seven/orange-peel.webp" draggable="false" alt="Five-SeveN | Orange Peel (Field-Tested)">
               <div class="skin-desc-name">Five-SeveN | Orange Peel (Field-Tested)</div>
@@ -5033,6 +5055,11 @@
               <div class="skin-desc-name">MAG-7 | Metallic DDPAT (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Wildwood" weapon="mag-7">
+              <img src="/img/skins/mag-7/wildwood.webp" draggable="false" alt="MAG-7 | Wildwood (Well-Worn)">
+              <div class="skin-desc-name">MAG-7 | Wildwood (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Savannah Halftone" weapon="mp5-sd">
               <img src="/img/skins/mp5-sd/savannah-halftone.webp" draggable="false" alt="MP5-SD | Savannah Halftone (Field-Tested)">
               <div class="skin-desc-name">MP5-SD | Savannah Halftone (Field-Tested)</div>
@@ -5051,6 +5078,11 @@
             <div class="skin lblue" skin-id="CaliCamo" weapon="famas">
               <img src="/img/skins/famas/calicamo.webp" draggable="false" alt="Souvenir FAMAS | CaliCamo (Minimal Wear)">
               <div class="skin-desc-name">Souvenir FAMAS | CaliCamo (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin lblue" skin-id="Tiger Stencil" weapon="tec-9">
+              <img src="/img/skins/tec-9/tiger-stencil.webp" draggable="false" alt="Tec-9 | Tiger Stencil (Battle-Scarred)">
+              <div class="skin-desc-name">Tec-9 | Tiger Stencil (Battle-Scarred)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin lblue" skin-id="Blue Steel" weapon="xm1014">
@@ -5176,7 +5208,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>239</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>243</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:57:23.401Z -->
+  <!-- inventory-updated-at: 2026-05-06T06:45:39.281Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/spooke">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/spooke">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь spooke в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4239,9 +4251,9 @@
               <div class="skin-desc-name">StatTrak™ Karambit | Gamma Doppler Phase 2 (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Plum Quill" weapon="driver-gloves">
-              <img src="/img/skins/gloves/plum-quill.webp" draggable="false" alt="Driver Gloves | Plum Quill (Minimal Wear)">
-              <div class="skin-desc-name">Driver Gloves | Plum Quill (Minimal Wear)</div>
+            <div class="skin red" skin-id="Snow Leopard" weapon="driver-gloves">
+              <img src="/img/skins/gloves/snow-leopard.webp" draggable="false" alt="Driver Gloves | Snow Leopard (Field-Tested)">
+              <div class="skin-desc-name">Driver Gloves | Snow Leopard (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Vulcan" weapon="ak-47">
@@ -4254,11 +4266,6 @@
               <div class="skin-desc-name">AWP | Asiimov (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Blaze" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/blaze.webp" draggable="false" alt="Desert Eagle | Blaze (Factory New)">
-              <div class="skin-desc-name">Desert Eagle | Blaze (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Fade" weapon="glock-18">
               <img src="/img/skins/glock-18/fade.webp" draggable="false" alt="Glock-18 | Fade (Factory New)">
               <div class="skin-desc-name">Glock-18 | Fade (Factory New)</div>
@@ -4267,6 +4274,11 @@
             <div class="skin red" skin-id="X-Ray" weapon="m4a4">
               <img src="/img/skins/m4a4/x-ray.webp" draggable="false" alt="M4A4 | X-Ray (Factory New)">
               <div class="skin-desc-name">M4A4 | X-Ray (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Jaguar" weapon="ak-47">
+              <img src="/img/skins/ak-47/jaguar.webp" draggable="false" alt="StatTrak™ AK-47 | Jaguar (Factory New)">
+              <div class="skin-desc-name">StatTrak™ AK-47 | Jaguar (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Kill Confirmed" weapon="usp-s">
@@ -4349,6 +4361,11 @@
               <div class="skin-desc-name">StatTrak™ Tec-9 | Titanium Bit (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="susp (Glitter)" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-susp-glitter-shanghai-2024.png" draggable="false" alt="susp (Glitter) | Shanghai 2024">
+              <div class="skin-desc-name">susp (Glitter) | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="Virtus.Pro (Foil)" weapon="austin-2025-challengers-sticker-capsule">
               <img src="/img/skins/stickers/austin-2025/sticker-virtus-pro-foil-austin-2025.webp" draggable="false" alt="Virtus.Pro (Foil) | Austin 2025">
               <div class="skin-desc-name">Virtus.Pro (Foil) | Austin 2025</div>
@@ -4382,7 +4399,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>30</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>31</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

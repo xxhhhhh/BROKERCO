@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:53:12.575Z -->
+  <!-- inventory-updated-at: 2026-05-07T06:48:40.927Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/aragornn">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/aragornn">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore aragornN's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4228,24 +4240,9 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Doppler Ruby" weapon="skeleton-knife">
-              <img src="/img/skins/knives/skeleton-doppler-ruby.webp" draggable="false" alt="Skeleton Knife | Doppler Ruby (Factory New)">
-              <div class="skin-desc-name">Skeleton Knife | Doppler Ruby (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Nocts" weapon="sport-gloves">
-              <img src="/img/skins/gloves/nocts.webp" draggable="false" alt="Sport Gloves | Nocts (Field-Tested)">
-              <div class="skin-desc-name">Sport Gloves | Nocts (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="In Living Color" weapon="m4a4">
               <img src="/img/skins/m4a4/in-living-color.webp" draggable="false" alt="M4A4 | In Living Color (Minimal Wear)">
               <div class="skin-desc-name">M4A4 | In Living Color (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Redline" weapon="ak-47">
-              <img src="/img/skins/ak-47/redline.webp" draggable="false" alt="AK-47 | Redline (Field-Tested)">
-              <div class="skin-desc-name">AK-47 | Redline (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Mulberry" weapon="desert-eagle">
@@ -4268,6 +4265,11 @@
               <div class="skin-desc-name">Sticker | Boom Epicenter</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Steel Work" weapon="m4a4">
+              <img src="/img/skins/m4a4/steel-work.webp" draggable="false" alt="M4A4 | Steel Work (Field-Tested)">
+              <div class="skin-desc-name">M4A4 | Steel Work (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Pine" weapon="mp9">
               <img src="/img/skins/mp9/pine.webp" draggable="false" alt="MP9 | Pine (Field-Tested)">
               <div class="skin-desc-name">MP9 | Pine (Field-Tested)</div>
@@ -4276,6 +4278,11 @@
             <div class="skin white" skin-id="Blue Tac" weapon="p90">
               <img src="/img/skins/p90/blue-tac.webp" draggable="false" alt="P90 | Blue Tac (Field-Tested)">
               <div class="skin-desc-name">P90 | Blue Tac (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Plum Netting" weapon="p250">
+              <img src="/img/skins/p250/plum-netting.webp" draggable="false" alt="P250 | Plum Netting (Field-Tested)">
+              <div class="skin-desc-name">P250 | Plum Netting (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin white" skin-id="Mauve Aside" weapon="r8-revolver">
@@ -4296,7 +4303,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>13</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>12</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:23:02.233Z -->
+  <!-- inventory-updated-at: 2026-04-30T06:46:46.193Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/kelien">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/kelien">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь kelieN в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4250,6 +4262,11 @@
               <div class="skin-desc-name">AWP | Printstream (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Queen's Gambit" weapon="awp">
+              <img src="/img/skins/awp/queens-gambit.webp" draggable="false" alt="AWP | Queen's Gambit (Minimal Wear)">
+              <div class="skin-desc-name">AWP | Queen's Gambit (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Code Red" weapon="desert-eagle">
               <img src="/img/skins/desert-eagle/code-red.webp" draggable="false" alt="Desert Eagle | Code Red (Field-Tested)">
               <div class="skin-desc-name">Desert Eagle | Code Red (Field-Tested)</div>
@@ -4950,7 +4967,7 @@
             </div>
             <div class="skin blue" skin-id="forZe eSports" weapon="paris-2023-challengers-sticker-capsule">
               <img src="/img/skins/stickers/paris-2023/sticker-forze-esports-paris-2023.png" draggable="false" alt="forZe eSports | Paris 2023">
-              <div class="skin-amount">110</div>
+              <div class="skin-amount">109</div>
               <div class="skin-desc-name">forZe eSports | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>

@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/ecd004fa-0215-4a42-965b-07ebefd69f0c",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-26T06:33:36.850Z",
+  "updatedAt": "2026-05-02T06:31:15.084Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 427,
-  "totalItemsGrouped": 374,
+  "totalItemsRaw": 423,
+  "totalItemsGrouped": 370,
   "items": [
     {
       "assetid": "38828525924",
@@ -102,7 +102,7 @@
       "name": "★ Flip Knife | Doppler",
       "market_hash_name": "★ Flip Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C1D1047D465A7FC0D938C2E161C2E9C7F1C2F915056A27C28150C4A94AC0B1C5891EBA9F",
       "tags": [
         {
           "category": "Type",
@@ -124,7 +124,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.024766124785,
+      "seed": 657,
+      "phase": "Sapphire"
     },
     {
       "assetid": "24184659680",
@@ -410,42 +413,6 @@
       "phase": "Phase 3"
     },
     {
-      "assetid": "50904461368",
-      "classid": "7993038940",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "★ Skeleton Knife | Stained",
-      "market_hash_name": "★ Skeleton Knife | Stained (Field-Tested)",
-      "type": "★ Covert Knife",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "49162149448",
       "classid": "7993040257",
       "instanceid": "480085569",
@@ -661,34 +628,6 @@
     },
     {
       "assetid": "50983936932",
-      "classid": "4717330486",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Dreams & Nightmares Case",
-      "market_hash_name": "Dreams & Nightmares Case",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "50983936941",
       "classid": "4717330486",
       "instanceid": "302028390",
       "amount": 1,
@@ -1310,62 +1249,6 @@
       "amount": 1,
       "name": "Recoil Case",
       "market_hash_name": "Recoil Case",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "50728632838",
-      "classid": "7488632023",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Genesis Terminal",
-      "market_hash_name": "Sealed Genesis Terminal",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "50728632850",
-      "classid": "7488632023",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Genesis Terminal",
-      "market_hash_name": "Sealed Genesis Terminal",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -13705,7 +13588,7 @@
     {
       "assetid": "47284297115",
       "classid": "7993040767",
-      "instanceid": "188530931",
+      "instanceid": "188531653",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Neon Rider",
       "market_hash_name": "StatTrak™ MAC-10 | Neon Rider (Factory New)",

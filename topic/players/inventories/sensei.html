@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T13:35:18.631Z -->
+  <!-- inventory-updated-at: 2026-04-28T07:05:54.023Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/sensei">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/sensei">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore SENSEi's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4220,11 +4232,6 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Stained" weapon="huntsman-knife">
-              <img src="/img/skins/knives/huntsman-stained.webp" draggable="false" alt="Huntsman Knife | Stained (Battle-Scarred)">
-              <div class="skin-desc-name">Huntsman Knife | Stained (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Asiimov" weapon="awp">
               <img src="/img/skins/awp/asiimov.webp" draggable="false" alt="AWP | Asiimov (Well-Worn)">
               <div class="skin-desc-name">AWP | Asiimov (Well-Worn)</div>
@@ -4474,7 +4481,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>51</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>50</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

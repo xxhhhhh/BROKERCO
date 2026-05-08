@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:55:20.974Z -->
+  <!-- inventory-updated-at: 2026-05-07T06:51:13.243Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/emiliaqaq">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/emiliaqaq">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore EmiliaQAQ's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4242,6 +4254,11 @@
               <div class="skin-desc-name">Karambit | Crimson Web (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="karambit">
+              <img src="/img/skins/knives/karambit-emerald.webp" draggable="false" alt="Karambit | Gamma Doppler Emerald (Factory New)">
+              <div class="skin-desc-name">Karambit | Gamma Doppler Emerald (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="m9-bayonet">
               <img src="/img/skins/knives/m9bayonet-emerald.webp" draggable="false" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)">
               <div class="skin-desc-name">M9 Bayonet | Gamma Doppler Emerald (Factory New)</div>
@@ -4260,6 +4277,11 @@
             <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
               <img src="/img/skins/gloves/hedge-maze.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Minimal Wear)">
               <div class="skin-desc-name">Sport Gloves | Hedge Maze (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Dragon Lore" weapon="awp">
+              <img src="/img/skins/awp/dragon-lore.webp" draggable="false" alt="AWP | Dragon Lore (Factory New)">
+              <div class="skin-desc-name">AWP | Dragon Lore (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Blaze" weapon="desert-eagle">
@@ -4372,14 +4394,9 @@
               <div class="skin-desc-name">latto (Gold) | Copenhagen 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Starry (Gold)" weapon="copenhagen-2024-contenders-autograph-capsule">
-              <img src="/img/skins/stickers/copenhagen-2024/sticker-starry-gold-copenhagen-2024.png" draggable="false" alt="Starry (Gold) | Copenhagen 2024">
-              <div class="skin-desc-name">Starry (Gold) | Copenhagen 2024</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="XANTARES (Gold)" weapon="copenhagen-2024-challengers-autograph-capsule">
               <img src="/img/skins/stickers/copenhagen-2024/sticker-xantares-gold-copenhagen-2024.png" draggable="false" alt="XANTARES (Gold) | Copenhagen 2024">
-              <div class="skin-amount">11</div>
+              <div class="skin-amount">10</div>
               <div class="skin-desc-name">XANTARES (Gold) | Copenhagen 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
@@ -4623,7 +4640,7 @@
             </div>
             <div class="skin purple" skin-id="EmiliaQAQ (Glitter)" weapon="copenhagen-2024-contenders-autograph-capsule">
               <img src="/img/skins/stickers/copenhagen-2024/sticker-emiliaqaq-glitter-copenhagen-2024.png" draggable="false" alt="EmiliaQAQ (Glitter) | Copenhagen 2024">
-              <div class="skin-amount">6</div>
+              <div class="skin-amount">5</div>
               <div class="skin-desc-name">EmiliaQAQ (Glitter) | Copenhagen 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
@@ -5860,7 +5877,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>480</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>479</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T13:05:06.263Z -->
+  <!-- inventory-updated-at: 2026-05-04T06:52:21.114Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/zerrofix">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/zerrofix">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь zeRRoFIX в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4235,11 +4247,6 @@
               <div class="skin-desc-name">M9 Bayonet | Crimson Web (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
-              <img src="/img/skins/gloves/hedge-maze.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Battle-Scarred)">
-              <div class="skin-desc-name">Sport Gloves | Hedge Maze (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Printstream" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/printstream.webp" draggable="false" alt="M4A1-S | Printstream (Battle-Scarred)">
               <div class="skin-desc-name">M4A1-S | Printstream (Battle-Scarred)</div>
@@ -4248,16 +4255,6 @@
             <div class="skin red" skin-id="Bloodsport" weapon="mp7">
               <img src="/img/skins/mp7/bloodsport.webp" draggable="false" alt="MP7 | Bloodsport (Field-Tested)">
               <div class="skin-desc-name">MP7 | Bloodsport (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fade" weapon="r8-revolver">
-              <img src="/img/skins/r8-revolver/fade.webp" draggable="false" alt="R8 Revolver | Fade (Minimal Wear)">
-              <div class="skin-desc-name">R8 Revolver | Fade (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gold Arabesque" weapon="ak-47">
-              <img src="/img/skins/ak-47/gold-arabesque.webp" draggable="false" alt="Souvenir AK-47 | Gold Arabesque (Field-Tested)">
-              <div class="skin-desc-name">Souvenir AK-47 | Gold Arabesque (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Kill Confirmed" weapon="usp-s">
@@ -4280,11 +4277,6 @@
               <div class="skin-desc-name">Glock-18 | Shinobu (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Shinobu" weapon="glock-18">
-              <img src="/img/skins/glock-18/shinobu.webp" draggable="false" alt="Glock-18 | Shinobu (Well-Worn)">
-              <div class="skin-desc-name">Glock-18 | Shinobu (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="apEX (Holo)" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/apex-holo-budapest-2025.webp" draggable="false" alt="apEX (Holo) | Budapest 2025">
               <div class="skin-desc-name">apEX (Holo) | Budapest 2025</div>
@@ -4295,9 +4287,19 @@
               <div class="skin-desc-name">donk (Holo, Champion) | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin pink" skin-id="zeRRoFIX (Holo)" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-zerrofix-holo-shanghai-2024.png" draggable="false" alt="zeRRoFIX (Holo) | Shanghai 2024">
+              <div class="skin-desc-name">zeRRoFIX (Holo) | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="Crimson Web" weapon="desert-eagle">
               <img src="/img/skins/desert-eagle/crimson-web.webp" draggable="false" alt="Desert Eagle | Crimson Web (Field-Tested)">
               <div class="skin-desc-name">Desert Eagle | Crimson Web (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Serpent Strike" weapon="desert-eagle">
+              <img src="/img/skins/desert-eagle/serpent-strike.webp" draggable="false" alt="Desert Eagle | Serpent Strike (Minimal Wear)">
+              <div class="skin-desc-name">Desert Eagle | Serpent Strike (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Flora Carnivora" weapon="dual-berettas">
@@ -4308,6 +4310,11 @@
             <div class="skin purple" skin-id="Block-18" weapon="glock-18">
               <img src="/img/skins/glock-18/block-18.webp" draggable="false" alt="Glock-18 | Block-18 (Factory New)">
               <div class="skin-desc-name">Glock-18 | Block-18 (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Downtown" weapon="m249">
+              <img src="/img/skins/m249/downtown.webp" draggable="false" alt="M249 | Downtown (Minimal Wear)">
+              <div class="skin-desc-name">M249 | Downtown (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Mount Fuji" weapon="mp9">
@@ -4383,6 +4390,11 @@
             <div class="skin purple" skin-id="donk (Glitter, Champion)" weapon="shanghai-2024-champions-autograph-capsule">
               <img src="/img/skins/stickers/shanghai-2024/sticker-donk-glitter-champion-shanghai-2024.png" draggable="false" alt="donk (Glitter, Champion) | Shanghai 2024">
               <div class="skin-desc-name">donk (Glitter, Champion) | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="FL4MUS (Glitter)" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-fl4mus-glitter-shanghai-2024.png" draggable="false" alt="FL4MUS (Glitter) | Shanghai 2024">
+              <div class="skin-desc-name">FL4MUS (Glitter) | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="ropz (Embroidered)" weapon="budapest-2025">
@@ -4509,56 +4521,6 @@
             <div class="skin blue" skin-id="Winterized" weapon="glock-18">
               <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Battle-Scarred)">
               <div class="skin-desc-name">Glock-18 | Winterized (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Battle-Scarred)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Factory New)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Winterized" weapon="glock-18">
-              <img src="/img/skins/glock-18/winterized.webp" draggable="false" alt="Glock-18 | Winterized (Well-Worn)">
-              <div class="skin-desc-name">Glock-18 | Winterized (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Winterized" weapon="glock-18">
@@ -4727,58 +4689,8 @@
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Battle-Scarred)">
-              <div class="skin-desc-name">MP9 | Nexus (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Factory New)">
-              <div class="skin-desc-name">MP9 | Nexus (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
               <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Field-Tested)">
               <div class="skin-desc-name">MP9 | Nexus (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Field-Tested)">
-              <div class="skin-desc-name">MP9 | Nexus (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Field-Tested)">
-              <div class="skin-desc-name">MP9 | Nexus (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Field-Tested)">
-              <div class="skin-desc-name">MP9 | Nexus (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Nexus (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Nexus (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Nexus (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Nexus (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Nexus" weapon="mp9">
-              <img src="/img/skins/mp9/nexus.webp" draggable="false" alt="MP9 | Nexus (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Nexus (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Nexus" weapon="mp9">
@@ -5031,6 +4943,11 @@
               <div class="skin-desc-name">bLitz | Budapest 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="brnz4n" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-brnz4n-shanghai-2024.png" draggable="false" alt="brnz4n | Shanghai 2024">
+              <div class="skin-desc-name">brnz4n | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Brollan" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/brollan-budapest-2025.webp" draggable="false" alt="Brollan | Budapest 2025">
               <div class="skin-amount">2</div>
@@ -5042,14 +4959,30 @@
               <div class="skin-desc-name">chopper | Budapest 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="decenty" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-decenty-shanghai-2024.png" draggable="false" alt="decenty | Shanghai 2024">
+              <div class="skin-desc-name">decenty | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="donk (Champion)" weapon="shanghai-2024-champions-autograph-capsule">
               <img src="/img/skins/stickers/shanghai-2024/sticker-donk-champion-shanghai-2024.png" draggable="false" alt="donk (Champion) | Shanghai 2024">
               <div class="skin-desc-name">donk (Champion) | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="exit" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-exit-shanghai-2024.png" draggable="false" alt="exit | Shanghai 2024">
+              <div class="skin-desc-name">exit | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="FalleN" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/fallen-budapest-2025.webp" draggable="false" alt="FalleN | Budapest 2025">
               <div class="skin-desc-name">FalleN | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="felps" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-felps-shanghai-2024.png" draggable="false" alt="felps | Shanghai 2024">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">felps | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="FlameZ" weapon="budapest-2025">
@@ -5062,14 +4995,54 @@
               <div class="skin-desc-name">FURIA | Budapest 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Heavygod" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-heavygod-shanghai-2024.png" draggable="false" alt="Heavygod | Shanghai 2024">
+              <div class="skin-desc-name">Heavygod | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="INS" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-ins-shanghai-2024.png" draggable="false" alt="INS | Shanghai 2024">
+              <div class="skin-desc-name">INS | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="insani" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-insani-shanghai-2024.png" draggable="false" alt="insani | Shanghai 2024">
+              <div class="skin-desc-name">insani | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="jackasmo" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-jackasmo-shanghai-2024.png" draggable="false" alt="jackasmo | Shanghai 2024">
+              <div class="skin-desc-name">jackasmo | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="jambo" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-jambo-shanghai-2024.png" draggable="false" alt="jambo | Shanghai 2024">
+              <div class="skin-desc-name">jambo | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="JBa" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-jba-shanghai-2024.png" draggable="false" alt="JBa | Shanghai 2024">
+              <div class="skin-desc-name">JBa | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Jimpphat" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/jimpphat-budapest-2025.webp" draggable="false" alt="Jimpphat | Budapest 2025">
               <div class="skin-desc-name">Jimpphat | Budapest 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Kaze" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-kaze-shanghai-2024.png" draggable="false" alt="Kaze | Shanghai 2024">
+              <div class="skin-desc-name">Kaze | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="KSCERATO" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/kscerato-budapest-2025.webp" draggable="false" alt="KSCERATO | Budapest 2025">
               <div class="skin-desc-name">KSCERATO | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="L1haNg" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-l1hang-shanghai-2024.png" draggable="false" alt="L1haNg | Shanghai 2024">
+              <div class="skin-desc-name">L1haNg | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="MATYS" weapon="budapest-2025">
@@ -5087,6 +5060,12 @@
               <img src="/img/skins/stickers/budapest-2025/pain-gaming-budapest-2025.webp" draggable="false" alt="paiN Gaming | Budapest 2025">
               <div class="skin-amount">3</div>
               <div class="skin-desc-name">paiN Gaming | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="s-chilla" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-s-chilla-shanghai-2024.png" draggable="false" alt="s-chilla | Shanghai 2024">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">s-chilla | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="sh1ro" weapon="budapest-2025">
@@ -5128,6 +5107,11 @@
               <div class="skin-desc-name">torzsi | Budapest 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="TRY" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-try-shanghai-2024.png" draggable="false" alt="TRY | Shanghai 2024">
+              <div class="skin-desc-name">TRY | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Vitality" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/vitality-budapest-2025.webp" draggable="false" alt="Vitality | Budapest 2025">
               <div class="skin-desc-name">Vitality | Budapest 2025</div>
@@ -5141,6 +5125,11 @@
             <div class="skin blue" skin-id="yuurih" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/yuurih-budapest-2025.webp" draggable="false" alt="yuurih | Budapest 2025">
               <div class="skin-desc-name">yuurih | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="ztr" weapon="shanghai-2024-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-ztr-shanghai-2024.png" draggable="false" alt="ztr | Shanghai 2024">
+              <div class="skin-desc-name">ztr | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="ZywOo" weapon="budapest-2025">
@@ -5162,7 +5151,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>194</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>191</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

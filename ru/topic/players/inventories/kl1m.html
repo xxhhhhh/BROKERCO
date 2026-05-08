@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:06:08.893Z -->
+  <!-- inventory-updated-at: 2026-05-02T06:08:01.985Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/kl1m">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/kl1m">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь kl1m в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4235,21 +4247,6 @@
               <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Emerald (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Doppler Phase 2" weapon="karambit">
-              <img src="/img/skins/knives/karambit-doppler-phase-2.webp" draggable="false" alt="Karambit | Doppler Phase 2 (Minimal Wear)">
-              <div class="skin-desc-name">Karambit | Doppler Phase 2 (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-              <img src="/img/skins/ak-47/wild-lotus.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-              <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Kill Confirmed" weapon="usp-s">
-              <img src="/img/skins/usp-s/kill-confirmed.webp" draggable="false" alt="StatTrak™ USP-S | Kill Confirmed (Minimal Wear)">
-              <div class="skin-desc-name">StatTrak™ USP-S | Kill Confirmed (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin purple" skin-id="Aleksib (Embroidered)" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/aleksib-embroidered-budapest-2025.webp" draggable="false" alt="Aleksib (Embroidered) | Budapest 2025">
               <div class="skin-desc-name">Aleksib (Embroidered) | Budapest 2025</div>
@@ -4560,6 +4557,12 @@
               <div class="skin-desc-name">mezii | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="MIBR" weapon="budapest-2025">
+              <img src="/img/skins/stickers/budapest-2025/mibr-budapest-2025.webp" draggable="false" alt="MIBR | Budapest 2025">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">MIBR | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Moseyuh" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/moseyuh-budapest-2025.webp" draggable="false" alt="Moseyuh | Budapest 2025">
               <div class="skin-desc-name">Moseyuh | Budapest 2025</div>
@@ -4721,6 +4724,11 @@
               <div class="skin-desc-name">Souvenir P90 | Verdant Growth (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Electric Blue" weapon="zeus-x27">
+              <img src="/img/skins/zeus-x27/electric-blue.webp" draggable="false" alt="Zeus x27 | Electric Blue (Field-Tested)">
+              <div class="skin-desc-name">Zeus x27 | Electric Blue (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Storm" weapon="aug">
               <img src="/img/skins/aug/storm.webp" draggable="false" alt="AUG | Storm (Field-Tested)">
               <div class="skin-desc-name">AUG | Storm (Field-Tested)</div>
@@ -4801,6 +4809,11 @@
               <div class="skin-desc-name">Souvenir PP-Bizon | Anolis (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin white" skin-id="Anolis" weapon="pp-bizon">
+              <img src="/img/skins/pp-bizon/anolis.webp" draggable="false" alt="Souvenir PP-Bizon | Anolis (Factory New)">
+              <div class="skin-desc-name">Souvenir PP-Bizon | Anolis (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Prey" weapon="ssg-08">
               <img src="/img/skins/ssg-08/prey.webp" draggable="false" alt="Souvenir SSG 08 | Prey (Battle-Scarred)">
               <div class="skin-desc-name">Souvenir SSG 08 | Prey (Battle-Scarred)</div>
@@ -4834,7 +4847,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>234</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>235</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

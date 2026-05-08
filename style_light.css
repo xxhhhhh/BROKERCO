@@ -127,8 +127,6 @@ body {
     border-radius: var(--main-border);
     z-index: -1;
     background: var(--icongradient);
-    filter: drop-shadow(0 1px 1px rgb(175 175 175)) blur(0);
-    box-shadow: unset;
 }
 
 .mirror-redirect:hover .mirror {
@@ -763,6 +761,10 @@ h3,
 .newest-boxes .box .logobg .best {
     background: var(--darkygray);
     text-shadow: none;
+}
+
+.main-page .box .logobg .best {
+    background: var(--darkgray);
 }
 
 .topic-filter .singlemod-box[data-title]::after {

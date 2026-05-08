@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:11:13.905Z -->
+  <!-- inventory-updated-at: 2026-05-06T05:56:49.443Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/yuurih">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/yuurih">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь yuurih в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4577,6 +4589,11 @@
               <div class="skin-desc-name">FURIA (Glitter) | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="G2 Esports (Foil)" weapon="austin-2025-legends-sticker-capsule">
+              <img src="/img/skins/stickers/austin-2025/sticker-g2-esports-foil-austin-2025.webp" draggable="false" alt="G2 Esports (Foil) | Austin 2025">
+              <div class="skin-desc-name">G2 Esports (Foil) | Austin 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="gla1ve (Glitter)" weapon="copenhagen-2024-challengers-autograph-capsule">
               <img src="/img/skins/stickers/copenhagen-2024/sticker-gla1ve-glitter-copenhagen-2024.png" draggable="false" alt="gla1ve (Glitter) | Copenhagen 2024">
               <div class="skin-desc-name">gla1ve (Glitter) | Copenhagen 2024</div>
@@ -6175,6 +6192,11 @@
               <div class="skin-desc-name">CZ75-Auto | Jungle Dashed (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin white" skin-id="BorDeux" weapon="dual-berettas">
+              <img src="/img/skins/dual-berettas/bordeux.webp" draggable="false" alt="Dual Berettas | BorDeux (Field-Tested)">
+              <div class="skin-desc-name">Dual Berettas | BorDeux (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Navy Sheen" weapon="mag-7">
               <img src="/img/skins/mag-7/navy-sheen.webp" draggable="false" alt="MAG-7 | Navy Sheen (Factory New)">
               <div class="skin-desc-name">MAG-7 | Navy Sheen (Factory New)</div>
@@ -6483,7 +6505,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>503</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>505</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

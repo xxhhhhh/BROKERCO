@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:29:22.996Z -->
+  <!-- inventory-updated-at: 2026-04-29T06:48:50.398Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/stavn">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/stavn">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore stavn's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4225,6 +4237,11 @@
               <div class="skin-desc-name">Butterfly Knife | Tiger Tooth (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Case Hardened" weapon="karambit">
+              <img src="/img/skins/knives/karambit-case-hardened.webp" draggable="false" alt="Karambit | Case Hardened (Minimal Wear)">
+              <div class="skin-desc-name">Karambit | Case Hardened (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Marble Fade" weapon="karambit">
               <img src="/img/skins/knives/karambit-marble-fade.webp" draggable="false" alt="Karambit | Marble Fade (Factory New)">
               <div class="skin-desc-name">Karambit | Marble Fade (Factory New)</div>
@@ -4591,6 +4608,11 @@
               <div class="skin-desc-name">SG 553 | Heavy Metal (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Abyss" weapon="ssg-08">
+              <img src="/img/skins/ssg-08/abyss.webp" draggable="false" alt="SSG 08 | Abyss (Factory New)">
+              <div class="skin-desc-name">SSG 08 | Abyss (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Flame Test" weapon="five-seven">
               <img src="/img/skins/five-seven/flame-test.webp" draggable="false" alt="StatTrak™ Five-SeveN | Flame Test (Minimal Wear)">
               <div class="skin-desc-name">StatTrak™ Five-SeveN | Flame Test (Minimal Wear)</div>
@@ -4706,6 +4728,11 @@
               <div class="skin-desc-name">Souvenir Glock-18 | High Beam (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Banana Leaf" weapon="tec-9">
+              <img src="/img/skins/tec-9/banana-leaf.webp" draggable="false" alt="Tec-9 | Banana Leaf (Factory New)">
+              <div class="skin-desc-name">Tec-9 | Banana Leaf (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="VariCamo" weapon="tec-9">
               <img src="/img/skins/tec-9/varicamo.webp" draggable="false" alt="Tec-9 | VariCamo (Minimal Wear)">
               <div class="skin-desc-name">Tec-9 | VariCamo (Minimal Wear)</div>
@@ -4764,7 +4791,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>115</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>118</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:08:17.012Z -->
+  <!-- inventory-updated-at: 2026-05-08T06:04:26.763Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/jw">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/jw">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь JW в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -526,6 +538,7 @@
         </div>
         <div class="players-box team">
           <div class="players-sign"></div>
+          <a href="/ru/topic/players/inventories/maxster" class="player" data-title="maxster"><div class="player-photo"><img src="/img/skins/players/crop/maxster.webp" alt="maxster Photo"></div></a>
           <a href="/ru/topic/players/inventories/ro1f" class="player" data-title="Ro1f"><div class="player-photo"><img src="/img/skins/players/crop/ro1f.webp" alt="Ro1f Photo"></div></a>
           <a href="/ru/topic/players/inventories/bobeksde" class="player" data-title="bobeksde"><div class="player-photo"><img src="/img/skins/players/crop/bobeksde.webp" alt="bobeksde Photo"></div></a>
           <a href="/ru/topic/players/inventories/dex" class="player" data-title="dex"><div class="player-photo"><img src="/img/skins/players/crop/dex.webp" alt="dex Photo"></div></a>
@@ -4229,19 +4242,9 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Gamma Doppler Phase 4" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-gamma-doppler-phase-4.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Phase 4 (Factory New)">
-              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 4 (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Omega" weapon="sport-gloves">
               <img src="/img/skins/gloves/omega.webp" draggable="false" alt="Sport Gloves | Omega (Field-Tested)">
               <div class="skin-desc-name">Sport Gloves | Omega (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Scarlet Shamagh" weapon="sport-gloves">
-              <img src="/img/skins/gloves/scarlet-shamagh.webp" draggable="false" alt="Sport Gloves | Scarlet Shamagh (Field-Tested)">
-              <div class="skin-desc-name">Sport Gloves | Scarlet Shamagh (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Vice" weapon="sport-gloves">
@@ -4305,18 +4308,8 @@
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Franklin" weapon="p250">
-              <img src="/img/skins/p250/franklin.webp" draggable="false" alt="P250 | Franklin (Field-Tested)">
-              <div class="skin-desc-name">P250 | Franklin (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Franklin" weapon="p250">
               <img src="/img/skins/p250/franklin.webp" draggable="false" alt="P250 | Franklin (Minimal Wear)">
               <div class="skin-desc-name">P250 | Franklin (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Redline" weapon="ak-47">
-              <img src="/img/skins/ak-47/redline.webp" draggable="false" alt="StatTrak™ AK-47 | Redline (Minimal Wear)">
-              <div class="skin-desc-name">StatTrak™ AK-47 | Redline (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Yellow Jacket" weapon="cz75-auto">
@@ -5229,7 +5222,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>226</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>222</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

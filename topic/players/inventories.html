@@ -12,32 +12,44 @@
     <link rel="icon" type="image/png" href="/img/favicon180px.png" sizes="180x180">
     <link rel="icon" type="image/png" href="/img/favicon192px.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/img/favicon192px.png">
-    <meta name="msapplication-TileImage" content="/img/favicon192px.png"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta name="msapplication-TileImage" content="/img/favicon192px.png">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link id="theme-style" rel="stylesheet" href="" disabled>
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta name="description" content="Explore the inventories of professional CS2 players and streamers. View all skins, check their value, and analyze the loadouts of top players. Find inspiration for your perfect inventory.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta property="og:type" content="website">
@@ -977,6 +989,19 @@
           <span class="player-team">MOUZ</span>
           <div class="player-status">
             <img class="mouz" src="/img/skins/teams/mouz.webp" alt="MOUZ">
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="/topic/players/inventories/niko" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="NiKo Photo" draggable="false" src="/img/skins/players/niko.webp">
+        <div class="player-bio">
+          <span class="player-nickname">NiKo</span>
+          <span class="player-name">Nikola Kovač</span>
+          <span class="player-team">Team Falcons</span>
+          <div class="player-status">
+            <img class="team-falcons" src="/img/skins/teams/team-falcons.webp" alt="Team Falcons">
           </div>
         </div>
       </div>
@@ -2320,6 +2345,19 @@
         </div>
       </div>
     </a>
+    <a href="/topic/players/inventories/try" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="try Photo" draggable="false" src="/img/skins/players/try.webp">
+        <div class="player-bio">
+          <span class="player-nickname">try</span>
+          <span class="player-name">Santino Bruno</span>
+          <span class="player-team">Passion UA</span>
+          <div class="player-status">
+            <img class="passion-ua" src="/img/skins/teams/passion-ua.webp" alt="Passion UA">
+          </div>
+        </div>
+      </div>
+    </a>
     <a href="/topic/players/inventories/senzu" class="topic-box player-box">
       <div class="logobg">
         <img alt="Senzu Photo" draggable="false" src="/img/skins/players/senzu.webp">
@@ -2762,6 +2800,19 @@
         </div>
       </div>
     </a>
+    <a href="/topic/players/inventories/maxster" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="maxster Photo" draggable="false" src="/img/skins/players/maxster.webp">
+        <div class="player-bio">
+          <span class="player-nickname">maxster</span>
+          <span class="player-name">Max Jansson</span>
+          <span class="player-team">EYEBALLERS</span>
+          <div class="player-status">
+            <img class="eyeballers" src="/img/skins/teams/eyeballers.webp" alt="EYEBALLERS">
+          </div>
+        </div>
+      </div>
+    </a>
     <a href="/topic/players/inventories/ro1f" class="topic-box player-box">
       <div class="logobg">
         <img alt="Ro1f Photo" draggable="false" src="/img/skins/players/ro1f.webp">
@@ -3073,6 +3124,19 @@
         </div>
       </div>
     </a>
+    <a href="/topic/players/inventories/luken" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="Luken Photo" draggable="false" src="/img/skins/players/luken.webp">
+        <div class="player-bio">
+          <span class="player-nickname">Luken</span>
+          <span class="player-name">Luca Nadotti</span>
+          <span class="player-team">Gaimin Gladiators</span>
+          <div class="player-status">
+            <img class="gaimin-gladiators" src="/img/skins/teams/gaimin-gladiators.webp" alt="Gaimin Gladiators">
+          </div>
+        </div>
+      </div>
+    </a>
     <a href="/topic/players/inventories/jota" class="topic-box player-box">
       <div class="logobg">
         <img alt="JOTA Photo" draggable="false" src="/img/skins/players/jota.webp">
@@ -3092,6 +3156,19 @@
         <div class="player-bio">
           <span class="player-nickname">hAdji</span>
           <span class="player-name">Ali Haïnouss</span>
+          <span class="player-team">illwill</span>
+          <div class="player-status">
+            <img class="illwill" src="/img/skins/teams/illwill.webp" alt="illwill">
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="/topic/players/inventories/dycha" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="dycha Photo" draggable="false" src="/img/skins/players/dycha.webp">
+        <div class="player-bio">
+          <span class="player-nickname">dycha</span>
+          <span class="player-name">Paweł Dycha</span>
           <span class="player-team">illwill</span>
           <div class="player-status">
             <img class="illwill" src="/img/skins/teams/illwill.webp" alt="illwill">
@@ -3131,6 +3208,19 @@
         <div class="player-bio">
           <span class="player-nickname">gafolo</span>
           <span class="player-name">Victor Andrade</span>
+          <span class="player-team">Sharks Esports</span>
+          <div class="player-status">
+            <img class="sharks-esports" src="/img/skins/teams/sharks-esports.webp" alt="Sharks Esports">
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="/topic/players/inventories/koala" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="koala Photo" draggable="false" src="/img/skins/players/koala.webp">
+        <div class="player-bio">
+          <span class="player-nickname">koala</span>
+          <span class="player-name">João Pfeffer</span>
           <span class="player-team">Sharks Esports</span>
           <div class="player-status">
             <img class="sharks-esports" src="/img/skins/teams/sharks-esports.webp" alt="Sharks Esports">
@@ -3320,6 +3410,32 @@
         </div>
       </div>
     </a>
+    <a href="/topic/players/inventories/kashl1d" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="kashl1d Photo" draggable="false" src="/img/skins/players/kashl1d.webp">
+        <div class="player-bio">
+          <span class="player-nickname">kashl1d</span>
+          <span class="player-name">Danila Dronov</span>
+          <span class="player-team">K27</span>
+          <div class="player-status">
+            <img class="k27" src="/img/skins/teams/k27.webp" alt="K27">
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="/topic/players/inventories/qw1nk1" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="qw1nk1 Photo" draggable="false" src="/img/skins/players/qw1nk1.webp">
+        <div class="player-bio">
+          <span class="player-nickname">qw1nk1</span>
+          <span class="player-name">Daniil Kabilov</span>
+          <span class="player-team">K27</span>
+          <div class="player-status">
+            <img class="k27" src="/img/skins/teams/k27.webp" alt="K27">
+          </div>
+        </div>
+      </div>
+    </a>
     <a href="/topic/players/inventories/westmelon" class="topic-box player-box">
       <div class="logobg">
         <img alt="Westmelon Photo" draggable="false" src="/img/skins/players/westmelon.webp">
@@ -3482,6 +3598,19 @@
         <div class="player-bio">
           <span class="player-nickname">rigoN</span>
           <span class="player-name">Rigon Gashi</span>
+          <span class="player-team">Eternal Fire</span>
+          <div class="player-status">
+            <img class="eternal-fire" src="/img/skins/teams/eternal-fire.webp" alt="Eternal Fire">
+          </div>
+        </div>
+      </div>
+    </a>
+    <a href="/topic/players/inventories/woro2k" class="topic-box player-box">
+      <div class="logobg">
+        <img alt="Woro2k Photo" draggable="false" src="/img/skins/players/woro2k.webp">
+        <div class="player-bio">
+          <span class="player-nickname">Woro2k</span>
+          <span class="player-name">Volodymyr Veletniuk</span>
           <span class="player-team">Eternal Fire</span>
           <div class="player-status">
             <img class="eternal-fire" src="/img/skins/teams/eternal-fire.webp" alt="Eternal Fire">
@@ -4111,7 +4240,7 @@
     </a>
     <a href="/topic/players/inventories/smithzz" class="topic-box player-box">
       <div class="logobg">
-        <img alt="SmithZz Photo" draggable="false" src="/img/skins/players/smithzz.webp">
+        <img alt="CSGOBROKER Mascotte" draggable="false" src="/img/skins/players/unknown.webp">
         <div class="player-bio">
           <span class="player-nickname">SmithZz</span>
           <span class="player-name">Edouard Dubourdeaux</span>

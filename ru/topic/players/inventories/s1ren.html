@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T05:55:36.037Z -->
+  <!-- inventory-updated-at: 2026-05-02T05:57:29.424Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/s1ren">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/s1ren">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь S1ren в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4245,6 +4257,11 @@
               <div class="skin-desc-name">Karambit | Gamma Doppler Phase 1 (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Brocade Flowers" weapon="driver-gloves">
+              <img src="/img/skins/gloves/brocade-flowers.webp" draggable="false" alt="Driver Gloves | Brocade Flowers (Field-Tested)">
+              <div class="skin-desc-name">Driver Gloves | Brocade Flowers (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
               <img src="/img/skins/gloves/hedge-maze.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Field-Tested)">
               <div class="skin-desc-name">Sport Gloves | Hedge Maze (Field-Tested)</div>
@@ -4499,6 +4516,11 @@
               <div class="skin-desc-name">FaZe Clan | Rio 2022</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="FlyQuest" weapon="austin-2025-contenders-sticker-capsule">
+              <img src="/img/skins/stickers/austin-2025/sticker-flyquest-austin-2025.webp" draggable="false" alt="FlyQuest | Austin 2025">
+              <div class="skin-desc-name">FlyQuest | Austin 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="IEM" weapon="rio-2022-challengers-sticker-capsule">
               <img src="/img/skins/stickers/rio-2022/sticker-iem-rio-2022.png" draggable="false" alt="IEM | Rio 2022">
               <div class="skin-desc-name">IEM | Rio 2022</div>
@@ -4616,6 +4638,11 @@
               <div class="skin-desc-name">SCAR-20 | Contractor (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin white" skin-id="Inlay" weapon="r8-revolver">
+              <img src="/img/skins/r8-revolver/inlay.webp" draggable="false" alt="Souvenir R8 Revolver | Inlay (Field-Tested)">
+              <div class="skin-desc-name">Souvenir R8 Revolver | Inlay (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Parched" weapon="sawed-off">
               <img src="/img/skins/sawed-off/parched.webp" draggable="false" alt="Souvenir Sawed-Off | Parched (Field-Tested)">
               <div class="skin-desc-name">Souvenir Sawed-Off | Parched (Field-Tested)</div>
@@ -4624,7 +4651,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>117</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>120</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

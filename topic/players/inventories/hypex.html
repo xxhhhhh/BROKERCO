@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T12:26:25.556Z -->
+  <!-- inventory-updated-at: 2026-05-04T06:09:19.516Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/hypex">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/hypex">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore hypex's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4238,6 +4250,11 @@
               <div class="skin-desc-name">Nomad Knife | Ultraviolet (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Crimson Web" weapon="specialist-gloves">
+              <img src="/img/skins/gloves/crimson-web.webp" draggable="false" alt="Specialist Gloves | Crimson Web (Minimal Wear)">
+              <div class="skin-desc-name">Specialist Gloves | Crimson Web (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Neo-Noir" weapon="awp">
               <img src="/img/skins/awp/neo-noir.webp" draggable="false" alt="AWP | Neo-Noir (Minimal Wear)">
               <div class="skin-desc-name">AWP | Neo-Noir (Minimal Wear)</div>
@@ -4253,9 +4270,19 @@
               <div class="skin-desc-name">USP-S | Printstream (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin pink" skin-id="Ice Coaled" weapon="ak-47">
+              <img src="/img/skins/ak-47/ice-coaled.webp" draggable="false" alt="AK-47 | Ice Coaled (Field-Tested)">
+              <div class="skin-desc-name">AK-47 | Ice Coaled (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin pink" skin-id="Point Disarray" weapon="ak-47">
               <img src="/img/skins/ak-47/point-disarray.webp" draggable="false" alt="AK-47 | Point Disarray (Minimal Wear)">
               <div class="skin-desc-name">AK-47 | Point Disarray (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Duality" weapon="awp">
+              <img src="/img/skins/awp/duality.webp" draggable="false" alt="AWP | Duality (Field-Tested)">
+              <div class="skin-desc-name">AWP | Duality (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Twin Turbo" weapon="dual-berettas">
@@ -4263,9 +4290,19 @@
               <div class="skin-desc-name">Dual Berettas | Twin Turbo (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin pink" skin-id="Chromatic Aberration" weapon="galil-ar">
+              <img src="/img/skins/galil-ar/chromatic-aberration.webp" draggable="false" alt="Galil AR | Chromatic Aberration (Minimal Wear)">
+              <div class="skin-desc-name">Galil AR | Chromatic Aberration (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin pink" skin-id="Shinobu" weapon="glock-18">
               <img src="/img/skins/glock-18/shinobu.webp" draggable="false" alt="Glock-18 | Shinobu (Field-Tested)">
               <div class="skin-desc-name">Glock-18 | Shinobu (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Black Lotus" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/black-lotus.webp" draggable="false" alt="M4A1-S | Black Lotus (Minimal Wear)">
+              <div class="skin-desc-name">M4A1-S | Black Lotus (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Desolate Space" weapon="m4a4">
@@ -4278,9 +4315,19 @@
               <div class="skin-desc-name">P250 | Kintsugi (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="Mulberry" weapon="desert-eagle">
+              <img src="/img/skins/desert-eagle/mulberry.webp" draggable="false" alt="Desert Eagle | Mulberry (Minimal Wear)">
+              <div class="skin-desc-name">Desert Eagle | Mulberry (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="Rapid Eye Movement" weapon="famas">
               <img src="/img/skins/famas/rapid-eye-movement.webp" draggable="false" alt="FAMAS | Rapid Eye Movement (Field-Tested)">
               <div class="skin-desc-name">FAMAS | Rapid Eye Movement (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Dark Sigil" weapon="nova">
+              <img src="/img/skins/nova/dark-sigil.webp" draggable="false" alt="Nova | Dark Sigil (Factory New)">
+              <div class="skin-desc-name">Nova | Dark Sigil (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Small Game" weapon="p250">
@@ -4303,6 +4350,11 @@
               <div class="skin-desc-name">Tec-9 | Ice Cap (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Irezumi" weapon="xm1014">
+              <img src="/img/skins/xm1014/irezumi.webp" draggable="false" alt="XM1014 | Irezumi (Battle-Scarred)">
+              <div class="skin-desc-name">XM1014 | Irezumi (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Midnight Palm" weapon="cz75-auto">
               <img src="/img/skins/cz75-auto/midnight-palm.webp" draggable="false" alt="Souvenir CZ75-Auto | Midnight Palm (Factory New)">
               <div class="skin-desc-name">Souvenir CZ75-Auto | Midnight Palm (Factory New)</div>
@@ -4316,6 +4368,11 @@
             <div class="skin white" skin-id="Coolant" weapon="five-seven">
               <img src="/img/skins/five-seven/coolant.webp" draggable="false" alt="Five-SeveN | Coolant (Minimal Wear)">
               <div class="skin-desc-name">Five-SeveN | Coolant (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Short Ochre" weapon="mp7">
+              <img src="/img/skins/mp7/short-ochre.webp" draggable="false" alt="MP7 | Short Ochre (Field-Tested)">
+              <div class="skin-desc-name">MP7 | Short Ochre (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin white" skin-id="Slide" weapon="mp9">
@@ -4361,7 +4418,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>26</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>35</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

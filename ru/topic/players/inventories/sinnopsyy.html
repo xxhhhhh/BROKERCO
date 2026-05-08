@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-26T06:42:07.716Z -->
+  <!-- inventory-updated-at: 2026-05-05T06:53:47.082Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/sinnopsyy">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/sinnopsyy">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь sinnopsyy в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4227,16 +4239,6 @@
               <div class="skin-desc-name">Butterfly Knife | Slaughter (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Black Laminate" weapon="m9-bayonet">
-              <img src="/img/skins/knives/m9-black-laminate.webp" draggable="false" alt="M9 Bayonet | Black Laminate (Minimal Wear)">
-              <div class="skin-desc-name">M9 Bayonet | Black Laminate (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blackbook" weapon="specialist-gloves">
-              <img src="/img/skins/gloves/blackbook.webp" draggable="false" alt="Specialist Gloves | Blackbook (Battle-Scarred)">
-              <div class="skin-desc-name">Specialist Gloves | Blackbook (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="The Oligarch" weapon="ak-47">
               <img src="/img/skins/ak-47/the-oligarch.webp" draggable="false" alt="AK-47 | The Oligarch (Factory New)">
               <div class="skin-desc-name">AK-47 | The Oligarch (Factory New)</div>
@@ -4279,6 +4281,21 @@
               <div class="skin-desc-name">sinnopsyy (Gold) | Rio 2022</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin pink" skin-id="Smoking Kills" weapon="mp7">
+              <img src="/img/skins/mp7/smoking-kills.webp" draggable="false" alt="MP7 | Smoking Kills (Well-Worn)">
+              <div class="skin-desc-name">MP7 | Smoking Kills (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Deathgaze" weapon="p90">
+              <img src="/img/skins/p90/deathgaze.webp" draggable="false" alt="P90 | Deathgaze (Field-Tested)">
+              <div class="skin-desc-name">P90 | Deathgaze (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Kintsugi" weapon="p250">
+              <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="P250 | Kintsugi (Field-Tested)">
+              <div class="skin-desc-name">P250 | Kintsugi (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin pink" skin-id="Death Strike" weapon="ssg-08">
               <img src="/img/skins/ssg-08/death-strike.webp" draggable="false" alt="Souvenir SSG 08 | Death Strike (Field-Tested)">
               <div class="skin-desc-name">Souvenir SSG 08 | Death Strike (Field-Tested)</div>
@@ -4317,9 +4334,19 @@
               <div class="skin-desc-name">AK-47 | Blue Laminate (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="Firebreathing" weapon="desert-eagle">
+              <img src="/img/skins/desert-eagle/firebreathing.webp" draggable="false" alt="Desert Eagle | Firebreathing (Well-Worn)">
+              <div class="skin-desc-name">Desert Eagle | Firebreathing (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="Dragon Tattoo" weapon="glock-18">
               <img src="/img/skins/glock-18/dragon-tattoo.webp" draggable="false" alt="Glock-18 | Dragon Tattoo (Factory New)">
               <div class="skin-desc-name">Glock-18 | Dragon Tattoo (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Liquidation" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/liquidation.webp" draggable="false" alt="M4A1-S | Liquidation (Field-Tested)">
+              <div class="skin-desc-name">M4A1-S | Liquidation (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="CAUTION!" weapon="galil-ar">
@@ -4347,10 +4374,50 @@
               <div class="skin-desc-name">Souvenir USP-S | Orange Anolis (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="Ocular" weapon="nova">
+              <img src="/img/skins/nova/ocular.webp" draggable="false" alt="StatTrak™ Nova | Ocular (Field-Tested)">
+              <div class="skin-desc-name">StatTrak™ Nova | Ocular (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Arsenic Spill" weapon="awp">
+              <img src="/img/skins/awp/arsenic-spill.webp" draggable="false" alt="AWP | Arsenic Spill (Factory New)">
+              <div class="skin-desc-name">AWP | Arsenic Spill (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Stitch-Loaded" weapon="small-arms-charms">
               <img src="/img/skins/charms/small-arms-charms/charm-stitch-loaded.png" draggable="false" alt="Charm | Stitch-Loaded">
               <div class="skin-amount">2</div>
               <div class="skin-desc-name">Charm | Stitch-Loaded</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Dark Polymer" weapon="five-seven">
+              <img src="/img/skins/five-seven/dark-polymer.webp" draggable="false" alt="Five-SeveN | Dark Polymer (Field-Tested)">
+              <div class="skin-desc-name">Five-SeveN | Dark Polymer (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Zubastick" weapon="m4a4">
+              <img src="/img/skins/m4a4/zubastick.webp" draggable="false" alt="M4A4 | Zubastick (Battle-Scarred)">
+              <div class="skin-desc-name">M4A4 | Zubastick (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Zubastick" weapon="m4a4">
+              <img src="/img/skins/m4a4/zubastick.webp" draggable="false" alt="M4A4 | Zubastick (Well-Worn)">
+              <div class="skin-desc-name">M4A4 | Zubastick (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Broken Record" weapon="mp9">
+              <img src="/img/skins/mp9/broken-record.webp" draggable="false" alt="MP9 | Broken Record (Minimal Wear)">
+              <div class="skin-desc-name">MP9 | Broken Record (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Red Wing" weapon="p2000">
+              <img src="/img/skins/p2000/red-wing.webp" draggable="false" alt="P2000 | Red Wing (Well-Worn)">
+              <div class="skin-desc-name">P2000 | Red Wing (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="RMX" weapon="pp-bizon">
+              <img src="/img/skins/pp-bizon/rmx.webp" draggable="false" alt="PP-Bizon | RMX (Well-Worn)">
+              <div class="skin-desc-name">PP-Bizon | RMX (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Blaze" weapon="r8-revolver">
@@ -4376,6 +4443,21 @@
             <div class="skin blue" skin-id="Fusion" weapon="sawed-off">
               <img src="/img/skins/sawed-off/fusion.webp" draggable="false" alt="StatTrak™ Sawed-Off | Fusion (Battle-Scarred)">
               <div class="skin-desc-name">StatTrak™ Sawed-Off | Fusion (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Fusion" weapon="sawed-off">
+              <img src="/img/skins/sawed-off/fusion.webp" draggable="false" alt="StatTrak™ Sawed-Off | Fusion (Battle-Scarred)">
+              <div class="skin-desc-name">StatTrak™ Sawed-Off | Fusion (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Fragment" weapon="ump-45">
+              <img src="/img/skins/ump-45/fragment.webp" draggable="false" alt="UMP-45 | Fragment (Field-Tested)">
+              <div class="skin-desc-name">UMP-45 | Fragment (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Silent Shot" weapon="usp-s">
+              <img src="/img/skins/usp-s/silent-shot.webp" draggable="false" alt="USP-S | Silent Shot (Minimal Wear)">
+              <div class="skin-desc-name">USP-S | Silent Shot (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Austin 2025 Highlight | apEX Double Kill" weapon="charm">
@@ -4461,7 +4543,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>53</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>67</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

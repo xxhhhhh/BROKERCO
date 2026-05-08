@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/898780b2-bf70-4c28-8e0d-b9600be8397e",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-26T05:44:57.802Z",
+  "updatedAt": "2026-05-08T05:38:56.717Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 52,
-  "totalItemsGrouped": 52,
+  "totalItemsRaw": 60,
+  "totalItemsGrouped": 60,
   "items": [
     {
-      "assetid": "50830184811",
-      "classid": "7993040524",
+      "assetid": "51328763066",
+      "classid": "7993047043",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Butterfly Knife | Doppler",
       "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C8D8236A146575C9D04BCCE823CCE0CEF8CBF04D5E0123CB887CCCA0C4B8C01AB6D883",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208D9D37043616328C950E89AD6489A58BBD8EB51A0F07548ECD338FE5AEFD85FC8F5A95",
       "tags": [
         {
           "category": "Type",
@@ -55,9 +55,9 @@
           "name": ""
         }
       ],
-      "float": 0.05915357545,
-      "seed": 564,
-      "phase": "Sapphire"
+      "float": 0.002479618182,
+      "seed": 318,
+      "phase": "Black Pearl"
     },
     {
       "assetid": "49814876833",
@@ -103,7 +103,7 @@
       "name": "★ Karambit | Doppler",
       "market_hash_name": "★ Karambit | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A0B0775C4F3E1EA1B85BA38000A388A690A39819462840A3E070A2C8BAD0A46D0F4D1A",
       "tags": [
         {
           "category": "Type",
@@ -125,7 +125,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.007946782745,
+      "seed": 336,
+      "phase": "Sapphire"
     },
     {
       "assetid": "50257088577",
@@ -323,6 +326,42 @@
       ]
     },
     {
+      "assetid": "51213222458",
+      "classid": "8246919688",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "P250 | Kintsugi",
+      "market_hash_name": "P250 | Kintsugi (Field-Tested)",
+      "type": "Classified Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "48578789019",
       "classid": "7993039561",
       "instanceid": "7940905622",
@@ -407,6 +446,86 @@
       ]
     },
     {
+      "assetid": "51330281115",
+      "classid": "7993037632",
+      "instanceid": "6276369359",
+      "amount": 1,
+      "name": "USP-S | Orion",
+      "market_hash_name": "USP-S | Orion (Factory New)",
+      "type": "Classified Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51213306127",
+      "classid": "8246907255",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "AK-47 | Crane Flight",
+      "market_hash_name": "AK-47 | Crane Flight (Field-Tested)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50295260131",
       "classid": "8246917616",
       "instanceid": "188530139",
@@ -449,6 +568,42 @@
       "amount": 1,
       "name": "MP9 | Food Chain",
       "market_hash_name": "MP9 | Food Chain (Minimal Wear)",
+      "type": "Classified SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51213262370",
+      "classid": "8246922595",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "P90 | Deathgaze",
+      "market_hash_name": "P90 | Deathgaze (Field-Tested)",
       "type": "Classified SMG",
       "inspectLink": "",
       "tags": [
@@ -819,9 +974,9 @@
       ]
     },
     {
-      "assetid": "51067756638",
+      "assetid": "51327615277",
       "classid": "7993036833",
-      "instanceid": "7943922100",
+      "instanceid": "188530139",
       "amount": 1,
       "name": "M4A1-S | Vaporwave",
       "market_hash_name": "M4A1-S | Vaporwave (Minimal Wear)",
@@ -851,18 +1006,6 @@
         {
           "category": "Exterior",
           "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
         }
       ]
     },
@@ -874,6 +1017,42 @@
       "name": "MAC-10 | Neon Rider",
       "market_hash_name": "MAC-10 | Neon Rider (Factory New)",
       "type": "Covert SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51213295542",
+      "classid": "8246934171",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "AWP | Queen's Gambit",
+      "market_hash_name": "AWP | Queen's Gambit (Minimal Wear)",
+      "type": "Covert Sniper Rifle",
       "inspectLink": "",
       "tags": [
         {
@@ -1474,6 +1653,42 @@
       ]
     },
     {
+      "assetid": "51213283080",
+      "classid": "8246893346",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sawed-Off | Fusion",
+      "market_hash_name": "Sawed-Off | Fusion (Field-Tested)",
+      "type": "Mil-Spec Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50157786107",
       "classid": "188530425",
       "instanceid": "6276620064",
@@ -1642,6 +1857,42 @@
       ]
     },
     {
+      "assetid": "50738147889",
+      "classid": "7993036521",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "MAG-7 | Monster Call",
+      "market_hash_name": "MAG-7 | Monster Call (Field-Tested)",
+      "type": "Restricted Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50766264369",
       "classid": "7993045038",
       "instanceid": "7907015972",
@@ -1694,9 +1945,57 @@
       ]
     },
     {
+      "assetid": "48157025385",
+      "classid": "7993046040",
+      "instanceid": "7809721591",
+      "amount": 1,
+      "name": "Souvenir G3SG1 | New Roots",
+      "market_hash_name": "Souvenir G3SG1 | New Roots (Factory New)",
+      "type": "Souvenir Mil-Spec Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49720184978",
       "classid": "7993035946",
-      "instanceid": "904460664",
+      "instanceid": "918062987",
       "amount": 1,
       "name": "StatTrak™ MP7 | Smoking Kills",
       "market_hash_name": "StatTrak™ MP7 | Smoking Kills (Factory New)",
@@ -1732,7 +2031,7 @@
     {
       "assetid": "50642754922",
       "classid": "7993043676",
-      "instanceid": "7345879957",
+      "instanceid": "7359081642",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Printstream",
       "market_hash_name": "StatTrak™ M4A1-S | Printstream (Factory New)",

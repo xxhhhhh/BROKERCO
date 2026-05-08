@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T06:07:52.993Z -->
+  <!-- inventory-updated-at: 2026-04-27T06:50:11.596Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/brehze">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/brehze">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore Brehze's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -481,7 +493,7 @@
       <div class="siteblock">
         <div class="item-topic-grandbox">
           <div class="logobg">
-            <img alt="CSGOBROKER Mascotte" draggable="false" src="/img/skins/players/unknown.webp">
+            <img alt="Brehze Photo" draggable="false" src="/img/skins/players/brehze.webp">
             <div class="player-links">
               <a rel="noopener" target="_blank" href="https://steamcommunity.com/profiles/76561198054861139" alt="Visit Brehze Steam Profile" class="media-link steam-link"></a>
               <a rel="noopener" target="_blank" href="https://faceitdb.com/profile/faceit/ebf239ef-40ca-48ce-966a-4502d2d7570c" alt="Visit Brehze FACEIT Profile" class="media-link faceit-link"></a>
@@ -4220,9 +4232,65 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
+            <div class="skin red" skin-id="Black Laminate" weapon="butterfly-knife">
+              <img src="/img/skins/knives/butterfly-black-laminate.webp" draggable="false" alt="Butterfly Knife | Black Laminate (Well-Worn)">
+              <div class="skin-desc-name">Butterfly Knife | Black Laminate (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Gamma Doppler" weapon="butterfly-knife">
+              <img src="" draggable="false" alt="Butterfly Knife | Gamma Doppler (Factory New)">
+              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Doppler" weapon="m9-bayonet">
+              <img src="" draggable="false" alt="M9 Bayonet | Doppler (Factory New)">
+              <div class="skin-desc-name">M9 Bayonet | Doppler (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Fade" weapon="specialist-gloves">
+              <img src="/img/skins/gloves/fade.webp" draggable="false" alt="Specialist Gloves | Fade (Field-Tested)">
+              <div class="skin-desc-name">Specialist Gloves | Fade (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Fade" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/fade.webp" draggable="false" alt="M4A1-S | Fade (Factory New)">
+              <div class="skin-desc-name">M4A1-S | Fade (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Full Throttle" weapon="m4a4">
+              <img src="/img/skins/m4a4/full-throttle.webp" draggable="false" alt="M4A4 | Full Throttle (Field-Tested)">
+              <div class="skin-desc-name">M4A4 | Full Throttle (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Hyper Beast" weapon="awp">
               <img src="/img/skins/awp/hyper-beast.webp" draggable="false" alt="StatTrak™ AWP | Hyper Beast (Battle-Scarred)">
               <div class="skin-desc-name">StatTrak™ AWP | Hyper Beast (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Brehze (Gold)" weapon="rio-2022-challengers-autograph-capsule">
+              <img src="/img/skins/stickers/rio-2022/sticker-brehze-gold-rio-2022.png" draggable="false" alt="Brehze (Gold) | Rio 2022">
+              <div class="skin-desc-name">Brehze (Gold) | Rio 2022</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Party Animal" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/party-animal.webp" draggable="false" alt="M4A1-S | Party Animal (Field-Tested)">
+              <div class="skin-desc-name">M4A1-S | Party Animal (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Mulberry" weapon="desert-eagle">
+              <img src="/img/skins/desert-eagle/mulberry.webp" draggable="false" alt="Desert Eagle | Mulberry (Factory New)">
+              <div class="skin-desc-name">Desert Eagle | Mulberry (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Fade" weapon="mp7">
+              <img src="/img/skins/mp7/fade.webp" draggable="false" alt="MP7 | Fade (Factory New)">
+              <div class="skin-desc-name">MP7 | Fade (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Brehze (Foil)" weapon="katowice-2019-minor-challengers-autograph-capsule">
+              <img src="/img/skins/stickers/katowice-2019/sticker-brehze-foil-katowice-2019.png" draggable="false" alt="Brehze (Foil) | Katowice 2019">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">Brehze (Foil) | Katowice 2019</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Circaetus" weapon="cz75-auto">
@@ -4245,9 +4313,19 @@
               <div class="skin-desc-name">Music Kit | Halo, The Master Chief Collection</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Black Lotus" weapon="usp-s">
+              <img src="/img/skins/usp-s/black-lotus.webp" draggable="false" alt="StatTrak™ USP-S | Black Lotus (Minimal Wear)">
+              <div class="skin-desc-name">StatTrak™ USP-S | Black Lotus (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Safari Mesh" weapon="ak-47">
               <img src="/img/skins/ak-47/safari-mesh.webp" draggable="false" alt="AK-47 | Safari Mesh (Well-Worn)">
               <div class="skin-desc-name">AK-47 | Safari Mesh (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin lblue" skin-id="Night" weapon="desert-eagle">
+              <img src="/img/skins/desert-eagle/night.webp" draggable="false" alt="Desert Eagle | Night (Factory New)">
+              <div class="skin-desc-name">Desert Eagle | Night (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin lblue" skin-id="Candy Apple" weapon="mac-10">
@@ -4343,7 +4421,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>24</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>38</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:40:38.770Z -->
+  <!-- inventory-updated-at: 2026-05-06T06:28:34.271Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/n0rb3r7">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/n0rb3r7">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь n0rb3r7 в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4248,24 +4260,14 @@
               <div class="skin-desc-name">M4A1-S | Imminent Danger (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Tooth Fairy" weapon="m4a4">
-              <img src="/img/skins/m4a4/toothfairy.webp" draggable="false" alt="M4A4 | Tooth Fairy (Minimal Wear)">
-              <div class="skin-desc-name">M4A4 | Tooth Fairy (Minimal Wear)</div>
+            <div class="skin pink" skin-id="Redline" weapon="ak-47">
+              <img src="/img/skins/ak-47/redline.webp" draggable="false" alt="StatTrak™ AK-47 | Redline (Minimal Wear)">
+              <div class="skin-desc-name">StatTrak™ AK-47 | Redline (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Kintsugi" weapon="p250">
               <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="StatTrak™ P250 | Kintsugi (Field-Tested)">
               <div class="skin-desc-name">StatTrak™ P250 | Kintsugi (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Firebreathing" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/firebreathing.webp" draggable="false" alt="Desert Eagle | Firebreathing (Minimal Wear)">
-              <div class="skin-desc-name">Desert Eagle | Firebreathing (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Amberline" weapon="mp7">
-              <img src="/img/skins/mp7/amberline.webp" draggable="false" alt="MP7 | Amberline (Factory New)">
-              <div class="skin-desc-name">MP7 | Amberline (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Pink DDPAT" weapon="awp">
@@ -4288,16 +4290,6 @@
               <div class="skin-desc-name">StatTrak™ Tec-9 | Isaac (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Mahjong Rooster" weapon="perfect-world-sticker-capsule-1">
-              <img src="/img/skins/stickers/perfect-world/sticker-mahjong-rooster.png" draggable="false" alt="Sticker | Mahjong Rooster">
-              <div class="skin-desc-name">Sticker | Mahjong Rooster</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Noodles" weapon="perfect-world-sticker-capsule-1">
-              <img src="/img/skins/stickers/perfect-world/sticker-noodles.png" draggable="false" alt="Sticker | Noodles">
-              <div class="skin-desc-name">Sticker | Noodles</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin lblue" skin-id="Cold Fusion" weapon="galil-ar">
               <img src="/img/skins/galil-ar/cold-fusion.webp" draggable="false" alt="Souvenir Galil AR | Cold Fusion (Field-Tested)">
               <div class="skin-desc-name">Souvenir Galil AR | Cold Fusion (Field-Tested)</div>
@@ -4306,7 +4298,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>15</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>11</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

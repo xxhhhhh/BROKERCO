@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:23:06.231Z -->
+  <!-- inventory-updated-at: 2026-05-05T06:38:42.804Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/xant3r">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/xant3r">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore Xant3r's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4307,9 +4319,9 @@
               <div class="skin-desc-name">StatTrak™ UMP-45 | Wild Child (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Midnight Laminate" weapon="ak-47">
-              <img src="/img/skins/ak-47/midnight-laminate.webp" draggable="false" alt="AK-47 | Midnight Laminate (Minimal Wear)">
-              <div class="skin-desc-name">AK-47 | Midnight Laminate (Minimal Wear)</div>
+            <div class="skin pink" skin-id="Xant3r (Holo)" weapon="austin-2025-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/austin-2025/sticker-xant3r-holo-austin-2025.webp" draggable="false" alt="Xant3r (Holo) | Austin 2025">
+              <div class="skin-desc-name">Xant3r (Holo) | Austin 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Angel Eyes" weapon="dual-berettas">
@@ -4392,14 +4404,14 @@
               <div class="skin-desc-name">MP9 | Bee-Tron (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin white" skin-id="Thermal Currents" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/thermal-currents.webp" draggable="false" alt="PP-Bizon | Thermal Currents (Minimal Wear)">
-              <div class="skin-desc-name">PP-Bizon | Thermal Currents (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin white" skin-id="Bleached" weapon="sg-553">
               <img src="/img/skins/sg-553/bleached.webp" draggable="false" alt="Souvenir SG 553 | Bleached (Field-Tested)">
               <div class="skin-desc-name">Souvenir SG 553 | Bleached (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Canvas Cloud" weapon="xm1014">
+              <img src="/img/skins/xm1014/canvas-cloud.webp" draggable="false" alt="XM1014 | Canvas Cloud (Minimal Wear)">
+              <div class="skin-desc-name">XM1014 | Canvas Cloud (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
 </div>

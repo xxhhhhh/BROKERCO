@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-26T06:08:11.725Z -->
+  <!-- inventory-updated-at: 2026-05-04T06:46:03.038Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/nitr0">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/nitr0">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь nitr0 в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4235,6 +4247,11 @@
               <div class="skin-desc-name">Butterfly Knife | Autotronic (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Gamma Doppler Phase 4" weapon="flip-knife">
+              <img src="/img/skins/knives/flip-gamma-doppler-phase-4.webp" draggable="false" alt="Flip Knife | Gamma Doppler Phase 4 (Factory New)">
+              <div class="skin-desc-name">Flip Knife | Gamma Doppler Phase 4 (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Autotronic" weapon="karambit">
               <img src="/img/skins/knives/karambit-autotronic.webp" draggable="false" alt="StatTrak™ Karambit | Autotronic (Field-Tested)">
               <div class="skin-desc-name">StatTrak™ Karambit | Autotronic (Field-Tested)</div>
@@ -4248,6 +4265,11 @@
             <div class="skin red" skin-id="Amphibious" weapon="sport-gloves">
               <img src="/img/skins/gloves/amphibious.webp" draggable="false" alt="Sport Gloves | Amphibious (Field-Tested)">
               <div class="skin-desc-name">Sport Gloves | Amphibious (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Fire Serpent" weapon="ak-47">
+              <img src="/img/skins/ak-47/fire-serpent.webp" draggable="false" alt="AK-47 | Fire Serpent (Field-Tested)">
+              <div class="skin-desc-name">AK-47 | Fire Serpent (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Inheritance" weapon="ak-47">
@@ -4278,6 +4300,11 @@
             <div class="skin purple" skin-id="Hemoglobin" weapon="dual-berettas">
               <img src="/img/skins/dual-berettas/hemoglobin.webp" draggable="false" alt="Dual Berettas | Hemoglobin (Minimal Wear)">
               <div class="skin-desc-name">Dual Berettas | Hemoglobin (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Liquidation" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/liquidation.webp" draggable="false" alt="M4A1-S | Liquidation (Factory New)">
+              <div class="skin-desc-name">M4A1-S | Liquidation (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Nebula Crusader" weapon="m249">
@@ -4789,7 +4816,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>131</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>134</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:21:42.825Z -->
+  <!-- inventory-updated-at: 2026-05-05T05:54:22.397Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/jks">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/jks">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore jks's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4262,41 +4274,6 @@
               <div class="skin-desc-name">StatTrak™ USP-S | Kill Confirmed (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="jks (Gold)" weapon="berlin-2019-legends-autograph-capsule">
-              <img src="/img/skins/stickers/berlin-2019/sticker-jks-gold-berlin-2019.png" draggable="false" alt="jks (Gold) | Berlin 2019">
-              <div class="skin-desc-name">jks (Gold) | Berlin 2019</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="jks (Gold)" weapon="budapest-2025">
-              <img src="/img/skins/stickers/budapest-2025/jks-gold-budapest-2025.webp" draggable="false" alt="jks (Gold) | Budapest 2025">
-              <div class="skin-desc-name">jks (Gold) | Budapest 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="jks (Gold)" weapon="paris-2023-challengers-autograph-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-jks-gold-paris-2023.png" draggable="false" alt="jks (Gold) | Paris 2023">
-              <div class="skin-desc-name">jks (Gold) | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Old School (Lenticular)" weapon="ambush-sticker-capsule">
-              <img src="/img/skins/stickers/ambush/sticker-old-school-lenticular.png" draggable="false" alt="Sticker | Old School (Lenticular)">
-              <div class="skin-desc-name">Sticker | Old School (Lenticular)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Graphite" weapon="awp">
-              <img src="/img/skins/awp/graphite.webp" draggable="false" alt="AWP | Graphite (Factory New)">
-              <div class="skin-desc-name">AWP | Graphite (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Semi-Precious" weapon="small-arms-charms">
-              <img src="/img/skins/charms/small-arms-charms/charm-semi-precious.png" draggable="false" alt="Charm | Semi-Precious">
-              <div class="skin-desc-name">Charm | Semi-Precious</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Chromatic Aberration" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/chromatic-aberration.webp" draggable="false" alt="Galil AR | Chromatic Aberration (Minimal Wear)">
-              <div class="skin-desc-name">Galil AR | Chromatic Aberration (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="Hot Rod" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/hot-rod.webp" draggable="false" alt="M4A1-S | Hot Rod (Factory New)">
               <div class="skin-desc-name">M4A1-S | Hot Rod (Factory New)</div>
@@ -4350,7 +4327,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>24</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>17</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-26T06:23:01.613Z -->
+  <!-- inventory-updated-at: 2026-05-04T07:00:43.137Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/x5g7v">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/x5g7v">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore X5G7V's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -528,6 +540,8 @@
           <div class="players-sign"></div>
           <a href="/topic/players/inventories/xeedo" class="player" data-title="xeedo"><div class="player-photo"><img src="/img/skins/players/crop/xeedo.webp" alt="xeedo Photo"></div></a>
           <a href="/topic/players/inventories/relaxxie" class="player" data-title="relaxxie"><div class="player-photo"><img src="/img/skins/players/crop/relaxxie.webp" alt="relaxxie Photo"></div></a>
+          <a href="/topic/players/inventories/kashl1d" class="player" data-title="kashl1d"><div class="player-photo"><img src="/img/skins/players/crop/kashl1d.webp" alt="kashl1d Photo"></div></a>
+          <a href="/topic/players/inventories/qw1nk1" class="player" data-title="qw1nk1"><div class="player-photo"><img src="/img/skins/players/crop/qw1nk1.webp" alt="qw1nk1 Photo"></div></a>
         </div>
 
         <div class="topic-nav-box"></div>
@@ -4266,6 +4280,11 @@
               <div class="skin-desc-name">salazar (Holo) | Copenhagen 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="Galigator" weapon="galil-ar">
+              <img src="/img/skins/galil-ar/galigator.webp" draggable="false" alt="Galil AR | Galigator (Field-Tested)">
+              <div class="skin-desc-name">Galil AR | Galigator (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="Electrum" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/electrum.webp" draggable="false" alt="M4A1-S | Electrum (Well-Worn)">
               <div class="skin-desc-name">M4A1-S | Electrum (Well-Worn)</div>
@@ -6305,7 +6324,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>582</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>583</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

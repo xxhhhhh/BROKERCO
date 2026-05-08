@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T12:46:05.928Z -->
+  <!-- inventory-updated-at: 2026-05-04T06:33:08.583Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/kensizor">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/kensizor">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь kensizor в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4230,11 +4242,6 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Doppler Phase 2" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-doppler-phase-2.webp" draggable="false" alt="Butterfly Knife | Doppler Phase 2 (Factory New)">
-              <div class="skin-desc-name">Butterfly Knife | Doppler Phase 2 (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Doppler Phase 4" weapon="talon-knife">
               <img src="/img/skins/knives/talon-doppler-phase-4.webp" draggable="false" alt="Talon Knife | Doppler Phase 4 (Minimal Wear)">
               <div class="skin-desc-name">Talon Knife | Doppler Phase 4 (Minimal Wear)</div>
@@ -4245,21 +4252,6 @@
               <div class="skin-desc-name">Driver Gloves | Snow Leopard (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Pandora's Box" weapon="sport-gloves">
-              <img src="/img/skins/gloves/pandora-s-box.webp" draggable="false" alt="Sport Gloves | Pandora's Box (Field-Tested)">
-              <div class="skin-desc-name">Sport Gloves | Pandora's Box (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gold Arabesque" weapon="ak-47">
-              <img src="/img/skins/ak-47/gold-arabesque.webp" draggable="false" alt="AK-47 | Gold Arabesque (Minimal Wear)">
-              <div class="skin-desc-name">AK-47 | Gold Arabesque (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Inheritance" weapon="ak-47">
-              <img src="/img/skins/ak-47/inheritance.webp" draggable="false" alt="AK-47 | Inheritance (Factory New)">
-              <div class="skin-desc-name">AK-47 | Inheritance (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Inheritance" weapon="ak-47">
               <img src="/img/skins/ak-47/inheritance.webp" draggable="false" alt="AK-47 | Inheritance (Well-Worn)">
               <div class="skin-desc-name">AK-47 | Inheritance (Well-Worn)</div>
@@ -4268,11 +4260,6 @@
             <div class="skin red" skin-id="Golden Coil" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/golden-coil.webp" draggable="false" alt="M4A1-S | Golden Coil (Factory New)">
               <div class="skin-desc-name">M4A1-S | Golden Coil (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Temukau" weapon="m4a4">
-              <img src="/img/skins/m4a4/temukau.webp" draggable="false" alt="StatTrak™ M4A4 | Temukau (Factory New)">
-              <div class="skin-desc-name">StatTrak™ M4A4 | Temukau (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Duality" weapon="awp">
@@ -4604,7 +4591,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>86</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>81</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

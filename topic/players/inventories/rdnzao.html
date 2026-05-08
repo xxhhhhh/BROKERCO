@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T13:09:33.454Z -->
+  <!-- inventory-updated-at: 2026-05-05T06:28:43.579Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/rdnzao">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/rdnzao">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore rdnzao's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -527,6 +539,7 @@
         <div class="players-box team">
           <div class="players-sign"></div>
           <a href="/topic/players/inventories/gafolo" class="player" data-title="gafolo"><div class="player-photo"><img src="/img/skins/players/crop/gafolo.webp" alt="gafolo Photo"></div></a>
+          <a href="/topic/players/inventories/koala" class="player" data-title="koala"><div class="player-photo"><img src="/img/skins/players/crop/koala.webp" alt="koala Photo"></div></a>
           <a href="/topic/players/inventories/maxxkor" class="player" data-title="maxxkor"><div class="player-photo"><img src="/img/skins/players/crop/maxxkor.webp" alt="maxxkor Photo"></div></a>
         </div>
 
@@ -4231,6 +4244,11 @@
               <div class="skin-desc-name">Butterfly Knife | Blue Steel (Battle-Scarred)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Doppler Ruby" weapon="stiletto-knife">
+              <img src="/img/skins/knives/stiletto-knife-ruby.webp" draggable="false" alt="Stiletto Knife | Doppler Ruby (Factory New)">
+              <div class="skin-desc-name">Stiletto Knife | Doppler Ruby (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Fade" weapon="specialist-gloves">
               <img src="/img/skins/gloves/fade.webp" draggable="false" alt="Specialist Gloves | Fade (Field-Tested)">
               <div class="skin-desc-name">Specialist Gloves | Fade (Field-Tested)</div>
@@ -4254,7 +4272,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>5</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>6</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

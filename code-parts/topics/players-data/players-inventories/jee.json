@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/1d019806-0cb6-43b7-af40-555fd51a2ff2",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-26T05:57:34.839Z",
+  "updatedAt": "2026-05-08T05:49:34.085Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 66,
-  "totalItemsGrouped": 66,
+  "totalItemsRaw": 67,
+  "totalItemsGrouped": 67,
   "items": [
     {
       "assetid": "50168794773",
@@ -193,12 +193,12 @@
     {
       "assetid": "51059598315",
       "classid": "7993043109",
-      "instanceid": "188530248",
+      "instanceid": "188530329",
       "amount": 1,
       "name": "★ StatTrak™ M9 Bayonet | Doppler",
       "market_hash_name": "★ StatTrak™ M9 Bayonet | Doppler (Factory New)",
       "type": "★ StatTrak™ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20829269450C193C839A7E81A21D81AA84B281BA0279796681C25884CA82D287EA8BF28AA3F796F4",
       "tags": [
         {
           "category": "Type",
@@ -228,7 +228,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.019407987595,
+      "seed": 858,
+      "phase": "Ruby"
     },
     {
       "assetid": "51304218991",
@@ -1054,6 +1057,41 @@
       ]
     },
     {
+      "assetid": "51513088116",
+      "classid": "7770893902",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "Sticker Slab | device (Gold) | Krakow 2017",
+      "market_hash_name": "Sticker Slab | device (Gold) | Krakow 2017",
+      "type": "Customized Extraordinary Charm",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202333233BE82903230B25132B4B2353238122242B23330643C53334CD8B6B",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "51513088116"
+      ]
+    },
+    {
       "assetid": "17488195167",
       "classid": "2750358421",
       "instanceid": "188530139",
@@ -1075,49 +1113,6 @@
           "category": "Rarity",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "43583385831",
-      "classid": "4302203051",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | TYLOO (Foil) | 2020 RMR",
-      "market_hash_name": "Sticker | TYLOO (Foil) | 2020 RMR",
-      "type": "Exotic Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20AABAAAB213A38AAA82AF9AAEC8AFA2AABA118FC2AADAA2046CBF76",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "43583385831"
       ]
     },
     {
@@ -2104,7 +2099,7 @@
     {
       "assetid": "45947337054",
       "classid": "7993037966",
-      "instanceid": "8410643430",
+      "instanceid": "8449629845",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Redline",
       "market_hash_name": "StatTrak™ AK-47 | Redline (Field-Tested)",
@@ -2156,7 +2151,7 @@
     {
       "assetid": "37666168985",
       "classid": "7993048056",
-      "instanceid": "8414549668",
+      "instanceid": "8435274744",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Howl",
       "market_hash_name": "StatTrak™ M4A4 | Howl (Factory New)",
@@ -2204,7 +2199,7 @@
     {
       "assetid": "37949102394",
       "classid": "7993047946",
-      "instanceid": "6433971927",
+      "instanceid": "7124662059",
       "amount": 1,
       "name": "StatTrak™ FAMAS | Roll Cage",
       "market_hash_name": "StatTrak™ FAMAS | Roll Cage (Factory New)",
@@ -2358,6 +2353,62 @@
       ]
     },
     {
+      "assetid": "51513088115",
+      "classid": "7993040263",
+      "instanceid": "8449629844",
+      "amount": 1,
+      "name": "StatTrak™ AWP | Asiimov",
+      "market_hash_name": "StatTrak™ AWP | Asiimov (Field-Tested)",
+      "type": "StatTrak™ Covert Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "12284395645",
       "classid": "2076474638",
       "instanceid": "480094405",
@@ -2387,7 +2438,7 @@
     {
       "assetid": "39049034901",
       "classid": "7993042139",
-      "instanceid": "903245842",
+      "instanceid": "903254858",
       "amount": 1,
       "name": "StatTrak™ Dual Berettas | Hemoglobin",
       "market_hash_name": "StatTrak™ Dual Berettas | Hemoglobin (Factory New)",

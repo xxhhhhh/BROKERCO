@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T13:09:28.154Z -->
+  <!-- inventory-updated-at: 2026-05-07T06:42:18.137Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/felps">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/felps">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь felps в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -528,6 +540,7 @@
           <div class="players-sign"></div>
           <a href="/ru/topic/players/inventories/hen1" class="player" data-title="HEN1"><div class="player-photo"><img src="/img/skins/players/crop/hen1.webp" alt="HEN1 Photo"></div></a>
           <a href="/ru/topic/players/inventories/nekiz" class="player" data-title="NEKIZ"><div class="player-photo"><img src="/img/skins/players/crop/nekiz.webp" alt="NEKIZ Photo"></div></a>
+          <a href="/ru/topic/players/inventories/luken" class="player" data-title="Luken"><div class="player-photo"><img src="/img/skins/players/crop/luken.webp" alt="Luken Photo"></div></a>
           <a href="/ru/topic/players/inventories/jota" class="player" data-title="JOTA"><div class="player-photo"><img src="/img/skins/players/crop/jota.webp" alt="JOTA Photo"></div></a>
         </div>
 
@@ -4234,36 +4247,6 @@
               <div class="skin-desc-name">felps (Gold) | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Clear Polymer" weapon="glock-18">
-              <img src="/img/skins/glock-18/clear-polymer.webp" draggable="false" alt="Glock-18 | Clear Polymer (Well-Worn)">
-              <div class="skin-desc-name">Glock-18 | Clear Polymer (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="glock-18">
-              <img src="/img/skins/glock-18/off-world.webp" draggable="false" alt="Glock-18 | Off World (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Off World (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="glock-18">
-              <img src="/img/skins/glock-18/off-world.webp" draggable="false" alt="Glock-18 | Off World (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Off World (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="glock-18">
-              <img src="/img/skins/glock-18/off-world.webp" draggable="false" alt="Glock-18 | Off World (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Off World (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="glock-18">
-              <img src="/img/skins/glock-18/off-world.webp" draggable="false" alt="Glock-18 | Off World (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Off World (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Off World" weapon="glock-18">
-              <img src="/img/skins/glock-18/off-world.webp" draggable="false" alt="Glock-18 | Off World (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Off World (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin blue" skin-id="Foresight" weapon="mag-7">
               <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Factory New)">
               <div class="skin-desc-name">MAG-7 | Foresight (Factory New)</div>
@@ -4271,7 +4254,7 @@
             </div>
             <div class="skin blue" skin-id="felps" weapon="katowice-2019-legends-autograph-capsule">
               <img src="/img/skins/stickers/katowice-2019/sticker-felps-katowice-2019.png" draggable="false" alt="felps | Katowice 2019">
-              <div class="skin-amount">36</div>
+              <div class="skin-amount">25</div>
               <div class="skin-desc-name">felps | Katowice 2019</div>
               <div class="skin-price-info loading"></div>
             </div>
@@ -4283,11 +4266,6 @@
             <div class="skin blue" skin-id="juanflatroo" weapon="antwerp-2022-challengers-autograph-capsule">
               <img src="/img/skins/stickers/antwerp-2022/sticker-juanflatroo-antwerp-2022.png" draggable="false" alt="juanflatroo | Antwerp 2022">
               <div class="skin-desc-name">juanflatroo | Antwerp 2022</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Gold Web" weapon="shattered-web-sticker-capsule">
-              <img src="/img/skins/stickers/shattered-web/sticker-gold-web.png" draggable="false" alt="Sticker | Gold Web">
-              <div class="skin-desc-name">Sticker | Gold Web</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin lblue" skin-id="Mainframe" weapon="m4a4">
@@ -4308,7 +4286,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>50</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>32</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

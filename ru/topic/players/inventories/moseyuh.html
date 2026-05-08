@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:30:07.154Z -->
+  <!-- inventory-updated-at: 2026-05-04T06:35:14.678Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/moseyuh">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/moseyuh">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь Moseyuh в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4248,14 +4260,14 @@
               <div class="skin-desc-name">AWP | Asiimov (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Golden Koi" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/golden-koi.webp" draggable="false" alt="Desert Eagle | Golden Koi (Factory New)">
-              <div class="skin-desc-name">Desert Eagle | Golden Koi (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Bloodsport" weapon="ak-47">
               <img src="/img/skins/ak-47/bloodsport.webp" draggable="false" alt="StatTrak™ AK-47 | Bloodsport (Factory New)">
               <div class="skin-desc-name">StatTrak™ AK-47 | Bloodsport (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Vaporwave" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/vaporwave.webp" draggable="false" alt="StatTrak™ M4A1-S | Vaporwave (Minimal Wear)">
+              <div class="skin-desc-name">StatTrak™ M4A1-S | Vaporwave (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Temukau" weapon="m4a4">
@@ -4303,21 +4315,6 @@
               <div class="skin-desc-name">Fnatic (Holo) | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Heroic (Holo)" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-heroic-holo-paris-2023.png" draggable="false" alt="Heroic (Holo) | Paris 2023">
-              <div class="skin-desc-name">Heroic (Holo) | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Into The Breach (Holo)" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-into-the-breach-holo-paris-2023.png" draggable="false" alt="Into The Breach (Holo) | Paris 2023">
-              <div class="skin-desc-name">Into The Breach (Holo) | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Moseyuh (Holo)" weapon="austin-2025-contenders-autograph-capsule">
-              <img src="/img/skins/stickers/austin-2025/sticker-moseyuh-holo-austin-2025.webp" draggable="false" alt="Moseyuh (Holo) | Austin 2025">
-              <div class="skin-desc-name">Moseyuh (Holo) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="Team Liquid (Foil)" weapon="stockholm-2021-legends-sticker-capsule">
               <img src="/img/skins/stickers/stockholm-2021/sticker-team-liquid-foil-stockholm-2021.png" draggable="false" alt="Team Liquid (Foil) | Stockholm 2021">
               <div class="skin-desc-name">Team Liquid (Foil) | Stockholm 2021</div>
@@ -4343,19 +4340,9 @@
               <div class="skin-desc-name">StatTrak™ Galil AR | Stone Cold (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Grinder" weapon="glock-18">
-              <img src="/img/skins/glock-18/grinder.webp" draggable="false" alt="StatTrak™ Glock-18 | Grinder (Minimal Wear)">
-              <div class="skin-desc-name">StatTrak™ Glock-18 | Grinder (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin purple" skin-id="Mount Fuji" weapon="mp9">
               <img src="/img/skins/mp9/mount-fuji.webp" draggable="false" alt="StatTrak™ MP9 | Mount Fuji (Factory New)">
               <div class="skin-desc-name">StatTrak™ MP9 | Mount Fuji (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Black Tie" weapon="xm1014">
-              <img src="/img/skins/xm1014/black-tie.webp" draggable="false" alt="StatTrak™ XM1014 | Black Tie (Minimal Wear)">
-              <div class="skin-desc-name">StatTrak™ XM1014 | Black Tie (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Royal Guard" weapon="usp-s">
@@ -4363,24 +4350,9 @@
               <div class="skin-desc-name">USP-S | Royal Guard (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Moseyuh (Foil)" weapon="austin-2025-contenders-autograph-capsule">
-              <img src="/img/skins/stickers/austin-2025/sticker-moseyuh-foil-austin-2025.webp" draggable="false" alt="Moseyuh (Foil) | Austin 2025">
-              <div class="skin-desc-name">Moseyuh (Foil) | Austin 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Red Room" weapon="music-kit">
-              <img src="/img/skins/music-kit/red-room-adam-beyer.webp" draggable="false" alt="Music Kit | Adam Beyer, Red Room">
-              <div class="skin-desc-name">Music Kit | Adam Beyer, Red Room</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin blue" skin-id="ULTIMATE" weapon="music-kit">
               <img src="/img/skins/music-kit/ultimate-denzel-curry.webp" draggable="false" alt="Music Kit | Denzel Curry, ULTIMATE">
               <div class="skin-desc-name">Music Kit | Denzel Curry, ULTIMATE</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="The Perfume of Decay" weapon="music-kit">
-              <img src="/img/skins/music-kit/the-perfume-of-decay-tigercub.webp" draggable="false" alt="Music Kit | Tigercub, The Perfume of Decay">
-              <div class="skin-desc-name">Music Kit | Tigercub, The Perfume of Decay</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Cartel" weapon="dual-berettas">
@@ -4428,14 +4400,14 @@
               <div class="skin-desc-name">StatTrak™ SSG 08 | Abyss (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Ice Cap" weapon="tec-9">
+              <img src="/img/skins/tec-9/ice-cap.webp" draggable="false" alt="StatTrak™ Tec-9 | Ice Cap (Factory New)">
+              <div class="skin-desc-name">StatTrak™ Tec-9 | Ice Cap (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="PC-GRN" weapon="usp-s">
               <img src="/img/skins/usp-s/pc-grn.webp" draggable="false" alt="StatTrak™ USP-S | PC-GRN (Minimal Wear)">
               <div class="skin-desc-name">StatTrak™ USP-S | PC-GRN (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Cold Cell" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/cold-cell.webp" draggable="false" alt="PP-Bizon | Cold Cell (Minimal Wear)">
-              <div class="skin-desc-name">PP-Bizon | Cold Cell (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin lblue" skin-id="High Beam" weapon="glock-18">
@@ -4446,7 +4418,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>43</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>35</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

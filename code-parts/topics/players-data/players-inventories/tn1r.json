@@ -12,49 +12,14 @@
   "faceit": "https://faceitdb.com/profile/faceit/f2013a83-2603-41a4-a6f0-0c716d52258c",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-24T05:34:22.068Z",
+  "updatedAt": "2026-05-07T06:01:37.220Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 75,
-  "totalItemsGrouped": 75,
+  "totalItemsRaw": 78,
+  "totalItemsGrouped": 78,
   "items": [
-    {
-      "assetid": "50411704939",
-      "classid": "7993039715",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "★ Bayonet | Doppler",
-      "market_hash_name": "★ Bayonet | Doppler (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202434CF80B2C29F253CD0270487270C2214271C9EE88FCC2764A5214C235420915E3E53",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ],
-      "float": 0.03391096741,
-      "seed": 641,
-      "phase": "Phase 2"
-    },
     {
       "assetid": "48867818711",
       "classid": "7993042582",
@@ -162,41 +127,6 @@
       "phase": "Phase 4"
     },
     {
-      "assetid": "50314629445",
-      "classid": "7993040869",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "★ Karambit | Doppler",
-      "market_hash_name": "★ Karambit | Doppler (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207161B4D380C6CA70698A7251D2725977417249B08EAF957231C870196C0175AB7C3365",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ],
-      "float": 0.018524052575,
-      "seed": 185,
-      "phase": "Phase 2"
-    },
-    {
       "assetid": "46991441120",
       "classid": "7993043455",
       "instanceid": "188530139",
@@ -267,14 +197,42 @@
       "phase": "Emerald"
     },
     {
-      "assetid": "48844631527",
-      "classid": "7993036899",
+      "assetid": "51121906705",
+      "classid": "8247439252",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "★ Driver Gloves | Garden",
+      "market_hash_name": "★ Driver Gloves | Garden (Minimal Wear)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51315178804",
+      "classid": "8247311471",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Sport Gloves | Pandora's Box",
-      "market_hash_name": "★ Sport Gloves | Pandora's Box (Field-Tested)",
+      "name": "★ Sport Gloves | Occult",
+      "market_hash_name": "★ Sport Gloves | Occult (Field-Tested)",
       "type": "★ Extraordinary Gloves",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20ADBD4A765A5718ACB50B8A8D18E385AB9DAE95715B5858AEEDC9C5B9DDA509179E39",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -318,6 +276,81 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51315178784",
+      "classid": "7993055511",
+      "instanceid": "902684101",
+      "amount": 1,
+      "name": "★ StatTrak™ Skeleton Knife | Doppler",
+      "market_hash_name": "★ StatTrak™ Skeleton Knife | Doppler (Factory New)",
+      "type": "★ StatTrak™ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E4F4441E19705BE5FC69E0C47BE7CCE2D4E7DC6D6B520DE7A40DE2ACE4B4E68CDA94E085A0EA79",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.042365584522,
+      "seed": 873,
+      "phase": "Ruby"
+    },
+    {
+      "assetid": "51491388934",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
           "name": ""
         }
       ]
@@ -2119,6 +2152,42 @@
       ]
     },
     {
+      "assetid": "51122681618",
+      "classid": "7993035746",
+      "instanceid": "6276340031",
+      "amount": 1,
+      "name": "USP-S | Bleeding Edge",
+      "market_hash_name": "USP-S | Bleeding Edge (Factory New)",
+      "type": "Restricted Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50628892359",
       "classid": "8246913915",
       "instanceid": "480085569",
@@ -2293,7 +2362,7 @@
     {
       "assetid": "50627901835",
       "classid": "8247141804",
-      "instanceid": "188530170",
+      "instanceid": "188530398",
       "amount": 1,
       "name": "StatTrak™ M249 | Bock Blocks",
       "market_hash_name": "StatTrak™ M249 | Bock Blocks (Battle-Scarred)",
@@ -2358,6 +2427,74 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51315178822",
+      "classid": "7993044115",
+      "instanceid": "8446588320",
+      "amount": 1,
+      "name": "StatTrak™ AK-47 | Blue Laminate",
+      "market_hash_name": "StatTrak™ AK-47 | Blue Laminate (Minimal Wear)",
+      "type": "StatTrak™ Restricted Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
           "name": ""
         }
       ]

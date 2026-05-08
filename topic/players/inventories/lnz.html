@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:06:06.596Z -->
+  <!-- inventory-updated-at: 2026-05-08T06:02:16.973Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/lnz">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/lnz">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore LNZ's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4228,19 +4240,14 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Doppler Ruby" weapon="karambit">
-              <img src="/img/skins/knives/karambit-ruby.webp" draggable="false" alt="Karambit | Doppler Ruby (Factory New)">
-              <div class="skin-desc-name">Karambit | Doppler Ruby (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Lore" weapon="m9-bayonet">
               <img src="/img/skins/knives/m9-lore.webp" draggable="false" alt="M9 Bayonet | Lore (Factory New)">
               <div class="skin-desc-name">M9 Bayonet | Lore (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="The Oligarch" weapon="ak-47">
-              <img src="/img/skins/ak-47/the-oligarch.webp" draggable="false" alt="AK-47 | The Oligarch (Minimal Wear)">
-              <div class="skin-desc-name">AK-47 | The Oligarch (Minimal Wear)</div>
+            <div class="skin red" skin-id="Crimson Kimono" weapon="specialist-gloves">
+              <img src="/img/skins/gloves/crimson-kimono.webp" draggable="false" alt="Specialist Gloves | Crimson Kimono (Field-Tested)">
+              <div class="skin-desc-name">Specialist Gloves | Crimson Kimono (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
@@ -4248,24 +4255,9 @@
               <div class="skin-desc-name">AK-47 | Wild Lotus (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Blaze" weapon="desert-eagle">
-              <img src="/img/skins/desert-eagle/blaze.webp" draggable="false" alt="Desert Eagle | Blaze (Factory New)">
-              <div class="skin-desc-name">Desert Eagle | Blaze (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Eye of Horus" weapon="m4a4">
               <img src="/img/skins/m4a4/eye-of-horus.webp" draggable="false" alt="M4A4 | Eye of Horus (Minimal Wear)">
               <div class="skin-desc-name">M4A4 | Eye of Horus (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Neon Rider" weapon="mac-10">
-              <img src="/img/skins/mac-10/neon-rider.webp" draggable="false" alt="MAC-10 | Neon Rider (Minimal Wear)">
-              <div class="skin-desc-name">MAC-10 | Neon Rider (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="See Ya Later" weapon="p250">
-              <img src="/img/skins/p250/see-ya-later.webp" draggable="false" alt="P250 | See Ya Later (Minimal Wear)">
-              <div class="skin-desc-name">P250 | See Ya Later (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Commemoration" weapon="famas">
@@ -4273,14 +4265,20 @@
               <div class="skin-desc-name">StatTrak™ FAMAS | Commemoration (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Roll Cage" weapon="famas">
-              <img src="/img/skins/famas/roll-cage.webp" draggable="false" alt="StatTrak™ FAMAS | Roll Cage (Well-Worn)">
-              <div class="skin-desc-name">StatTrak™ FAMAS | Roll Cage (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Kill Confirmed" weapon="usp-s">
               <img src="/img/skins/usp-s/kill-confirmed.webp" draggable="false" alt="StatTrak™ USP-S | Kill Confirmed (Battle-Scarred)">
               <div class="skin-desc-name">StatTrak™ USP-S | Kill Confirmed (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="LNZ (Gold)" weapon="austin-2025-contenders-autograph-capsule">
+              <img src="/img/skins/stickers/austin-2025/sticker-lnz-gold-austin-2025.webp" draggable="false" alt="LNZ (Gold) | Austin 2025">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">LNZ (Gold) | Austin 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="LNZ (Gold)" weapon="stockholm-2021-finalists-autograph-capsule">
+              <img src="/img/skins/stickers/stockholm-2021/sticker-lnz-gold-stockholm-2021.png" draggable="false" alt="LNZ (Gold) | Stockholm 2021">
+              <div class="skin-desc-name">LNZ (Gold) | Stockholm 2021</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Twin Turbo" weapon="dual-berettas">
@@ -4298,6 +4296,11 @@
               <div class="skin-desc-name">MP7 | Nemesis (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin pink" skin-id="Crane Flight" weapon="ak-47">
+              <img src="/img/skins/ak-47/crane-flight.webp" draggable="false" alt="StatTrak™ AK-47 | Crane Flight (Minimal Wear)">
+              <div class="skin-desc-name">StatTrak™ AK-47 | Crane Flight (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin pink" skin-id="Syd Mead" weapon="aug">
               <img src="/img/skins/aug/syd-mead.webp" draggable="false" alt="StatTrak™ AUG | Syd Mead (Field-Tested)">
               <div class="skin-desc-name">StatTrak™ AUG | Syd Mead (Field-Tested)</div>
@@ -4306,11 +4309,6 @@
             <div class="skin pink" skin-id="Fowl Play" weapon="five-seven">
               <img src="/img/skins/five-seven/fowl-play.webp" draggable="false" alt="StatTrak™ Five-SeveN | Fowl Play (Minimal Wear)">
               <div class="skin-desc-name">StatTrak™ Five-SeveN | Fowl Play (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Water Elemental" weapon="glock-18">
-              <img src="/img/skins/glock-18/water-elemental.webp" draggable="false" alt="StatTrak™ Glock-18 | Water Elemental (Factory New)">
-              <div class="skin-desc-name">StatTrak™ Glock-18 | Water Elemental (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="karrigan (Holo)" weapon="shanghai-2024-legends-autograph-capsule">
@@ -4421,6 +4419,12 @@
             <div class="skin purple" skin-id="Legacy (Foil)" weapon="austin-2025-contenders-sticker-capsule">
               <img src="/img/skins/stickers/austin-2025/sticker-legacy-foil-austin-2025.webp" draggable="false" alt="Legacy (Foil) | Austin 2025">
               <div class="skin-desc-name">Legacy (Foil) | Austin 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="LNZ (Holo)" weapon="stockholm-2021-finalists-autograph-capsule">
+              <img src="/img/skins/stickers/stockholm-2021/sticker-lnz-holo-stockholm-2021.png" draggable="false" alt="LNZ (Holo) | Stockholm 2021">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">LNZ (Holo) | Stockholm 2021</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="mlhzin (Foil)" weapon="austin-2025-contenders-autograph-capsule">
@@ -4577,11 +4581,6 @@
             <div class="skin blue" skin-id="Necro Jr." weapon="mp5-sd">
               <img src="/img/skins/mp5-sd/necro-jr.webp" draggable="false" alt="MP5-SD | Necro Jr. (Well-Worn)">
               <div class="skin-desc-name">MP5-SD | Necro Jr. (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Hot Rod" weapon="mp9">
-              <img src="/img/skins/mp9/hot-rod.webp" draggable="false" alt="MP9 | Hot Rod (Factory New)">
-              <div class="skin-desc-name">MP9 | Hot Rod (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Drop Me" weapon="negev">
@@ -5359,7 +5358,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>258</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>257</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

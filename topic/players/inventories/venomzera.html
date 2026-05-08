@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:06:08.265Z -->
+  <!-- inventory-updated-at: 2026-05-08T06:02:18.661Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/venomzera">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/venomzera">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore venomzera's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4233,14 +4245,14 @@
               <div class="skin-desc-name">Karambit | Fade (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Vice" weapon="sport-gloves">
-              <img src="/img/skins/gloves/vice.webp" draggable="false" alt="Sport Gloves | Vice (Field-Tested)">
-              <div class="skin-desc-name">Sport Gloves | Vice (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Asiimov" weapon="awp">
               <img src="/img/skins/awp/asiimov.webp" draggable="false" alt="AWP | Asiimov (Well-Worn)">
               <div class="skin-desc-name">AWP | Asiimov (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Bloodsport" weapon="ak-47">
+              <img src="/img/skins/ak-47/bloodsport.webp" draggable="false" alt="StatTrak™ AK-47 | Bloodsport (Field-Tested)">
+              <div class="skin-desc-name">StatTrak™ AK-47 | Bloodsport (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Printstream" weapon="desert-eagle">
@@ -4268,11 +4280,6 @@
               <div class="skin-desc-name">StatTrak™ USP-S | Kill Confirmed (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="venomzera (Gold)" weapon="budapest-2025">
-              <img src="/img/skins/stickers/budapest-2025/venomzera-gold-budapest-2025.webp" draggable="false" alt="venomzera (Gold) | Budapest 2025">
-              <div class="skin-desc-name">venomzera (Gold) | Budapest 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="Fairy Tale" weapon="five-seven">
               <img src="/img/skins/five-seven/fairy-tale.webp" draggable="false" alt="Five-SeveN | Fairy Tale (Field-Tested)">
               <div class="skin-desc-name">Five-SeveN | Fairy Tale (Field-Tested)</div>
@@ -4283,9 +4290,19 @@
               <div class="skin-desc-name">MAC-10 | Disco Tech (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin pink" skin-id="Justice" weapon="mag-7">
+              <img src="/img/skins/mag-7/justice.webp" draggable="false" alt="MAG-7 | Justice (Field-Tested)">
+              <div class="skin-desc-name">MAG-7 | Justice (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin pink" skin-id="Cartel" weapon="p250">
               <img src="/img/skins/p250/cartel.webp" draggable="false" alt="P250 | Cartel (Minimal Wear)">
               <div class="skin-desc-name">P250 | Cartel (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Turbo Peek" weapon="ssg-08">
+              <img src="/img/skins/ssg-08/turbo-peak.webp" draggable="false" alt="SSG 08 | Turbo Peek (Field-Tested)">
+              <div class="skin-desc-name">SSG 08 | Turbo Peek (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Chromatic Aberration" weapon="galil-ar">
@@ -4308,9 +4325,14 @@
               <div class="skin-desc-name">StatTrak™ Tec-9 | Decimator (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Die-cast AK" weapon="small-arms-charms">
-              <img src="/img/skins/charms/small-arms-charms/charm-die-cast-ak.png" draggable="false" alt="Charm | Die-cast AK">
-              <div class="skin-desc-name">Charm | Die-cast AK</div>
+            <div class="skin pink" skin-id="Primal Saber" weapon="ump-45">
+              <img src="/img/skins/ump-45/primal-saber.webp" draggable="false" alt="StatTrak™ UMP-45 | Primal Saber (Minimal Wear)">
+              <div class="skin-desc-name">StatTrak™ UMP-45 | Primal Saber (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin pink" skin-id="Olympus" weapon="zeus-x27">
+              <img src="/img/skins/zeus-x27/olympus.webp" draggable="false" alt="Zeus x27 | Olympus (Factory New)">
+              <div class="skin-desc-name">Zeus x27 | Olympus (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Dragon Tattoo" weapon="glock-18">
@@ -4323,10 +4345,9 @@
               <div class="skin-desc-name">Souvenir Dual Berettas | Sweet Little Angels (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="venomzera" weapon="budapest-2025">
-              <img src="/img/skins/stickers/budapest-2025/venomzera-budapest-2025.webp" draggable="false" alt="venomzera | Budapest 2025">
-              <div class="skin-amount">3</div>
-              <div class="skin-desc-name">venomzera | Budapest 2025</div>
+            <div class="skin purple" skin-id="Black Tie" weapon="xm1014">
+              <img src="/img/skins/xm1014/black-tie.webp" draggable="false" alt="XM1014 | Black Tie (Minimal Wear)">
+              <div class="skin-desc-name">XM1014 | Black Tie (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
 </div>

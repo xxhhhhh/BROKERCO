@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/a280ed8a-3e2b-4305-8e71-fb4c9cc7fa98",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-24T06:06:08.893Z",
+  "updatedAt": "2026-05-02T06:08:01.985Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 254,
-  "totalItemsGrouped": 133,
+  "totalItemsRaw": 256,
+  "totalItemsGrouped": 134,
   "items": [
     {
       "assetid": "50645129805",
@@ -60,21 +60,21 @@
       "phase": "Emerald"
     },
     {
-      "assetid": "50645129796",
-      "classid": "7993048163",
-      "instanceid": "188530139",
+      "assetid": "51196165032",
+      "classid": "5189384637",
+      "instanceid": "302028390",
       "amount": 1,
-      "name": "★ Karambit | Doppler",
-      "market_hash_name": "★ Karambit | Doppler (Minimal Wear)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207F6FBBCBC2AAC37E67847C5FDC7C57794F7C47C6AFA0937C3F7D177A0F7787C646C3",
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
           "name": ""
         },
         {
-          "category": "Weapon",
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -84,15 +84,8 @@
         {
           "category": "Rarity",
           "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
         }
-      ],
-      "float": 0.074173398316,
-      "seed": 2,
-      "phase": "Phase 2"
+      ]
     },
     {
       "assetid": "50293729752",
@@ -391,42 +384,6 @@
       "market_hash_name": "G3SG1 | Desert Storm (Battle-Scarred)",
       "type": "Consumer Grade Sniper Rifle",
       "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "48792856779",
-      "classid": "7993043505",
-      "instanceid": "6276376406",
-      "amount": 1,
-      "name": "AK-47 | Wild Lotus",
-      "market_hash_name": "AK-47 | Wild Lotus (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2049598298D6ABFC48514E699D4C614F794D718ED2CAA54A09C64E2B5D414A59FE67644949E18B74698F6B770C2BD753772B4C414A59FE672B4C414959FE672B4C414B59FE672B4C414859FE67215D394DC48FF8C7",
       "tags": [
         {
           "category": "Type",
@@ -2808,6 +2765,50 @@
       ]
     },
     {
+      "assetid": "51196165052",
+      "classid": "7729090113",
+      "instanceid": "188530139",
+      "amount": 2,
+      "name": "Sticker | MIBR | Budapest 2025",
+      "market_hash_name": "Sticker | MIBR | Budapest 2025",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207363736BCA7A53735B70437711767B7363BA391B73037BD88D7325",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "51196165052",
+        "51196165045"
+      ]
+    },
+    {
       "assetid": "48230081224",
       "classid": "7729089780",
       "instanceid": "188530139",
@@ -3624,6 +3625,42 @@
         "48230093609",
         "48230056074",
         "48230049141"
+      ]
+    },
+    {
+      "assetid": "51392376373",
+      "classid": "7993035758",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Zeus x27 | Electric Blue",
+      "market_hash_name": "Zeus x27 | Electric Blue (Field-Tested)",
+      "type": "Industrial Grade Equipment",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
       ]
     },
     {
@@ -4924,6 +4961,58 @@
       ]
     },
     {
+      "assetid": "51196165038",
+      "classid": "7993036766",
+      "instanceid": "7907008452",
+      "amount": 1,
+      "name": "Souvenir PP-Bizon | Anolis",
+      "market_hash_name": "Souvenir PP-Bizon | Anolis (Factory New)",
+      "type": "Souvenir Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "48230113760",
       "classid": "7993039412",
       "instanceid": "7829826686",
@@ -5691,42 +5780,6 @@
         },
         {
           "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "46146709290",
-      "classid": "7993042872",
-      "instanceid": "480095872",
-      "amount": 1,
-      "name": "StatTrak™ USP-S | Kill Confirmed",
-      "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Minimal Wear)",
-      "type": "StatTrak™ Covert Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205040FA9EEBA4FB51486D70A8537856605968CDF1A9BD5310A35218500086563854205840E86BB2",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
           "name": ""
         }
       ]

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:23:48.064Z -->
+  <!-- inventory-updated-at: 2026-05-03T06:16:46.392Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/dumau">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/dumau">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore dumau's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4282,6 +4294,11 @@
               <div class="skin-desc-name">SSG 08 | Dragonfire (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Fully Tuned" weapon="glock-18">
+              <img src="/img/skins/glock-18/fully-tuned.webp" draggable="false" alt="StatTrak™ Glock-18 | Fully Tuned (Minimal Wear)">
+              <div class="skin-desc-name">StatTrak™ Glock-18 | Fully Tuned (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="In Living Color" weapon="m4a4">
               <img src="/img/skins/m4a4/in-living-color.webp" draggable="false" alt="StatTrak™ M4A4 | In Living Color (Minimal Wear)">
               <div class="skin-desc-name">StatTrak™ M4A4 | In Living Color (Minimal Wear)</div>
@@ -4417,6 +4434,11 @@
             <div class="skin purple" skin-id="Sakkaku" weapon="mac-10">
               <img src="/img/skins/mac-10/sakkaku.webp" draggable="false" alt="MAC-10 | Sakkaku (Battle-Scarred)">
               <div class="skin-desc-name">MAC-10 | Sakkaku (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
+              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign (Factory New)">
+              <div class="skin-desc-name">MP9 | Urban Sovereign (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Vent Rush" weapon="p90">
@@ -4991,6 +5013,11 @@
               <div class="skin-desc-name">Sticker | Please Return To</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Press Start" weapon="10-year-birthday-sticker-capsule">
+              <img src="/img/skins/stickers/10-year-birthday/sticker-press-start.png" draggable="false" alt="Sticker | Press Start">
+              <div class="skin-desc-name">Sticker | Press Start</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Retro Zeus" weapon="ambush-sticker-capsule">
               <img src="/img/skins/stickers/ambush/sticker-retro-zeus.png" draggable="false" alt="Sticker | Retro Zeus">
               <div class="skin-desc-name">Sticker | Retro Zeus</div>
@@ -5518,7 +5545,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>353</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>356</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T05:57:40.080Z -->
+  <!-- inventory-updated-at: 2026-05-08T05:53:49.194Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/upe">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/upe">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore upE's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4253,11 +4265,6 @@
               <div class="skin-desc-name">USP-S | Kill Confirmed (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Redline" weapon="ak-47">
-              <img src="/img/skins/ak-47/redline.webp" draggable="false" alt="AK-47 | Redline (Field-Tested)">
-              <div class="skin-desc-name">AK-47 | Redline (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="Melondrama" weapon="dual-berettas">
               <img src="/img/skins/dual-berettas/melondrama.webp" draggable="false" alt="Dual Berettas | Melondrama (Field-Tested)">
               <div class="skin-desc-name">Dual Berettas | Melondrama (Field-Tested)</div>
@@ -4283,6 +4290,11 @@
               <div class="skin-desc-name">AK-47 | Midnight Laminate (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
+              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign (Field-Tested)">
+              <div class="skin-desc-name">MP9 | Urban Sovereign (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="Vent Rush" weapon="p90">
               <img src="/img/skins/p90/vent-rush.webp" draggable="false" alt="P90 | Vent Rush (Field-Tested)">
               <div class="skin-desc-name">P90 | Vent Rush (Field-Tested)</div>
@@ -4291,6 +4303,11 @@
             <div class="skin purple" skin-id="Ghost Crusader" weapon="ssg-08">
               <img src="/img/skins/ssg-08/ghost-crusader.webp" draggable="false" alt="SSG 08 | Ghost Crusader (Battle-Scarred)">
               <div class="skin-desc-name">SSG 08 | Ghost Crusader (Battle-Scarred)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Bamboozle" weapon="tec-9">
+              <img src="/img/skins/tec-9/bamboozle.webp" draggable="false" alt="Tec-9 | Bamboozle (Field-Tested)">
+              <div class="skin-desc-name">Tec-9 | Bamboozle (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Yeti Camo" weapon="famas">
@@ -4326,7 +4343,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>19</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>20</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

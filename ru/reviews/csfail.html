@@ -13,40 +13,45 @@
     <link rel="icon" type="image/png" href="/img/favicon192px.png" sizes="192x192">
     <link rel="apple-touch-icon" href="/img/favicon192px.png">
     <meta name="msapplication-TileImage" content="/img/favicon192px.png">
-    <script>
-        (function () {
-          try {
-            let theme = localStorage.getItem('theme');
-            if (!theme) {
-              const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-              theme = prefersLight ? 'light' : 'dark';
-            }
-
-            document.documentElement.setAttribute('data-theme', theme);
-            document.documentElement.classList.add('transitions-disabled');
-
-            const link = document.getElementById('theme-style');
-            if (theme === 'light' && link) {
-              link.href = '/style_light.css';
-              link.disabled = false;
-            } else if (link) {
-              link.href = '';
-              link.disabled = true;
-            }
-          } catch (e) {
-          }
-        })();
-    </script>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link id="theme-style" rel="stylesheet" href="" disabled>
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/reviews/csfail">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/reviews/csfail">
     <link rel="alternate" hreflang="es" href="https://csgobroker.me/es/reviews/csfail">
     <link rel="alternate" hreflang="tr" href="https://csgobroker.me/tr/reviews/csfail">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta name="description" content="Узнайте правду о CSFAIL в этом беспристрастном обзоре, который включает в себя важную информацию для определения его честности или возможного мошенничества.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     <meta property="og:type" content="article">
@@ -461,7 +466,7 @@
                 <div class="content-buttons">
                   <a href="/ru/cs2" aria-label="Альтернативы CSFAIL" class="review-button"><span>Похожие</span></a>
                   <a href="/go/csfail" aria-label="Перейти на CSFAIL" class="review-button visit" target="_blank" rel="noopener"><span>Перейти</span></a>
-                  <button class="copy defbutton" aria-label="Copy Code" code="BROKERCASE"><span>Промокод</span></button>
+                  <button class="copy defbutton" aria-label="Copy Code" code="BROKERFREE"><span>Промокод</span></button>
                 </div>
                 <div class="bonus_info"><span id="bonus">Получите <strong>+5% Бонус</strong> на все Пополнения</span></div>
             </div>
@@ -470,10 +475,10 @@
         <div class="promo-box extra-abox else-bonus counter-1">
           <div class="content">
             <p>Промокод</p>
-            <code class="promo-code">BROKERCASE</code>
-            <div class="promo-code-desc"><span>Бесплатный Кейс до 200$</span></div>
+            <code class="promo-code">BROKERFREE</code>
+            <div class="promo-code-desc"><span>Бесплатный «Эко Раунд» Кейс</span></div>
             <div class="bonus-type"><i class="officon"></i></div>
-            <button class="copy site-promo-copy defbutton" aria-label="Copy Code" code="BROKERCASE"></button>
+            <button class="copy site-promo-copy defbutton" aria-label="Copy Code" code="BROKERFREE"></button>
           </div>
         </div>
         <div class="promo-box extra-abox deposit-bonus counter-2">
@@ -486,6 +491,15 @@
           </div>
         </div>
         <div class="promo-box extra-abox else-bonus counter-3">
+          <div class="content">
+            <p>Промокод</p>
+            <code class="promo-code">BROKER50</code>
+            <div class="promo-code-desc"><span>Скидка 50% на кейс «10 LVL»</span></div>
+            <div class="bonus-type"><i class="officon"></i></div>
+            <button class="copy site-promo-copy defbutton" aria-label="Copy Code" code="BROKER50"></button>
+          </div>
+        </div>
+        <div class="promo-box extra-abox else-bonus counter-4">
           <div class="content">
             <p>Промокод</p>
             <code class="promo-code">BROKERSPIN</code>
@@ -545,6 +559,7 @@
             <div class="features">
               <div class="featuresbox">
                 <div class="typesinside">
+                  <a href="/ru/freebies/sign-up-bonuses" class="signupbonus"><i class="officon signupbonus"></i> Бонус за Регистрацию</a>
                   <a href="/ru/freebies/deposit-bonuses" class="depositbonus"><i class="officon depositbonuses"></i> Бонус к Пополнению</a>
                   <a href="/ru/freebies/daily-rewards" class="dailyrewards"><i class="officon dailyrewards"></i> Ежедневные Награды</a>
                   <a href="/ru/freebies/giveaways" class="giveaways"><i class="officon giveaways"></i> Розыгрыши</a>
@@ -569,29 +584,44 @@
                     </ul>
                 </div>
             </div>
-            <div class="site-attention event">
-              <span class="main-line">
-                <span>
-                  На <a href="https://ggband.gg/referral/brokerfail?utm_source=chicken" class="styled">CSFAIL</a> появился новый режим <a href="https://ggband.gg/referral/brokerfail?utm_source=chicken" class="styled">Chicken Road.</a>
+            <div class="site-attention-multiple">
+              <div class="site-attention event extra">
+                <span class="main-line">
+                  <span>
+                    На <a href="https://ggband.gg/referral/brokerfail" class="styled">CSFAIL</a> в кейсах появились монетки - Chance Coin даёт шанс 50/50 на самый дорогой или самый дешёвый скин, а Discount Coin - скин и скидку на следующий кейс.</a>
+                  </span>
                 </span>
-              </span>
-              <span class="main-line">
-                <span>
-                  Для пользователей доступен кейс в подарок по промокоду <strong class="code">BROKERCASE</strong>
+                <span class="main-line">
+                  <span>
+                    Для пользователей доступна скидка 50% на кейс «10 LVL» по промокоду <strong class="code">BROKER50</strong>
+                  </span>
                 </span>
-              </span>
+              </div>
+              <div class="site-attention event">
+                <span class="main-line">
+                  <span>
+                    На <a href="https://ggband.gg/referral/brokerfail?utm_source=chicken" class="styled">CSFAIL</a> появился новый режим <a href="https://ggband.gg/referral/brokerfail?utm_source=chicken" class="styled">Chicken Road.</a>
+                  </span>
+                </span>
+                <span class="main-line">
+                  <span>
+                    Для пользователей доступен кейс в подарок по промокоду <strong class="code">BROKERFREE</strong>
+                  </span>
+                </span>
+              </div>
             </div>
             <div class="smallreview">
               <h2>Обзор на CSFAIL</h2>
               <p>CSFAIL — это популярная гемблинг-платформа в СНГ, предлагающая азартные игры с использованием скинов из CS2, Rust и
-                Dota 2. Платформа поддерживает различные игровые режимы, включая Crash, Roulette, Jackpot и другие, обеспечивая
-                широкие возможности для пользователей с разными предпочтениями.</p>
+                Dota 2. Платформа поддерживает различные игровые режимы, включая Crash, Roulette, Jackpot, а также открытие кейсов,
+                обеспечивая широкие возможности для пользователей с разными предпочтениями.</p>
               <p>Сайт отличается визуально насыщенным оформлением с 3D-анимациями, создающими более динамичную атмосферу. Интерфейс
-                интуитивно понятен и адаптирован под игроков с разным уровнем опыта. Поддерживаются различные способы пополнения
-                баланса, включая все основные криптовалюты.</p>
-              <p>Дополнительные функции включают бонусные программы и систему ежедневных наград. Особенно выделяется "Барабан
-                Призов" — механизм, предоставляющий пользователям случайные бонусы, включая повышенные коэффициенты пополнения и
-                специальные предложения.</p>
+                интуитивно понятен и адаптирован под игроков с разным уровнем опыта, позволяя быстро переключаться между режимами и
+                управлять инвентарём.</p>
+              <p>Поддерживаются различные способы пополнения баланса, включая основные криптовалюты и операции со скинами.
+                Дополнительные функции включают бонусные программы и систему ежедневных наград. Особенно выделяется «Барабан Призов»
+                — механизм, предоставляющий пользователям случайные бонусы, включая повышенные коэффициенты пополнения и специальные
+                предложения.</p>
               <p>В целом, CSFAIL представляет собой стабильную платформу с разнообразными режимами, расширенными бонусами и гибкими
                 методами пополнения. Это один из заметных игроков на рынке скинового гемблинга в СНГ, подходящий как для новичков,
                 так и для опытных пользователей.</p>
@@ -603,8 +633,8 @@
                       href="/go/csfail">CSFAIL</a> используя нашу ссылку</li>
                     <li>Зарегистрируйтесь любым способом</li>
                   <li>На главной странице справа найдите блок <strong>Введите код</strong></li>
-                  <li>Введите код: <code class="site-code">BROKERCASE</code><button class="copy site-promo-copy"
-                      aria-label="Copy Code" code="BROKERCASE"></button></li>
+                  <li>Введите код: <code class="site-code">BROKERFREE</code><button class="copy site-promo-copy"
+                      aria-label="Copy Code" code="BROKERFREE"></button></li>
                   <li>Готово !</li>
                 </ol>
             </div>
@@ -622,6 +652,7 @@
               <div class="gamemodes">
                 <div class="featuresbox">
                   <div class="typesinside">
+                    <a href="/ru/csgo/caseopening" aria-label="Case Opening" class="cases"></a>
                     <a href="/ru/csgo/roulette" aria-label="Roulette" class="roulette"></a>
                     <a href="/ru/csgo/roulette" aria-label="Wheel of Fortune" class="wheel"></a>
                     <a href="/ru/csgo/crash" aria-label="Crash" class="crash"></a>
@@ -633,13 +664,14 @@
               </div>
                 <div class="screens">
                     <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_1.png" alt="CSFAIL Main Page ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_2.png" alt="CSFAIL Roulette ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_3.png" alt="CSFAIL Crash ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_4.png" alt="CSFAIL Jackpot ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_5.png" alt="CSFAIL Wheel ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_6.png" alt="CSFAIL Mines ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_7.png" alt="CSFAIL Defuse ScreenShot"></div>
-                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_8.png" alt="CSFAIL Giveaways ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_2.png" alt="CSFAIL Case Opening ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_3.png" alt="CSFAIL Chicken Rush ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_4.png" alt="CSFAIL Wheel ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_5.png" alt="CSFAIL Duble ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_6.png" alt="CSFAIL Crazy Wheel ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_7.png" alt="CSFAIL Crash ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_8.png" alt="CSFAIL Mines ScreenShot"></div>
+                    <div class="slide"><img draggable="false" loading="lazy" src="/img/screens/csfail_9.png" alt="CSFAIL Defuse ScreenShot"></div>
                 </div>
             </div>
             <div class="sitedetails">

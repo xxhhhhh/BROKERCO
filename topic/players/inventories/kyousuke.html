@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T12:33:19.964Z -->
+  <!-- inventory-updated-at: 2026-04-29T05:58:14.025Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/kyousuke">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/kyousuke">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore kyousuke's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -526,6 +538,7 @@
         </div>
         <div class="players-box team">
           <div class="players-sign"></div>
+          <a href="/topic/players/inventories/niko" class="player" data-title="NiKo"><div class="player-photo"><img src="/img/skins/players/crop/niko.webp" alt="NiKo Photo"></div></a>
           <a href="/topic/players/inventories/teses" class="player" data-title="TeSeS"><div class="player-photo"><img src="/img/skins/players/crop/teses.webp" alt="TeSeS Photo"></div></a>
           <a href="/topic/players/inventories/kyxsan" class="player" data-title="kyxsan"><div class="player-photo"><img src="/img/skins/players/crop/kyxsan.webp" alt="kyxsan Photo"></div></a>
           <a href="/topic/players/inventories/karrigan" class="player" data-title="karrigan"><div class="player-photo"><img src="/img/skins/players/crop/karrigan.webp" alt="karrigan Photo"></div></a>
@@ -4227,11 +4240,6 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Fade" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-fade.webp" draggable="false" alt="Butterfly Knife | Fade (Factory New)">
-              <div class="skin-desc-name">Butterfly Knife | Fade (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="butterfly-knife">
               <img src="/img/skins/knives/butterfly-emerald.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)">
               <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Emerald (Factory New)</div>
@@ -4262,19 +4270,9 @@
               <div class="skin-desc-name">Sport Gloves | Pandora's Box (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Vice" weapon="sport-gloves">
-              <img src="/img/skins/gloves/vice.webp" draggable="false" alt="Sport Gloves | Vice (Minimal Wear)">
-              <div class="skin-desc-name">Sport Gloves | Vice (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Inheritance" weapon="ak-47">
               <img src="/img/skins/ak-47/inheritance.webp" draggable="false" alt="AK-47 | Inheritance (Minimal Wear)">
               <div class="skin-desc-name">AK-47 | Inheritance (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gungnir" weapon="awp">
-              <img src="/img/skins/awp/gungnir.webp" draggable="false" alt="AWP | Gungnir (Minimal Wear)">
-              <div class="skin-desc-name">AWP | Gungnir (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Blaze" weapon="desert-eagle">
@@ -4866,7 +4864,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>311</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>308</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

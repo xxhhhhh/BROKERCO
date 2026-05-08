@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-26T06:27:17.923Z -->
+  <!-- inventory-updated-at: 2026-05-05T06:38:39.376Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/m3wsu">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/m3wsu">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore m3wsu's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4228,16 +4240,6 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-gamma-doppler-phase-1.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Phase 1 (Factory New)">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Phase 1 (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="bowie-knife">
-              <img src="/img/skins/knives/bowie-gamma-doppler-phase-1.webp" draggable="false" alt="Bowie Knife | Gamma Doppler Phase 1 (Factory New)">
-              <div class="skin-desc-name">Bowie Knife | Gamma Doppler Phase 1 (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Gamma Doppler Phase 4" weapon="butterfly-knife">
               <img src="/img/skins/knives/butterfly-gamma-doppler-phase-4.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Phase 4 (Factory New)">
               <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 4 (Factory New)</div>
@@ -4268,16 +4270,6 @@
               <div class="skin-desc-name">M9 Bayonet | Doppler Sapphire (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 2" weapon="m9-bayonet">
-              <img src="/img/skins/knives/m9-gamma-doppler-phase-2.webp" draggable="false" alt="M9 Bayonet | Gamma Doppler Phase 2 (Factory New)">
-              <div class="skin-desc-name">M9 Bayonet | Gamma Doppler Phase 2 (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Blue Steel" weapon="nomad-knife">
-              <img src="/img/skins/knives/nomad-blue-steel.webp" draggable="false" alt="Nomad Knife | Blue Steel (Minimal Wear)">
-              <div class="skin-desc-name">Nomad Knife | Blue Steel (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Gamma Doppler Phase 2" weapon="shadow-daggers">
               <img src="/img/skins/knives/sd-gamma-doppler-phase-2.webp" draggable="false" alt="Shadow Daggers | Gamma Doppler Phase 2 (Factory New)">
               <div class="skin-desc-name">Shadow Daggers | Gamma Doppler Phase 2 (Factory New)</div>
@@ -4286,11 +4278,6 @@
             <div class="skin red" skin-id="Doppler Ruby" weapon="skeleton-knife">
               <img src="/img/skins/knives/skeleton-doppler-ruby.webp" draggable="false" alt="Skeleton Knife | Doppler Ruby (Factory New)">
               <div class="skin-desc-name">Skeleton Knife | Doppler Ruby (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Slaughter" weapon="survival-knife">
-              <img src="/img/skins/knives/survival-knife-slaughter.webp" draggable="false" alt="StatTrak™ Survival Knife | Slaughter (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ Survival Knife | Slaughter (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Marble Fade" weapon="survival-knife">
@@ -4306,11 +4293,6 @@
             <div class="skin red" skin-id="Snow Leopard" weapon="driver-gloves">
               <img src="/img/skins/gloves/snow-leopard.webp" draggable="false" alt="Driver Gloves | Snow Leopard (Field-Tested)">
               <div class="skin-desc-name">Driver Gloves | Snow Leopard (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Duct Tape" weapon="hand-wraps">
-              <img src="/img/skins/gloves/duct-tape.webp" draggable="false" alt="Hand Wraps | Duct Tape (Field-Tested)">
-              <div class="skin-desc-name">Hand Wraps | Duct Tape (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Crimson Kimono" weapon="specialist-gloves">
@@ -4336,11 +4318,6 @@
             <div class="skin red" skin-id="Bloodsport" weapon="ak-47">
               <img src="/img/skins/ak-47/bloodsport.webp" draggable="false" alt="AK-47 | Bloodsport (Factory New)">
               <div class="skin-desc-name">AK-47 | Bloodsport (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Bloodsport" weapon="ak-47">
-              <img src="/img/skins/ak-47/bloodsport.webp" draggable="false" alt="AK-47 | Bloodsport (Well-Worn)">
-              <div class="skin-desc-name">AK-47 | Bloodsport (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Inheritance" weapon="ak-47">
@@ -4396,11 +4373,6 @@
             <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="glock-18">
               <img src="/img/skins/glock-18/gamma-doppler.webp" draggable="false" alt="Glock-18 | Gamma Doppler Phase 1 (Factory New)">
               <div class="skin-desc-name">Glock-18 | Gamma Doppler Phase 1 (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Gamma Doppler Phase 1" weapon="glock-18">
-              <img src="/img/skins/glock-18/gamma-doppler.webp" draggable="false" alt="Glock-18 | Gamma Doppler Phase 1 (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Gamma Doppler Phase 1 (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Gold Toof" weapon="glock-18">
@@ -4478,11 +4450,6 @@
               <div class="skin-desc-name">AK-47 | Nouveau Rouge (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Electric Hive" weapon="awp">
-              <img src="/img/skins/awp/electric-hive.webp" draggable="false" alt="AWP | Electric Hive (Factory New)">
-              <div class="skin-desc-name">AWP | Electric Hive (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="The End" weapon="awp">
               <img src="/img/skins/awp/the-end.webp" draggable="false" alt="AWP | The End (Field-Tested)">
               <div class="skin-desc-name">AWP | The End (Field-Tested)</div>
@@ -4521,11 +4488,6 @@
             <div class="skin pink" skin-id="Hot Rod" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/hot-rod.webp" draggable="false" alt="M4A1-S | Hot Rod (Factory New)">
               <div class="skin-desc-name">M4A1-S | Hot Rod (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Nightmare" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/nightmare.webp" draggable="false" alt="M4A1-S | Nightmare (Field-Tested)">
-              <div class="skin-desc-name">M4A1-S | Nightmare (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Disco Tech" weapon="mac-10">
@@ -5651,7 +5613,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>485</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>475</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

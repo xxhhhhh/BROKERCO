@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T06:31:31.398Z -->
+  <!-- inventory-updated-at: 2026-05-07T07:03:54.981Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/styko">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/styko">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore STYKO's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4221,11 +4233,6 @@
 
           <div class="box-skins-list">
             <div class="skin red" skin-id="Aphrodite" weapon="ak-47">
-              <img src="/img/skins/ak-47/aphrodite.webp" draggable="false" alt="AK-47 | Aphrodite (Battle-Scarred)">
-              <div class="skin-desc-name">AK-47 | Aphrodite (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Aphrodite" weapon="ak-47">
               <img src="/img/skins/ak-47/aphrodite.webp" draggable="false" alt="AK-47 | Aphrodite (Field-Tested)">
               <div class="skin-desc-name">AK-47 | Aphrodite (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
@@ -4238,11 +4245,6 @@
             <div class="skin red" skin-id="Aphrodite" weapon="ak-47">
               <img src="/img/skins/ak-47/aphrodite.webp" draggable="false" alt="AK-47 | Aphrodite (Field-Tested)">
               <div class="skin-desc-name">AK-47 | Aphrodite (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Aphrodite" weapon="ak-47">
-              <img src="/img/skins/ak-47/aphrodite.webp" draggable="false" alt="AK-47 | Aphrodite (Well-Worn)">
-              <div class="skin-desc-name">AK-47 | Aphrodite (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Aphrodite" weapon="ak-47">
@@ -4255,19 +4257,9 @@
               <div class="skin-desc-name">Desert Eagle | Heat Treated (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Twin Turbo" weapon="dual-berettas">
-              <img src="/img/skins/dual-berettas/twin-turbo.webp" draggable="false" alt="Dual Berettas | Twin Turbo (Well-Worn)">
-              <div class="skin-desc-name">Dual Berettas | Twin Turbo (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="Jawbreaker" weapon="usp-s">
               <img src="/img/skins/usp-s/jawbreaker.webp" draggable="false" alt="StatTrak™ USP-S | Jawbreaker (Well-Worn)">
               <div class="skin-desc-name">StatTrak™ USP-S | Jawbreaker (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Vent Rush" weapon="p90">
-              <img src="/img/skins/p90/vent-rush.webp" draggable="false" alt="P90 | Vent Rush (Factory New)">
-              <div class="skin-desc-name">P90 | Vent Rush (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="X-Ray" weapon="p250">
@@ -4285,9 +4277,14 @@
               <div class="skin-desc-name">StatTrak™ Desert Eagle | Light Rail (Battle-Scarred)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Flashback" weapon="usp-s">
-              <img src="/img/skins/usp-s/flashback.webp" draggable="false" alt="USP-S | Flashback (Minimal Wear)">
-              <div class="skin-desc-name">USP-S | Flashback (Minimal Wear)</div>
+            <div class="skin purple" skin-id="STYKO (Foil)" weapon="boston-2018">
+              <img src="/img/skins/stickers/boston-2018/styko-foil-boston-2018.webp" draggable="false" alt="STYKO (Foil) | Boston 2018">
+              <div class="skin-desc-name">STYKO (Foil) | Boston 2018</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="STYKO (Glitter)" weapon="paris-2023-challengers-autograph-capsule">
+              <img src="/img/skins/stickers/paris-2023/sticker-styko-glitter-paris-2023.png" draggable="false" alt="STYKO (Glitter) | Paris 2023">
+              <div class="skin-desc-name">STYKO (Glitter) | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Meteorite" weapon="desert-eagle">
@@ -4295,14 +4292,9 @@
               <div class="skin-desc-name">Desert Eagle | Meteorite (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Candy Apple" weapon="glock-18">
-              <img src="/img/skins/glock-18/candy-apple.webp" draggable="false" alt="Glock-18 | Candy Apple (Minimal Wear)">
-              <div class="skin-desc-name">Glock-18 | Candy Apple (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Royal Baroque" weapon="p2000">
-              <img src="/img/skins/p2000/royal-baroque.webp" draggable="false" alt="P2000 | Royal Baroque (Minimal Wear)">
-              <div class="skin-desc-name">P2000 | Royal Baroque (Minimal Wear)</div>
+            <div class="skin blue" skin-id="HellRaisers | Atlanta 2017" weapon="sealed-graffiti">
+              <img src="/img/skins/graffiti/hellraisers-atlanta-2017.webp" draggable="false" alt="Sealed Graffiti | HellRaisers | Atlanta 2017">
+              <div class="skin-desc-name">Sealed Graffiti | HellRaisers | Atlanta 2017</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="iBUYPOWER" weapon="cologne-2014">
@@ -4310,19 +4302,19 @@
               <div class="skin-desc-name">iBUYPOWER | Cologne 2014</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin lblue" skin-id="Cold Fusion" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/cold-fusion.webp" draggable="false" alt="Galil AR | Cold Fusion (Minimal Wear)">
-              <div class="skin-desc-name">Galil AR | Cold Fusion (Minimal Wear)</div>
+            <div class="skin blue" skin-id="HellRaisers | Atlanta 2017" weapon="sticker">
+              <img src="" draggable="false" alt="Sticker | HellRaisers | Atlanta 2017">
+              <div class="skin-desc-name">Sticker | HellRaisers | Atlanta 2017</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin lblue" skin-id="High Beam" weapon="glock-18">
-              <img src="/img/skins/glock-18/high-beam.webp" draggable="false" alt="Glock-18 | High Beam (Factory New)">
-              <div class="skin-desc-name">Glock-18 | High Beam (Factory New)</div>
+            <div class="skin blue" skin-id="STYKO | Atlanta 2017" weapon="sticker">
+              <img src="" draggable="false" alt="Sticker | STYKO | Atlanta 2017">
+              <div class="skin-desc-name">Sticker | STYKO | Atlanta 2017</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin lblue" skin-id="Candy Apple" weapon="mac-10">
-              <img src="/img/skins/mac-10/candy-apple.webp" draggable="false" alt="MAC-10 | Candy Apple (Minimal Wear)">
-              <div class="skin-desc-name">MAC-10 | Candy Apple (Minimal Wear)</div>
+            <div class="skin blue" skin-id="STYKO" weapon="paris-2023-challengers-autograph-capsule">
+              <img src="/img/skins/stickers/paris-2023/sticker-styko-paris-2023.png" draggable="false" alt="STYKO | Paris 2023">
+              <div class="skin-desc-name">STYKO | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin lblue" skin-id="Silver" weapon="mac-10">
@@ -4368,7 +4360,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>29</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>25</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

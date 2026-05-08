@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T13:22:31.784Z -->
+  <!-- inventory-updated-at: 2026-05-07T07:01:43.385Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/flamie">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/flamie">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь flamie в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4222,6 +4234,11 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
+            <div class="skin purple" skin-id="Rising Sun" weapon="nova">
+              <img src="/img/skins/nova/rising-sun.webp" draggable="false" alt="Nova | Rising Sun (Well-Worn)">
+              <div class="skin-desc-name">Nova | Rising Sun (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin purple" skin-id="apEX (Glitter)" weapon="shanghai-2024-legends-autograph-capsule">
               <img src="/img/skins/stickers/shanghai-2024/sticker-apex-glitter-shanghai-2024.png" draggable="false" alt="apEX (Glitter) | Shanghai 2024">
               <div class="skin-desc-name">apEX (Glitter) | Shanghai 2024</div>
@@ -4279,6 +4296,12 @@
               <div class="skin-desc-name">apEX (Champion) | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="b1t (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
+              <img src="/img/skins/stickers/copenhagen-2024/sticker-b1t-champion-copenhagen-2024.png" draggable="false" alt="b1t (Champion) | Copenhagen 2024">
+              <div class="skin-amount">2</div>
+              <div class="skin-desc-name">b1t (Champion) | Copenhagen 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="b1t" weapon="stockholm-2021-champions-autograph-capsule">
               <img src="/img/skins/stickers/stockholm-2021/sticker-b1t-stockholm-2021.png" draggable="false" alt="b1t | Stockholm 2021">
               <div class="skin-amount">4</div>
@@ -4287,6 +4310,7 @@
             </div>
             <div class="skin blue" skin-id="Bad News Eagles" weapon="paris-2023-legends-sticker-capsule">
               <img src="/img/skins/stickers/paris-2023/sticker-bad-news-eagles-paris-2023.png" draggable="false" alt="Bad News Eagles | Paris 2023">
+              <div class="skin-amount">2</div>
               <div class="skin-desc-name">Bad News Eagles | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
@@ -4377,6 +4401,11 @@
               <img src="/img/skins/stickers/paris-2023/sticker-fluxo-paris-2023.png" draggable="false" alt="Fluxo | Paris 2023">
               <div class="skin-amount">9</div>
               <div class="skin-desc-name">Fluxo | Paris 2023</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="Fnatic" weapon="paris-2023-legends-sticker-capsule">
+              <img src="/img/skins/stickers/paris-2023/sticker-fnatic-paris-2023.png" draggable="false" alt="Fnatic | Paris 2023">
+              <div class="skin-desc-name">Fnatic | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Fnatic" weapon="rio-2022-contenders-sticker-capsule">
@@ -4533,7 +4562,7 @@
             </div>
             <div class="skin blue" skin-id="Natus Vincere" weapon="shanghai-2024-legends-sticker-capsule">
               <img src="/img/skins/stickers/shanghai-2024/sticker-natus-vincere-shanghai-2024.png" draggable="false" alt="Natus Vincere | Shanghai 2024">
-              <div class="skin-amount">3</div>
+              <div class="skin-amount">4</div>
               <div class="skin-desc-name">Natus Vincere | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
@@ -4579,6 +4608,11 @@
             <div class="skin blue" skin-id="OG" weapon="paris-2023-challengers-sticker-capsule">
               <img src="/img/skins/stickers/paris-2023/sticker-og-paris-2023.png" draggable="false" alt="OG | Paris 2023">
               <div class="skin-desc-name">OG | Paris 2023</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="paiN Gaming" weapon="paris-2023-challengers-sticker-capsule">
+              <img src="/img/skins/stickers/paris-2023/sticker-pain-gaming-paris-2023.png" draggable="false" alt="paiN Gaming | Paris 2023">
+              <div class="skin-desc-name">paiN Gaming | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Passion UA" weapon="shanghai-2024-contenders-sticker-capsule">
@@ -4697,10 +4731,20 @@
               <div class="skin-desc-name">Vitality | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Vitality" weapon="shanghai-2024-legends-sticker-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-vitality-shanghai-2024.png" draggable="false" alt="Vitality | Shanghai 2024">
+              <div class="skin-desc-name">Vitality | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Vitality" weapon="stockholm-2021-legends-sticker-capsule">
               <img src="/img/skins/stickers/stockholm-2021/sticker-vitality-stockholm-2021.png" draggable="false" alt="Vitality | Stockholm 2021">
               <div class="skin-amount">3</div>
               <div class="skin-desc-name">Vitality | Stockholm 2021</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin blue" skin-id="w0nderful (Champion)" weapon="copenhagen-2024-champions-autograph-capsule">
+              <img src="/img/skins/stickers/copenhagen-2024/sticker-w0nderful-champion-copenhagen-2024.png" draggable="false" alt="w0nderful (Champion) | Copenhagen 2024">
+              <div class="skin-desc-name">w0nderful (Champion) | Copenhagen 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="zont1x (Champion)" weapon="shanghai-2024-champions-autograph-capsule">
@@ -4723,6 +4767,11 @@
               <div class="skin-desc-name">AUG | Steel Sentinel (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Safari Mesh" weapon="awp">
+              <img src="/img/skins/awp/safari-mesh.webp" draggable="false" alt="AWP | Safari Mesh (Field-Tested)">
+              <div class="skin-desc-name">AWP | Safari Mesh (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Midnight Paintover" weapon="five-seven">
               <img src="/img/skins/five-seven/midnight-paintover.webp" draggable="false" alt="Five-SeveN | Midnight Paintover (Field-Tested)">
               <div class="skin-desc-name">Five-SeveN | Midnight Paintover (Field-Tested)</div>
@@ -4736,6 +4785,11 @@
             <div class="skin lblue" skin-id="Cold Cell" weapon="pp-bizon">
               <img src="/img/skins/pp-bizon/cold-cell.webp" draggable="false" alt="PP-Bizon | Cold Cell (Field-Tested)">
               <div class="skin-desc-name">PP-Bizon | Cold Cell (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin lblue" skin-id="XoooM" weapon="xm1014">
+              <img src="/img/skins/xm1014/xooom.webp" draggable="false" alt="XM1014 | XoooM (Minimal Wear)">
+              <div class="skin-desc-name">XM1014 | XoooM (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin white" skin-id="Contractor" weapon="aug">
@@ -4821,6 +4875,11 @@
             <div class="skin white" skin-id="Sand Dune" weapon="p250">
               <img src="/img/skins/p250/sand-dune.webp" draggable="false" alt="P250 | Sand Dune (Field-Tested)">
               <div class="skin-desc-name">P250 | Sand Dune (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Sleet" weapon="p250">
+              <img src="/img/skins/p250/sleet.webp" draggable="false" alt="P250 | Sleet (Field-Tested)">
+              <div class="skin-desc-name">P250 | Sleet (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin white" skin-id="Sand Mesh" weapon="scar-20">
@@ -4961,7 +5020,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>290</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>302</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

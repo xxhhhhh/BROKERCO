@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/0411cac3-a510-4af0-96d1-b032a4e766ac",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-04-26T05:47:02.737Z",
+  "updatedAt": "2026-05-08T05:41:02.153Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 137,
-  "totalItemsGrouped": 137,
+  "totalItemsRaw": 145,
+  "totalItemsGrouped": 140,
   "items": [
     {
-      "assetid": "50937298267",
+      "assetid": "51169818262",
       "classid": "7993041986",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Butterfly Knife | Doppler",
       "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201000CBEAF5F0AD1108931430FA143816201328D2B1D1F01350A91578676018DEFEB417",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203F2FA9D2EAF0813E27BC3B1FD53B17390F3C0784E4F8DD3C7FCC3D57564F37F6CBF39F",
       "tags": [
         {
           "category": "Type",
@@ -55,8 +55,8 @@
           "name": ""
         }
       ],
-      "float": 0.008808316663,
-      "seed": 697,
+      "float": 0.012813027017,
+      "seed": 371,
       "phase": "Phase 2"
     },
     {
@@ -567,9 +567,9 @@
       ]
     },
     {
-      "assetid": "50735249456",
+      "assetid": "51364083234",
       "classid": "7993041183",
-      "instanceid": "302028390",
+      "instanceid": "6276479817",
       "amount": 1,
       "name": "M4A1-S | Stratosphere",
       "market_hash_name": "M4A1-S | Stratosphere (Factory New)",
@@ -791,14 +791,14 @@
       ]
     },
     {
-      "assetid": "50715357961",
-      "classid": "7993040115",
-      "instanceid": "188530139",
+      "assetid": "51199875439",
+      "classid": "7993036942",
+      "instanceid": "7787714529",
       "amount": 1,
-      "name": "FAMAS | Bad Trip",
-      "market_hash_name": "FAMAS | Bad Trip (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2002128BE4F9F4BE031A0822A20B2A0432063AE6BDECE90142BC066A42720AA468E3A2",
+      "name": "USP-S | Printstream",
+      "market_hash_name": "USP-S | Printstream (Factory New)",
+      "type": "Covert Pistol",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -823,18 +823,26 @@
         {
           "category": "Exterior",
           "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
         }
       ]
     },
     {
-      "assetid": "50731408938",
-      "classid": "7993036534",
-      "instanceid": "519977179",
+      "assetid": "50715357961",
+      "classid": "7993040115",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "M4A1-S | Fade",
-      "market_hash_name": "M4A1-S | Fade (Factory New)",
+      "name": "FAMAS | Bad Trip",
+      "market_hash_name": "FAMAS | Bad Trip (Factory New)",
       "type": "Covert Rifle",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2002128BE4F9F4BE031A0822A20B2A0432063AE6BDECE90142BC066A42720AA468E3A2",
       "tags": [
         {
           "category": "Type",
@@ -1211,10 +1219,10 @@
       ]
     },
     {
-      "assetid": "47868207091",
+      "assetid": "51192347054",
       "classid": "7732421591",
       "instanceid": "0",
-      "amount": 1,
+      "amount": 3,
       "name": "Sticker Slab | phzy (Holo) | Austin 2025",
       "market_hash_name": "Sticker Slab | phzy (Holo) | Austin 2025",
       "type": "Customized Exotic Charm",
@@ -1242,7 +1250,9 @@
         }
       ],
       "assetids": [
-        "47868207091"
+        "51192347054",
+        "47868207091",
+        "51192347813"
       ]
     },
     {
@@ -2671,6 +2681,42 @@
       ]
     },
     {
+      "assetid": "51194321197",
+      "classid": "7993035801",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Five-SeveN | Sky Blue",
+      "market_hash_name": "Five-SeveN | Sky Blue (Factory New)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50827502329",
       "classid": "7993037207",
       "instanceid": "302028390",
@@ -3022,6 +3068,56 @@
       ]
     },
     {
+      "assetid": "51192188139",
+      "classid": "7104663165",
+      "instanceid": "188530139",
+      "amount": 4,
+      "name": "Sticker | phzy (Foil) | Austin 2025",
+      "market_hash_name": "Sticker | phzy (Foil) | Austin 2025",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207E6E7E66C7775E7E567A4E7A1C7B767E6E9238167E0E764A1CCFDB",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "51192188139",
+        "51192187500",
+        "51192182317",
+        "51192178775"
+      ]
+    },
+    {
       "assetid": "50720588299",
       "classid": "7993037662",
       "instanceid": "6278005097",
@@ -3183,6 +3279,42 @@
     },
     {
       "assetid": "50710107244",
+      "classid": "7993130794",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "USP-S | Sleeping Potion",
+      "market_hash_name": "USP-S | Sleeping Potion (Factory New)",
+      "type": "Restricted Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51194322045",
       "classid": "7993130794",
       "instanceid": "302028390",
       "amount": 1,
@@ -3456,7 +3588,7 @@
     {
       "assetid": "50985121109",
       "classid": "7993044196",
-      "instanceid": "8404745596",
+      "instanceid": "8451151924",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Neon Rider",
       "market_hash_name": "StatTrak™ AK-47 | Neon Rider (Factory New)",
@@ -3544,7 +3676,7 @@
     {
       "assetid": "50713100789",
       "classid": "7993041475",
-      "instanceid": "6312864222",
+      "instanceid": "6306208381",
       "amount": 1,
       "name": "StatTrak™ CZ75-Auto | Tacticat",
       "market_hash_name": "StatTrak™ CZ75-Auto | Tacticat (Factory New)",

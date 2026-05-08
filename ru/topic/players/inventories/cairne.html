@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-26T06:03:56.917Z -->
+  <!-- inventory-updated-at: 2026-05-03T06:32:16.284Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/cairne">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/cairne">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь cairne в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4229,16 +4241,6 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Vanilla" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-vanilla.webp" draggable="false" alt="Butterfly Knife">
-              <div class="skin-desc-name">Butterfly Knife</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="King Snake" weapon="driver-gloves">
-              <img src="/img/skins/gloves/king-snake.webp" draggable="false" alt="Driver Gloves | King Snake (Field-Tested)">
-              <div class="skin-desc-name">Driver Gloves | King Snake (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Vulcan" weapon="ak-47">
               <img src="/img/skins/ak-47/vulcan.webp" draggable="false" alt="AK-47 | Vulcan (Well-Worn)">
               <div class="skin-desc-name">AK-47 | Vulcan (Well-Worn)</div>
@@ -4304,24 +4306,14 @@
               <div class="skin-desc-name">StatTrak™ FAMAS | ZX Spectron (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Into The Breach (Glitter)" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-into-the-breach-glitter-paris-2023.png" draggable="false" alt="Into The Breach (Glitter) | Paris 2023">
-              <div class="skin-desc-name">Into The Breach (Glitter) | Paris 2023</div>
+            <div class="skin blue" skin-id="Yeti Camo" weapon="famas">
+              <img src="/img/skins/famas/yeti-camo.webp" draggable="false" alt="FAMAS | Yeti Camo (Minimal Wear)">
+              <div class="skin-desc-name">FAMAS | Yeti Camo (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Hot Rod" weapon="mp9">
               <img src="/img/skins/mp9/hot-rod.webp" draggable="false" alt="MP9 | Hot Rod (Factory New)">
               <div class="skin-desc-name">MP9 | Hot Rod (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Royal Baroque" weapon="p2000">
-              <img src="/img/skins/p2000/royal-baroque.webp" draggable="false" alt="P2000 | Royal Baroque (Factory New)">
-              <div class="skin-desc-name">P2000 | Royal Baroque (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Amber Fade" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/amber-fade.webp" draggable="false" alt="Souvenir Galil AR | Amber Fade (Factory New)">
-              <div class="skin-desc-name">Souvenir Galil AR | Amber Fade (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="花脸 Hua Lian (Painted Face)" weapon="music-kit">
@@ -4339,27 +4331,6 @@
               <div class="skin-desc-name">9INE | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="FURIA" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-furia-paris-2023.png" draggable="false" alt="FURIA | Paris 2023">
-              <div class="skin-desc-name">FURIA | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Heroic" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-heroic-paris-2023.png" draggable="false" alt="Heroic | Paris 2023">
-              <div class="skin-desc-name">Heroic | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Into The Breach" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-into-the-breach-paris-2023.png" draggable="false" alt="Into The Breach | Paris 2023">
-              <div class="skin-desc-name">Into The Breach | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Vitality" weapon="paris-2023-legends-sticker-capsule">
-              <img src="/img/skins/stickers/paris-2023/sticker-vitality-paris-2023.png" draggable="false" alt="Vitality | Paris 2023">
-              <div class="skin-amount">3</div>
-              <div class="skin-desc-name">Vitality | Paris 2023</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin lblue" skin-id="Sun in Leo" weapon="awp">
               <img src="/img/skins/awp/sun-in-leo.webp" draggable="false" alt="AWP | Sun in Leo (Minimal Wear)">
               <div class="skin-desc-name">AWP | Sun in Leo (Minimal Wear)</div>
@@ -4370,25 +4341,15 @@
               <div class="skin-desc-name">Souvenir SSG 08 | Azure Glyph (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin white" skin-id="Red Jasper" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/red-jasper.webp" draggable="false" alt="G3SG1 | Red Jasper (Field-Tested)">
-              <div class="skin-desc-name">G3SG1 | Red Jasper (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin white" skin-id="Bronzer" weapon="mac-10">
               <img src="/img/skins/mac-10/bronzer.webp" draggable="false" alt="MAC-10 | Bronzer (Minimal Wear)">
               <div class="skin-desc-name">MAC-10 | Bronzer (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin white" skin-id="Parched" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/parched.webp" draggable="false" alt="Souvenir Sawed-Off | Parched (Factory New)">
-              <div class="skin-desc-name">Souvenir Sawed-Off | Parched (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>33</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>21</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

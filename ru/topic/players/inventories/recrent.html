@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T05:36:29.602Z -->
+  <!-- inventory-updated-at: 2026-05-04T06:13:44.085Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/recrent">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/recrent">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Полный Steam инвентарь Recrent в CS2 — все скины, ножи и перчатки стримера. Узнайте цены, редкость и самые дорогие предметы коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4242,6 +4254,11 @@
               <div class="skin-desc-name">Nomad Knife | Doppler Ruby (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Vanilla" weapon="skeleton-knife">
+              <img src="/img/skins/knives/skeleton-vanilla.webp" draggable="false" alt="Skeleton Knife">
+              <div class="skin-desc-name">Skeleton Knife</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Doppler Ruby" weapon="stiletto-knife">
               <img src="/img/skins/knives/stiletto-knife-ruby.webp" draggable="false" alt="Stiletto Knife | Doppler Ruby (Factory New)">
               <div class="skin-desc-name">Stiletto Knife | Doppler Ruby (Factory New)</div>
@@ -4250,6 +4267,16 @@
             <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
               <img src="/img/skins/gloves/hedge-maze.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Minimal Wear)">
               <div class="skin-desc-name">Sport Gloves | Hedge Maze (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Nocts" weapon="sport-gloves">
+              <img src="/img/skins/gloves/nocts.webp" draggable="false" alt="Sport Gloves | Nocts (Minimal Wear)">
+              <div class="skin-desc-name">Sport Gloves | Nocts (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Pandora's Box" weapon="sport-gloves">
+              <img src="/img/skins/gloves/pandora-s-box.webp" draggable="false" alt="Sport Gloves | Pandora's Box (Well-Worn)">
+              <div class="skin-desc-name">Sport Gloves | Pandora's Box (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Bloodsport" weapon="ak-47">
@@ -4960,6 +4987,11 @@
             <div class="skin purple" skin-id="Heroic (Holo)" weapon="2020-rmr-legends-sticker-capsule">
               <img src="/img/skins/stickers/2020-rmr/sticker-heroic-holo-2020-rmr.png" draggable="false" alt="Heroic (Holo) | 2020 RMR">
               <div class="skin-desc-name">Heroic (Holo) | 2020 RMR</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="m0NESY (Glitter)" weapon="shanghai-2024-legends-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-m0nesy-glitter-shanghai-2024.png" draggable="false" alt="m0NESY (Glitter) | Shanghai 2024">
+              <div class="skin-desc-name">m0NESY (Glitter) | Shanghai 2024</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Natus Vincere (Holo)" weapon="2020-rmr-legends-sticker-capsule">
@@ -7725,6 +7757,11 @@
               <div class="skin-desc-name">AUG | Steel Sentinel (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin lblue" skin-id="Polished Malachite" weapon="dual-berettas">
+              <img src="/img/skins/dual-berettas/polished-malachite.webp" draggable="false" alt="Dual Berettas | Polished Malachite (Minimal Wear)">
+              <div class="skin-desc-name">Dual Berettas | Polished Malachite (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Candy Apple" weapon="mac-10">
               <img src="/img/skins/mac-10/candy-apple.webp" draggable="false" alt="MAC-10 | Candy Apple (Minimal Wear)">
               <div class="skin-desc-name">MAC-10 | Candy Apple (Minimal Wear)</div>
@@ -7873,7 +7910,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>753</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>758</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

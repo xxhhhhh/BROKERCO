@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-24T05:49:13.652Z -->
+  <!-- inventory-updated-at: 2026-05-02T05:51:08.784Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/chr1zn">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/chr1zn">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore Chr1zN's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4233,6 +4245,11 @@
               <div class="skin-desc-name">Butterfly Knife | Doppler Ruby (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin red" skin-id="Fade" weapon="butterfly-knife">
+              <img src="/img/skins/knives/butterfly-fade.webp" draggable="false" alt="Butterfly Knife | Fade (Factory New)">
+              <div class="skin-desc-name">Butterfly Knife | Fade (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Fade" weapon="karambit">
               <img src="/img/skins/knives/karambit-fade.webp" draggable="false" alt="Karambit | Fade (Factory New)">
               <div class="skin-desc-name">Karambit | Fade (Factory New)</div>
@@ -4473,6 +4490,12 @@
               <div class="skin-desc-name">NEOFRAG | Paris 2023</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="Please Return To" weapon="ambush-sticker-capsule">
+              <img src="/img/skins/stickers/ambush/sticker-please-return-to.png" draggable="false" alt="Sticker | Please Return To">
+              <div class="skin-amount">5</div>
+              <div class="skin-desc-name">Sticker | Please Return To</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Tauson" weapon="budapest-2025">
               <img src="/img/skins/stickers/budapest-2025/tauson-budapest-2025.webp" draggable="false" alt="Tauson | Budapest 2025">
               <div class="skin-desc-name">Tauson | Budapest 2025</div>
@@ -4536,7 +4559,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>61</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>67</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

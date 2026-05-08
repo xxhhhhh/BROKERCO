@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T05:23:48.474Z -->
+  <!-- inventory-updated-at: 2026-05-06T06:11:39.750Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/latto">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/latto">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore latto's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4227,6 +4239,16 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
+            <div class="skin red" skin-id="Fade" weapon="karambit">
+              <img src="/img/skins/knives/karambit-fade.webp" draggable="false" alt="Karambit | Fade (Factory New)">
+              <div class="skin-desc-name">Karambit | Fade (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin red" skin-id="Ultra Violent" weapon="sport-gloves">
+              <img src="/img/skins/gloves/ultra-violent.webp" draggable="false" alt="Sport Gloves | Ultra Violent (Field-Tested)">
+              <div class="skin-desc-name">Sport Gloves | Ultra Violent (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin red" skin-id="Asiimov" weapon="awp">
               <img src="/img/skins/awp/asiimov.webp" draggable="false" alt="AWP | Asiimov (Field-Tested)">
               <div class="skin-desc-name">AWP | Asiimov (Field-Tested)</div>
@@ -4257,16 +4279,6 @@
               <div class="skin-desc-name">latto (Gold) | Austin 2025</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin pink" skin-id="Black Lotus" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/black-lotus.webp" draggable="false" alt="M4A1-S | Black Lotus (Field-Tested)">
-              <div class="skin-desc-name">M4A1-S | Black Lotus (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Crane Flight" weapon="ak-47">
-              <img src="/img/skins/ak-47/crane-flight.webp" draggable="false" alt="StatTrak™ AK-47 | Crane Flight (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ AK-47 | Crane Flight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin pink" skin-id="Conspiracy" weapon="desert-eagle">
               <img src="/img/skins/desert-eagle/conspiracy.webp" draggable="false" alt="StatTrak™ Desert Eagle | Conspiracy (Factory New)">
               <div class="skin-desc-name">StatTrak™ Desert Eagle | Conspiracy (Factory New)</div>
@@ -4292,40 +4304,10 @@
               <div class="skin-desc-name">latto (Glitter) | Rio 2022</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Big Kev" weapon="missing-link-charms">
-              <img src="/img/skins/charms/missing-link-charms/charm-big-kev.png" draggable="false" alt="Charm | Big Kev">
-              <div class="skin-desc-name">Charm | Big Kev</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Disgusting" weapon="music-kit">
-              <img src="/img/skins/music-kit/disgusting-beartooth.webp" draggable="false" alt="Music Kit | Beartooth, Disgusting">
-              <div class="skin-desc-name">Music Kit | Beartooth, Disgusting</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Kami" weapon="five-seven">
-              <img src="/img/skins/five-seven/kami.webp" draggable="false" alt="StatTrak™ Five-SeveN | Kami (Factory New)">
-              <div class="skin-desc-name">StatTrak™ Five-SeveN | Kami (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="latto" weapon="budapest-2025">
-              <img src="/img/skins/stickers/budapest-2025/latto-budapest-2025.webp" draggable="false" alt="latto | Budapest 2025">
-              <div class="skin-desc-name">latto | Budapest 2025</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin lblue" skin-id="Spalted Wood" weapon="aug">
-              <img src="/img/skins/aug/spalted-wood.webp" draggable="false" alt="Souvenir AUG | Spalted Wood (Field-Tested)">
-              <div class="skin-desc-name">Souvenir AUG | Spalted Wood (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin white" skin-id="Contractor" weapon="five-seven">
-              <img src="/img/skins/five-seven/contractor.webp" draggable="false" alt="Souvenir Five-SeveN | Contractor (Minimal Wear)">
-              <div class="skin-desc-name">Souvenir Five-SeveN | Contractor (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>19</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>13</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>

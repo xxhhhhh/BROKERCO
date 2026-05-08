@@ -2,7 +2,7 @@
 <html lang="ru">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-22T12:28:28.023Z -->
+  <!-- inventory-updated-at: 2026-05-03T05:58:20.485Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/magixx">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/magixx">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Смотрите полный Steam инвентарь magixx в CS2 — все скины, ножи и перчатки, используемые про-игроком. Узнайте цены, редкость и самые дорогие предметы в его коллекции." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4244,6 +4256,11 @@
               <div class="skin-desc-name">M4A1-S | Night Terror (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin purple" skin-id="Team Spirit (Embroidered)" weapon="budapest-2025">
+              <img src="/img/skins/stickers/budapest-2025/team-spirit-embroidered-budapest-2025.webp" draggable="false" alt="Team Spirit (Embroidered) | Budapest 2025">
+              <div class="skin-desc-name">Team Spirit (Embroidered) | Budapest 2025</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin blue" skin-id="Freight" weapon="p90">
               <img src="/img/skins/p90/freight.webp" draggable="false" alt="P90 | Freight (Field-Tested)">
               <div class="skin-desc-name">P90 | Freight (Field-Tested)</div>
@@ -4259,9 +4276,19 @@
               <div class="skin-desc-name">UMP-45 | Motorized (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin blue" skin-id="donk (Champion)" weapon="shanghai-2024-champions-autograph-capsule">
+              <img src="/img/skins/stickers/shanghai-2024/sticker-donk-champion-shanghai-2024.png" draggable="false" alt="donk (Champion) | Shanghai 2024">
+              <div class="skin-desc-name">donk (Champion) | Shanghai 2024</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin lblue" skin-id="Grey Ghost" weapon="famas">
               <img src="/img/skins/famas/grey-ghost.webp" draggable="false" alt="FAMAS | Grey Ghost (Minimal Wear)">
               <div class="skin-desc-name">FAMAS | Grey Ghost (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin lblue" skin-id="Sky Blue" weapon="five-seven">
+              <img src="/img/skins/five-seven/sky-blue.webp" draggable="false" alt="Five-SeveN | Sky Blue (Field-Tested)">
+              <div class="skin-desc-name">Five-SeveN | Sky Blue (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin lblue" skin-id="Calf Skin" weapon="mac-10">
@@ -4284,6 +4311,11 @@
               <div class="skin-desc-name">AUG | Sweeper (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin white" skin-id="Honey Paisley" weapon="cz75-auto">
+              <img src="/img/skins/cz75-auto/honey-paisley.webp" draggable="false" alt="CZ75-Auto | Honey Paisley (Well-Worn)">
+              <div class="skin-desc-name">CZ75-Auto | Honey Paisley (Well-Worn)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Colony" weapon="dual-berettas">
               <img src="/img/skins/dual-berettas/colony.webp" draggable="false" alt="Dual Berettas | Colony (Battle-Scarred)">
               <div class="skin-desc-name">Dual Berettas | Colony (Battle-Scarred)</div>
@@ -4297,6 +4329,11 @@
             <div class="skin white" skin-id="Sage Spray" weapon="galil-ar">
               <img src="/img/skins/galil-ar/sage-spray.webp" draggable="false" alt="Galil AR | Sage Spray (Field-Tested)">
               <div class="skin-desc-name">Galil AR | Sage Spray (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Short Ochre" weapon="mp7">
+              <img src="/img/skins/mp7/short-ochre.webp" draggable="false" alt="MP7 | Short Ochre (Minimal Wear)">
+              <div class="skin-desc-name">MP7 | Short Ochre (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin white" skin-id="Facility Draft" weapon="p250">
@@ -4319,6 +4356,11 @@
               <div class="skin-desc-name">SCAR-20 | Sand Mesh (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
+            <div class="skin white" skin-id="Night Camo" weapon="sg-553">
+              <img src="/img/skins/sg-553/night-camo.webp" draggable="false" alt="SG 553 | Night Camo (Field-Tested)">
+              <div class="skin-desc-name">SG 553 | Night Camo (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
             <div class="skin white" skin-id="Navy Sheen" weapon="mag-7">
               <img src="/img/skins/mag-7/navy-sheen.webp" draggable="false" alt="Souvenir MAG-7 | Navy Sheen (Field-Tested)">
               <div class="skin-desc-name">Souvenir MAG-7 | Navy Sheen (Field-Tested)</div>
@@ -6092,6 +6134,16 @@
             <div class="skin white" skin-id="Navy Sheen" weapon="mag-7">
               <img src="/img/skins/mag-7/navy-sheen.webp" draggable="false" alt="Souvenir MAG-7 | Navy Sheen (Minimal Wear)">
               <div class="skin-desc-name">Souvenir MAG-7 | Navy Sheen (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Mandrel" weapon="nova">
+              <img src="/img/skins/nova/mandrel.webp" draggable="false" alt="Souvenir Nova | Mandrel (Minimal Wear)">
+              <div class="skin-desc-name">Souvenir Nova | Mandrel (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin white" skin-id="Army Mesh" weapon="tec-9">
+              <img src="/img/skins/tec-9/army-mesh.webp" draggable="false" alt="Tec-9 | Army Mesh (Field-Tested)">
+              <div class="skin-desc-name">Tec-9 | Army Mesh (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin white" skin-id="Army Mesh" weapon="tec-9">
@@ -6132,7 +6184,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Всего Предметов: <span>380</span>, Общая Стоимость: <span></span></div>
+  <div class="topic-inventory-summary">Всего Предметов: <span>388</span>, Общая Стоимость: <span></span></div>
   <div class="topic-inventory-update">Последнее Обновление: <span></span></div>
 </div>
       </div>

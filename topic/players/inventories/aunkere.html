@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  <!-- inventory-updated-at: 2026-04-25T06:01:37.631Z -->
+  <!-- inventory-updated-at: 2026-05-08T06:23:41.149Z -->
     <meta charset="utf-8">
     <meta content="IE=edge" http-equiv="X-UA-Compatible">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
@@ -13,32 +13,44 @@
     <link href="/img/favicon180px.png" rel="icon" sizes="180x180" type="image/png">
     <link href="/img/favicon192px.png" rel="icon" sizes="192x192" type="image/png">
     <link href="/img/favicon192px.png" rel="apple-touch-icon">
-    <meta content="/img/favicon192px.png" name="msapplication-TileImage"> 
-    <script>
-    (function () {
-      try {
-        let theme = localStorage.getItem('theme');
-        if (!theme) { theme = 'dark'; }
-
-        document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.classList.add('transitions-disabled');
-
-        const link = document.getElementById('theme-style');
-        if (link) {
-          if (theme === 'light') { link.href = '/style_light.css'; link.disabled = false; }
-          else { link.href = ''; link.disabled = true; }
-        }
-      } catch (e) {}
-    })();
-    </script>    
+    <meta content="/img/favicon192px.png" name="msapplication-TileImage">  
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
+    <script>
+    (function () {
+      try {
+        var settings = JSON.parse(localStorage.getItem('theme_settings') || '{}');
+        var theme = settings.theme || localStorage.getItem('theme') || 'dark';
+
+        document.documentElement.setAttribute('data-theme', theme);
+
+        window.__theme = theme;
+      } catch (e) {
+        window.__theme = 'dark';
+      }
+    })();
+    </script>
     <link id="main-style" rel="stylesheet" href="/style_main.css">
-    <link disabled href="" id="theme-style" rel="stylesheet">
     <link rel="alternate" hreflang="en" href="https://csgobroker.me/topic/players/inventories/aunkere">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.me/ru/topic/players/inventories/aunkere">
+    <script>
+    (function () {
+      var link = document.createElement('link');
+      link.id = 'theme-style';
+      link.rel = 'stylesheet';
+
+      if (window.__theme === 'light') {
+        link.href = '/style_light.css';
+      } else {
+        link.href = '';
+        link.disabled = true;
+      }
+
+      document.head.appendChild(link);
+    })();
+    </script>
     <meta content="Explore Aunkere's full Steam inventory in CS2 — all skins, knives, and gloves used by the pro player. Check prices, rarity, and the most valuable items in the loadout." name="description">
     <meta content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" property="robots">
     <meta content="article" property="og:type">
@@ -4220,9 +4232,9 @@
         <div class="box-skins solo">
 
           <div class="box-skins-list">
-            <div class="skin red" skin-id="Doppler" weapon="bowie-knife">
-              <img src="" draggable="false" alt="Bowie Knife | Doppler (Factory New)">
-              <div class="skin-desc-name">Bowie Knife | Doppler (Factory New)</div>
+            <div class="skin red" skin-id="Doppler Phase 4" weapon="bowie-knife">
+              <img src="/img/skins/knives/bowie-doppler-phase-4.webp" draggable="false" alt="Bowie Knife | Doppler Phase 4 (Factory New)">
+              <div class="skin-desc-name">Bowie Knife | Doppler Phase 4 (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="butterfly-knife">
@@ -4235,11 +4247,6 @@
               <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Phase 4 (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Marble Fade" weapon="butterfly-knife">
-              <img src="/img/skins/knives/butterfly-marble-fade.webp" draggable="false" alt="Butterfly Knife | Marble Fade (Factory New)">
-              <div class="skin-desc-name">Butterfly Knife | Marble Fade (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Tiger Tooth" weapon="flip-knife">
               <img src="/img/skins/knives/flip-tiger-tooth.webp" draggable="false" alt="Flip Knife | Tiger Tooth (Factory New)">
               <div class="skin-desc-name">Flip Knife | Tiger Tooth (Factory New)</div>
@@ -4248,11 +4255,6 @@
             <div class="skin red" skin-id="Black Laminate" weapon="huntsman-knife">
               <img src="/img/skins/knives/huntsman-black-laminate.webp" draggable="false" alt="Huntsman Knife | Black Laminate (Battle-Scarred)">
               <div class="skin-desc-name">Huntsman Knife | Black Laminate (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Doppler Ruby" weapon="karambit">
-              <img src="/img/skins/knives/karambit-ruby.webp" draggable="false" alt="Karambit | Doppler Ruby (Factory New)">
-              <div class="skin-desc-name">Karambit | Doppler Ruby (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Doppler Ruby" weapon="m9-bayonet">
@@ -4300,24 +4302,9 @@
               <div class="skin-desc-name">Sport Gloves | Ultra Violent (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Violet Beadwork" weapon="sport-gloves">
-              <img src="/img/skins/gloves/violet-beadwork.webp" draggable="false" alt="Sport Gloves | Violet Beadwork (Field-Tested)">
-              <div class="skin-desc-name">Sport Gloves | Violet Beadwork (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Gold Arabesque" weapon="ak-47">
               <img src="/img/skins/ak-47/gold-arabesque.webp" draggable="false" alt="AK-47 | Gold Arabesque (Minimal Wear)">
               <div class="skin-desc-name">AK-47 | Gold Arabesque (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Neon Revolution" weapon="ak-47">
-              <img src="/img/skins/ak-47/neon-revolution.webp" draggable="false" alt="AK-47 | Neon Revolution (Field-Tested)">
-              <div class="skin-desc-name">AK-47 | Neon Revolution (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Nightwish" weapon="ak-47">
-              <img src="/img/skins/ak-47/nightwish.webp" draggable="false" alt="AK-47 | Nightwish (Field-Tested)">
-              <div class="skin-desc-name">AK-47 | Nightwish (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="The Oligarch" weapon="ak-47">
@@ -4340,19 +4327,9 @@
               <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin red" skin-id="Queen's Gambit" weapon="awp">
-              <img src="/img/skins/awp/queens-gambit.webp" draggable="false" alt="AWP | Queen's Gambit (Well-Worn)">
-              <div class="skin-desc-name">AWP | Queen's Gambit (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin red" skin-id="Blaze" weapon="desert-eagle">
               <img src="/img/skins/desert-eagle/blaze.webp" draggable="false" alt="Desert Eagle | Blaze (Factory New)">
               <div class="skin-desc-name">Desert Eagle | Blaze (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Fully Tuned" weapon="glock-18">
-              <img src="/img/skins/glock-18/fully-tuned.webp" draggable="false" alt="Glock-18 | Fully Tuned (Battle-Scarred)">
-              <div class="skin-desc-name">Glock-18 | Fully Tuned (Battle-Scarred)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Fully Tuned" weapon="glock-18">
@@ -4373,11 +4350,6 @@
             <div class="skin red" skin-id="Full Throttle" weapon="m4a4">
               <img src="/img/skins/m4a4/full-throttle.webp" draggable="false" alt="M4A4 | Full Throttle (Field-Tested)">
               <div class="skin-desc-name">M4A4 | Full Throttle (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin red" skin-id="Starlight Protector" weapon="mp9">
-              <img src="/img/skins/mp9/starlight-protector.webp" draggable="false" alt="MP9 | Starlight Protector (Field-Tested)">
-              <div class="skin-desc-name">MP9 | Starlight Protector (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin red" skin-id="Fade" weapon="r8-revolver">
@@ -4411,11 +4383,6 @@
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Crane Flight" weapon="ak-47">
-              <img src="/img/skins/ak-47/crane-flight.webp" draggable="false" alt="AK-47 | Crane Flight (Field-Tested)">
-              <div class="skin-desc-name">AK-47 | Crane Flight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Crane Flight" weapon="ak-47">
               <img src="/img/skins/ak-47/crane-flight.webp" draggable="false" alt="AK-47 | Crane Flight (Minimal Wear)">
               <div class="skin-desc-name">AK-47 | Crane Flight (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
@@ -4439,61 +4406,6 @@
             <div class="skin pink" skin-id="Hot Rod" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/hot-rod.webp" draggable="false" alt="M4A1-S | Hot Rod (Factory New)">
               <div class="skin-desc-name">M4A1-S | Hot Rod (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Abyssal Apparition" weapon="mp7">
-              <img src="/img/skins/mp7/abyssal-apparition.webp" draggable="false" alt="MP7 | Abyssal Apparition (Field-Tested)">
-              <div class="skin-desc-name">MP7 | Abyssal Apparition (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Abyssal Apparition" weapon="mp7">
-              <img src="/img/skins/mp7/abyssal-apparition.webp" draggable="false" alt="MP7 | Abyssal Apparition (Minimal Wear)">
-              <div class="skin-desc-name">MP7 | Abyssal Apparition (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Deathgaze" weapon="p90">
-              <img src="/img/skins/p90/deathgaze.webp" draggable="false" alt="P90 | Deathgaze (Battle-Scarred)">
-              <div class="skin-desc-name">P90 | Deathgaze (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Deathgaze" weapon="p90">
-              <img src="/img/skins/p90/deathgaze.webp" draggable="false" alt="P90 | Deathgaze (Field-Tested)">
-              <div class="skin-desc-name">P90 | Deathgaze (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Deathgaze" weapon="p90">
-              <img src="/img/skins/p90/deathgaze.webp" draggable="false" alt="P90 | Deathgaze (Minimal Wear)">
-              <div class="skin-desc-name">P90 | Deathgaze (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Deathgaze" weapon="p90">
-              <img src="/img/skins/p90/deathgaze.webp" draggable="false" alt="P90 | Deathgaze (Minimal Wear)">
-              <div class="skin-desc-name">P90 | Deathgaze (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Kintsugi" weapon="p250">
-              <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="P250 | Kintsugi (Field-Tested)">
-              <div class="skin-desc-name">P250 | Kintsugi (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Kintsugi" weapon="p250">
-              <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="P250 | Kintsugi (Field-Tested)">
-              <div class="skin-desc-name">P250 | Kintsugi (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Kintsugi" weapon="p250">
-              <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="P250 | Kintsugi (Well-Worn)">
-              <div class="skin-desc-name">P250 | Kintsugi (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Kintsugi" weapon="p250">
-              <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="P250 | Kintsugi (Well-Worn)">
-              <div class="skin-desc-name">P250 | Kintsugi (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin pink" skin-id="Kintsugi" weapon="p250">
-              <img src="/img/skins/p250/kintsugi.webp" draggable="false" alt="P250 | Kintsugi (Well-Worn)">
-              <div class="skin-desc-name">P250 | Kintsugi (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin pink" skin-id="Syd Mead" weapon="aug">
@@ -4526,54 +4438,9 @@
               <div class="skin-desc-name">USP-S | Orion (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Rapid Eye Movement" weapon="famas">
-              <img src="/img/skins/famas/rapid-eye-movement.webp" draggable="false" alt="FAMAS | Rapid Eye Movement (Field-Tested)">
-              <div class="skin-desc-name">FAMAS | Rapid Eye Movement (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Dream Glade" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/dream-glade.webp" draggable="false" alt="G3SG1 | Dream Glade (Battle-Scarred)">
-              <div class="skin-desc-name">G3SG1 | Dream Glade (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Dream Glade" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/dream-glade.webp" draggable="false" alt="G3SG1 | Dream Glade (Minimal Wear)">
-              <div class="skin-desc-name">G3SG1 | Dream Glade (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Dream Glade" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/dream-glade.webp" draggable="false" alt="G3SG1 | Dream Glade (Minimal Wear)">
-              <div class="skin-desc-name">G3SG1 | Dream Glade (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Dream Glade" weapon="g3sg1">
-              <img src="/img/skins/g3sg1/dream-glade.webp" draggable="false" alt="G3SG1 | Dream Glade (Well-Worn)">
-              <div class="skin-desc-name">G3SG1 | Dream Glade (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Galigator" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/galigator.webp" draggable="false" alt="Galil AR | Galigator (Field-Tested)">
-              <div class="skin-desc-name">Galil AR | Galigator (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Galigator" weapon="galil-ar">
-              <img src="/img/skins/galil-ar/galigator.webp" draggable="false" alt="Galil AR | Galigator (Well-Worn)">
-              <div class="skin-desc-name">Galil AR | Galigator (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin purple" skin-id="Dragon Tattoo" weapon="glock-18">
               <img src="/img/skins/glock-18/dragon-tattoo.webp" draggable="false" alt="Glock-18 | Dragon Tattoo (Factory New)">
               <div class="skin-desc-name">Glock-18 | Dragon Tattoo (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Weasel" weapon="glock-18">
-              <img src="/img/skins/glock-18/weasel.webp" draggable="false" alt="Glock-18 | Weasel (Field-Tested)">
-              <div class="skin-desc-name">Glock-18 | Weasel (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Weasel" weapon="glock-18">
-              <img src="/img/skins/glock-18/weasel.webp" draggable="false" alt="Glock-18 | Weasel (Well-Worn)">
-              <div class="skin-desc-name">Glock-18 | Weasel (Well-Worn)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Electrum" weapon="m4a1-s">
@@ -4661,31 +4528,6 @@
               <div class="skin-desc-name">M4A1-S | Liquidation (Minimal Wear)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="M4A1-S | Night Terror (Field-Tested)">
-              <div class="skin-desc-name">M4A1-S | Night Terror (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="M4A1-S | Night Terror (Field-Tested)">
-              <div class="skin-desc-name">M4A1-S | Night Terror (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="M4A1-S | Night Terror (Minimal Wear)">
-              <div class="skin-desc-name">M4A1-S | Night Terror (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
-              <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="M4A1-S | Night Terror (Minimal Wear)">
-              <div class="skin-desc-name">M4A1-S | Night Terror (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Petroglyph" weapon="mag-7">
-              <img src="/img/skins/mag-7/petroglyph.webp" draggable="false" alt="MAG-7 | Petroglyph (Factory New)">
-              <div class="skin-desc-name">MAG-7 | Petroglyph (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin purple" skin-id="Amberline" weapon="mp7">
               <img src="/img/skins/mp7/amberline.webp" draggable="false" alt="MP7 | Amberline (Battle-Scarred)">
               <div class="skin-desc-name">MP7 | Amberline (Battle-Scarred)</div>
@@ -4706,44 +4548,14 @@
               <div class="skin-desc-name">MP7 | Amberline (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin purple" skin-id="Amberline" weapon="mp7">
-              <img src="/img/skins/mp7/amberline.webp" draggable="false" alt="MP7 | Amberline (Minimal Wear)">
-              <div class="skin-desc-name">MP7 | Amberline (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
-              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign (Field-Tested)">
-              <div class="skin-desc-name">MP9 | Urban Sovereign (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
-              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Urban Sovereign (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
-              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign (Minimal Wear)">
-              <div class="skin-desc-name">MP9 | Urban Sovereign (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
-              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="MP9 | Urban Sovereign (Well-Worn)">
-              <div class="skin-desc-name">MP9 | Urban Sovereign (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Space Cat" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/space-cat.webp" draggable="false" alt="PP-Bizon | Space Cat (Battle-Scarred)">
-              <div class="skin-desc-name">PP-Bizon | Space Cat (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Space Cat" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/space-cat.webp" draggable="false" alt="PP-Bizon | Space Cat (Minimal Wear)">
-              <div class="skin-desc-name">PP-Bizon | Space Cat (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin purple" skin-id="Blue Laminate" weapon="ak-47">
               <img src="/img/skins/ak-47/blue-laminate.webp" draggable="false" alt="StatTrak™ AK-47 | Blue Laminate (Factory New)">
               <div class="skin-desc-name">StatTrak™ AK-47 | Blue Laminate (Factory New)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Rapid Eye Movement" weapon="famas">
+              <img src="/img/skins/famas/rapid-eye-movement.webp" draggable="false" alt="StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)">
+              <div class="skin-desc-name">StatTrak™ FAMAS | Rapid Eye Movement (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Rapid Eye Movement" weapon="famas">
@@ -4762,8 +4574,18 @@
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
+              <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="StatTrak™ M4A1-S | Night Terror (Field-Tested)">
+              <div class="skin-desc-name">StatTrak™ M4A1-S | Night Terror (Field-Tested)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Night Terror" weapon="m4a1-s">
               <img src="/img/skins/m4a1-s/night-terror.webp" draggable="false" alt="StatTrak™ M4A1-S | Night Terror (Minimal Wear)">
               <div class="skin-desc-name">StatTrak™ M4A1-S | Night Terror (Minimal Wear)</div>
+              <div class="skin-price-info loading"></div>
+            </div>
+            <div class="skin purple" skin-id="Urban Sovereign" weapon="mp9">
+              <img src="/img/skins/mp9/urban-sovereign.webp" draggable="false" alt="StatTrak™ MP9 | Urban Sovereign (Field-Tested)">
+              <div class="skin-desc-name">StatTrak™ MP9 | Urban Sovereign (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Ticket to Hell" weapon="usp-s">
@@ -4774,21 +4596,6 @@
             <div class="skin purple" skin-id="Continuum" weapon="ump-45">
               <img src="/img/skins/ump-45/continuum.webp" draggable="false" alt="UMP-45 | Continuum (Factory New)">
               <div class="skin-desc-name">UMP-45 | Continuum (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ticket to Hell" weapon="usp-s">
-              <img src="/img/skins/usp-s/ticket-to-hell.webp" draggable="false" alt="USP-S | Ticket to Hell (Battle-Scarred)">
-              <div class="skin-desc-name">USP-S | Ticket to Hell (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ticket to Hell" weapon="usp-s">
-              <img src="/img/skins/usp-s/ticket-to-hell.webp" draggable="false" alt="USP-S | Ticket to Hell (Field-Tested)">
-              <div class="skin-desc-name">USP-S | Ticket to Hell (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin purple" skin-id="Ticket to Hell" weapon="usp-s">
-              <img src="/img/skins/usp-s/ticket-to-hell.webp" draggable="false" alt="USP-S | Ticket to Hell (Field-Tested)">
-              <div class="skin-desc-name">USP-S | Ticket to Hell (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin purple" skin-id="Charged Up" weapon="zeus-x27">
@@ -4817,56 +4624,6 @@
               <div class="skin-desc-name">Charm | Pinch O' Salt</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Battle-Scarred)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Battle-Scarred)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Factory New)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Factory New)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Factory New)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Factory New)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Minimal Wear)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Well-Worn)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Well-Worn)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Scrawl" weapon="five-seven">
-              <img src="/img/skins/five-seven/scrawl.webp" draggable="false" alt="Five-SeveN | Scrawl (Well-Worn)">
-              <div class="skin-desc-name">Five-SeveN | Scrawl (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin blue" skin-id="Candy Apple" weapon="glock-18">
               <img src="/img/skins/glock-18/candy-apple.webp" draggable="false" alt="Glock-18 | Candy Apple (Factory New)">
               <div class="skin-desc-name">Glock-18 | Candy Apple (Factory New)</div>
@@ -4877,304 +4634,14 @@
               <div class="skin-desc-name">Glock-18 | Candy Apple (Field-Tested)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Bock Blocks" weapon="m249">
-              <img src="/img/skins/m249/bock-blocks.webp" draggable="false" alt="M249 | Bock Blocks (Minimal Wear)">
-              <div class="skin-desc-name">M249 | Bock Blocks (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Battle-Scarred)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Field-Tested)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Minimal Wear)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Minimal Wear)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Ensnared" weapon="mac-10">
-              <img src="/img/skins/mac-10/ensnared.webp" draggable="false" alt="MAC-10 | Ensnared (Minimal Wear)">
-              <div class="skin-desc-name">MAC-10 | Ensnared (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Battle-Scarred)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Battle-Scarred)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Factory New)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Field-Tested)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Field-Tested)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Field-Tested)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Minimal Wear)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="MAG-7 | Foresight (Well-Worn)">
-              <div class="skin-desc-name">MAG-7 | Foresight (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necro Jr." weapon="mp5-sd">
-              <img src="/img/skins/mp5-sd/necro-jr.webp" draggable="false" alt="MP5-SD | Necro Jr. (Battle-Scarred)">
-              <div class="skin-desc-name">MP5-SD | Necro Jr. (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necro Jr." weapon="mp5-sd">
-              <img src="/img/skins/mp5-sd/necro-jr.webp" draggable="false" alt="MP5-SD | Necro Jr. (Battle-Scarred)">
-              <div class="skin-desc-name">MP5-SD | Necro Jr. (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necro Jr." weapon="mp5-sd">
-              <img src="/img/skins/mp5-sd/necro-jr.webp" draggable="false" alt="MP5-SD | Necro Jr. (Minimal Wear)">
-              <div class="skin-desc-name">MP5-SD | Necro Jr. (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Necro Jr." weapon="mp5-sd">
-              <img src="/img/skins/mp5-sd/necro-jr.webp" draggable="false" alt="MP5-SD | Necro Jr. (Minimal Wear)">
-              <div class="skin-desc-name">MP5-SD | Necro Jr. (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Factory New)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Field-Tested)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Field-Tested)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Field-Tested)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Field-Tested)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Field-Tested)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Field-Tested)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Minimal Wear)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Minimal Wear)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Well-Worn)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Lifted Spirits" weapon="p2000">
-              <img src="/img/skins/p2000/lifted-spirits.webp" draggable="false" alt="P2000 | Lifted Spirits (Well-Worn)">
-              <div class="skin-desc-name">P2000 | Lifted Spirits (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board (Battle-Scarred)">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board (Battle-Scarred)">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board (Battle-Scarred)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board (Factory New)">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board (Factory New)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board (Field-Tested)">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board (Minimal Wear)">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="Sawed-Off | Spirit Board (Well-Worn)">
-              <div class="skin-desc-name">Sawed-Off | Spirit Board (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Field-Tested)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Field-Tested)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Field-Tested)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Field-Tested)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Minimal Wear)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Minimal Wear)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Poultrygeist" weapon="scar-20">
-              <img src="/img/skins/scar-20/poultrygeist.webp" draggable="false" alt="SCAR-20 | Poultrygeist (Minimal Wear)">
-              <div class="skin-desc-name">SCAR-20 | Poultrygeist (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin blue" skin-id="Carved Jade" weapon="aug">
               <img src="/img/skins/aug/carved-jade.webp" draggable="false" alt="Souvenir AUG | Carved Jade (Factory New)">
               <div class="skin-desc-name">Souvenir AUG | Carved Jade (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
-            <div class="skin blue" skin-id="Zubastick" weapon="m4a4">
-              <img src="/img/skins/m4a4/zubastick.webp" draggable="false" alt="StatTrak™ M4A4 | Zubastick (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ M4A4 | Zubastick (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Bock Blocks" weapon="m249">
-              <img src="/img/skins/m249/bock-blocks.webp" draggable="false" alt="StatTrak™ M249 | Bock Blocks (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ M249 | Bock Blocks (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="StatTrak™ MAG-7 | Foresight (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ MAG-7 | Foresight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Foresight" weapon="mag-7">
-              <img src="/img/skins/mag-7/foresight.webp" draggable="false" alt="StatTrak™ MAG-7 | Foresight (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ MAG-7 | Foresight (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
             <div class="skin blue" skin-id="Necro Jr." weapon="mp5-sd">
               <img src="/img/skins/mp5-sd/necro-jr.webp" draggable="false" alt="StatTrak™ MP5-SD | Necro Jr. (Field-Tested)">
               <div class="skin-desc-name">StatTrak™ MP5-SD | Necro Jr. (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="RMX" weapon="pp-bizon">
-              <img src="/img/skins/pp-bizon/rmx.webp" draggable="false" alt="StatTrak™ PP-Bizon | RMX (Minimal Wear)">
-              <div class="skin-desc-name">StatTrak™ PP-Bizon | RMX (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fusion" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/fusion.webp" draggable="false" alt="StatTrak™ Sawed-Off | Fusion (Minimal Wear)">
-              <div class="skin-desc-name">StatTrak™ Sawed-Off | Fusion (Minimal Wear)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Spirit Board" weapon="sawed-off">
-              <img src="/img/skins/sawed-off/spirit-board.webp" draggable="false" alt="StatTrak™ Sawed-Off | Spirit Board (Field-Tested)">
-              <div class="skin-desc-name">StatTrak™ Sawed-Off | Spirit Board (Field-Tested)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Fragment" weapon="ump-45">
-              <img src="/img/skins/ump-45/fragment.webp" draggable="false" alt="StatTrak™ UMP-45 | Fragment (Well-Worn)">
-              <div class="skin-desc-name">StatTrak™ UMP-45 | Fragment (Well-Worn)</div>
-              <div class="skin-price-info loading"></div>
-            </div>
-            <div class="skin blue" skin-id="Silent Shot" weapon="usp-s">
-              <img src="/img/skins/usp-s/silent-shot.webp" draggable="false" alt="StatTrak™ USP-S | Silent Shot (Factory New)">
-              <div class="skin-desc-name">StatTrak™ USP-S | Silent Shot (Factory New)</div>
               <div class="skin-price-info loading"></div>
             </div>
             <div class="skin blue" skin-id="Titan | Cologne 2015" weapon="sticker">
@@ -5186,7 +4653,7 @@
 </div>
         </div>
         <div class="topic-extra-info">
-  <div class="topic-inventory-summary">Total Items: <span>196</span>, Total Value: <span></span></div>
+  <div class="topic-inventory-summary">Total Items: <span>87</span>, Total Value: <span></span></div>
   <div class="topic-inventory-update">Last Update: <span></span></div>
 </div>
       </div>
