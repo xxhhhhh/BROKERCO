@@ -12,12 +12,12 @@
   "faceit": "https://faceitdb.com/profile/faceit/5a4e258d-c912-46b6-94f1-984d59150f82",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-08T06:32:07.141Z",
+  "updatedAt": "2026-05-26T07:48:12.516Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 330,
+  "totalItemsRaw": 327,
   "totalItemsGrouped": 303,
   "items": [
     {
@@ -225,6 +225,34 @@
     },
     {
       "assetid": "48466825734",
+      "classid": "5710094579",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Kilowatt Case",
+      "market_hash_name": "Kilowatt Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51627824230",
       "classid": "5710094579",
       "instanceid": "302028390",
       "amount": 1,
@@ -3858,13 +3886,13 @@
       ]
     },
     {
-      "assetid": "50995977632",
-      "classid": "188536488",
-      "instanceid": "480085569",
+      "assetid": "51672817865",
+      "classid": "7993038568",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "AK-47 | Case Hardened",
-      "market_hash_name": "AK-47 | Case Hardened (Factory New)",
-      "type": "Classified Rifle",
+      "name": "Glock-18 | Shinobu",
+      "market_hash_name": "Glock-18 | Shinobu (Minimal Wear)",
+      "type": "Classified Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -4866,6 +4894,42 @@
       ]
     },
     {
+      "assetid": "51627824231",
+      "classid": "7993037789",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "G3SG1 | Green Cell",
+      "market_hash_name": "G3SG1 | Green Cell (Minimal Wear)",
+      "type": "Consumer Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "46786330162",
       "classid": "7993037485",
       "instanceid": "188530139",
@@ -5111,41 +5175,6 @@
           "category": "ProPlayer",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "51296979147",
-      "classid": "7729279282",
-      "instanceid": "0",
-      "amount": 1,
-      "name": "Sticker Slab | Team LDLC.com (Holo) | Cologne 2014",
-      "market_hash_name": "Sticker Slab | Team LDLC.com (Holo) | Cologne 2014",
-      "type": "Customized Remarkable Charm",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A3B3A3BB68A983A38BA793ABCBA3D3A301A2A4ABA3B386C326A214EA03BB",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "KeychainCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "51296979147"
       ]
     },
     {
@@ -5431,6 +5460,34 @@
       "amount": 1,
       "name": "Champion at DreamHack Winter 2014",
       "market_hash_name": "Champion at DreamHack Winter 2014",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51847682315",
+      "classid": "8490781882",
+      "instanceid": "8490783177",
+      "amount": 1,
+      "name": "Cologne 2026 Coin",
+      "market_hash_name": "Cologne 2026 Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -6360,52 +6417,6 @@
       ],
       "assetids": [
         "30144114621"
-      ]
-    },
-    {
-      "assetid": "51296979196",
-      "classid": "549051216",
-      "instanceid": "188530139",
-      "amount": 4,
-      "name": "Sticker | Team LDLC.com | Cologne 2014",
-      "market_hash_name": "Sticker | Team LDLC.com | Cologne 2014",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202838283091210828002B182C4A2D202838AC29402858203FDC24B5",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "51296979196",
-        "51296979184",
-        "51296979170",
-        "51296979157"
       ]
     },
     {
@@ -7968,50 +7979,6 @@
         },
         {
           "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "46454861408",
-      "classid": "259070040",
-      "instanceid": "6276342048",
-      "amount": 1,
-      "name": "AK-47 | Blue Laminate",
-      "market_hash_name": "AK-47 | Blue Laminate (Minimal Wear)",
-      "type": "Restricted Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EBFB0B37586C46EAF3ECCB09EAC3EFDBEFD373607F1BE8AB69ED89EEE3EBFB09CD836BE99BE301E2F1C7",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
           "name": ""
         }
       ]
@@ -9867,7 +9834,7 @@
     {
       "assetid": "45081998855",
       "classid": "7993039657",
-      "instanceid": "188532426",
+      "instanceid": "188530485",
       "amount": 1,
       "name": "StatTrak™ Zeus x27 | Olympus",
       "market_hash_name": "StatTrak™ Zeus x27 | Olympus (Field-Tested)",
@@ -9951,7 +9918,7 @@
     {
       "assetid": "14792369647",
       "classid": "7993038472",
-      "instanceid": "8433990429",
+      "instanceid": "8502840161",
       "amount": 1,
       "name": "StatTrak™ USP-S | Orion",
       "market_hash_name": "StatTrak™ USP-S | Orion (Factory New)",
@@ -10083,7 +10050,7 @@
     {
       "assetid": "6697239145",
       "classid": "7993046715",
-      "instanceid": "8339263265",
+      "instanceid": "8468047059",
       "amount": 1,
       "name": "StatTrak™ SCAR-20 | Cyrex",
       "market_hash_name": "StatTrak™ SCAR-20 | Cyrex (Factory New)",
@@ -10135,7 +10102,7 @@
     {
       "assetid": "16438466200",
       "classid": "7993042380",
-      "instanceid": "8406047834",
+      "instanceid": "8487901185",
       "amount": 1,
       "name": "StatTrak™ AWP | Asiimov",
       "market_hash_name": "StatTrak™ AWP | Asiimov (Battle-Scarred)",
@@ -10187,7 +10154,7 @@
     {
       "assetid": "49426880521",
       "classid": "7993036413",
-      "instanceid": "8433990426",
+      "instanceid": "8491073810",
       "amount": 1,
       "name": "StatTrak™ AWP | Printstream",
       "market_hash_name": "StatTrak™ AWP | Printstream (Field-Tested)",
@@ -10331,7 +10298,7 @@
     {
       "assetid": "42933863162",
       "classid": "7993037229",
-      "instanceid": "188530611",
+      "instanceid": "188531988",
       "amount": 1,
       "name": "StatTrak™ XM1014 | Irezumi",
       "market_hash_name": "StatTrak™ XM1014 | Irezumi (Field-Tested)",
@@ -10671,7 +10638,7 @@
     {
       "assetid": "14792372310",
       "classid": "7993041152",
-      "instanceid": "8433990428",
+      "instanceid": "8502840160",
       "amount": 1,
       "name": "StatTrak™ MP9 | Ruby Poison Dart",
       "market_hash_name": "StatTrak™ MP9 | Ruby Poison Dart (Minimal Wear)",
@@ -10731,7 +10698,7 @@
     {
       "assetid": "43000584559",
       "classid": "7993040944",
-      "instanceid": "188531175",
+      "instanceid": "188530931",
       "amount": 1,
       "name": "StatTrak™ P90 | Wave Breaker",
       "market_hash_name": "StatTrak™ P90 | Wave Breaker (Minimal Wear)",

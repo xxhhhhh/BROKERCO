@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/74df0e6b-5b41-42d7-93b4-05dc78b9a699",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-06T06:08:39.394Z",
+  "updatedAt": "2026-05-23T06:27:17.651Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 297,
-  "totalItemsGrouped": 159,
+  "totalItemsRaw": 296,
+  "totalItemsGrouped": 158,
   "items": [
     {
       "assetid": "51181628426",
@@ -144,34 +144,6 @@
       ]
     },
     {
-      "assetid": "51283274213",
-      "classid": "7993038922",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Sport Gloves | Pandora's Box",
-      "market_hash_name": "★ Sport Gloves | Pandora's Box (Battle-Scarred)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "48801137441",
       "classid": "7993038043",
       "instanceid": "480085569",
@@ -200,14 +172,14 @@
       ]
     },
     {
-      "assetid": "50861862474",
-      "classid": "7993048429",
-      "instanceid": "188530329",
+      "assetid": "51601823199",
+      "classid": "7993049900",
+      "instanceid": "902679193",
       "amount": 1,
-      "name": "★ StatTrak™ Butterfly Knife | Bright Water",
-      "market_hash_name": "★ StatTrak™ Butterfly Knife | Bright Water (Field-Tested)",
+      "name": "★ StatTrak™ Stiletto Knife | Doppler",
+      "market_hash_name": "★ StatTrak™ Stiletto Knife | Doppler (Factory New)",
       "type": "★ StatTrak™ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2083935C28561E43829B0987A31C80AB85B380BB46315C6A80C37581CB83D383EB0381F3876895A6A9",
       "tags": [
         {
           "category": "Type",
@@ -241,7 +213,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.044884938747,
+      "seed": 374,
+      "phase": "Ruby"
     },
     {
       "assetid": "50682588682",
@@ -522,50 +497,6 @@
         "46492037743",
         "43917532970",
         "40068274750"
-      ]
-    },
-    {
-      "assetid": "44978228309",
-      "classid": "259106970",
-      "instanceid": "6276313417",
-      "amount": 1,
-      "name": "Desert Eagle | Cobalt Disruption",
-      "market_hash_name": "Desert Eagle | Cobalt Disruption (Minimal Wear)",
-      "type": "Classified Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206E7EBBF6CBA9C96F766F4E896F466B5E6A5699C3F3836D2EF16C0C6B666D7E99560C6B666C7E99560C61666F7E9956537C9CE5D02BEED71C550C7A666E7E9956436E6E2EAF539E74BFD32BB4AA46D006631E663F16CE74",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
       ]
     },
     {
@@ -1883,6 +1814,34 @@
       "amount": 1,
       "name": "Budapest 2025 Gold Coin",
       "market_hash_name": "Budapest 2025 Gold Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51836408583",
+      "classid": "8490781882",
+      "instanceid": "8490785886",
+      "amount": 1,
+      "name": "Cologne 2026 Coin",
+      "market_hash_name": "Cologne 2026 Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -5461,7 +5420,7 @@
     {
       "assetid": "51183973669",
       "classid": "8247011844",
-      "instanceid": "188588710",
+      "instanceid": "188659984",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Crane Flight",
       "market_hash_name": "StatTrak™ AK-47 | Crane Flight (Field-Tested)",
@@ -5704,7 +5663,7 @@
     {
       "assetid": "46173470644",
       "classid": "7993037851",
-      "instanceid": "188538874",
+      "instanceid": "188532418",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Dezastre",
       "market_hash_name": "StatTrak™ SSG 08 | Dezastre (Minimal Wear)",
@@ -5740,7 +5699,7 @@
     {
       "assetid": "43926376697",
       "classid": "7993044374",
-      "instanceid": "914273527",
+      "instanceid": "910912000",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Bright Water",
       "market_hash_name": "StatTrak™ M4A1-S | Bright Water (Minimal Wear)",

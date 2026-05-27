@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/0372e659-5677-4481-aff7-496d2596e5cf",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-05T06:38:39.376Z",
+  "updatedAt": "2026-05-19T07:41:26.112Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 751,
-  "totalItemsGrouped": 513,
+  "totalItemsRaw": 757,
+  "totalItemsGrouped": 519,
   "items": [
     {
       "assetid": "47505861155",
@@ -348,14 +348,14 @@
       ]
     },
     {
-      "assetid": "47465471841",
-      "classid": "7993043098",
-      "instanceid": "480085569",
+      "assetid": "51486441631",
+      "classid": "7993040257",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Ursus Knife | Damascus Steel",
-      "market_hash_name": "★ Ursus Knife | Damascus Steel (Field-Tested)",
+      "name": "★ Talon Knife | Doppler",
+      "market_hash_name": "★ Talon Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E4F4055A420D54E5FC63E0C43DE2CCE2D4E7DC3A2B2C15E7A46CE68C65E694E05E9A547A",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202C3CB3ADFFCA932D34A7280CF92A042A1C2F14ACB999CA2F6C6E44AC2E5C2410AD5ADB",
       "tags": [
         {
           "category": "Type",
@@ -381,7 +381,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.025059938431,
+      "seed": 66,
+      "phase": "Phase 2"
     },
     {
       "assetid": "49431043312",
@@ -468,6 +471,34 @@
       ]
     },
     {
+      "assetid": "51356386008",
+      "classid": "8247053652",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Specialist Gloves | Pillow Punchers",
+      "market_hash_name": "★ Specialist Gloves | Pillow Punchers (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "46572250932",
       "classid": "7993040299",
       "instanceid": "188530139",
@@ -476,6 +507,34 @@
       "market_hash_name": "★ Sport Gloves | Hedge Maze (Field-Tested)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%203D2D89F38D82903C259B1A1D8B73153B0D3E05E3D7D9CF3E7D9E3F55B53C4D357AF20A23",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51469065324",
+      "classid": "8246944780",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Ultra Violent",
+      "market_hash_name": "★ Sport Gloves | Ultra Violent (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -7584,6 +7643,50 @@
       ]
     },
     {
+      "assetid": "51499750910",
+      "classid": "7993039292",
+      "instanceid": "8100555049",
+      "amount": 1,
+      "name": "AK-47 | Frontside Misty",
+      "market_hash_name": "AK-47 | Frontside Misty (Well-Worn)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49219382181",
       "classid": "7993043838",
       "instanceid": "519977179",
@@ -10210,54 +10313,6 @@
         },
         {
           "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "45192725898",
-      "classid": "188530250",
-      "instanceid": "6682211958",
-      "amount": 1,
-      "name": "AWP | Lightning Strike",
-      "market_hash_name": "AWP | Lightning Strike (Factory New)",
-      "type": "Covert Sniper Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202939A3A2E08481283120091A012F192D11C6FFF5C82A69A6284B2C212A39EF2C4B3D212939F414042929876B14FB0BF5946C25868F944B3D212939F414042929E9EB14298C3F976C71FC81944B3D212939F414042929C3EB1486E5AA976C8968839441AB2B59218B283E2129393A14B8B821686CDFA6861664491F1A6879AEC32DD86A92D2",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -17534,6 +17589,54 @@
       ]
     },
     {
+      "assetid": "51569316214",
+      "classid": "7993047126",
+      "instanceid": "8200616602",
+      "amount": 1,
+      "name": "Souvenir AWP | Desert Hydra",
+      "market_hash_name": "Souvenir AWP | Desert Hydra (Battle-Scarred)",
+      "type": "Souvenir Covert Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49014479870",
       "classid": "7993045575",
       "instanceid": "188530170",
@@ -17570,9 +17673,53 @@
       ]
     },
     {
+      "assetid": "51521072918",
+      "classid": "7993039145",
+      "instanceid": "7138799159",
+      "amount": 1,
+      "name": "StatTrak™ M4A4 | Desolate Space",
+      "market_hash_name": "StatTrak™ M4A4 | Desolate Space (Field-Tested)",
+      "type": "StatTrak™ Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "45507914655",
       "classid": "7993040560",
-      "instanceid": "188537742",
+      "instanceid": "188530792",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Hellfire",
       "market_hash_name": "StatTrak™ M4A4 | Hellfire (Factory New)",
@@ -17608,7 +17755,7 @@
     {
       "assetid": "48731477883",
       "classid": "7993044642",
-      "instanceid": "903229016",
+      "instanceid": "902904982",
       "amount": 1,
       "name": "StatTrak™ MP9 | Hydra",
       "market_hash_name": "StatTrak™ MP9 | Hydra (Factory New)",
@@ -17716,12 +17863,48 @@
     {
       "assetid": "38805962525",
       "classid": "7993044012",
-      "instanceid": "902844432",
+      "instanceid": "903297280",
       "amount": 1,
       "name": "StatTrak™ FAMAS | Commemoration",
       "market_hash_name": "StatTrak™ FAMAS | Commemoration (Field-Tested)",
       "type": "StatTrak™ Covert Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%200D1D90F382C59D0C15072D9A0A250B3D043593B3F4F90E4D8B0A450D5DC70C658D0F7D09B71A0D4D",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51548337763",
+      "classid": "7993042351",
+      "instanceid": "7312996011",
+      "amount": 1,
+      "name": "StatTrak™ Desert Eagle | Crimson Web",
+      "market_hash_name": "StatTrak™ Desert Eagle | Crimson Web (Field-Tested)",
+      "type": "StatTrak™ Restricted Pistol",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -17933,6 +18116,34 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51485777485",
+      "classid": "4578724250",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Arno The Overgrown | Guerrilla Warfare",
+      "market_hash_name": "Arno The Overgrown | Guerrilla Warfare",
+      "type": "Superior Agent",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
           "name": ""
         }
       ]

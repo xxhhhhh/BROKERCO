@@ -1,0 +1,54 @@
+name: Sync Repo
+
+on:
+  repository_dispatch:
+    types: [sync-from-csgobroker]
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout BROKERCO
+        uses: actions/checkout@v4
+        with:
+          path: BROKERCO
+
+      - name: Checkout CSGOBROKER
+        uses: actions/checkout@v4
+        with:
+          repository: xxhhhhh/CSGOBROKER
+          token: ${{ secrets.CROSS_REPO_PAT }}
+          path: CSGOBROKER
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run sync script
+        run: |
+          node CSGOBROKER/code-parts/offline-scripts/clone_repo.js \
+            --src "$GITHUB_WORKSPACE/CSGOBROKER" \
+            --dest "$GITHUB_WORKSPACE/BROKERCO" \
+            --mirror
+
+      - name: Commit and push
+        run: |
+          cd BROKERCO
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+
+          git diff --cached --quiet && exit 0
+
+          git commit -m "Auto sync from CSGOBROKER"
+
+          git push

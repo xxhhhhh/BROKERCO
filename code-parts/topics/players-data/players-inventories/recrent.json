@@ -12,7 +12,7 @@
   "faceit": "https://www.faceit.com/players/Recrent",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-04T06:13:44.085Z",
+  "updatedAt": "2026-05-21T06:59:05.100Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
@@ -60,14 +60,14 @@
       "phase": "Emerald"
     },
     {
-      "assetid": "45159345645",
-      "classid": "7993044866",
+      "assetid": "50411640188",
+      "classid": "7993045756",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Flip Knife | Doppler",
-      "market_hash_name": "★ Flip Knife | Doppler (Factory New)",
+      "name": "★ Karambit | Black Laminate",
+      "market_hash_name": "★ Karambit | Black Laminate (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A6B64B7D753B0EA7BE5FA58639A58EA096A59E234B2141A5E655A4CE26A4D6AEBA6D0B38",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209A8A6630087C219B826199BA2C9EB29CAA99A20415767099DAD8F21A98EA92959CEEBC",
       "tags": [
         {
           "category": "Type",
@@ -89,20 +89,17 @@
           "category": "Exterior",
           "name": ""
         }
-      ],
-      "float": 0.027583369985,
-      "seed": 371,
-      "phase": "Ruby"
+      ]
     },
     {
-      "assetid": "50411640188",
-      "classid": "7993045756",
-      "instanceid": "188530139",
+      "assetid": "51568308066",
+      "classid": "7993048963",
+      "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Karambit | Black Laminate",
-      "market_hash_name": "★ Karambit | Black Laminate (Factory New)",
+      "name": "★ M9 Bayonet | Black Laminate",
+      "market_hash_name": "★ M9 Bayonet | Black Laminate (Minimal Wear)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209A8A6630087C219B826199BA2C9EB29CAA99A20415767099DAD8F21A98EA92959CEEBC",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -2763,42 +2760,6 @@
       "market_hash_name": "AK-47 | The Oligarch (Field-Tested)",
       "type": "Covert Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%207464E0F6DBD4C0756C7354BC7E5C7244704CC6E3D8867734B9701CF476047CA211E75C",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "48647326154",
-      "classid": "7993037246",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "AK-47 | Vulcan",
-      "market_hash_name": "AK-47 | Vulcan (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B2A278215F2E07B3AAB5921CB09AB482B68A6E180758B1F22EB5DA32B0C2B67F370B1B",
       "tags": [
         {
           "category": "Type",
@@ -26121,7 +26082,7 @@
     {
       "assetid": "35565163235",
       "classid": "7993044263",
-      "instanceid": "480090939",
+      "instanceid": "480095879",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Neo-Noir",
       "market_hash_name": "StatTrak™ Glock-18 | Neo-Noir (Minimal Wear)",
@@ -26631,6 +26592,42 @@
       "market_hash_name": "StatTrak™ P2000 | Sure Grip (Battle-Scarred)",
       "type": "StatTrak™ Mil-Spec Grade Pistol",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E3F3094D220443E2FBC3C37EEACBE0D3EADB4F116A19E0A319E6ABE3B3E38B52E693EB7DB466FF",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51412308968",
+      "classid": "8246925237",
+      "instanceid": "188586260",
+      "amount": 1,
+      "name": "StatTrak™ USP-S | Silent Shot",
+      "market_hash_name": "StatTrak™ USP-S | Silent Shot (Minimal Wear)",
+      "type": "StatTrak™ Mil-Spec Grade Pistol",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -27597,7 +27594,7 @@
     {
       "assetid": "27822523340",
       "classid": "7993041334",
-      "instanceid": "188544294",
+      "instanceid": "188532627",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Boost Protocol",
       "market_hash_name": "StatTrak™ Five-SeveN | Boost Protocol (Minimal Wear)",
@@ -27669,7 +27666,7 @@
     {
       "assetid": "34055825708",
       "classid": "7993040954",
-      "instanceid": "188539627",
+      "instanceid": "188530669",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Avalanche",
       "market_hash_name": "StatTrak™ Tec-9 | Avalanche (Minimal Wear)",

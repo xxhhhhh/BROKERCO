@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/8235d0e7-a5ba-47a0-998e-80f64c5a3bdf",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-08T05:32:24.028Z",
+  "updatedAt": "2026-05-24T06:39:11.082Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 72,
-  "totalItemsGrouped": 70,
+  "totalItemsRaw": 73,
+  "totalItemsGrouped": 71,
   "items": [
     {
       "assetid": "50174553984",
@@ -58,6 +58,45 @@
       "float": 0.00760849705,
       "seed": 154,
       "phase": "Sapphire"
+    },
+    {
+      "assetid": "51551406553",
+      "classid": "7993040007",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "★ Butterfly Knife | Gamma Doppler",
+      "market_hash_name": "★ Butterfly Knife | Gamma Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200414DD97D481C4051C870024BC002C0234073CA581D0E30744AD016C2E740017B75B3B",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.029908480123,
+      "seed": 681,
+      "phase": "Emerald"
     },
     {
       "assetid": "45507596139",
@@ -128,6 +167,34 @@
       "market_hash_name": "★ Specialist Gloves | Fade (Minimal Wear)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D9C94306522C63D8C173FEF91697F1DFE9DAE1553B1C29DA9901DCB1CAA9DD978CB3A2",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51549799117",
+      "classid": "7993042207",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Hedge Maze",
+      "market_hash_name": "★ Sport Gloves | Hedge Maze (Minimal Wear)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -767,50 +834,6 @@
       ]
     },
     {
-      "assetid": "45508652840",
-      "classid": "7993037246",
-      "instanceid": "6277518140",
-      "amount": 1,
-      "name": "AK-47 | Vulcan",
-      "market_hash_name": "AK-47 | Vulcan (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206676CEB8FDA2CF677E6146C8644E6056625EB39B978E6526E16504626E66765B04626E67765B04626E64765B04626E65765B0E6516622245A126",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "45112496332",
       "classid": "7993039803",
       "instanceid": "6276429947",
@@ -854,6 +877,50 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51549799118",
+      "classid": "7993036896",
+      "instanceid": "7798160558",
+      "amount": 1,
+      "name": "AWP | Dragon Lore",
+      "market_hash_name": "AWP | Dragon Lore (Factory New)",
+      "type": "Covert Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
           "name": ""
         }
       ]
@@ -1748,42 +1815,6 @@
       "market_hash_name": "AWP | Capillary (Well-Worn)",
       "type": "Mil-Spec Grade Sniper Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20ECFC6D6F260846EDF4E5CC43EBC4EFDCE8D455304E1AEFAC53E9849C9CE478BE78F0",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "43466991022",
-      "classid": "7993039042",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "SSG 08 | Mainframe 001",
-      "market_hash_name": "SSG 08 | Mainframe 001 (Field-Tested)",
-      "type": "Mil-Spec Grade Sniper Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E4F44A2F321245E5FCCCC423E3CCE7D4E0DC201B0F17E7A46FE18CC194EC7C9C3710",
       "tags": [
         {
           "category": "Type",

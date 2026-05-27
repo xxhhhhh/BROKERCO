@@ -1,0 +1,28 @@
+name: IndexNow
+
+on:
+  workflow_run:
+    workflows: [pages-build-deployment]
+    types: [completed]
+
+jobs:
+  submit-sitemap:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: IndexNow
+        uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v1
+        with:
+          host: csgobroker.me
+          api_key: ${{ secrets.INDEX_NOW_API_KEY }}
+          api_key_location: https://csgobroker.me/${{ secrets.INDEX_NOW_API_KEY }}.txt
+          endpoint: indexnow
+          sitemap_locations: >
+            https://csgobroker.me/sitemap_main.xml
+            https://csgobroker.me/sitemap_main_ru.xml
+            https://csgobroker.me/sitemap_reviews.xml
+            https://csgobroker.me/sitemap_reviews_ru.xml
+            https://csgobroker.me/sitemap_reviews_es.xml
+            https://csgobroker.me/sitemap_topics.xml
+            https://csgobroker.me/sitemap_topics_ru.xml
+          sitemap_days_ago: 1

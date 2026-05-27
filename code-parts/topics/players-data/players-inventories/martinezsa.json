@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/a362c5ee-705b-4c7d-bf5f-c616e47ada19",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-08T06:00:06.382Z",
+  "updatedAt": "2026-05-21T07:29:14.609Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 51,
-  "totalItemsGrouped": 51,
+  "totalItemsRaw": 52,
+  "totalItemsGrouped": 52,
   "items": [
     {
       "assetid": "44254812942",
@@ -60,14 +60,42 @@
       "phase": "Phase 3"
     },
     {
-      "assetid": "50677228575",
-      "classid": "7993039414",
+      "assetid": "51613478370",
+      "classid": "8247419295",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Specialist Gloves | Field Agent",
-      "market_hash_name": "★ Specialist Gloves | Field Agent (Field-Tested)",
+      "name": "★ Driver Gloves | Garden",
+      "market_hash_name": "★ Driver Gloves | Garden (Field-Tested)",
       "type": "★ Extraordinary Gloves",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204252DD8AA6A6FE435AE86562960C6A4472417AD39EB4B04102E9452A40324A782F38E8",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51556493799",
+      "classid": "8246944780",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Ultra Violent",
+      "market_hash_name": "★ Sport Gloves | Ultra Violent (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -1071,7 +1099,7 @@
     {
       "assetid": "22626446247",
       "classid": "7993037325",
-      "instanceid": "480555847",
+      "instanceid": "481688186",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Vogue",
       "market_hash_name": "StatTrak™ Glock-18 | Vogue (Field-Tested)",
@@ -1107,7 +1135,7 @@
     {
       "assetid": "22703136485",
       "classid": "7993042127",
-      "instanceid": "480103114",
+      "instanceid": "480098403",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Decimator",
       "market_hash_name": "StatTrak™ Tec-9 | Decimator (Field-Tested)",
@@ -1249,9 +1277,45 @@
       ]
     },
     {
+      "assetid": "51558206934",
+      "classid": "7993039918",
+      "instanceid": "188530329",
+      "amount": 1,
+      "name": "StatTrak™ MAC-10 | Disco Tech",
+      "market_hash_name": "StatTrak™ MAC-10 | Disco Tech (Minimal Wear)",
+      "type": "StatTrak™ Classified SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "22625911819",
       "classid": "7993041333",
-      "instanceid": "480245863",
+      "instanceid": "480259127",
       "amount": 1,
       "name": "StatTrak™ MP9 | Food Chain",
       "market_hash_name": "StatTrak™ MP9 | Food Chain (Field-Tested)",
@@ -1323,7 +1387,7 @@
     {
       "assetid": "22703065850",
       "classid": "7993037525",
-      "instanceid": "550581143",
+      "instanceid": "521067758",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Printstream",
       "market_hash_name": "StatTrak™ Desert Eagle | Printstream (Field-Tested)",
@@ -1357,45 +1421,9 @@
       ]
     },
     {
-      "assetid": "22625932500",
-      "classid": "7993038330",
-      "instanceid": "8430786361",
-      "amount": 1,
-      "name": "StatTrak™ P250 | See Ya Later",
-      "market_hash_name": "StatTrak™ P250 | See Ya Later (Field-Tested)",
-      "type": "StatTrak™ Covert Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200313D7AAF2A7571B2723A5062B05330A3BE1D7D1F700439F004B0353CF3661060B0013A6206B04730B20E09B91",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "40132104430",
       "classid": "7993042170",
-      "instanceid": "8450668545",
+      "instanceid": "8502408499",
       "amount": 1,
       "name": "StatTrak™ USP-S | The Traitor",
       "market_hash_name": "StatTrak™ USP-S | The Traitor (Field-Tested)",
@@ -1503,7 +1531,7 @@
     {
       "assetid": "22702600219",
       "classid": "7993044598",
-      "instanceid": "480597009",
+      "instanceid": "480321677",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Dragonfire",
       "market_hash_name": "StatTrak™ SSG 08 | Dragonfire (Field-Tested)",
@@ -1647,7 +1675,7 @@
     {
       "assetid": "22626512276",
       "classid": "7993041474",
-      "instanceid": "481939650",
+      "instanceid": "480274630",
       "amount": 1,
       "name": "StatTrak™ Galil AR | Signal",
       "market_hash_name": "StatTrak™ Galil AR | Signal (Factory New)",

@@ -12,23 +12,23 @@
   "faceit": "https://www.faceit.com/en/players/smooya",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-05-07T07:08:07.512Z",
+  "updatedAt": "2026-05-25T08:22:47.022Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 34,
-  "totalItemsGrouped": 34,
+  "totalItemsRaw": 37,
+  "totalItemsGrouped": 37,
   "items": [
     {
-      "assetid": "50731025617",
-      "classid": "7993040630",
-      "instanceid": "188530139",
+      "assetid": "51601400272",
+      "classid": "7993042312",
+      "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Butterfly Knife | Gamma Doppler",
-      "market_hash_name": "★ Butterfly Knife | Gamma Doppler (Factory New)",
+      "name": "★ Flip Knife | Gamma Doppler",
+      "market_hash_name": "★ Flip Knife | Gamma Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203C2CEDB584C2803D24BF381C8638143A0C3F0488F6C4DE3F7CFC38542F4C34A8699419",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2082925241391F42839A7B81A23A86AA84B281BA6B0D056581C21D81EAACF28641CE3947",
       "tags": [
         {
           "category": "Type",
@@ -36,10 +36,6 @@
         },
         {
           "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -55,22 +51,65 @@
           "name": ""
         }
       ],
-      "float": 0.013558674604,
-      "seed": 576,
+      "float": 0.027561144903,
+      "seed": 415,
+      "phase": "Emerald"
+    },
+    {
+      "assetid": "51574459122",
+      "classid": "7993037924",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Karambit | Gamma Doppler",
+      "market_hash_name": "★ Karambit | Gamma Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BCAC4E29732C7CBDA447BF9C06B894BA8CBF841A55405ABFFC4BB9D4B8CCB486B37182",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.027246784419,
+      "seed": 759,
       "phase": "Phase 2"
     },
     {
-      "assetid": "51335781808",
-      "classid": "8246944780",
+      "assetid": "51735653296",
+      "classid": "7993037832",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Sport Gloves | Ultra Violent",
-      "market_hash_name": "★ Sport Gloves | Ultra Violent (Field-Tested)",
-      "type": "★ Extraordinary Gloves",
+      "name": "★ Skeleton Knife | Fade",
+      "market_hash_name": "★ Skeleton Knife | Fade (Factory New)",
+      "type": "★ Covert Knife",
       "inspectLink": "",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -158,7 +197,7 @@
       "name": "Glock-18 | Gamma Doppler",
       "market_hash_name": "Glock-18 | Gamma Doppler (Factory New)",
       "type": "Covert Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20DACA771007776EDBC2DEFA05D2F2DCEADEE27A626732D99ABBB2DBAADE2CB5FDE6",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F9E9543324544DF8E1FDD926F1D1FFC9FDC159414411FAB99891F889FDA5FC1A06",
       "tags": [
         {
           "category": "Type",
@@ -226,9 +265,9 @@
       ]
     },
     {
-      "assetid": "44757229848",
+      "assetid": "51735674045",
       "classid": "7993037085",
-      "instanceid": "7994191271",
+      "instanceid": "7172455124",
       "amount": 1,
       "name": "AWP | Asiimov",
       "market_hash_name": "AWP | Asiimov (Field-Tested)",
@@ -520,6 +559,34 @@
       "amount": 1,
       "name": "Austin 2025 Silver Coin",
       "market_hash_name": "Austin 2025 Silver Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51879119651",
+      "classid": "8490781882",
+      "instanceid": "8490781883",
+      "amount": 1,
+      "name": "Cologne 2026 Coin",
+      "market_hash_name": "Cologne 2026 Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -1012,6 +1079,54 @@
         },
         {
           "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "39567838081",
+      "classid": "7993044648",
+      "instanceid": "8499009794",
+      "amount": 1,
+      "name": "StatTrak™ M4A1-S | Mecha Industries",
+      "market_hash_name": "StatTrak™ M4A1-S | Mecha Industries (Factory New)",
+      "type": "StatTrak™ Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
           "name": ""
         },
         {

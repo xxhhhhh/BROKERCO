@@ -7,16 +7,18 @@
   "name": "Danil Kryshkovets",
   "nationality": "Russia",
   "born": "25.01.2007",
+  "isContentCreator": false,
   "twitch": "donk1437",
   "faceit": "https://faceitdb.com/profile/faceit/e5e8e2a6-d716-4493-b949-e16965f41654",
-  "isContentCreator": false,
-  "updatedAt": "2026-04-23T05:29:33.802Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Steam profile is private (private)",
-  "inventoryVisible": false,
-  "totalItemsRaw": 232,
-  "totalItemsGrouped": 113,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-05-18T06:58:21.960Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 231,
+  "totalItemsGrouped": 112,
   "items": [
     {
       "assetid": "50394882850",
@@ -58,14 +60,14 @@
       "phase": "Ruby"
     },
     {
-      "assetid": "46938646597",
+      "assetid": "51033324181",
       "classid": "7993040007",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Butterfly Knife | Gamma Doppler",
       "market_hash_name": "★ Butterfly Knife | Gamma Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20918154411A7F3F90891295B12995B997A192A963134F7592D12695F94F90E19976D92CAD",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202333B6D6E9AD9D223BA027039B270B2513201BC8CFEACA2063AD254BC322532B5ED5643D",
       "tags": [
         {
           "category": "Type",
@@ -92,44 +94,9 @@
           "name": ""
         }
       ],
-      "float": 0.018494341522,
-      "seed": 567,
+      "float": 0.043569963425,
+      "seed": 782,
       "phase": "Emerald"
-    },
-    {
-      "assetid": "50716291544",
-      "classid": "7993036088",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Karambit | Doppler",
-      "market_hash_name": "★ Karambit | Doppler (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B8A8605B0C4F04B9A043BB981DBB90BE88BB807F2D3F5EBBF805BDD051B9C8B098B02558",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ],
-      "float": 0.023656262085,
-      "seed": 701,
-      "phase": "Phase 4"
     },
     {
       "assetid": "45587465948",
@@ -164,45 +131,6 @@
       ],
       "float": 0.002119110664,
       "seed": 602,
-      "phase": "Ruby"
-    },
-    {
-      "assetid": "49793743438",
-      "classid": "7993042567",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Skeleton Knife | Doppler",
-      "market_hash_name": "★ Skeleton Knife | Doppler (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206B7BA59FABD4D26A73E66F4BF468436D5B6853C0D99188682BB56903511B63F8535C02",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ],
-      "float": 0.015539447777,
-      "seed": 350,
       "phase": "Ruby"
     },
     {
@@ -243,6 +171,34 @@
       "float": 0.013705794699,
       "seed": 808,
       "phase": "Ruby"
+    },
+    {
+      "assetid": "51242768874",
+      "classid": "8247419295",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Driver Gloves | Garden",
+      "market_hash_name": "★ Driver Gloves | Garden (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
     },
     {
       "assetid": "46676632859",
@@ -301,14 +257,14 @@
       ]
     },
     {
-      "assetid": "49894033341",
-      "classid": "7993041878",
-      "instanceid": "188530139",
+      "assetid": "51356380731",
+      "classid": "7993043849",
+      "instanceid": "480085569",
       "amount": 1,
       "name": "★ Specialist Gloves | Crimson Kimono",
-      "market_hash_name": "★ Specialist Gloves | Crimson Kimono (Field-Tested)",
+      "market_hash_name": "★ Specialist Gloves | Crimson Kimono (Minimal Wear)",
       "type": "★ Extraordinary Gloves",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205C4CE1D3F6B3E55D44F67B7CED12745A6C5F64F18FF0A85F1C835A34E25D2C546350CEC2",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -438,37 +394,6 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "49951176578",
-      "classid": "1989275327",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Graffiti | GLHF (Desert Amber)",
-      "market_hash_name": "Graffiti | GLHF (Desert Amber)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20ECFCECF429E6CCECC4EDDCE88EEBE4ECFC5EE1DCE984EC9CF4070AA6D2",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "49951176578"
       ]
     },
     {
@@ -752,6 +677,42 @@
       "market_hash_name": "M4A4 | Tooth Fairy (Field-Tested)",
       "type": "Classified Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B1A14743015F2BB0A9A1917AB699B481B58951445A45B2F168B2D9ADC1B91E3DD7AD",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51623667346",
+      "classid": "7993037061",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "P250 | Plum Netting",
+      "market_hash_name": "P250 | Plum Netting (Factory New)",
+      "type": "Consumer Grade Pistol",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -1256,58 +1217,14 @@
       ]
     },
     {
-      "assetid": "43617863358",
-      "classid": "7993036896",
-      "instanceid": "7757613463",
-      "amount": 1,
-      "name": "AWP | Dragon Lore",
-      "market_hash_name": "AWP | Dragon Lore (Factory New)",
-      "type": "Covert Sniper Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EAFA5467255448EBF2E3CA32E8C2ECDAEED213654C02E9AA74EE88EEE2EAFADF88EEE2EBFADF88EEE2E8FADF88EEE2E9FADF88F9E2EAFA9EC7EAEA2A28D77A563857AFE651435782AA9AEE106B3D36",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "49540264624",
+      "assetid": "51739803884",
       "classid": "7993044593",
       "instanceid": "7185643553",
       "amount": 1,
       "name": "AWP | Gungnir",
       "market_hash_name": "AWP | Gungnir (Field-Tested)",
       "type": "Covert Sniper Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C9D9792C180F71C8D1C0E93DCCE1CFF9CDF10C112A3ACA894BCAABCCC1C9D967C3ABCCC1C8D967C3ABC3C1CAD94DC8D44D3A21F7ABD0C1CBD9778ED44C2298F6E4C9C90909F4F8262EF48C7D185F74A110C8B9DE504F20CB",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -3002,6 +2919,50 @@
       ]
     },
     {
+      "assetid": "51493068467",
+      "classid": "188530424",
+      "instanceid": "6277879471",
+      "amount": 1,
+      "name": "Desert Eagle | Blaze",
+      "market_hash_name": "Desert Eagle | Blaze (Factory New)",
+      "type": "Restricted Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "39654891286",
       "classid": "7993040607",
       "instanceid": "7757210513",
@@ -4072,7 +4033,7 @@
     {
       "assetid": "50700876960",
       "classid": "7993045027",
-      "instanceid": "905938477",
+      "instanceid": "927697305",
       "amount": 1,
       "name": "StatTrak™ USP-S | Kill Confirmed",
       "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Factory New)",
@@ -4408,7 +4369,7 @@
     {
       "assetid": "36741404107",
       "classid": "7993040543",
-      "instanceid": "8355794722",
+      "instanceid": "8456050607",
       "amount": 1,
       "name": "StatTrak™ Dual Berettas | Dualing Dragons",
       "market_hash_name": "StatTrak™ Dual Berettas | Dualing Dragons (Battle-Scarred)",
@@ -4536,7 +4497,7 @@
     {
       "assetid": "35722500083",
       "classid": "7993036188",
-      "instanceid": "188532904",
+      "instanceid": "188548400",
       "amount": 1,
       "name": "StatTrak™ P90 | Vent Rush",
       "market_hash_name": "StatTrak™ P90 | Vent Rush (Field-Tested)",
