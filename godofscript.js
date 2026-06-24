@@ -781,12 +781,12 @@ window.onload = function () {
   'use strict';
 
   // ===== Config =====
-  const CACHE_KEY = 'search_data';
+  const CACHE_KEY = 'search_data_safe_v3';
   const CACHE_DURATION_MS = 1000 * 60 * 60;
 
   const Lang = (window.languageTag || 'en').toLowerCase();
-  const PLACEHOLDER_EN = 'Sites, Modes, Bonuses or Keywords…';
-  const PLACEHOLDER_RU = 'Сайты, Режимы, Бонусы или Ключевые Слова…';
+  const PLACEHOLDER_EN = 'Sites, Trading, Selling or Keywords…';
+  const PLACEHOLDER_RU = 'Сайты, Продажа, Обмен или Ключевые Слова…';
   const PLACEHOLDER = Lang === 'ru' ? PLACEHOLDER_RU : PLACEHOLDER_EN;
 
   const Storage = window.StorageHelper || {
@@ -949,7 +949,7 @@ window.onload = function () {
     if (p.includes('/steam/')) return 'steam';
     if (p.includes('/reviews/')) return 'review';
     if (/earning(\/|$)/.test(p)) return 'earning';
-    return 'gambling';
+    return 'site';
   }
 
   function shouldPrefixPath(path, lang) {
@@ -1257,105 +1257,6 @@ const isExcludedPage = [
   "/contact-us",
   'responsibility'
 ].some(exclusion => path.endsWith(exclusion) || href.includes(exclusion));
-
-if (!isExcludedPage) {
-  function createElement(tag, className) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    return element;
-  }
-
-  const lang = typeof languageTag !== 'undefined' ? languageTag : 'en';
-  const cacheKey = 'newest_boxes_json';
-  const cacheDuration = 12 * 60 * 60 * 1000; // 12h
-
-  const titles = {
-    ru: 'Недавно Добавленные',
-    tr: 'Yeni Eklenenler',
-    pt: 'Recentemente Adicionados',
-    es: 'Recientemente Añadidos',
-    hi: 'हाल ही में जोड़ा गया',
-  };
-
-  const moreText = lang === 'ru' ? 'Больше' : 'More';
-  const moreHref = lang === 'ru' ? '/ru/newest' : '/newest';
-
-  const buildBox = (entry) => {
-  const reviewHref = lang === 'ru' ? `/ru${entry.reviewHref}` : entry.reviewHref;
-  const visitHref = entry.visitHref;
-  const bonus = lang === 'ru' ? entry.bonus_ru : entry.bonus;
-  const alt = lang === 'ru' ? `Логотип ${entry.site}` : `${entry.site} logo`;
-  const labelReview = lang === 'ru' ? `Читать Обзор ${entry.site}` : `Read Review ${entry.site}`;
-  const labelVisit = lang === 'ru' ? `Перейти на ${entry.site}` : `Visit ${entry.site}`;
-  const ReviewSpan = lang === 'ru' ? `Подробнее` : `Read Review`;
-  const VisitSpan = lang === 'ru' ? `Перейти` : `Visit`;
-
-  const box = document.createElement('div');
-  box.className = 'box';
-  box.id = entry.site;
-
-  const bonusHTML = bonus ? `<div class="best">${bonus}</div>` : '';
-
-  box.innerHTML = `
-    <div class="logobg">
-      <a href="${reviewHref}"><img src="${entry.logoSrc}" loading="lazy" draggable="false" alt="${alt}"></a>
-      ${bonusHTML}
-    </div>
-    <div class="content">
-      <a href="${reviewHref}" class="review-button" aria-label="${labelReview}"><span>${ReviewSpan}</span></a>
-      <a href="${visitHref}" aria-label="${labelVisit}" target="_blank" rel="noopener" class="review-button visit"><span>${VisitSpan}</span></a>
-    </div>
-  `;
-
-  return box;
-  };
-
-
-
-  const applyBoxes = (json) => {
-    const newestBoxesDiv = createElement('div', 'newest-boxes');
-    if (lang === 'ru') newestBoxesDiv.classList.add('lang-ru');
-    const newestBoxesTitleDiv = createElement('div', 'newest-boxes-title');
-    const newestBoxesIconDiv = createElement('div', 'singlemod-icon officon newest');
-    const newestBoxesTitleBoxDiv = createElement('div', 'newest-boxes-title-box');
-
-    const titleSpan = document.createElement('span');
-    titleSpan.textContent = titles[lang] || 'Recently Added';
-
-    const newestBoxesMoreLink = createElement('a', 'newest-boxes-more');
-    newestBoxesMoreLink.href = moreHref;
-    newestBoxesMoreLink.textContent = moreText;
-
-    newestBoxesTitleBoxDiv.append(newestBoxesIconDiv, titleSpan);
-    newestBoxesTitleDiv.appendChild(newestBoxesTitleBoxDiv);
-    newestBoxesTitleDiv.appendChild(newestBoxesMoreLink);
-    newestBoxesDiv.appendChild(newestBoxesTitleDiv);
-
-    json.forEach(entry => {
-      newestBoxesDiv.appendChild(buildBox(entry));
-    });
-
-    const sliderContainer = document.querySelector('.slider-container');
-    const insertBeforeElement = sliderContainer ? sliderContainer.nextSibling : document.querySelector('footer');
-    insertBeforeElement.parentNode.insertBefore(newestBoxesDiv, insertBeforeElement);
-  };
-
-  const cached = StorageHelper.getWithExpiry(cacheKey);
-  if (cached) {
-    applyBoxes(cached);
-  } else {
-    const jsonPath = '/code-parts/newest-boxes.json';
-
-    fetch(jsonPath)
-      .then((res) => res.json())
-      .then((json) => {
-        StorageHelper.setWithExpiry(cacheKey, json, cacheDuration);
-        applyBoxes(json);
-      })
-      .catch(console.error);
-  }
-}
-
 $(document).ready(function() {
   var excludedPages = ['/terms-of-service', '/privacy-policy', '/contact-us', '/responsibility'];
   var path = window.location.pathname;
