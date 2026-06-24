@@ -13,16 +13,16 @@ jobs:
       - name: IndexNow
         uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v1
         with:
-          host: csgobroker.me
+          host: csgobroker.net
           api_key: ${{ secrets.INDEX_NOW_API_KEY }}
-          api_key_location: https://csgobroker.me/${{ secrets.INDEX_NOW_API_KEY }}.txt
+          api_key_location: https://csgobroker.net/${{ secrets.INDEX_NOW_API_KEY }}.txt
           endpoint: indexnow
           sitemap_locations: >
-            https://csgobroker.me/sitemap_main.xml
-            https://csgobroker.me/sitemap_main_ru.xml
-            https://csgobroker.me/sitemap_reviews.xml
-            https://csgobroker.me/sitemap_reviews_ru.xml
-            https://csgobroker.me/sitemap_reviews_es.xml
-            https://csgobroker.me/sitemap_topics.xml
-            https://csgobroker.me/sitemap_topics_ru.xml
+            https://csgobroker.net/sitemap_main.xml
+            https://csgobroker.net/sitemap_main_ru.xml
+            https://csgobroker.net/sitemap_reviews.xml
+            https://csgobroker.net/sitemap_reviews_ru.xml
+            https://csgobroker.net/sitemap_reviews_es.xml
+            https://csgobroker.net/sitemap_topics.xml
+            https://csgobroker.net/sitemap_topics_ru.xml
           sitemap_days_ago: 1
