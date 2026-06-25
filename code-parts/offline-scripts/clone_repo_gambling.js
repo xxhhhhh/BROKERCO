@@ -48,7 +48,7 @@ const DEFAULT_EXCLUDE_GIT_IN_SRC = true;
 
 // Domain/token rewrite
 const FROM_DOMAIN = 'csgobroker.net';
-const TO_DOMAIN = 'csgobroker.net';
+const TO_DOMAIN = 'csgobroker.me';
 
 const CF_TOKEN_CC = '069b635279584b3a960931976d49bc0b';
 const CF_TOKEN_CO = '069b635279584b3a960931976d49bc0b';
@@ -209,7 +209,7 @@ function maybeInsertYandexNoindexAfterRobots(content, yandexNoindexFlag) {
 }
 
 function rewriteDomainAndTokensEverywhere(content, relPosix, opts) {
-  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.net');
+  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.me');
   content = content.replace(new RegExp(CF_TOKEN_CC, 'g'), CF_TOKEN_CO);
 
   const ext = path.extname(relPosix).toLowerCase();
@@ -230,17 +230,17 @@ function transformSeoRewriteJs(content) {
 
   content = content.replace(
     /var\s+DOMAINS\s*=\s*\[[\s\S]*?\]\s*;/,
-    `var DOMAINS = ['csgobroker.net'];`
+    `var DOMAINS = ['csgobroker.me'];`
   );
 
   content = content.replace(
     /var\s+TOKENS\s*=\s*\{[\s\S]*?\}\s*;/,
-    `var TOKENS = { 'csgobroker.net': '${CF_TOKEN_CO}' };`
+    `var TOKENS = { 'csgobroker.me': '${CF_TOKEN_CO}' };`
   );
 
   content = content.replace(
     /var\s+SITE_NAMES\s*=\s*\{[\s\S]*?\}\s*;/,
-    `var SITE_NAMES = { 'csgobroker.net': 'CSGOBROKER' };`
+    `var SITE_NAMES = { 'csgobroker.me': 'CSGOBROKER' };`
   );
 
   content = content.replace(/var\s+isCc\s*=\s*[^;]+;/, `var isCc = false;`);
@@ -251,7 +251,7 @@ function transformSeoRewriteJs(content) {
   );
 
   content = content.replace(/d\s*!==\s*['"]csgobroker\.cc['"]\s*&&\s*/gi, '');
-  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.net');
+  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.me');
   content = content.replace(new RegExp(CF_TOKEN_CC, 'g'), CF_TOKEN_CO);
   content = stripYandexMetrica(content);
 
@@ -262,7 +262,7 @@ function transformTextByPath(relPosix, text, opts) {
   const base = path.basename(relPosix).toLowerCase();
 
   if (base === 'cname') {
-    return 'csgobroker.net\n';
+    return 'csgobroker.me\n';
   }
 
   if (base.endsWith('.txt')) {
