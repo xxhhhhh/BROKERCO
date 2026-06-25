@@ -51,7 +51,7 @@ const FROM_DOMAIN = 'csgobroker.net';
 const TO_DOMAIN = 'csgobroker.me';
 
 const CF_TOKEN_CC = '2d497f228e8d43a6bdfd57fe256a88ba';
-const CF_TOKEN_CO = '2d497f228e8d43a6bdfd57fe256a88ba';
+const CF_TOKEN_CO = '069b635279584b3a960931976d49bc0b';
 
 // --- CLI --------------------------------------------------------------------
 function parseArgs(argv) {
