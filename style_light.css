@@ -80,7 +80,6 @@ body {
 .boxreview .smallreview.criteria,
 .smallreview.criteria,
 .instruction ol li:before,
-.shortinfo .features,
 .box-skins.character .skin,
 .character-model,
 .promo-box.extra-abox,
@@ -104,7 +103,13 @@ body {
 .teammates-sign,
 .menu-main-reviews-item,
 .menu-main-solid-item,
-.slider-container.slick-dotted.slick-slider  {
+.slider-container.slick-dotted.slick-slider,
+.sitepage:has(.box-skins-nav) .topic-grandbox,
+.siteblock .box-skins-nav,
+.best-alternates,
+.player,
+.players-sign::before,
+.players-box  {
     filter: drop-shadow(0 1px 1px rgb(175 175 175)) blur(0);
     box-shadow: unset;
 }
@@ -180,7 +185,8 @@ nav img {
 .nav-review.ptype,
 .newest-boxes .box .content,
 .box-skins .skin,
-.box .logobg .best-alt {
+.box .logobg .best-alt,
+.skin-color-info .skin-color {
     filter: unset;
     box-shadow: unset;
 }
@@ -206,7 +212,8 @@ nav img {
 .site-attention.blocked,
 .site-attention,
 .boxreview .smallreview,
-.instruction {
+.instruction,
+.shortinfo .features {
     background: var(--darkygray);
 }
 
@@ -217,10 +224,6 @@ nav img {
 .site-attention:hover {
     background-color: unset;
     background: var(--main-theme);
-}
-
-.shortinfo .features {
-    background: var(--darkgray);
 }
 
 .site-attention.blocked,
@@ -239,7 +242,8 @@ nav img {
 .alternates-title,
 .nav-review,
 .sitepage .box.main .logobg .rating,
-.cent-title {
+.cent-title,
+.shortinfo .features {
     filter: drop-shadow(0 1px 1px rgb(200 200 200));
     box-shadow: unset;
 }
@@ -291,6 +295,11 @@ nav img {
     background: var(--icongradient);
 }
 
+.topic-grandbox .topic-box .logobg.skincolors,
+.topic-grandbox .topic-box:hover .logobg.skincolors {
+    background: var(--darkgray);
+}
+
 .boxes-holder-name .boxes-holder-more {
     margin-right: 3px;
 }
@@ -300,17 +309,22 @@ nav img {
 }
 
 .box-skins .skin img {
-    filter: drop-shadow(0 0.1rem 0.15rem rgba(0, 0, 0, 0.15));
+    filter: drop-shadow(0 0.4rem 0.15rem rgba(0, 0, 0, .2));
 }
 
 .topic-box .logobg img,
 .box-skins.solo .skin img,
-.box-skins.character .preview-item.skin img  {
-    filter: drop-shadow(0 0.1rem 0.15rem rgba(0, 0, 0, 0.2));
+.box-skins.character .preview-item.skin img,
+.box-skins .skin img  {
+    filter: drop-shadow(0 0.4rem 0.15rem rgba(0, 0, 0, .2));
 }
 
 .box-skins .skin-price-info .souvenir-price-info {
     color: #584b00;
+}
+
+.skin:hover .skin-price-info .souvenir-price-info {
+    color: #887400;
 }
 
 .topic-box .logobg,
@@ -325,7 +339,8 @@ nav img {
     background-size: cover;
 }
 
-#color-list li {
+#color-list li,
+.shortinfo .features::before {
     background: unset
 }
 
@@ -1013,7 +1028,13 @@ h3,
 }
 
 .box-skins-list {
-    background-color: unset;
+    background: var(--darkygray);
+    border-radius: 8px var(--main-border) var(--main-border) 8px;
+}
+
+.box-skins.selected .box-skins-list {
+    margin: 4px;
+    border-radius: var(--main-border);
 }
 
 .weapon-selection-unite img {
@@ -1791,6 +1812,10 @@ ul .submenu li .nonredir,
 .box-skins-list .price-sorter i::before,
 .media-link::after {
     filter: brightness(.2);
+}
+
+.media-link::after {
+    opacity: .5;
 }
 
 .box-skins-list .price-sorter i::before {
