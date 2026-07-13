@@ -17,7 +17,7 @@ function findLogoImage(siteKey) {
   for (const ext of extensions) {
     const imgPath = path.join(IMAGE_DIR, `${siteKey}-logo.${ext}`);
     if (fs.existsSync(imgPath)) {
-      return `https://csgobroker.net/img/${siteKey}-logo.${ext}`;
+      return `https://csgobroker.me/img/${siteKey}-logo.${ext}`;
     }
   }
   return null;
@@ -72,7 +72,7 @@ function injectReviewSchema(filePath) {
     "author": {
       "@type": "Person",
       "name": "CSGOBroker",
-      "url": "https://csgobroker.net"
+      "url": "https://csgobroker.me"
     },
     "reviewRating": {
       "@type": "Rating",

@@ -167,7 +167,7 @@ function injectSchemaForGuide(htmlPath, slug) {
   pagePath = pagePath.replace(/\/+$/g, ''); // без хвостового /
   if (pagePath === '') pagePath = '/';
 
-  const pageUrl = `https://csgobroker.net${pagePath === '/' ? '' : pagePath}`;
+  const pageUrl = `https://csgobroker.me${pagePath === '/' ? '' : pagePath}`;
 
   const image = extractMeta(html, 'og:image') || jsonData.thumbnail;
   const imageWidth = parseInt(extractMeta(html, 'og:image:width')) || 1728;
@@ -176,8 +176,8 @@ function injectSchemaForGuide(htmlPath, slug) {
 
   const caption = `${title} - Guide by ${jsonData.author.name}`;
   const breadcrumb = [
-    { "@type": "ListItem", position: 1, name: "CSGOBroker", item: "https://csgobroker.net" },
-    { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.net/topic/guides/" },
+    { "@type": "ListItem", position: 1, name: "CSGOBroker", item: "https://csgobroker.me" },
+    { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.me/topic/guides/" },
     { "@type": "ListItem", position: 3, name: title }
   ];
 
@@ -190,14 +190,14 @@ function injectSchemaForGuide(htmlPath, slug) {
         "isPartOf": { "@id": pageUrl },
         "author": {
           "@type": "Person",
-          "@id": `https://csgobroker.net/#/schema/person/${jsonData.author.id}`,
+          "@id": `https://csgobroker.me/#/schema/person/${jsonData.author.id}`,
           "name": jsonData.author.name
         },
         "headline": headline,
         "datePublished": datePublished,
         "mainEntityOfPage": { "@id": pageUrl },
         "wordCount": wordCount,
-        "publisher": { "@id": "https://csgobroker.net/#organization" },
+        "publisher": { "@id": "https://csgobroker.me/#organization" },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": jsonData.thumbnail,
         "keywords": keywords,
@@ -209,7 +209,7 @@ function injectSchemaForGuide(htmlPath, slug) {
         "@id": pageUrl,
         "url": pageUrl,
         "name": `${headline} | CSGOBROKER`,
-        "isPartOf": { "@id": "https://csgobroker.net/#website" },
+        "isPartOf": { "@id": "https://csgobroker.me/#website" },
         "primaryImageOfPage": { "@id": `${pageUrl}#primaryimage` },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": jsonData.thumbnail,
@@ -238,38 +238,38 @@ function injectSchemaForGuide(htmlPath, slug) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://csgobroker.net/#website",
-        "url": "https://csgobroker.net",
+        "@id": "https://csgobroker.me/#website",
+        "url": "https://csgobroker.me",
         "name": "CSGOBroker",
         "description": websiteDescription,
-        "publisher": { "@id": "https://csgobroker.net/#organization" },
+        "publisher": { "@id": "https://csgobroker.me/#organization" },
         "inLanguage": langFull
       },
       {
         "@type": "Organization",
-        "@id": "https://csgobroker.net/#organization",
+        "@id": "https://csgobroker.me/#organization",
         "name": "CSGOBroker",
-        "url": "https://csgobroker.net",
+        "url": "https://csgobroker.me",
         "logo": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.net/#/schema/logo/image/",
+          "@id": "https://csgobroker.me/#/schema/logo/image/",
           "url": jsonData.author.avatar,
           "contentUrl": jsonData.author.avatar,
           "width": 512,
           "height": 512,
           "caption": "CSGOBroker"
         },
-        "image": { "@id": "https://csgobroker.net/#/schema/logo/image/" }
+        "image": { "@id": "https://csgobroker.me/#/schema/logo/image/" }
       },
       {
         "@type": "Person",
-        "@id": `https://csgobroker.net/#/schema/person/${jsonData.author.id}`,
+        "@id": `https://csgobroker.me/#/schema/person/${jsonData.author.id}`,
         "name": jsonData.author.name,
         "image": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.net/#/schema/person/image/",
+          "@id": "https://csgobroker.me/#/schema/person/image/",
           "url": jsonData.author.avatar,
           "contentUrl": jsonData.author.avatar,
           "caption": jsonData.author.name

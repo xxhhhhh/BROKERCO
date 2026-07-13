@@ -6,7 +6,7 @@ const path = require('path');
 // const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, '../../');
-const BASE_ORIGIN = 'https://csgobroker.net';
+const BASE_ORIGIN = 'https://csgobroker.me';
 
 const LANGS = ['en', 'ru', 'pt', 'es', 'hi', 'tr'];
 const ALT_ORDER = ['en', 'ru', 'pt', 'es', 'hi', 'tr'];
