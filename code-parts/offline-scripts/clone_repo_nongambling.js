@@ -47,10 +47,10 @@ const EXCLUDED_ROOT_DIRS = new Set([
 const DEFAULT_EXCLUDE_GIT_IN_SRC = true;
 
 // Domain/token rewrite
-const FROM_DOMAIN = 'csgobroker.me';
+const FROM_DOMAIN = 'csgobroker.net';
 const TO_DOMAIN = 'csgobroker.net';
 
-const CF_TOKEN_CC = '069b635279584b3a960931976d49bc0b';
+const CF_TOKEN_CC = '2d497f228e8d43a6bdfd57fe256a88ba';
 const CF_TOKEN_CO = '2d497f228e8d43a6bdfd57fe256a88ba';
 
 // --- CLI --------------------------------------------------------------------
