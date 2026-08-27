@@ -176,7 +176,7 @@ function injectSchemaForGuide(htmlPath, slug) {
 
   const caption = `${title} - Guide by ${jsonData.author.name}`;
   const breadcrumb = [
-    { "@type": "ListItem", position: 1, name: "CSGOBroker", item: "https://csgobroker.net" },
+    { "@type": "ListItem", position: 1, name: "CSGOBROKER", item: "https://csgobroker.net" },
     { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.net/topic/guides/" },
     { "@type": "ListItem", position: 3, name: title }
   ];
@@ -240,7 +240,7 @@ function injectSchemaForGuide(htmlPath, slug) {
         "@type": "WebSite",
         "@id": "https://csgobroker.net/#website",
         "url": "https://csgobroker.net",
-        "name": "CSGOBroker",
+        "name": "CSGOBROKER",
         "description": websiteDescription,
         "publisher": { "@id": "https://csgobroker.net/#organization" },
         "inLanguage": langFull
@@ -248,7 +248,7 @@ function injectSchemaForGuide(htmlPath, slug) {
       {
         "@type": "Organization",
         "@id": "https://csgobroker.net/#organization",
-        "name": "CSGOBroker",
+        "name": "CSGOBROKER",
         "url": "https://csgobroker.net",
         "logo": {
           "@type": "ImageObject",
@@ -258,7 +258,7 @@ function injectSchemaForGuide(htmlPath, slug) {
           "contentUrl": jsonData.author.avatar,
           "width": 512,
           "height": 512,
-          "caption": "CSGOBroker"
+          "caption": "CSGOBROKER"
         },
         "image": { "@id": "https://csgobroker.net/#/schema/logo/image/" }
       },

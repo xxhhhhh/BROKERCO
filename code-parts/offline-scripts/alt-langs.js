@@ -68,6 +68,11 @@ function protoFromLocalized(rel){
   return "/" + segs.join("/");
 }
 function detectNL(s){ return s.includes("\r\n") ? "\r\n" : "\n"; }
+function indentBefore(s, idx, nl){
+  const ls = s.lastIndexOf(nl, idx - 1);
+  const lineStart = ls === -1 ? 0 : ls + nl.length;
+  return (s.slice(lineStart, idx).match(/^[\t ]*/)?.[0]) || "";
+}
 function langFromRel(rel){
   if (isLocalizedHome(rel)) return rel.slice(1,3);
   const seg=(rel.split("/").filter(Boolean)[0]||"").toLowerCase();
@@ -142,6 +147,27 @@ function findFirstByClass(masked, clsName, from=0, to=masked.length){
       const closeStart = findMatchingClose(masked, end, "div");
       if (closeStart === -1) return null;
       return { openStart: abs, openEnd: end, closeStart, closeEnd: closeStart + "</div>".length };
+    }
+    i = end;
+  }
+}
+
+
+/** Ищет элемент заданного тега по class-токену. Нужен для section.main-guide. */
+function findFirstElementByClass(masked, tag, clsName, from=0, to=masked.length){
+  const openRe = new RegExp(`<${tag}\\b`, "gi");
+  let i=from;
+  while(true){
+    const pos = masked.slice(i, to).search(openRe);
+    if (pos === -1) return null;
+    const abs = i + pos;
+    const { end, attrs } = readTag(masked, abs);
+    const cls = parseClassAttr(attrs);
+    if (cls.has(clsName)){
+      const closeStart = findMatchingClose(masked, end, tag);
+      if (closeStart === -1) return null;
+      const closeEnd = readTag(masked, closeStart).end;
+      return { openStart: abs, openEnd: end, closeStart, closeEnd };
     }
     i = end;
   }
@@ -304,6 +330,259 @@ function localizeBestAltUnitLinks(inner, lang){
   );
 }
 
+
+/* ---------- structured page guides ---------- */
+const PAGE_GUIDES = {
+  home: {
+    route: "home",
+    file: "/code-parts/page-guides/home.json",
+    canonical: { en: "/index.html", ru: "/ru.html" }
+  },
+  cs2: {
+    route: "cs2",
+    file: "/code-parts/page-guides/cs2.json",
+    canonical: { en: "/cs2.html", ru: "/ru/cs2.html" },
+    removeLegacy: [{ tag: "div", className: "criteria-descriptions" }]
+  },
+  sellSkins: {
+    route: "csgo/sell-skins",
+    file: "/code-parts/page-guides/sell-skins.json",
+    canonical: { en: "/csgo/sell-skins.html", ru: "/ru/csgo/sell-skins.html" },
+    removeLegacy: [{ tag: "div", className: "criteria-descriptions" }]
+  },
+  rust: {
+    route: "rust",
+    file: "/code-parts/page-guides/rust.json",
+    canonical: { en: "/rust.html", ru: "/ru/rust.html" }
+  }
+};
+
+const pageGuideCache = new Map();
+
+function guideRouteFromRel(rel){
+  let clean = String(rel || "").split("?")[0].split("#")[0].replace(/\\/g, "/");
+  if (!clean.startsWith("/")) clean = "/" + clean;
+  clean = clean.replace(/\.html?$/i, "");
+
+  const segs = clean.split("/").filter(Boolean);
+  if (segs.length && KNOWN_LANGS.has(segs[0].toLowerCase())) segs.shift();
+  if (!segs.length || (segs.length === 1 && segs[0].toLowerCase() === "index")) return "home";
+  return segs.join("/").toLowerCase();
+}
+
+function getPageGuideConfig(rel){
+  const route = guideRouteFromRel(rel);
+  return Object.entries(PAGE_GUIDES).find(([, cfg]) => cfg.route === route) || null;
+}
+
+async function loadPageGuideData(root, pageName, config){
+  if (pageGuideCache.has(pageName)) return pageGuideCache.get(pageName);
+  try {
+    const data = JSON.parse(await fs.readFile(abs(root, config.file), "utf8"));
+    pageGuideCache.set(pageName, data);
+    return data;
+  } catch {
+    pageGuideCache.set(pageName, null);
+    return null;
+  }
+}
+
+function localizeGuideHref(href, lang){
+  if (!href) return href;
+  if (/^(?:https?:)?\/\//i.test(href) || /^#/.test(href) || /^(?:mailto|tel|javascript):/i.test(href)) return href;
+
+  const hashIdx = href.indexOf("#");
+  const hash = hashIdx >= 0 ? href.slice(hashIdx) : "";
+  const beforeHash = hashIdx >= 0 ? href.slice(0, hashIdx) : href;
+  const qIdx = beforeHash.indexOf("?");
+  const query = qIdx >= 0 ? beforeHash.slice(qIdx) : "";
+  let pathname = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
+
+  if (!pathname.startsWith("/")) pathname = "/" + pathname;
+  let segs = pathname.split("/").filter(Boolean);
+  if (segs.length && KNOWN_LANGS.has(segs[0].toLowerCase())) segs.shift();
+
+  const L = String(lang || "en").toLowerCase();
+  let localized;
+  if (L === "en") {
+    localized = "/" + segs.join("/");
+  } else if (KNOWN_LANGS.has(L)) {
+    localized = "/" + [L, ...segs].join("/");
+  } else {
+    localized = "/" + segs.join("/");
+  }
+  if (localized.length > 1) localized = localized.replace(/\/$/, "");
+  return localized + query + hash;
+}
+
+function localizeGuideLinks(html, lang){
+  return html.replace(/<a\b[^>]*>/gi, (open) => {
+    const href = (open.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2]) || "";
+    if (!href) return open;
+    const nh = localizeGuideHref(href, lang);
+    return nh === href ? open : upsertAttr(open, "href", nh);
+  });
+}
+
+function guideParagraphs(list, indent){
+  const items = Array.isArray(list) ? list : [];
+  return items.map(p => `${indent}<p>${p}</p>`).join("\n");
+}
+
+function guideDetails(items, indent){
+  const list = Array.isArray(items) ? items : [];
+  return list.map(item => `${indent}<details class="main-guide-details">
+${indent}  <summary>${item.summary || ""}</summary>
+${indent}  <div class="main-guide-details-content">
+${indent}    <p>${item.body || ""}</p>
+${indent}  </div>
+${indent}</details>`).join("\n");
+}
+
+function buildPageGuide(data, lang, pageName){
+  const L = String(lang || "en").toLowerCase();
+  const pack = data?.languages?.[L] || data?.languages?.en;
+  if (!pack) return "";
+
+  const categories = (pack.categories?.items || []).map(item => `              <article class="main-guide-category">
+                <h3>${item.title || ""}</h3>
+${guideParagraphs(item.paragraphs, "                ")}
+              </article>`).join("\n");
+
+  let html = `        <section class="main-guide" aria-labelledby="main-guide-title" data-guide-page="${pageName}" data-guide-lang="${L}">
+          <div class="main-guide-intro">
+            <h2 id="main-guide-title">${pack.intro?.title || ""}</h2>
+${guideParagraphs(pack.intro?.paragraphs, "            ")}
+          </div>
+
+          <div class="main-guide-section">
+            <h2>${pack.categories?.title || ""}</h2>
+            <div class="main-guide-categories">
+${categories}
+            </div>
+          </div>
+
+          <div class="main-guide-section">
+            <h2>${pack.chooser?.title || ""}</h2>
+            <p>${pack.chooser?.intro || ""}</p>
+            <div class="main-guide-accordion">
+${guideDetails(pack.chooser?.items, "              ")}
+            </div>
+          </div>
+
+          <div class="main-guide-section">
+            <h2>${pack.methodology?.title || ""}</h2>
+            <p>${pack.methodology?.intro || ""}</p>
+            <div class="main-guide-accordion methodology">
+${guideDetails(pack.methodology?.items, "              ")}
+            </div>
+          </div>
+
+          <div class="main-guide-section">
+            <h2>${pack.updates?.title || ""}</h2>
+${guideParagraphs(pack.updates?.paragraphs, "            ")}
+          </div>
+
+          <div class="main-guide-section">
+            <h2>${pack.safety?.title || ""}</h2>
+            <p>${pack.safety?.intro || ""}</p>
+            <div class="main-guide-accordion safety">
+${guideDetails(pack.safety?.items, "              ")}
+            </div>
+          </div>
+
+          <div class="main-guide-section main-guide-faq">
+            <h2>${pack.faq?.title || ""}</h2>
+            <div class="main-guide-accordion faq">
+${guideDetails(pack.faq?.items, "              ")}
+            </div>
+          </div>
+        </section>`;
+
+  return localizeGuideLinks(html, L);
+}
+
+function removeFirstElementByClass(html, tag, className){
+  const masked = maskSegments(html);
+  const current = findFirstElementByClass(masked, tag, className);
+  if (!current) return html;
+
+  const lineStart = html.lastIndexOf("\n", current.openStart - 1) + 1;
+  const beforeTag = html.slice(lineStart, current.openStart);
+  const removeStart = /^[\t ]*$/.test(beforeTag) ? lineStart : current.openStart;
+  let removeEnd = current.closeEnd;
+  if (html.startsWith("\r\n", removeEnd)) removeEnd += 2;
+  else if (html.startsWith("\n", removeEnd)) removeEnd += 1;
+  return html.slice(0, removeStart) + html.slice(removeEnd);
+}
+
+function reindentMainGuide(guideHtml, indent, nl){
+  const normalized = String(guideHtml || "").replace(/\r?\n/g, nl);
+  const lines = normalized.split(nl);
+  const nonEmpty = lines.filter(line => line.trim());
+  const common = nonEmpty.length
+    ? Math.min(...nonEmpty.map(line => (line.match(/^[\t ]*/)?.[0] || "").length))
+    : 0;
+
+  return lines.map(line => {
+    if (!line.trim()) return "";
+    return indent + line.slice(common);
+  }).join(nl);
+}
+
+function upsertMainGuide(html, guideHtml){
+  if (!guideHtml) return html;
+  const nl = detectNL(html);
+
+  // Сначала удаляем старый main-guide независимо от его прежней позиции.
+  // Это позволяет автоматически мигрировать страницы, где guide раньше стоял перед footer.
+  let out = removeFirstElementByClass(html, "section", "main-guide");
+  let masked = maskSegments(out);
+
+  // Основная позиция: сразу ПОСЛЕ первого .boxes-holder.
+  const holder = findFirstByClass(masked, "boxes-holder");
+  if (holder){
+    const indent = indentBefore(out, holder.openStart, nl);
+    const block = reindentMainGuide(guideHtml, indent, nl);
+    const before = out.slice(0, holder.closeEnd);
+    const after = out.slice(holder.closeEnd).replace(/^[\t ]*(?:\r?\n)?/, "");
+    return before + (before.endsWith(nl) ? "" : nl) + block + nl + after;
+  }
+
+  // Fallback для страниц без boxes-holder оставляем прежним: перед footer.
+  const footerPos = masked.search(/<footer\b/i);
+  if (footerPos === -1) return out;
+  const indent = indentBefore(out, footerPos, nl);
+  const block = reindentMainGuide(guideHtml, indent, nl);
+  const before = out.slice(0, footerPos);
+  const after = out.slice(footerPos);
+  return before + block + nl + nl + after;
+}
+
+function applyPageGuide(html, pageName, config, guideData, lang){
+  let out = html;
+  for (const legacy of (config.removeLegacy || [])) {
+    out = removeFirstElementByClass(out, legacy.tag, legacy.className);
+  }
+  return upsertMainGuide(out, buildPageGuide(guideData, lang, pageName));
+}
+
+async function syncCanonicalGuide(root, rel, lang, pageName, config, guideData, dry, verbose){
+  const file = abs(root, rel);
+  if (!(await exists(file))) {
+    if (verbose) console.log(`[MISS GUIDE PAGE] ${rel}`);
+    return false;
+  }
+  const oldHtml = await readUtf8(file);
+  const newHtml = applyPageGuide(oldHtml, pageName, config, guideData, lang);
+  if (newHtml === oldHtml) {
+    if (verbose) console.log(`[GUIDE UNCHANGED] ${rel}`);
+    return false;
+  }
+  if (!dry) await fs.writeFile(file, newHtml, "utf8");
+  console.log(`[GUIDE OK] ${rel}  ←  ${config.file} (${lang})`);
+  return true;
+}
 
 /* ---------- main-page specific ---------- */
 // Обновляем только href в каждом .main-mode-unit, КРОМЕ .main-mode-unit.topics.
@@ -812,6 +1091,26 @@ function translateReviewButtonsSpans(inner, lang){
 (async function main(){
   const { root, langs, dry, verbose, debugOne, limit } = parseArgs(process.argv.slice(2));
 
+  const pageGuideData = new Map();
+  for (const [pageName, config] of Object.entries(PAGE_GUIDES)){
+    const data = await loadPageGuideData(root, pageName, config);
+    pageGuideData.set(pageName, data);
+    if (!data && verbose) console.log(`[NO PAGE GUIDE] ${config.file}`);
+  }
+
+  // При обычном запуске синхронизируем EN и RU канонические страницы
+  // из тех же структурированных JSON, что используются для ES/PT/TR/HI.
+  // --debug-one меняет только запрошенный localized target.
+  if (!debugOne){
+    for (const [pageName, config] of Object.entries(PAGE_GUIDES)){
+      const data = pageGuideData.get(pageName);
+      if (!data) continue;
+      for (const [lang, rel] of Object.entries(config.canonical || {})){
+        await syncCanonicalGuide(root, rel, lang, pageName, config, data, dry, verbose);
+      }
+    }
+  }
+
   let targets = debugOne ? [debugOne] : await listLocalizedHtmlFiles(root, langs);
   if (limit > 0) targets = targets.slice(0, limit);
   if (!targets.length){ console.error("No localized targets found."); process.exit(2); }
@@ -865,6 +1164,14 @@ function translateReviewButtonsSpans(inner, lang){
       return out;
     });
 
+    // 2b) Структурированный main-guide для поддерживаемых страниц.
+    // Текст уже локализован в JSON; ссылки получают языковой префикс автоматически.
+    const guideMatch = getPageGuideConfig(rel);
+    if (guideMatch){
+      const [pageName, config] = guideMatch;
+      const data = pageGuideData.get(pageName);
+      if (data) newHtml = applyPageGuide(newHtml, pageName, config, data, lang);
+    }
 
     // 3) переводы текста (как в клиентском скрипте)
     if (lang !== "en"){
