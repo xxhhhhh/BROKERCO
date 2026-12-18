@@ -47,7 +47,7 @@ const TO_DOMAIN = "csgobroker.com";
 
 const CF_TOKEN_CC = "2d497f228e8d43a6bdfd57fe256a88ba";
 
-const CF_TOKEN_CO = process.env.BROKERCO_SITE_KEY || "2d497f228e8d43a6bdfd57fe256a88ba";
+const CF_TOKEN_CO = process.env.BROKERCO_SITE_KEY || "b2071daa6f2e42acad3ac540c222b86e";
 
 // --- CLI --------------------------------------------------------------------
 
