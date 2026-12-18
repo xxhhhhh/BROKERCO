@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/54278d39-3bdd-4ae7-8c4b-feb0adb3bee2",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-07-13T06:12:22.505Z",
+  "updatedAt": "2026-11-25T12:02:09.050Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 851,
-  "totalItemsGrouped": 558,
+  "totalItemsRaw": 855,
+  "totalItemsGrouped": 562,
   "items": [
     {
       "assetid": "47819345919",
@@ -128,17 +128,25 @@
       "phase": "Ruby"
     },
     {
-      "assetid": "44350777575",
-      "classid": "7993044799",
+      "assetid": "53916644147",
+      "classid": "9214789189",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Driver Gloves | Crimson Weave",
-      "market_hash_name": "★ Driver Gloves | Crimson Weave (Minimal Wear)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A9B94E7825350CA8B10E8E8909E781AF99AA91730F1859AAE937ABC129ABD9A10F6DC6D1",
+      "name": "★ Nomad Knife | Case Hardened",
+      "market_hash_name": "★ Nomad Knife | Case Hardened (Field-Tested)",
+      "type": "★ Covert Knife",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -242,7 +250,7 @@
     {
       "assetid": "49591331337",
       "classid": "7993043190",
-      "instanceid": "188531151",
+      "instanceid": "188530422",
       "amount": 1,
       "name": "★ StatTrak™ Classic Knife | Fade",
       "market_hash_name": "★ StatTrak™ Classic Knife | Fade (Factory New)",
@@ -313,6 +321,34 @@
     },
     {
       "assetid": "50458551353",
+      "classid": "4717330486",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Dreams & Nightmares Case",
+      "market_hash_name": "Dreams & Nightmares Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54283360329",
       "classid": "4717330486",
       "instanceid": "302028390",
       "amount": 1,
@@ -481,6 +517,34 @@
     },
     {
       "assetid": "49911289657",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54496203960",
       "classid": "5189384637",
       "instanceid": "302028390",
       "amount": 1,
@@ -756,37 +820,6 @@
       ]
     },
     {
-      "assetid": "52463133002",
-      "classid": "1989295997",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Eat It (Battle Green)",
-      "market_hash_name": "Sealed Graffiti | Eat It (Battle Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A6B6A6BE62AC86A68EA796A2C4A1AEA6B661AB96A1CEA6D6BECB75A4F9",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "52463133002"
-      ]
-    },
-    {
       "assetid": "19291389844",
       "classid": "1989312146",
       "instanceid": "302028390",
@@ -1001,6 +1034,37 @@
       ],
       "assetids": [
         "49911297065"
+      ]
+    },
+    {
+      "assetid": "54364643828",
+      "classid": "1989280258",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Keep the Change (Jungle Green)",
+      "market_hash_name": "Sealed Graffiti | Keep the Change (Jungle Green)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B0A0B0A874BA90B098B180B4D2B7B8B0A015BD80B8D8B0C0A89A9895D8",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54364643828"
       ]
     },
     {
@@ -2041,6 +2105,42 @@
       ]
     },
     {
+      "assetid": "53767776054",
+      "classid": "7993035785",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Negev | Raw Ceramic",
+      "market_hash_name": "Negev | Raw Ceramic (Field-Tested)",
+      "type": "Consumer Grade Machinegun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "18899033076",
       "classid": "241577254",
       "instanceid": "302028390",
@@ -2881,54 +2981,6 @@
       "market_hash_name": "M4A4 | Eye of Horus (Factory New)",
       "type": "Covert Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%2012028F9CA2AC8A130A0232F51B3A1422162AAEA7C8F91152B813701D1A1602BB2D2F92FC85295752BD74AE7A9310621A6B16B2FC",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "31844287554",
-      "classid": "7993035490",
-      "instanceid": "6278212121",
-      "amount": 1,
-      "name": "M4A4 | The Emperor",
-      "market_hash_name": "M4A4 | The Emperor (Field-Tested)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205C4C9ED4998C2A444C7C905A745A6C586487BACDAF5F1CD1593E59545E4CEF6A34DC5E2C549FAB9FF3",
       "tags": [
         {
           "category": "Type",
@@ -13184,6 +13236,42 @@
       ]
     },
     {
+      "assetid": "54283360330",
+      "classid": "7993067216",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MP7 | Coral Paisley",
+      "market_hash_name": "MP7 | Coral Paisley (Minimal Wear)",
+      "type": "Industrial Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "20100690660",
       "classid": "7993047223",
       "instanceid": "519977179",
@@ -20376,6 +20464,42 @@
       ]
     },
     {
+      "assetid": "54496203961",
+      "classid": "7993036988",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "USP-S | Bleeding Edge",
+      "market_hash_name": "USP-S | Bleeding Edge (Minimal Wear)",
+      "type": "Restricted Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "19970408734",
       "classid": "7993040552",
       "instanceid": "188530139",
@@ -21230,7 +21354,7 @@
     {
       "assetid": "34768257646",
       "classid": "7993041773",
-      "instanceid": "8835088822",
+      "instanceid": "9276878808",
       "amount": 1,
       "name": "StatTrak™ USP-S | Kill Confirmed",
       "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Field-Tested)",
@@ -21274,7 +21398,7 @@
     {
       "assetid": "26446185551",
       "classid": "7993040767",
-      "instanceid": "480166587",
+      "instanceid": "480113590",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Neon Rider",
       "market_hash_name": "StatTrak™ MAC-10 | Neon Rider (Factory New)",
@@ -21346,7 +21470,7 @@
     {
       "assetid": "28775492893",
       "classid": "7993036159",
-      "instanceid": "8832386895",
+      "instanceid": "9250613508",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Flame Test",
       "market_hash_name": "StatTrak™ Five-SeveN | Flame Test (Minimal Wear)",
@@ -22094,7 +22218,7 @@
     {
       "assetid": "27512960954",
       "classid": "7993039170",
-      "instanceid": "8835088825",
+      "instanceid": "9276878809",
       "amount": 1,
       "name": "StatTrak™ MP9 | Capillary",
       "market_hash_name": "StatTrak™ MP9 | Capillary (Field-Tested)",
@@ -22342,7 +22466,7 @@
     {
       "assetid": "34768596195",
       "classid": "7993047853",
-      "instanceid": "8835088820",
+      "instanceid": "9274124580",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Dragon Tattoo",
       "market_hash_name": "StatTrak™ Glock-18 | Dragon Tattoo (Minimal Wear)",

@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/8e3fd235-f41f-427c-b2af-d29db1d6860a",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-31T09:37:54.299Z",
+  "updatedAt": "2026-12-08T14:16:05.318Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
   "totalItemsRaw": 187,
-  "totalItemsGrouped": 114,
+  "totalItemsGrouped": 117,
   "items": [
     {
-      "assetid": "49922355261",
-      "classid": "7993036091",
+      "assetid": "54537025224",
+      "classid": "7993038023",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Butterfly Knife | Marble Fade",
-      "market_hash_name": "★ Butterfly Knife | Marble Fade (Factory New)",
+      "name": "★ Butterfly Knife | Doppler",
+      "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202F3F92CFC5D3962E37AC2B0FB22C07291F2C17F8DDD1CE2C6FDD2947615F27659B0ACE",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207161B99CD2E4BA7069F27551D5725977417249FBD7A9907231907519B07001791147FAB1",
       "tags": [
         {
           "category": "Type",
@@ -54,7 +54,45 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.011112937704,
+      "seed": 609,
+      "phase": "Phase 3"
+    },
+    {
+      "assetid": "53581447451",
+      "classid": "7993038920",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ M9 Bayonet | Doppler",
+      "market_hash_name": "★ M9 Bayonet | Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203323A8B1E3FEF4322BCF301390301B3503300B9CB3ADD43073655BBA32433B9F48B59E",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.028259364888,
+      "seed": 86,
+      "phase": "Phase 2"
     },
     {
       "assetid": "53190957803",
@@ -85,12 +123,12 @@
       ]
     },
     {
-      "assetid": "51117943563",
-      "classid": "8246979871",
+      "assetid": "54267407689",
+      "classid": "8246944780",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Driver Gloves | Hand Sweaters",
-      "market_hash_name": "★ Driver Gloves | Hand Sweaters (Field-Tested)",
+      "name": "★ Sport Gloves | Ultra Violent",
+      "market_hash_name": "★ Sport Gloves | Ultra Violent (Field-Tested)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "",
       "tags": [
@@ -872,9 +910,45 @@
       ]
     },
     {
-      "assetid": "53191462821",
+      "assetid": "54318390158",
+      "classid": "7993039526",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "M4A1-S | Stratosphere",
+      "market_hash_name": "M4A1-S | Stratosphere (Minimal Wear)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54240177485",
       "classid": "201965307",
-      "instanceid": "8775184221",
+      "instanceid": "9126262519",
       "amount": 1,
       "name": "AWP | Graphite",
       "market_hash_name": "AWP | Graphite (Factory New)",
@@ -1108,9 +1182,45 @@
       ]
     },
     {
-      "assetid": "52202871015",
+      "assetid": "54139240224",
+      "classid": "8246934171",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "AWP | Queen's Gambit",
+      "market_hash_name": "AWP | Queen's Gambit (Minimal Wear)",
+      "type": "Covert Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53813249017",
       "classid": "7993037198",
-      "instanceid": "8544753715",
+      "instanceid": "8068969320",
       "amount": 1,
       "name": "AWP | Wildfire",
       "market_hash_name": "AWP | Wildfire (Field-Tested)",
@@ -1146,14 +1256,6 @@
           "name": ""
         },
         {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
           "category": "TournamentTeam",
           "name": ""
         },
@@ -1161,88 +1263,6 @@
           "category": "ProPlayer",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "53568824703",
-      "classid": "7729277196",
-      "instanceid": "0",
-      "amount": 1,
-      "name": "Sticker Slab | Monte (Holo) | Paris 2023",
-      "market_hash_name": "Sticker Slab | Monte (Holo) | Paris 2023",
-      "type": "Customized Exotic Charm",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20514151499A5B71517954615939512151F350565951417431DF656F965D61",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "KeychainCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "53568824703"
-      ]
-    },
-    {
-      "assetid": "53324281248",
-      "classid": "8711977127",
-      "instanceid": "143865972",
-      "amount": 1,
-      "name": "Sticker | afro (Holo, Ranked) | Cologne 2026",
-      "market_hash_name": "Sticker | afro (Holo, Ranked) | Cologne 2026",
-      "type": "Exotic Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203E2E3E2687371E3E163B0E3A5C3B363E2EA164563E4E3C1ED26677",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "53324281248"
       ]
     },
     {
@@ -1293,6 +1313,37 @@
         "51836934514",
         "51836934513",
         "51836934512"
+      ]
+    },
+    {
+      "assetid": "54139185935",
+      "classid": "6216351918",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | Bolt Charge (Foil)",
+      "market_hash_name": "Sticker | Bolt Charge (Foil)",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204555455DFC4C65456D40754127404D45559B782D4535520BA9978C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54139185935"
       ]
     },
     {
@@ -1788,7 +1839,7 @@
       "assetid": "52639567199",
       "classid": "8490883743",
       "instanceid": "143865972",
-      "amount": 27,
+      "amount": 26,
       "name": "Sticker | afro | Cologne 2026",
       "market_hash_name": "Sticker | afro | Cologne 2026",
       "type": "High Grade Sticker",
@@ -1830,7 +1881,6 @@
       "assetids": [
         "52639567199",
         "52639567198",
-        "52639567197",
         "52639567196",
         "52639567195",
         "52639567194",
@@ -2285,6 +2335,53 @@
         "48234487226",
         "48234481494",
         "48234479776"
+      ]
+    },
+    {
+      "assetid": "53568931326",
+      "classid": "8491399608",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | Gizmy | Cologne 2026",
+      "market_hash_name": "Sticker | Gizmy | Cologne 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200F1F0F17B6062F0F270C3F0B6D0A070F1FC55B670F7F0DEA525A37",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53568931326"
       ]
     },
     {
@@ -3107,14 +3204,14 @@
       ]
     },
     {
-      "assetid": "41771519800",
+      "assetid": "54316470374",
       "classid": "7993036869",
-      "instanceid": "6448489133",
+      "instanceid": "188530139",
       "amount": 1,
       "name": "USP-S | Black Lotus",
       "market_hash_name": "USP-S | Black Lotus (Field-Tested)",
       "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CADA7254510451CBD2F7EA04C2E2C9FACEF22F4D0338C98A64C8A8DEC2C9DA4F8AE7CACA8A8AF736D84E748F2AA6F576A8DEC2C8DA438BE7CACA8A8AF785D5D0F48FC2E19EF4A2E5BAC21C5D1352",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -3138,26 +3235,6 @@
         },
         {
           "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -3238,7 +3315,7 @@
       "assetid": "53324281252",
       "classid": "8711947516",
       "instanceid": "143865972",
-      "amount": 4,
+      "amount": 3,
       "name": "Sticker | afro (Foil, Ranked) | Cologne 2026",
       "market_hash_name": "Sticker | afro (Foil, Ranked) | Cologne 2026",
       "type": "Remarkable Sticker",
@@ -3279,7 +3356,6 @@
       ],
       "assetids": [
         "53324281252",
-        "53324281251",
         "53324281250",
         "53324281249"
       ]
@@ -3288,7 +3364,7 @@
       "assetid": "52639567189",
       "classid": "8491373051",
       "instanceid": "143865972",
-      "amount": 5,
+      "amount": 4,
       "name": "Sticker | afro (Foil) | Cologne 2026",
       "market_hash_name": "Sticker | afro (Foil) | Cologne 2026",
       "type": "Remarkable Sticker",
@@ -3331,8 +3407,7 @@
         "52639567189",
         "52639567188",
         "52639567187",
-        "52639567186",
-        "52639567185"
+        "52639567186"
       ]
     },
     {
@@ -3384,17 +3459,25 @@
       ]
     },
     {
-      "assetid": "53083570957",
-      "classid": "5721066247",
-      "instanceid": "188530139",
+      "assetid": "49103358957",
+      "classid": "7993036817",
+      "instanceid": "480085569",
       "amount": 1,
-      "name": "Sticker | Loving Eyes (Holo)",
-      "market_hash_name": "Sticker | Loving Eyes (Holo)",
-      "type": "Remarkable Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205E4E5E46E7577E5E765A6E5A3C5B565E4E9066365E2E56E60884E2",
+      "name": "Tec-9 | Re-Entry",
+      "market_hash_name": "Tec-9 | Re-Entry (Minimal Wear)",
+      "type": "Restricted Pistol",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202D3DC0BA8ADB9B2C35330D862905291D2915C092EFC32E6DB72B45145D2925519759",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -3406,23 +3489,20 @@
           "name": ""
         },
         {
-          "category": "StickerCapsule",
+          "category": "Exterior",
           "name": ""
         }
-      ],
-      "assetids": [
-        "53083570957"
       ]
     },
     {
-      "assetid": "49103358957",
-      "classid": "7993036817",
-      "instanceid": "480085569",
+      "assetid": "54316754471",
+      "classid": "7993130794",
+      "instanceid": "302028390",
       "amount": 1,
-      "name": "Tec-9 | Re-Entry",
-      "market_hash_name": "Tec-9 | Re-Entry (Minimal Wear)",
+      "name": "USP-S | Sleeping Potion",
+      "market_hash_name": "USP-S | Sleeping Potion (Factory New)",
       "type": "Restricted Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202D3DC0BA8ADB9B2C35330D862905291D2915C092EFC32E6DB72B45145D2925519759",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -4323,7 +4403,7 @@
     {
       "assetid": "26229377230",
       "classid": "7993044537",
-      "instanceid": "505575427",
+      "instanceid": "529834276",
       "amount": 1,
       "name": "StatTrak™ P250 | Wingshot",
       "market_hash_name": "StatTrak™ P250 | Wingshot (Minimal Wear)",

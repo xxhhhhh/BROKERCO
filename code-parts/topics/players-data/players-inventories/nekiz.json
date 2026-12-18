@@ -12,21 +12,21 @@
   "faceit": "https://faceitdb.com/profile/faceit/e50676d1-ea6c-4876-893f-53aac4b6dc6f",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-04T08:23:50.226Z",
+  "updatedAt": "2026-12-03T02:15:06.483Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 180,
-  "totalItemsGrouped": 123,
+  "totalItemsRaw": 134,
+  "totalItemsGrouped": 127,
   "items": [
     {
-      "assetid": "53479870421",
-      "classid": "7993042081",
+      "assetid": "53793998743",
+      "classid": "7993044347",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Skeleton Knife | Slaughter",
-      "market_hash_name": "★ Skeleton Knife | Slaughter (Minimal Wear)",
+      "name": "★ M9 Bayonet | Slaughter",
+      "market_hash_name": "★ M9 Bayonet | Slaughter (Factory New)",
       "type": "★ Covert Knife",
       "inspectLink": "",
       "tags": [
@@ -36,10 +36,6 @@
         },
         {
           "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -59,7 +55,7 @@
     {
       "assetid": "53483320801",
       "classid": "7993042787",
-      "instanceid": "8793194204",
+      "instanceid": "188530139",
       "amount": 1,
       "name": "★ Specialist Gloves | Crimson Kimono",
       "market_hash_name": "★ Specialist Gloves | Crimson Kimono (Well-Worn)",
@@ -147,6 +143,62 @@
       "amount": 1,
       "name": "Kilowatt Case",
       "market_hash_name": "Kilowatt Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54432607545",
+      "classid": "5710094579",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Kilowatt Case",
+      "market_hash_name": "Kilowatt Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54615059725",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -259,6 +311,37 @@
       ]
     },
     {
+      "assetid": "54172362856",
+      "classid": "1989293819",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Backstab (Battle Green)",
+      "market_hash_name": "Sealed Graffiti | Backstab (Battle Green)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BBABBBA37FB19BBB93BA8BBFD9BCB3BBAB0FB68BBCD3BBCBA300A73953",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54172362856"
+      ]
+    },
+    {
       "assetid": "39887362304",
       "classid": "1989281736",
       "instanceid": "302028390",
@@ -287,6 +370,68 @@
       ],
       "assetids": [
         "39887362304"
+      ]
+    },
+    {
+      "assetid": "54172362857",
+      "classid": "1989293260",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Sheriff (Monster Purple)",
+      "market_hash_name": "Sealed Graffiti | Sheriff (Monster Purple)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C7D7C7DF03CDE7C7EFC6F7C3A5C0CFC7D771CAF7C8AFC7B7DF5A76A49C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54172362857"
+      ]
+    },
+    {
+      "assetid": "54432607546",
+      "classid": "1989279192",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | X-Knives (Violent Violet)",
+      "market_hash_name": "Sealed Graffiti | X-Knives (Violent Violet)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206272627AA66842624A63526600656A6272DC6F526C0A62127ACF69924E",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54432607546"
       ]
     },
     {
@@ -429,6 +574,42 @@
       "market_hash_name": "FAMAS | Waters of Nephthys (Minimal Wear)",
       "type": "Classified Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F0E0625164707BF1E8FAD029F9D8F5C0F4C87E246300F3B038F2989080F86B018050",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53797030633",
+      "classid": "7993039468",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Galil AR | Chromatic Aberration",
+      "market_hash_name": "Galil AR | Chromatic Aberration (Factory New)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -709,6 +890,42 @@
       ]
     },
     {
+      "assetid": "54615059726",
+      "classid": "7993035988",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AUG | Commando Company",
+      "market_hash_name": "AUG | Commando Company (Field-Tested)",
+      "type": "Consumer Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "43497305802",
       "classid": "7993035596",
       "instanceid": "302028390",
@@ -901,6 +1118,42 @@
       ]
     },
     {
+      "assetid": "54762785945",
+      "classid": "7993036401",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "SSG 08 | Green Ceramic",
+      "market_hash_name": "SSG 08 | Green Ceramic (Field-Tested)",
+      "type": "Consumer Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "53196851563",
       "classid": "7993060330",
       "instanceid": "302028390",
@@ -937,14 +1190,14 @@
       ]
     },
     {
-      "assetid": "40071856055",
-      "classid": "7993039689",
-      "instanceid": "6276320203",
+      "assetid": "53786767754",
+      "classid": "7993040769",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "Glock-18 | Gamma Doppler",
-      "market_hash_name": "Glock-18 | Gamma Doppler (Field-Tested)",
+      "name": "Glock-18 | Bullet Queen",
+      "market_hash_name": "Glock-18 | Bullet Queen (Field-Tested)",
       "type": "Covert Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204959FEB696EADC48514D69A941614F794D71D2C9AEB94A09C84E2B4C414959EE6E2B4C414859EE6E2B4C414B59EE6E2B4C414A59EE6E214C394DE8F381B1",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -969,19 +1222,8 @@
         {
           "category": "Exterior",
           "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
         }
-      ],
-      "float": 0.150146886706,
-      "seed": 897,
-      "phase": "Phase 1"
+      ]
     },
     {
       "assetid": "53456572220",
@@ -1154,14 +1396,14 @@
       ]
     },
     {
-      "assetid": "52263385023",
-      "classid": "8491250811",
-      "instanceid": "143865972",
-      "amount": 7,
-      "name": "Sticker | NEKiZ (Holo) | Cologne 2026",
-      "market_hash_name": "Sticker | NEKiZ (Holo) | Cologne 2026",
+      "assetid": "36563483155",
+      "classid": "5799820944",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | NEKiZ (Holo) | Copenhagen 2024",
+      "market_hash_name": "Sticker | NEKiZ (Holo) | Copenhagen 2024",
       "type": "Exotic Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F8E8F8E041F1D8F8D0FDC8FC9AFDF0F8E834AE90F888FAF4D2D197",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BBABBBA302B29BBB93BE8BBFD9BEB3BBAB2686D3BBCBB35B910E37",
       "tags": [
         {
           "category": "Type",
@@ -1197,13 +1439,7 @@
         }
       ],
       "assetids": [
-        "52263385023",
-        "52263385022",
-        "51972912395",
-        "51840036668",
-        "51840036666",
-        "51840036665",
-        "51840036664"
+        "36563483155"
       ]
     },
     {
@@ -1214,7 +1450,7 @@
       "name": "Sticker | NEKiZ (Holo) | Paris 2023",
       "market_hash_name": "Sticker | NEKiZ (Holo) | Paris 2023",
       "type": "Exotic Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208C9C8C943585AC8CA489BC88EE89848C9C4BBAE48CFC84CC5D8436",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20DCCCDCC465D5FCDCF4D9ECD8BED9D4DCCC1BEAB4DCACD456B669E2",
       "tags": [
         {
           "category": "Type",
@@ -1802,6 +2038,34 @@
       ]
     },
     {
+      "assetid": "54585513910",
+      "classid": "9241415173",
+      "instanceid": "9214840199",
+      "amount": 1,
+      "name": "Singapore 2026 Silver Coin",
+      "market_hash_name": "Singapore 2026 Silver Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "23693049006",
       "classid": "6276300152",
       "instanceid": "6276304758",
@@ -1830,101 +2094,6 @@
       ]
     },
     {
-      "assetid": "52263385024",
-      "classid": "8491287097",
-      "instanceid": "143865972",
-      "amount": 2,
-      "name": "Sticker | NEKiZ (Gold) | Cologne 2026",
-      "market_hash_name": "Sticker | NEKiZ (Gold) | Cologne 2026",
-      "type": "Extraordinary Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2071617169C8785171597741751374797161BC27197101735E50559A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "52263385024",
-        "51840036661"
-      ]
-    },
-    {
-      "assetid": "36563521404",
-      "classid": "5799823541",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | NEKiZ (Gold) | Copenhagen 2024",
-      "market_hash_name": "Sticker | NEKiZ (Gold) | Copenhagen 2024",
-      "type": "Extraordinary Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BEAEBEA607B79EBE96B88EBADCBBB6BEAE2083D6BECEB6267BE0FC",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "36563521404"
-      ]
-    },
-    {
       "assetid": "41729705352",
       "classid": "5327981801",
       "instanceid": "188530139",
@@ -1932,7 +2101,7 @@
       "name": "Sticker | NEKiZ (Gold) | Paris 2023",
       "market_hash_name": "Sticker | NEKiZ (Gold) | Paris 2023",
       "type": "Extraordinary Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2070607068C9795070587640741275787060B84618700078306967F7",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208292829A3B8BA282AA84B286E0878A82924AB4EA82F28AF93356B6",
       "tags": [
         {
           "category": "Type",
@@ -2364,49 +2533,6 @@
       ]
     },
     {
-      "assetid": "44922665602",
-      "classid": "5799819860",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | Legacy | Copenhagen 2024",
-      "market_hash_name": "Sticker | Legacy | Copenhagen 2024",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204D5D4D55F4446D4D654E7D492F48454D5DE374254D3D45F6E3CD58",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "44922665602"
-      ]
-    },
-    {
       "assetid": "44075480546",
       "classid": "7104647948",
       "instanceid": "188530139",
@@ -2452,79 +2578,6 @@
       "assetids": [
         "44075480546",
         "44075429695"
-      ]
-    },
-    {
-      "assetid": "52802843551",
-      "classid": "8491216172",
-      "instanceid": "143865972",
-      "amount": 27,
-      "name": "Sticker | NEKiZ | Cologne 2026",
-      "market_hash_name": "Sticker | NEKiZ | Cologne 2026",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205D4D5D45E4547D5D755E6D593F58555D4D970B355D2D5FEEA9A89E",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "52802843551",
-        "52802843550",
-        "52802843549",
-        "52802843548",
-        "52802843547",
-        "52802843546",
-        "52802843545",
-        "52802843544",
-        "52802843543",
-        "52802843542",
-        "52263385015",
-        "52263385014",
-        "52263385013",
-        "52263385012",
-        "52263385011",
-        "52263385010",
-        "52263385009",
-        "52263385008",
-        "52263385007",
-        "52263385006",
-        "51972925471",
-        "51972925470",
-        "51972925469",
-        "51972925468",
-        "51972925467",
-        "51840036659",
-        "51840036658"
       ]
     },
     {
@@ -3123,50 +3176,6 @@
       ]
     },
     {
-      "assetid": "38863925785",
-      "classid": "7993043244",
-      "instanceid": "6281043586",
-      "amount": 1,
-      "name": "Galil AR | Aqua Terrace",
-      "market_hash_name": "Galil AR | Aqua Terrace (Factory New)",
-      "type": "Mil-Spec Grade Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207767EE939694E7766F7A57BB745F7447734FE0C3E19C74378E7615727F76679E5E15727F77679E5E1F30076FE6BBA8A5",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "44374378140",
       "classid": "7993037412",
       "instanceid": "6277675181",
@@ -3601,14 +3610,14 @@
       ]
     },
     {
-      "assetid": "52802843561",
-      "classid": "8491421132",
-      "instanceid": "143865972",
-      "amount": 18,
-      "name": "Sticker | NEKiZ (Foil) | Cologne 2026",
-      "market_hash_name": "Sticker | NEKiZ (Foil) | Cologne 2026",
+      "assetid": "36591383635",
+      "classid": "5799821071",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | Legacy (Glitter) | Copenhagen 2024",
+      "market_hash_name": "Sticker | Legacy (Glitter) | Copenhagen 2024",
       "type": "Remarkable Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C7D7C7DF7ECEE7C7EFC3F7C3A5C2CFC7D70C91AFC7B7C5B50072AE",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207363736BCA7A53735B77437711767B7363DC4A1B73037B4FA1F1ED",
       "tags": [
         {
           "category": "Type",
@@ -3635,33 +3644,12 @@
           "name": ""
         },
         {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
           "category": "StickerCapsule",
           "name": ""
         }
       ],
       "assetids": [
-        "52802843561",
-        "52802843560",
-        "52802843559",
-        "52802843558",
-        "52802843557",
-        "52802843556",
-        "52802843555",
-        "52802843554",
-        "52802843553",
-        "52802843552",
-        "52263385021",
-        "52263385020",
-        "52263385019",
-        "52263385018",
-        "52263385017",
-        "52263385016",
-        "51840036663",
-        "51840036662"
+        "36591383635"
       ]
     },
     {
@@ -3752,70 +3740,6 @@
       ],
       "assetids": [
         "44687773547"
-      ]
-    },
-    {
-      "assetid": "52841244736",
-      "classid": "7993040177",
-      "instanceid": "8704667367",
-      "amount": 1,
-      "name": "M4A1-S | Icarus Fell",
-      "market_hash_name": "M4A1-S | Icarus Fell (Factory New)",
-      "type": "Restricted Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
       ]
     },
     {
@@ -4621,7 +4545,7 @@
     {
       "assetid": "53483071632",
       "classid": "7993042356",
-      "instanceid": "8833587205",
+      "instanceid": "9293706348",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Hellfire",
       "market_hash_name": "StatTrak™ M4A4 | Hellfire (Field-Tested)",
@@ -4669,7 +4593,7 @@
     {
       "assetid": "53072218184",
       "classid": "7993037525",
-      "instanceid": "8813541697",
+      "instanceid": "9293599366",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Printstream",
       "market_hash_name": "StatTrak™ Desert Eagle | Printstream (Field-Tested)",
@@ -4751,9 +4675,57 @@
       ]
     },
     {
+      "assetid": "53974393343",
+      "classid": "8246977153",
+      "instanceid": "9293706347",
+      "amount": 1,
+      "name": "StatTrak™ M4A1-S | Electrum",
+      "market_hash_name": "StatTrak™ M4A1-S | Electrum (Factory New)",
+      "type": "StatTrak™ Restricted Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "43307847859",
       "classid": "7993045461",
-      "instanceid": "6369774392",
+      "instanceid": "6449065876",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Malachite",
       "market_hash_name": "StatTrak™ MAC-10 | Malachite (Factory New)",

@@ -7,18 +7,16 @@
   "name": "Nicholas Cannella",
   "nationality": "United States",
   "born": "16.08.1995",
-  "isContentCreator": false,
   "twitch": "nitr0",
   "faceit": "https://faceitdb.com/profile/faceit/b077f54e-fbca-41ce-9e80-58b9e2f11495",
-  "appid": 730,
-  "contextid": "2",
-  "updatedAt": "2026-08-31T09:48:26.988Z",
-  "inventoryVisible": true,
-  "fetchOk": true,
-  "fetchStatus": 200,
-  "fetchError": "",
-  "totalItemsRaw": 153,
-  "totalItemsGrouped": 131,
+  "isContentCreator": false,
+  "updatedAt": "2026-10-31T09:46:05.896Z",
+  "fetchOk": false,
+  "fetchStatus": 403,
+  "fetchError": "Steam profile is private (private)",
+  "inventoryVisible": false,
+  "totalItemsRaw": 144,
+  "totalItemsGrouped": 122,
   "items": [
     {
       "assetid": "53288066051",
@@ -77,6 +75,49 @@
       ]
     },
     {
+      "assetid": "53672778704",
+      "classid": "7993060505",
+      "instanceid": "188532904",
+      "amount": 1,
+      "name": "★ StatTrak™ M9 Bayonet | Gamma Doppler",
+      "market_hash_name": "★ StatTrak™ M9 Bayonet | Gamma Doppler (Factory New)",
+      "type": "★ StatTrak™ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204F5F9FF8D9B6884E57B34C6FF54B67497F4C77EB8994A54C0F45074F1F5F27453F47014F66CF",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.05246271193,
+      "seed": 10,
+      "phase": "Phase 2"
+    },
+    {
       "assetid": "33655762533",
       "classid": "5189384637",
       "instanceid": "302028390",
@@ -105,14 +146,14 @@
       ]
     },
     {
-      "assetid": "52045828655",
-      "classid": "1989273211",
-      "instanceid": "302028390",
+      "assetid": "54378704085",
+      "classid": "3600660506",
+      "instanceid": "519977179",
       "amount": 1,
-      "name": "Graffiti | Ninja (Monarch Blue)",
-      "market_hash_name": "Graffiti | Ninja (Monarch Blue)",
+      "name": "Graffiti | Dead Now (Bazooka Pink)",
+      "market_hash_name": "Graffiti | Dead Now (Bazooka Pink)",
       "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200313031BC60923032B02330761040B0313AF0E330F6B03731BE7B774E4",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205343534B965973537B52635731545B5343CF4C63433B532344AD8EA943",
       "tags": [
         {
           "category": "Type",
@@ -129,10 +170,49 @@
         {
           "category": "SprayColorCategory",
           "name": ""
+        },
+        {
+          "category": "SprayCapsule",
+          "name": ""
         }
       ],
       "assetids": [
-        "52045828655"
+        "54378704085"
+      ]
+    },
+    {
+      "assetid": "54378703516",
+      "classid": "3600647043",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Graffiti | Uh Oh (Blood Red)",
+      "market_hash_name": "Graffiti | Uh Oh (Blood Red)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D6C6D6CE13DCF6D6FED7E6D2B4D1DED6C664C9E6D4BED6A6C1A6358106",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        },
+        {
+          "category": "SprayCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54378703516"
       ]
     },
     {
@@ -168,41 +248,6 @@
       ],
       "assetids": [
         "17180576516"
-      ]
-    },
-    {
-      "assetid": "17180576500",
-      "classid": "3608084927",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Sealed Graffiti | Dead Now (Bazooka Pink)",
-      "market_hash_name": "Sealed Graffiti | Dead Now (Bazooka Pink)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2038283820FC3218381039083C5A3F303828A42708285038482F8F17779F",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        },
-        {
-          "category": "SprayCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "17180576500"
       ]
     },
     {
@@ -265,41 +310,6 @@
       ],
       "assetids": [
         "45030497995"
-      ]
-    },
-    {
-      "assetid": "17180576526",
-      "classid": "3608085433",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Sealed Graffiti | Uh Oh (Blood Red)",
-      "market_hash_name": "Sealed Graffiti | Uh Oh (Blood Red)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B7A7B7AF73BD97B79FB687B3D5B0BFB7A705A887B5DFB7C7A06695842A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        },
-        {
-          "category": "SprayCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "17180576526"
       ]
     },
     {
@@ -2737,186 +2747,6 @@
       ]
     },
     {
-      "assetid": "29565767562",
-      "classid": "7993041934",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Negev | Desert-Strike",
-      "market_hash_name": "Negev | Desert-Strike (Field-Tested)",
-      "type": "Mil-Spec Grade Machinegun",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E7F76D78607589FFFBC704E5CFE4D7E3DF07060312E4A7E48F5FE697EF67561DC3",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "29565776867",
-      "classid": "7993041934",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Negev | Desert-Strike",
-      "market_hash_name": "Negev | Desert-Strike (Field-Tested)",
-      "type": "Mil-Spec Grade Machinegun",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A6B645412134C8BEBA8645A48EA596A29E147A2454A5E667A7CE66A7D6AE63FEED5A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "29565787976",
-      "classid": "7993041934",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Negev | Desert-Strike",
-      "market_hash_name": "Negev | Desert-Strike (Field-Tested)",
-      "type": "Mil-Spec Grade Machinegun",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200C1CC4B2849E6214102CEF0E240F3C0834F2828CF90F4CAB0D64E90D7C046DA5EB34",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "30067797477",
-      "classid": "7993041934",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Negev | Desert-Strike",
-      "market_hash_name": "Negev | Desert-Strike (Field-Tested)",
-      "type": "Mil-Spec Grade Machinegun",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F7E7122C4F7687EFEBD714F5DFF4C7F3CF57777E01F4B720F09FCE87FFD62DFD11",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "30087175937",
-      "classid": "7993041342",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Negev | Terrain",
-      "market_hash_name": "Negev | Terrain (Minimal Wear)",
-      "type": "Mil-Spec Grade Machinegun",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D5C5546B025FA5CDC9F548D7FDD6E5D1ED25460125D69502D1BD54D4A5DD152DF701",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "8236111270",
       "classid": "7993037857",
       "instanceid": "188530139",
@@ -3025,42 +2855,6 @@
       ]
     },
     {
-      "assetid": "29565844018",
-      "classid": "7993043677",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "P2000 | Turf",
-      "market_hash_name": "P2000 | Turf (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20879735730C15E99FA7A77C83AF84B783BF233C6B7D84C73281EF5986F78F608AE72F",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "43450518261",
       "classid": "226196132",
       "instanceid": "6277432093",
@@ -3108,42 +2902,6 @@
         },
         {
           "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "40300674119",
-      "classid": "7993035603",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "SG 553 | Ol' Rusty",
-      "market_hash_name": "SG 553 | Ol' Rusty (Field-Tested)",
-      "type": "Mil-Spec Grade Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207E6EB98693EEE87F66595EB879567D4E7A469D89A18D7D3EDC79165C0E7651E679D6",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
           "name": ""
         }
       ]
@@ -3301,114 +3059,6 @@
       "market_hash_name": "MP7 | Urban Hazard (Minimal Wear)",
       "type": "Mil-Spec Grade SMG",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%209E8E4927190CF086BFBE7C9CB69DAE9AA6461645739DDE359AF6769FEE96B53927CA",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "29565773587",
-      "classid": "7993042085",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "UMP-45 | Labyrinth",
-      "market_hash_name": "UMP-45 | Labyrinth (Factory New)",
-      "type": "Mil-Spec Grade SMG",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203A2AA9F4BDA85422221AD03812390A3E028F97CBD9397AD43C52674A3206201A23",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "29565870557",
-      "classid": "7993042085",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "UMP-45 | Labyrinth",
-      "market_hash_name": "UMP-45 | Labyrinth (Factory New)",
-      "type": "Mil-Spec Grade SMG",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202333FEE0AEB14D3B3B03C9210B2013271BA5F0F1CA20638D274BFC22532B5A360EBB",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "29565873918",
-      "classid": "7993039608",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "UMP-45 | Labyrinth",
-      "market_hash_name": "UMP-45 | Labyrinth (Field-Tested)",
-      "type": "Mil-Spec Grade SMG",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203B2BC5E6B6A95523231BD13913380B3F03A9A686CA387B943C53953A4B3313392087",
       "tags": [
         {
           "category": "Type",
@@ -4363,6 +4013,42 @@
       "market_hash_name": "MAG-7 | SWAG-7 (Field-Tested)",
       "type": "Restricted Shotgun",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%205D4D8AC287D72D45467DE25875596D5965B38ABBA95E1DA15B35712D597DD10569",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54378707881",
+      "classid": "7993043679",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "Nova | Koi",
+      "market_hash_name": "Nova | Koi (Minimal Wear)",
+      "type": "Restricted Shotgun",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",

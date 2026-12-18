@@ -7,16 +7,18 @@
   "name": "Rodion Smyk",
   "nationality": "Ukraine",
   "born": "20.11.2000",
+  "isContentCreator": false,
   "twitch": "fearCS2",
   "faceit": "https://faceitdb.com/profile/faceit/0d8fe352-26b7-4ec7-af94-1e26d326a16d",
-  "isContentCreator": false,
-  "updatedAt": "2026-05-30T07:03:31.178Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Steam profile is private (private)",
-  "inventoryVisible": false,
-  "totalItemsRaw": 54,
-  "totalItemsGrouped": 54,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-11-07T10:13:14.750Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 55,
+  "totalItemsGrouped": 55,
   "items": [
     {
       "assetid": "51643884674",
@@ -38,38 +40,6 @@
         },
         {
           "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "41286480711",
-      "classid": "7993045028",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Karambit | Case Hardened",
-      "market_hash_name": "★ Karambit | Case Hardened (Field-Tested)",
-      "type": "★ Covert Knife",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
           "name": ""
         },
         {
@@ -147,6 +117,65 @@
           "category": "Exterior",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "54450123055",
+      "classid": "4717330486",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Dreams & Nightmares Case",
+      "market_hash_name": "Dreams & Nightmares Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54450123056",
+      "classid": "1989282886",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Loser (Tracer Yellow)",
+      "market_hash_name": "Sealed Graffiti | Loser (Tracer Yellow)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2069796971AD6349694168596D0B6E616979DC64596F01691971A259A1FE",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54450123056"
       ]
     },
     {
@@ -1223,11 +1252,11 @@
     },
     {
       "assetid": "51835386301",
-      "classid": "8490781882",
-      "instanceid": "8490787549",
+      "classid": "8564022767",
+      "instanceid": "8490781883",
       "amount": 1,
-      "name": "Cologne 2026 Coin",
-      "market_hash_name": "Cologne 2026 Coin",
+      "name": "Cologne 2026 Gold Coin",
+      "market_hash_name": "Cologne 2026 Gold Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -1922,7 +1951,7 @@
     {
       "assetid": "38851605866",
       "classid": "7993041406",
-      "instanceid": "188587020",
+      "instanceid": "188661951",
       "amount": 1,
       "name": "StatTrak™ P250 | Asiimov",
       "market_hash_name": "StatTrak™ P250 | Asiimov (Field-Tested)",
@@ -1958,7 +1987,7 @@
     {
       "assetid": "46108875693",
       "classid": "7993040767",
-      "instanceid": "8520136830",
+      "instanceid": "9292289849",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Neon Rider",
       "market_hash_name": "StatTrak™ MAC-10 | Neon Rider (Factory New)",

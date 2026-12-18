@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/a6e8dc26-039b-4c8e-96d6-94dcd6b273e9",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-30T08:57:01.058Z",
+  "updatedAt": "2026-12-04T03:56:15.023Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 215,
-  "totalItemsGrouped": 208,
+  "totalItemsRaw": 219,
+  "totalItemsGrouped": 212,
   "items": [
     {
-      "assetid": "49104814724",
-      "classid": "7993039423",
+      "assetid": "54273497584",
+      "classid": "7993040007",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Butterfly Knife | Slaughter",
-      "market_hash_name": "★ Butterfly Knife | Slaughter (Minimal Wear)",
+      "name": "★ Butterfly Knife | Gamma Doppler",
+      "market_hash_name": "★ Butterfly Knife | Gamma Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209E8E1A1B1E69289F861D9ABEA5B698AE9DA607342E719DDE88F6099FEE96AC3AFBB6",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205D4DADEE92CA975C45DE597DE559755B6D5E65BBE29AB55E1DF45A35CA5C2D55409FC083",
       "tags": [
         {
           "category": "Type",
@@ -54,7 +54,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.035613916814,
+      "seed": 937,
+      "phase": "Emerald"
     },
     {
       "assetid": "48395633687",
@@ -93,7 +96,7 @@
     },
     {
       "assetid": "41477298522",
-      "classid": "7993047581",
+      "classid": "9214793640",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ M9 Bayonet | Crimson Web",
@@ -125,49 +128,13 @@
     },
     {
       "assetid": "44883039415",
-      "classid": "7993041763",
+      "classid": "9214789616",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Skeleton Knife | Case Hardened",
       "market_hash_name": "★ Skeleton Knife | Case Hardened (Field-Tested)",
       "type": "★ Covert Knife",
       "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47617211608",
-      "classid": "7993044757",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Survival Knife | Crimson Web",
-      "market_hash_name": "★ Survival Knife | Crimson Web (Minimal Wear)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206C7CB495BFDDDD6D74EA684C60446A5C6F548589D59C6F2CB06E04A66D1C64A7156CD4",
       "tags": [
         {
           "category": "Type",
@@ -560,6 +527,42 @@
       ]
     },
     {
+      "assetid": "54771184664",
+      "classid": "7993066513",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "M249 | Sleet",
+      "market_hash_name": "M249 | Sleet (Field-Tested)",
+      "type": "Consumer Grade Machinegun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "36909674508",
       "classid": "241576764",
       "instanceid": "302028390",
@@ -640,6 +643,42 @@
       "market_hash_name": "R8 Revolver | Cobalt Grip (Factory New)",
       "type": "Consumer Grade Pistol",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%206878C4FAAEC3D46970284894614069586C50F5DFB7806B288E6D003C18703A681568",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54017206972",
+      "classid": "7993062661",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sawed-Off | Crimson Batik",
+      "market_hash_name": "Sawed-Off | Crimson Batik (Field-Tested)",
+      "type": "Consumer Grade Shotgun",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -1065,6 +1104,53 @@
           "category": "ProPlayer",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "54587399759",
+      "classid": "9214902032",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | Spinx (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker | Spinx (Holo) | Singapore 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207666766ECF7F56765E73467214737E7666A72B1E76067482BBF761",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54587399759"
       ]
     },
     {
@@ -1986,6 +2072,34 @@
       "amount": 1,
       "name": "Silver DreamHack 2014 Pick'Em Trophy",
       "market_hash_name": "Silver DreamHack 2014 Pick'Em Trophy",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54587396618",
+      "classid": "9241415173",
+      "instanceid": "9214812934",
+      "amount": 1,
+      "name": "Singapore 2026 Silver Coin",
+      "market_hash_name": "Singapore 2026 Silver Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -5920,6 +6034,42 @@
       ]
     },
     {
+      "assetid": "54771184665",
+      "classid": "7993036274",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AWP | Arsenic Spill",
+      "market_hash_name": "AWP | Arsenic Spill (Minimal Wear)",
+      "type": "Mil-Spec Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "53400246626",
       "classid": "7993035743",
       "instanceid": "188530139",
@@ -6891,7 +7041,7 @@
     {
       "assetid": "44281846071",
       "classid": "7993040686",
-      "instanceid": "8833988232",
+      "instanceid": "9264562382",
       "amount": 1,
       "name": "StatTrak™ USP-S | Printstream",
       "market_hash_name": "StatTrak™ USP-S | Printstream (Factory New)",
@@ -7083,7 +7233,7 @@
     {
       "assetid": "46510891366",
       "classid": "7993039701",
-      "instanceid": "7416013876",
+      "instanceid": "7838863784",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Isaac",
       "market_hash_name": "StatTrak™ Tec-9 | Isaac (Field-Tested)",
@@ -7275,7 +7425,7 @@
     {
       "assetid": "35059433048",
       "classid": "7993045751",
-      "instanceid": "6343763559",
+      "instanceid": "6335222030",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Retrobution",
       "market_hash_name": "StatTrak™ Five-SeveN | Retrobution (Minimal Wear)",

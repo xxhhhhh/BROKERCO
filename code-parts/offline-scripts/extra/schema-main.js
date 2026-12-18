@@ -1,5 +1,5 @@
-// injectjson2.js — фикс бесконечного перезаписывания dateModified и корректный canonical для index.*
-// Path canonicalization: homepage => https://csgobroker.net (no trailing slash)
+// injectjson2.js - фикс бесконечного перезаписывания dateModified и корректный canonical для index.*
+// Path canonicalization: homepage => https://csgobroker.com (no trailing slash)
 
 const fs = require('fs');
 const path = require('path');
@@ -126,7 +126,7 @@ function fileExistsForPath(pathArray) {
 function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
   const items = [];
   const isDefaultLang = langCode === 'en';
-  const base = isDefaultLang ? 'https://csgobroker.net' : `https://csgobroker.net/${langCode}`;
+  const base = isDefaultLang ? 'https://csgobroker.com' : `https://csgobroker.com/${langCode}`;
   const homeName = langCode === 'ru' ? 'Главная' : 'Main Page';
 
   items.push({ "@type": "ListItem", position: 1, name: homeName, item: base });
@@ -141,7 +141,7 @@ function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
     if (cs2File) {
       const html = readHtmlCached(cs2File); // <-- FIX
       const cs2Name = extractMeta(html, 'og:image:alt') || 'CS2 Gambling Sites';
-      const cs2Url = `https://csgobroker.net/${isDefaultLang ? '' : langCode + '/'}cs2`;
+      const cs2Url = `https://csgobroker.com/${isDefaultLang ? '' : langCode + '/'}cs2`;
       items.push({ "@type": "ListItem", position: breadcrumbPos++, name: cs2Name, item: cs2Url });
     }
   }
@@ -198,7 +198,7 @@ function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
 
     const html = readHtmlCached(targetFile);
     const name = extractMeta(html, 'og:image:alt') || labelParts[labelParts.length - 1];
-    const itemUrl = `https://csgobroker.net/${(isDefaultLang ? '' : langCode + '/')}${labelParts.join('/')}`;
+    const itemUrl = `https://csgobroker.com/${(isDefaultLang ? '' : langCode + '/')}${labelParts.join('/')}`;
 
     items.push({ "@type": "ListItem", position: breadcrumbPos++, name, item: itemUrl });
   }
@@ -349,7 +349,7 @@ function injectSchema(filePath) {
   pagePath = pagePath.replace(/\/+$/g, ''); // no trailing slash
   if (pagePath === '') pagePath = '/';
 
-  const pageUrl = `https://csgobroker.net${pagePath === '/' ? '' : pagePath}`;
+  const pageUrl = `https://csgobroker.com${pagePath === '/' ? '' : pagePath}`;
   const urlParts = pagePath.split('/').filter(Boolean);
 
   const breadcrumbItems = generateBreadcrumbList(pageUrl, imageAlt || name, urlParts, langCode);
@@ -366,7 +366,7 @@ function injectSchema(filePath) {
         "@id": pageUrl,
         "url": pageUrl,
         "name": name,
-        "isPartOf": { "@id": "https://csgobroker.net/#website" },
+        "isPartOf": { "@id": "https://csgobroker.com/#website" },
         "primaryImageOfPage": { "@id": `${pageUrl}#primaryimage` }, // why: избегаем "/#"
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": image,
@@ -393,36 +393,36 @@ function injectSchema(filePath) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://csgobroker.net/#website",
-        "url": "https://csgobroker.net",
+        "@id": "https://csgobroker.com/#website",
+        "url": "https://csgobroker.com",
         "name": "CSGOBROKER",
         "description": "We conduct thorough hands-on testing of each site before publishing a review, ensuring accuracy and fairness. Our evaluations are regularly updated to reflect any changes, focusing on reliability and user trust.",
-        "publisher": { "@id": "https://csgobroker.net/#organization" },
+        "publisher": { "@id": "https://csgobroker.com/#organization" },
         "inLanguage": langFull,
         "potentialAction": [
           {
             "@type": "SearchAction",
-            "target": { "@type": "EntryPoint", "urlTemplate": "https://csgobroker.net/?s={search_term_string}" },
+            "target": { "@type": "EntryPoint", "urlTemplate": "https://csgobroker.com/?s={search_term_string}" },
             "query-input": { "@type": "PropertyValueSpecification", "valueRequired": true, "valueName": "search_term_string" }
           }
         ]
       },
       {
         "@type": "Organization",
-        "@id": "https://csgobroker.net/#organization",
+        "@id": "https://csgobroker.com/#organization",
         "name": "CSGOBROKER",
-        "url": "https://csgobroker.net",
+        "url": "https://csgobroker.com",
         "logo": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.net/#/schema/logo/image/",
-          "url": "https://csgobroker.net/img/logo.svg",
-          "contentUrl": "https://csgobroker.net/img/logo.svg",
+          "@id": "https://csgobroker.com/#/schema/logo/image/",
+          "url": "https://csgobroker.com/img/logo.svg",
+          "contentUrl": "https://csgobroker.com/img/logo.svg",
           "width": 515,
           "height": 100,
           "caption": "CSGOBROKER"
         },
-        "image": { "@id": "https://csgobroker.net/#/schema/logo/image/" }
+        "image": { "@id": "https://csgobroker.com/#/schema/logo/image/" }
       }
     ]
   };
@@ -456,7 +456,7 @@ function injectSchema(filePath) {
 
   if (sameWithoutDM) {
     // Если schema совпадает, обновляем dateModified ТОЛЬКО когда изменилось «значимое» содержимое страницы.
-    // Иначе (технические правки в <head>) — ничего не делаем.
+    // Иначе (технические правки в <head>) - ничего не делаем.
     const existingHash = (matchHtml && matchHtml.match(/\bdata-content-hash=(["'])(.*?)\1/i) || [])[2] || null;
 
     if (existingHash && existingHash === meaningfulHash) {

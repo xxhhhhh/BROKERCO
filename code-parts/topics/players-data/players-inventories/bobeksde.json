@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/4d6756dc-387a-499c-89ad-d7bc558c4c95",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-03T08:19:14.285Z",
+  "updatedAt": "2026-12-17T09:49:20.375Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 217,
-  "totalItemsGrouped": 139,
+  "totalItemsRaw": 229,
+  "totalItemsGrouped": 151,
   "items": [
     {
-      "assetid": "53313081148",
-      "classid": "7993044376",
-      "instanceid": "188530139",
+      "assetid": "54809224710",
+      "classid": "7993040524",
+      "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Butterfly Knife | Fade",
-      "market_hash_name": "★ Butterfly Knife | Fade (Minimal Wear)",
+      "name": "★ Butterfly Knife | Doppler",
+      "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C7D7410B4E500BC6DF44C3E72CC3EFC1F7C4FF337F2421C4877CC0AF88B7C38EB07222",
       "tags": [
         {
           "category": "Type",
@@ -54,17 +54,20 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.026472307742,
+      "seed": 955,
+      "phase": "Sapphire"
     },
     {
-      "assetid": "53035589473",
-      "classid": "7993039819",
+      "assetid": "54734824581",
+      "classid": "7993041228",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ M9 Bayonet | Tiger Tooth",
-      "market_hash_name": "★ M9 Bayonet | Tiger Tooth (Factory New)",
+      "name": "★ Karambit | Gamma Doppler",
+      "market_hash_name": "★ Karambit | Gamma Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F2E2773B3E0139F3EA09F1D24EF6DAF4C2F1CA38660A17F1B2F69A60F382FAB1B6F4A5",
       "tags": [
         {
           "category": "Type",
@@ -86,7 +89,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.023198265582,
+      "seed": 4,
+      "phase": "Phase 4"
     },
     {
       "assetid": "52688920831",
@@ -117,12 +123,12 @@
       ]
     },
     {
-      "assetid": "52751968293",
-      "classid": "7993038043",
+      "assetid": "54548917659",
+      "classid": "7993037605",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Sport Gloves | Vice",
-      "market_hash_name": "★ Sport Gloves | Vice (Field-Tested)",
+      "name": "★ Sport Gloves | Amphibious",
+      "market_hash_name": "★ Sport Gloves | Amphibious (Field-Tested)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "",
       "tags": [
@@ -140,6 +146,220 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54581260028",
+      "classid": "7993040299",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Hedge Maze",
+      "market_hash_name": "★ Sport Gloves | Hedge Maze (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54721293894",
+      "classid": "4717330486",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Dreams & Nightmares Case",
+      "market_hash_name": "Dreams & Nightmares Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54823080268",
+      "classid": "4717330486",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Dreams & Nightmares Case",
+      "market_hash_name": "Dreams & Nightmares Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54747915256",
+      "classid": "5710094579",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Kilowatt Case",
+      "market_hash_name": "Kilowatt Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54747915575",
+      "classid": "1989273965",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Graffiti | Chess King (Princess Pink)",
+      "market_hash_name": "Graffiti | Chess King (Princess Pink)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200616061EC30C26062E07360264010E0616A50B36176E06761E231FBA9B",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54747915575"
+      ]
+    },
+    {
+      "assetid": "54747677678",
+      "classid": "1989274631",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Graffiti | King Me (Cash Green)",
+      "market_hash_name": "Graffiti | King Me (Cash Green)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205E4E5E469B547E5E765F6E5A3C59565E4EFA536E54365E2E463DDB5079",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54747677678"
+      ]
+    },
+    {
+      "assetid": "54129760205",
+      "classid": "259074184",
+      "instanceid": "6276459190",
+      "amount": 1,
+      "name": "Desert Eagle | Cobalt Disruption",
+      "market_hash_name": "Desert Eagle | Cobalt Disruption (Factory New)",
+      "type": "Classified Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
           "name": ""
         }
       ]
@@ -361,42 +581,6 @@
       ]
     },
     {
-      "assetid": "48252201556",
-      "classid": "7993036226",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "P250 | Facility Draft",
-      "market_hash_name": "P250 | Facility Draft (Field-Tested)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202838FCFC90C89B29300C08A12E0029182C10B2F3A8DA2B68FE2940A02958305A997DB4",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "53281473634",
       "classid": "8246922509",
       "instanceid": "188530139",
@@ -433,12 +617,12 @@
       ]
     },
     {
-      "assetid": "53281473636",
-      "classid": "7993036573",
-      "instanceid": "480085569",
+      "assetid": "54539519333",
+      "classid": "7993036534",
+      "instanceid": "6297264573",
       "amount": 1,
-      "name": "AK-47 | The Oligarch",
-      "market_hash_name": "AK-47 | The Oligarch (Minimal Wear)",
+      "name": "M4A1-S | Fade",
+      "market_hash_name": "M4A1-S | Fade (Factory New)",
       "type": "Covert Rifle",
       "inspectLink": "",
       "tags": [
@@ -464,6 +648,14 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
           "name": ""
         }
       ]
@@ -512,6 +704,42 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53879996489",
+      "classid": "7993037372",
+      "instanceid": "7770915860",
+      "amount": 1,
+      "name": "AWP | Printstream",
+      "market_hash_name": "AWP | Printstream (Minimal Wear)",
+      "type": "Covert Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         }
       ]
@@ -955,6 +1183,68 @@
           "category": "Tournament",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "54138209222",
+      "classid": "6216349718",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "Charm | Lil' Ava",
+      "market_hash_name": "Charm | Lil' Ava",
+      "type": "High Grade Charm",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54138209222"
+      ]
+    },
+    {
+      "assetid": "54734421170",
+      "classid": "6216354694",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "Charm | Pinch O' Salt",
+      "market_hash_name": "Charm | Pinch O' Salt",
+      "type": "High Grade Charm",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54734421170"
       ]
     },
     {
@@ -2136,49 +2426,6 @@
       ],
       "assetids": [
         "36804791124"
-      ]
-    },
-    {
-      "assetid": "48252201535",
-      "classid": "7104637325",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | MOUZ | Austin 2025",
-      "market_hash_name": "Sticker | MOUZ | Austin 2025",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205B4B5B43E2527B5B73586B5F395E535B4BB519335B2B534A65E1B2",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "48252201535"
       ]
     },
     {
@@ -3389,12 +3636,120 @@
       ]
     },
     {
+      "assetid": "54747923937",
+      "classid": "8637410991",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Nova | Morning Sun",
+      "market_hash_name": "Nova | Morning Sun (Minimal Wear)",
+      "type": "Industrial Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54823080269",
+      "classid": "7993080386",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Five-SeveN | Fraise Crane",
+      "market_hash_name": "Five-SeveN | Fraise Crane (Minimal Wear)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52952303740",
       "classid": "241580826",
       "instanceid": "302028390",
       "amount": 1,
       "name": "Glock-18 | Candy Apple",
       "market_hash_name": "Glock-18 | Candy Apple (Factory New)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53943851997",
+      "classid": "7993036595",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "P2000 | Sure Grip",
+      "market_hash_name": "P2000 | Sure Grip (Field-Tested)",
       "type": "Mil-Spec Grade Pistol",
       "inspectLink": "",
       "tags": [
@@ -3433,6 +3788,42 @@
       "market_hash_name": "USP-S | Check Engine (Well-Worn)",
       "type": "Mil-Spec Grade Pistol",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C0D01A03342772C1D8FDE05CC6E8C3F0C4F877745236C380C7A853C1B0D80CF7DC8C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53771230232",
+      "classid": "8246907683",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "USP-S | Silent Shot",
+      "market_hash_name": "USP-S | Silent Shot (Well-Worn)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -3869,58 +4260,6 @@
         },
         {
           "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "53281473633",
-      "classid": "188530424",
-      "instanceid": "6280043866",
-      "amount": 1,
-      "name": "Desert Eagle | Blaze",
-      "market_hash_name": "Desert Eagle | Blaze (Factory New)",
-      "type": "Restricted Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -4970,9 +5309,9 @@
       ]
     },
     {
-      "assetid": "52833477051",
+      "assetid": "54734421169",
       "classid": "7993039256",
-      "instanceid": "6281145638",
+      "instanceid": "480093748",
       "amount": 1,
       "name": "StatTrak™ USP-S | Jawbreaker",
       "market_hash_name": "StatTrak™ USP-S | Jawbreaker (Field-Tested)",
@@ -5008,7 +5347,7 @@
     {
       "assetid": "36509787671",
       "classid": "7993039918",
-      "instanceid": "8834842025",
+      "instanceid": "9285174112",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Disco Tech",
       "market_hash_name": "StatTrak™ MAC-10 | Disco Tech (Minimal Wear)",
@@ -5044,7 +5383,7 @@
     {
       "assetid": "35785989159",
       "classid": "7993039981",
-      "instanceid": "6320658578",
+      "instanceid": "6291512804",
       "amount": 1,
       "name": "StatTrak™ UMP-45 | Wild Child",
       "market_hash_name": "StatTrak™ UMP-45 | Wild Child (Battle-Scarred)",
@@ -5073,6 +5412,50 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54589784543",
+      "classid": "7993041410",
+      "instanceid": "9293056533",
+      "amount": 1,
+      "name": "StatTrak™ AK-47 | Bloodsport",
+      "market_hash_name": "StatTrak™ AK-47 | Bloodsport (Factory New)",
+      "type": "StatTrak™ Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
           "name": ""
         }
       ]
@@ -5152,7 +5535,7 @@
     {
       "assetid": "27144773092",
       "classid": "7993039579",
-      "instanceid": "480111070",
+      "instanceid": "480085581",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Brother",
       "market_hash_name": "StatTrak™ Tec-9 | Brother (Field-Tested)",
@@ -5320,7 +5703,7 @@
     {
       "assetid": "35548670826",
       "classid": "7993039028",
-      "instanceid": "188587872",
+      "instanceid": "188532522",
       "amount": 1,
       "name": "StatTrak™ XM1014 | Zombie Offensive",
       "market_hash_name": "StatTrak™ XM1014 | Zombie Offensive (Field-Tested)",

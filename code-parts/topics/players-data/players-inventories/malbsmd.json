@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/d5c0a65f-2e07-473f-96cb-7fd6304e329d",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-04T08:02:37.834Z",
+  "updatedAt": "2026-12-15T22:55:49.112Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 582,
-  "totalItemsGrouped": 494,
+  "totalItemsRaw": 585,
+  "totalItemsGrouped": 497,
   "items": [
     {
       "assetid": "49356036755",
@@ -57,14 +57,14 @@
       ]
     },
     {
-      "assetid": "41007116365",
-      "classid": "7993042272",
+      "assetid": "54523640938",
+      "classid": "7993042978",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Butterfly Knife | Lore",
-      "market_hash_name": "★ Butterfly Knife | Lore (Factory New)",
+      "name": "★ Karambit | Doppler",
+      "market_hash_name": "★ Karambit | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202B3BE6CBF0CAB32A33A82F0BFA23032D1B2813D4C68BF3286BE02D43AB295B23B4B1B3F5",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B4A45E4C463A7FB5AC4FB7942BB79CB284B78C0C761252B7F466B5DC32B5C4BC27022008",
       "tags": [
         {
           "category": "Type",
@@ -72,10 +72,6 @@
         },
         {
           "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -90,7 +86,45 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.024613007903,
+      "seed": 210,
+      "phase": "Ruby"
+    },
+    {
+      "assetid": "54523640939",
+      "classid": "7993043455",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Karambit | Gamma Doppler",
+      "market_hash_name": "★ Karambit | Gamma Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200818E3F0FA86C30910F30B28B00C200E380B30AEE1A1ED0B48B30A608D097800F7BF7E16",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.020807575434,
+      "seed": 315,
+      "phase": "Emerald"
     },
     {
       "assetid": "52394139009",
@@ -126,7 +160,7 @@
     },
     {
       "assetid": "47290274905",
-      "classid": "7993044738",
+      "classid": "9214789043",
       "instanceid": "480085569",
       "amount": 1,
       "name": "★ Paracord Knife | Stained",
@@ -413,6 +447,37 @@
       ],
       "assetids": [
         "8683007357"
+      ]
+    },
+    {
+      "assetid": "54662966669",
+      "classid": "1989274103",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Graffiti | Bling (War Pig Pink)",
+      "market_hash_name": "Graffiti | Bling (War Pig Pink)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CFDFCFD70AC5EFCFE7CEFFCBADC8C7CFDF0FC2FFDDA7CFBFD740F62C81",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54662966669"
       ]
     },
     {
@@ -1133,6 +1198,37 @@
       ]
     },
     {
+      "assetid": "54662962496",
+      "classid": "1989275375",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Graffiti | QQ (Blood Red)",
+      "market_hash_name": "Graffiti | QQ (Blood Red)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A4B4A4BC61AE84A48CA594A0C6A3ACA4B40EA994A6CCA4D4BCF195FA5A",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54662962496"
+      ]
+    },
+    {
       "assetid": "35580224603",
       "classid": "1989275340",
       "instanceid": "302028390",
@@ -1602,37 +1698,6 @@
       ]
     },
     {
-      "assetid": "13644418141",
-      "classid": "1989278823",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Bling (War Pig Pink)",
-      "market_hash_name": "Sealed Graffiti | Bling (War Pig Pink)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205343534B975973537B52635731545B5343935E63413B53234B1D989F5A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "13644418141"
-      ]
-    },
-    {
       "assetid": "28165289737",
       "classid": "1989296675",
       "instanceid": "302028390",
@@ -1971,37 +2036,6 @@
       ],
       "assetids": [
         "26720273655"
-      ]
-    },
-    {
-      "assetid": "52905018141",
-      "classid": "1989283736",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | QQ (Blood Red)",
-      "market_hash_name": "Sealed Graffiti | QQ (Blood Red)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207C6C7C64B8765C7C547D4C781E7B747C6CD6714C7E147C0C64AB470897",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "52905018141"
       ]
     },
     {
@@ -2806,6 +2840,50 @@
       ]
     },
     {
+      "assetid": "54523640937",
+      "classid": "7993042330",
+      "instanceid": "6316694713",
+      "amount": 1,
+      "name": "AK-47 | Hydroponic",
+      "market_hash_name": "AK-47 | Hydroponic (Factory New)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "47307443614",
       "classid": "7993035953",
       "instanceid": "480085569",
@@ -3165,54 +3243,6 @@
         },
         {
           "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "53477458984",
-      "classid": "7993038185",
-      "instanceid": "8812538240",
-      "amount": 1,
-      "name": "M4A1-S | Blue Phosphor",
-      "market_hash_name": "M4A1-S | Blue Phosphor (Factory New)",
-      "type": "Classified Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -5110,6 +5140,50 @@
       ]
     },
     {
+      "assetid": "53539578233",
+      "classid": "7993043011",
+      "instanceid": "8796380441",
+      "amount": 1,
+      "name": "AK-47 | Gold Arabesque",
+      "market_hash_name": "AK-47 | Gold Arabesque (Field-Tested)",
+      "type": "Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "44257519969",
       "classid": "7993039287",
       "instanceid": "7140829287",
@@ -6312,6 +6386,30 @@
       "amount": 1,
       "name": "2023 Service Medal",
       "market_hash_name": "2023 Service Medal",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54864264432",
+      "classid": "7917182209",
+      "instanceid": "9275953433",
+      "amount": 1,
+      "name": "2026 Service Medal",
+      "market_hash_name": "2026 Service Medal",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -17432,7 +17530,7 @@
     {
       "assetid": "44254620320",
       "classid": "7993040377",
-      "instanceid": "8822935702",
+      "instanceid": "9290966885",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Conspiracy",
       "market_hash_name": "StatTrak™ Desert Eagle | Conspiracy (Minimal Wear)",
@@ -17676,7 +17774,7 @@
     {
       "assetid": "16534276924",
       "classid": "7993048205",
-      "instanceid": "8816553639",
+      "instanceid": "9290966886",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Bullet Rain",
       "market_hash_name": "StatTrak™ M4A4 | Bullet Rain (Minimal Wear)",
@@ -18044,7 +18142,7 @@
     {
       "assetid": "1133863238",
       "classid": "7993040028",
-      "instanceid": "480129074",
+      "instanceid": "480085947",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Sandstorm",
       "market_hash_name": "StatTrak™ Tec-9 | Sandstorm (Field-Tested)",
@@ -18764,7 +18862,7 @@
     {
       "assetid": "29620683617",
       "classid": "7993041172",
-      "instanceid": "903215756",
+      "instanceid": "906069506",
       "amount": 1,
       "name": "StatTrak™ Dual Berettas | Flora Carnivora",
       "market_hash_name": "StatTrak™ Dual Berettas | Flora Carnivora (Factory New)",
@@ -18800,7 +18898,7 @@
     {
       "assetid": "44113880230",
       "classid": "7993043248",
-      "instanceid": "7543693452",
+      "instanceid": "8340558991",
       "amount": 1,
       "name": "StatTrak™ P250 | Splash",
       "market_hash_name": "StatTrak™ P250 | Splash (Minimal Wear)",
@@ -18972,7 +19070,7 @@
     {
       "assetid": "28740692843",
       "classid": "7993037403",
-      "instanceid": "188530766",
+      "instanceid": "188530600",
       "amount": 1,
       "name": "StatTrak™ XM1014 | Zombie Offensive",
       "market_hash_name": "StatTrak™ XM1014 | Zombie Offensive (Minimal Wear)",
@@ -19008,7 +19106,7 @@
     {
       "assetid": "4624033117",
       "classid": "7993040934",
-      "instanceid": "7086119925",
+      "instanceid": "9235237704",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Malachite",
       "market_hash_name": "StatTrak™ MAC-10 | Malachite (Field-Tested)",
@@ -19052,7 +19150,7 @@
     {
       "assetid": "14045521674",
       "classid": "7993039449",
-      "instanceid": "480552059",
+      "instanceid": "482493395",
       "amount": 1,
       "name": "StatTrak™ MP9 | Goo",
       "market_hash_name": "StatTrak™ MP9 | Goo (Field-Tested)",

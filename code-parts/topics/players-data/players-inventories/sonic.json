@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/4b28e4aa-5c47-44d2-bcae-1e93ff01f896",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-27T14:13:41.496Z",
+  "updatedAt": "2026-12-01T20:52:56.837Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 275,
-  "totalItemsGrouped": 265,
+  "totalItemsRaw": 277,
+  "totalItemsGrouped": 266,
   "items": [
     {
       "assetid": "43678902267",
@@ -170,34 +170,6 @@
       "phase": "Phase 2"
     },
     {
-      "assetid": "50831559019",
-      "classid": "8247280333",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Specialist Gloves | Blackbook",
-      "market_hash_name": "★ Specialist Gloves | Blackbook (Minimal Wear)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "47385747568",
       "classid": "7993040116",
       "instanceid": "188530139",
@@ -206,34 +178,6 @@
       "market_hash_name": "★ Specialist Gloves | Fade (Minimal Wear)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%204151B181E582F14059EB66618E0F69477142799CD896AE42011329C1433149D1C92411",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47460067987",
-      "classid": "7993037605",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Sport Gloves | Amphibious",
-      "market_hash_name": "★ Sport Gloves | Amphibious (Field-Tested)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200C1C9FD9D0EABC0D14AA2B2CB142240A3C0F34B1CBE7F80F4C810B64437C04BC9E11AD",
       "tags": [
         {
           "category": "Type",
@@ -1150,12 +1094,12 @@
       ]
     },
     {
-      "assetid": "53508441307",
-      "classid": "8246873714",
+      "assetid": "54740278716",
+      "classid": "5189384637",
       "instanceid": "302028390",
       "amount": 1,
-      "name": "Sealed Dead Hand Terminal",
-      "market_hash_name": "Sealed Dead Hand Terminal",
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -3740,6 +3684,42 @@
       ]
     },
     {
+      "assetid": "54740278717",
+      "classid": "7993036530",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MAC-10 | Storm Camo",
+      "market_hash_name": "MAC-10 | Storm Camo (Field-Tested)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "45972576928",
       "classid": "7993035498",
       "instanceid": "302028390",
@@ -4191,6 +4171,50 @@
       ]
     },
     {
+      "assetid": "53932548382",
+      "classid": "8711928381",
+      "instanceid": "143865972",
+      "amount": 2,
+      "name": "Sticker | NRG (Holo, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | NRG (Holo, Ranked) | Cologne 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F2E2F2EA4BFBD2F2DAF7C2F690F7FAF2E25EAA9AF282F050271011",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53932548382",
+        "53932548381"
+      ]
+    },
+    {
       "assetid": "48696430825",
       "classid": "7104650828",
       "instanceid": "188530139",
@@ -4238,6 +4262,53 @@
         "46898240327",
         "46890781011",
         "46890781002"
+      ]
+    },
+    {
+      "assetid": "53932557019",
+      "classid": "8491154360",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | Sonic (Holo) | Cologne 2026",
+      "market_hash_name": "Sticker | Sonic (Holo) | Cologne 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D9C9D9C160D0F9D9F1DCE9DDBBDCD1D9C94D8FB1D9A9DB58C8CD0C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53932557019"
       ]
     },
     {
@@ -8960,7 +9031,7 @@
     {
       "assetid": "21831269400",
       "classid": "7993037772",
-      "instanceid": "8746282815",
+      "instanceid": "9284628061",
       "amount": 1,
       "name": "StatTrak™ M4A4 | 龍王 (Dragon King)",
       "market_hash_name": "StatTrak™ M4A4 | 龍王 (Dragon King) (Factory New)",
@@ -8996,7 +9067,7 @@
     {
       "assetid": "50728731487",
       "classid": "8246990093",
-      "instanceid": "188530248",
+      "instanceid": "188530333",
       "amount": 1,
       "name": "StatTrak™ P90 | Deathgaze",
       "market_hash_name": "StatTrak™ P90 | Deathgaze (Field-Tested)",
@@ -9032,7 +9103,7 @@
     {
       "assetid": "51981472661",
       "classid": "7993041912",
-      "instanceid": "8837914102",
+      "instanceid": "9285232382",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Aquamarine Revenge",
       "market_hash_name": "StatTrak™ AK-47 | Aquamarine Revenge (Field-Tested)",
@@ -9088,7 +9159,7 @@
     {
       "assetid": "40634984433",
       "classid": "7993036789",
-      "instanceid": "8798378346",
+      "instanceid": "9285020845",
       "amount": 1,
       "name": "StatTrak™ AWP | Neo-Noir",
       "market_hash_name": "StatTrak™ AWP | Neo-Noir (Factory New)",
@@ -9136,7 +9207,7 @@
     {
       "assetid": "24732336593",
       "classid": "7993036404",
-      "instanceid": "480088336",
+      "instanceid": "480089099",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Scrawl",
       "market_hash_name": "StatTrak™ Five-SeveN | Scrawl (Field-Tested)",
@@ -9172,7 +9243,7 @@
     {
       "assetid": "2816000826",
       "classid": "7993040023",
-      "instanceid": "480190024",
+      "instanceid": "480158013",
       "amount": 1,
       "name": "StatTrak™ P250 | Valence",
       "market_hash_name": "StatTrak™ P250 | Valence (Minimal Wear)",
@@ -9244,7 +9315,7 @@
     {
       "assetid": "15241229372",
       "classid": "7993041292",
-      "instanceid": "903511619",
+      "instanceid": "902715726",
       "amount": 1,
       "name": "StatTrak™ SG 553 | Phantom",
       "market_hash_name": "StatTrak™ SG 553 | Phantom (Field-Tested)",

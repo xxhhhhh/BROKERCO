@@ -12,14 +12,82 @@
   "faceit": "https://faceitdb.com/profile/faceit/b6daa950-11e5-4f51-b58e-b4e01e112500",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-28T15:32:10.342Z",
+  "updatedAt": "2026-12-11T19:39:54.452Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 49,
-  "totalItemsGrouped": 49,
+  "totalItemsRaw": 90,
+  "totalItemsGrouped": 73,
   "items": [
+    {
+      "assetid": "54237999983",
+      "classid": "7993042582",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Butterfly Knife | Fade",
+      "market_hash_name": "★ Butterfly Knife | Fade (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54574612875",
+      "classid": "7993037250",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Karambit | Marble Fade",
+      "market_hash_name": "★ Karambit | Marble Fade (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
     {
       "assetid": "52847568919",
       "classid": "7993037136",
@@ -111,6 +179,34 @@
       "amount": 1,
       "name": "Revolution Case",
       "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54415316655",
+      "classid": "7488632023",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Genesis Terminal",
+      "market_hash_name": "Sealed Genesis Terminal",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -375,6 +471,42 @@
       ]
     },
     {
+      "assetid": "54415316656",
+      "classid": "7993037077",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MP5-SD | Lime Hex",
+      "market_hash_name": "MP5-SD | Lime Hex (Minimal Wear)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "53513874818",
       "classid": "7993035544",
       "instanceid": "302028390",
@@ -411,13 +543,69 @@
       ]
     },
     {
-      "assetid": "52624459289",
-      "classid": "7993037561",
-      "instanceid": "188530139",
+      "assetid": "54004776267",
+      "classid": "202111975",
+      "instanceid": "8738722695",
       "amount": 1,
-      "name": "USP-S | Printstream",
-      "market_hash_name": "USP-S | Printstream (Battle-Scarred)",
-      "type": "Covert Pistol",
+      "name": "AK-47 | Fire Serpent",
+      "market_hash_name": "AK-47 | Fire Serpent (Minimal Wear)",
+      "type": "Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54672287611",
+      "classid": "7993036534",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "M4A1-S | Fade",
+      "market_hash_name": "M4A1-S | Fade (Factory New)",
+      "type": "Covert Rifle",
       "inspectLink": "",
       "tags": [
         {
@@ -447,25 +635,21 @@
       ]
     },
     {
-      "assetid": "51356462425",
-      "classid": "7993041870",
-      "instanceid": "188530139",
+      "assetid": "54672287612",
+      "classid": "9218092268",
+      "instanceid": "0",
       "amount": 1,
-      "name": "M4A1-S | Printstream",
-      "market_hash_name": "M4A1-S | Printstream (Battle-Scarred)",
-      "type": "Covert Rifle",
-      "inspectLink": "",
+      "name": "Sticker Slab | sirah (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker Slab | sirah (Holo) | Singapore 2026",
+      "type": "Customized Exotic Charm",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207D6D7D65B6775D7D55784D75157D0D7DDF7C7A757D6D581DE81C28DAFCFD",
       "tags": [
         {
           "category": "Type",
           "name": ""
         },
         {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
+          "category": "Type",
           "name": ""
         },
         {
@@ -477,9 +661,103 @@
           "name": ""
         },
         {
-          "category": "Exterior",
+          "category": "KeychainCapsule",
           "name": ""
         }
+      ],
+      "assetids": [
+        "54672287612"
+      ]
+    },
+    {
+      "assetid": "54588649621",
+      "classid": "9214816978",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | 100 Thieves (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker | 100 Thieves (Holo) | Singapore 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201303130BAA1A33133B16231771161B1303934E7B13631165F6C187",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588649621"
+      ]
+    },
+    {
+      "assetid": "54588604126",
+      "classid": "9214833170",
+      "instanceid": "143865972",
+      "amount": 2,
+      "name": "Sticker | sirah (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker | sirah (Holo) | Singapore 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20DECEDEC667D7FEDEF6DBEEDABCDBD6DECE4BBFB6DEAEDC5475F910",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588604126",
+        "54588604125"
       ]
     },
     {
@@ -883,6 +1161,34 @@
       ]
     },
     {
+      "assetid": "54588565921",
+      "classid": "9265915710",
+      "instanceid": "9214800293",
+      "amount": 1,
+      "name": "Singapore 2026 Gold Coin",
+      "market_hash_name": "Singapore 2026 Gold Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "23679329539",
       "classid": "6276299588",
       "instanceid": "6276325036",
@@ -962,6 +1268,37 @@
       ]
     },
     {
+      "assetid": "54230985660",
+      "classid": "8637412563",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | B'nana Strike",
+      "market_hash_name": "Sticker | B'nana Strike",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20FAEAFAE243F3DAFAD2F9CAFE98FFF2FAEA30AA92FA8AED533814DA",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54230985660"
+      ]
+    },
+    {
       "assetid": "47337019318",
       "classid": "6216348446",
       "instanceid": "519977179",
@@ -993,6 +1330,53 @@
       ]
     },
     {
+      "assetid": "54588649625",
+      "classid": "9214814630",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | device | Singapore 2026",
+      "market_hash_name": "Sticker | device | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203A2A3A2283331A3A12390A3E583F323A2AB95B523A4A38525F6535",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588649625"
+      ]
+    },
+    {
       "assetid": "50484616045",
       "classid": "7545310445",
       "instanceid": "519977179",
@@ -1021,6 +1405,240 @@
       ],
       "assetids": [
         "50484616045"
+      ]
+    },
+    {
+      "assetid": "54531697012",
+      "classid": "8637413613",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | From The Source",
+      "market_hash_name": "Sticker | From The Source",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20FDEDFDE544F4DDFDD5FECDF99FF8F5FDED32AD95FD8DEA9947B23E",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54531697012"
+      ]
+    },
+    {
+      "assetid": "54588649624",
+      "classid": "9214850004",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | Gizmy | Singapore 2026",
+      "market_hash_name": "Sticker | Gizmy | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203424342C8D3D14341C37043056313C3424B3555C344436CAB6E075",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588649624"
+      ]
+    },
+    {
+      "assetid": "54467484994",
+      "classid": "8637414290",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | Heckler",
+      "market_hash_name": "Sticker | Heckler",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204A5A4A52F3436A4A62497A4E284F424A5A9A1A224A3A5D23607CE5",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54467484994"
+      ]
+    },
+    {
+      "assetid": "54588649623",
+      "classid": "9214850005",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | poiii | Singapore 2026",
+      "market_hash_name": "Sticker | poiii | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207D6D7D65C4745D7D557E4D791F78757D6DF61C157D0D7F9458663B",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588649623"
+      ]
+    },
+    {
+      "assetid": "54588649622",
+      "classid": "9214831479",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | rain | Singapore 2026",
+      "market_hash_name": "Sticker | rain | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2059495941E0507959715A695D3B5C515949D6383159295BB47E2AA4",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588649622"
+      ]
+    },
+    {
+      "assetid": "54688041522",
+      "classid": "8637411711",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | Roentgen Raceclub",
+      "market_hash_name": "Sticker | Roentgen Raceclub",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E6F6E6FE5FEFC6E6CEE5D6E284E3EEE6F60AB68EE696F12007D118",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54688041522"
       ]
     },
     {
@@ -1099,6 +1717,130 @@
       ],
       "assetids": [
         "45390075895"
+      ]
+    },
+    {
+      "assetid": "54238065339",
+      "classid": "8637413614",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | Scratch N' Whiff",
+      "market_hash_name": "Sticker | Scratch N' Whiff",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A0B0A0B819A980A088A390A4C2A5A8A0B075F0C8A0D0B745E78E43",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54238065339"
+      ]
+    },
+    {
+      "assetid": "54375822799",
+      "classid": "7545310457",
+      "instanceid": "519977179",
+      "amount": 2,
+      "name": "Sticker | Sent With Love",
+      "market_hash_name": "Sticker | Sent With Love",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CDDDCDD574C4EDCDE5CEFDC9AFC8C5CDDD3984A5CDBDDAB9A4B081",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54375822799",
+        "53570078293"
+      ]
+    },
+    {
+      "assetid": "54588735546",
+      "classid": "9214850006",
+      "instanceid": "143865972",
+      "amount": 15,
+      "name": "Sticker | sirah | Singapore 2026",
+      "market_hash_name": "Sticker | sirah | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F4E4F4EC4DFDD4F4DCF7C4F096F1FCF4E467959CF484F6ED14EE3E",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54588735546",
+        "54588735545",
+        "54588735544",
+        "54588735543",
+        "54588735542",
+        "54588735541",
+        "54588735540",
+        "54588735539",
+        "54588735538",
+        "54588735537",
+        "54588640276",
+        "54588640275",
+        "54588640274",
+        "54588640272",
+        "54588640269"
       ]
     },
     {
@@ -1302,6 +2044,54 @@
       ],
       "assetids": [
         "40730505249"
+      ]
+    },
+    {
+      "assetid": "54743887220",
+      "classid": "9214823575",
+      "instanceid": "143865972",
+      "amount": 2,
+      "name": "Sticker | sirah (Foil) | Singapore 2026",
+      "market_hash_name": "Sticker | sirah (Foil) | Singapore 2026",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D0C0D0C869D9F0D0F8D4E0D4B2D5D8D0C044B1B8D0A0D2493A3EA3",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54743887220",
+        "54743887221"
       ]
     },
     {
@@ -1600,9 +2390,125 @@
       ]
     },
     {
+      "assetid": "54004776268",
+      "classid": "7993047151",
+      "instanceid": "9284395153",
+      "amount": 1,
+      "name": "StatTrak™ Desert Eagle | Code Red",
+      "market_hash_name": "StatTrak™ Desert Eagle | Code Red (Factory New)",
+      "type": "StatTrak™ Covert Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54733275830",
+      "classid": "7993039606",
+      "instanceid": "480231119",
+      "amount": 1,
+      "name": "StatTrak™ USP-S | Printstream",
+      "market_hash_name": "StatTrak™ USP-S | Printstream (Battle-Scarred)",
+      "type": "StatTrak™ Covert Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53488395897",
+      "classid": "7993041410",
+      "instanceid": "480832699",
+      "amount": 1,
+      "name": "StatTrak™ AK-47 | Bloodsport",
+      "market_hash_name": "StatTrak™ AK-47 | Bloodsport (Factory New)",
+      "type": "StatTrak™ Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "43802911916",
       "classid": "7993046507",
-      "instanceid": "188532114",
+      "instanceid": "188533161",
       "amount": 1,
       "name": "StatTrak™ Dual Berettas | Elite 1.6",
       "market_hash_name": "StatTrak™ Dual Berettas | Elite 1.6 (Battle-Scarred)",
@@ -1638,7 +2544,7 @@
     {
       "assetid": "53379959187",
       "classid": "7993036183",
-      "instanceid": "8832082827",
+      "instanceid": "8989279222",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Winterized",
       "market_hash_name": "StatTrak™ Glock-18 | Winterized (Minimal Wear)",
@@ -1694,7 +2600,7 @@
     {
       "assetid": "46399329812",
       "classid": "7993039659",
-      "instanceid": "188534907",
+      "instanceid": "188530670",
       "amount": 1,
       "name": "StatTrak™ Nova | Dark Sigil",
       "market_hash_name": "StatTrak™ Nova | Dark Sigil (Battle-Scarred)",
@@ -1723,6 +2629,50 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54588707852",
+      "classid": "5835582127",
+      "instanceid": "9215775158",
+      "amount": 1,
+      "name": "AK-47",
+      "market_hash_name": "AK-47",
+      "type": "Stock Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]

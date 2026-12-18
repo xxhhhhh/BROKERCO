@@ -167,7 +167,7 @@ function injectSchemaForGuide(htmlPath, slug) {
   pagePath = pagePath.replace(/\/+$/g, ''); // без хвостового /
   if (pagePath === '') pagePath = '/';
 
-  const pageUrl = `https://csgobroker.net${pagePath === '/' ? '' : pagePath}`;
+  const pageUrl = `https://csgobroker.com${pagePath === '/' ? '' : pagePath}`;
 
   const image = extractMeta(html, 'og:image') || jsonData.thumbnail;
   const imageWidth = parseInt(extractMeta(html, 'og:image:width')) || 1728;
@@ -176,8 +176,8 @@ function injectSchemaForGuide(htmlPath, slug) {
 
   const caption = `${title} - Guide by ${jsonData.author.name}`;
   const breadcrumb = [
-    { "@type": "ListItem", position: 1, name: "CSGOBROKER", item: "https://csgobroker.net" },
-    { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.net/topic/guides/" },
+    { "@type": "ListItem", position: 1, name: "CSGOBROKER", item: "https://csgobroker.com" },
+    { "@type": "ListItem", position: 2, name: "Guides", item: "https://csgobroker.com/topic/guides/" },
     { "@type": "ListItem", position: 3, name: title }
   ];
 
@@ -190,14 +190,14 @@ function injectSchemaForGuide(htmlPath, slug) {
         "isPartOf": { "@id": pageUrl },
         "author": {
           "@type": "Person",
-          "@id": `https://csgobroker.net/#/schema/person/${jsonData.author.id}`,
+          "@id": `https://csgobroker.com/#/schema/person/${jsonData.author.id}`,
           "name": jsonData.author.name
         },
         "headline": headline,
         "datePublished": datePublished,
         "mainEntityOfPage": { "@id": pageUrl },
         "wordCount": wordCount,
-        "publisher": { "@id": "https://csgobroker.net/#organization" },
+        "publisher": { "@id": "https://csgobroker.com/#organization" },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": jsonData.thumbnail,
         "keywords": keywords,
@@ -209,7 +209,7 @@ function injectSchemaForGuide(htmlPath, slug) {
         "@id": pageUrl,
         "url": pageUrl,
         "name": `${headline} | CSGOBROKER`,
-        "isPartOf": { "@id": "https://csgobroker.net/#website" },
+        "isPartOf": { "@id": "https://csgobroker.com/#website" },
         "primaryImageOfPage": { "@id": `${pageUrl}#primaryimage` },
         "image": { "@id": `${pageUrl}#primaryimage` },
         "thumbnailUrl": jsonData.thumbnail,
@@ -238,38 +238,38 @@ function injectSchemaForGuide(htmlPath, slug) {
       },
       {
         "@type": "WebSite",
-        "@id": "https://csgobroker.net/#website",
-        "url": "https://csgobroker.net",
+        "@id": "https://csgobroker.com/#website",
+        "url": "https://csgobroker.com",
         "name": "CSGOBROKER",
         "description": websiteDescription,
-        "publisher": { "@id": "https://csgobroker.net/#organization" },
+        "publisher": { "@id": "https://csgobroker.com/#organization" },
         "inLanguage": langFull
       },
       {
         "@type": "Organization",
-        "@id": "https://csgobroker.net/#organization",
+        "@id": "https://csgobroker.com/#organization",
         "name": "CSGOBROKER",
-        "url": "https://csgobroker.net",
+        "url": "https://csgobroker.com",
         "logo": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.net/#/schema/logo/image/",
+          "@id": "https://csgobroker.com/#/schema/logo/image/",
           "url": jsonData.author.avatar,
           "contentUrl": jsonData.author.avatar,
           "width": 512,
           "height": 512,
           "caption": "CSGOBROKER"
         },
-        "image": { "@id": "https://csgobroker.net/#/schema/logo/image/" }
+        "image": { "@id": "https://csgobroker.com/#/schema/logo/image/" }
       },
       {
         "@type": "Person",
-        "@id": `https://csgobroker.net/#/schema/person/${jsonData.author.id}`,
+        "@id": `https://csgobroker.com/#/schema/person/${jsonData.author.id}`,
         "name": jsonData.author.name,
         "image": {
           "@type": "ImageObject",
           "inLanguage": langFull,
-          "@id": "https://csgobroker.net/#/schema/person/image/",
+          "@id": "https://csgobroker.com/#/schema/person/image/",
           "url": jsonData.author.avatar,
           "contentUrl": jsonData.author.avatar,
           "caption": jsonData.author.name
@@ -285,7 +285,7 @@ function injectSchemaForGuide(htmlPath, slug) {
   const currentBlock = existing ? existing[1].trim() : '';
   const isSame = stripDateModified(currentBlock) === newJsonClean;
 
-  // Если schema совпадает, а менялись только технические штуки — dateModified не трогаем.
+  // Если schema совпадает, а менялись только технические штуки - dateModified не трогаем.
   const existingHash = existing ? ((existing[0].match(/\bdata-content-hash=(['\"])(.*?)\1/i) || [])[2] || null) : null;
   if (isSame && existingHash && existingHash === meaningfulHash) return;
   if (isSame && !existingHash) return; // старые страницы без хэша тоже не «освежаем»

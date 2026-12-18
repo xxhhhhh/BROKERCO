@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/74f9240e-fe24-4aac-aa37-53b2b5e804d8",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-01T08:26:35.039Z",
+  "updatedAt": "2026-12-14T18:36:31.458Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 316,
-  "totalItemsGrouped": 268,
+  "totalItemsRaw": 317,
+  "totalItemsGrouped": 270,
   "items": [
     {
-      "assetid": "52635891376",
-      "classid": "7993042582",
+      "assetid": "54577818454",
+      "classid": "7993042912",
       "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Butterfly Knife | Fade",
-      "market_hash_name": "★ Butterfly Knife | Fade (Factory New)",
+      "name": "★ Karambit | Doppler",
+      "market_hash_name": "★ Karambit | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203525E3E3E89DFE342DCE361595361D3305360D8CD3BDD53675E5375DB5374531A84E232B",
       "tags": [
         {
           "category": "Type",
@@ -39,10 +39,6 @@
           "name": ""
         },
         {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
           "category": "Quality",
           "name": ""
         },
@@ -54,35 +50,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "51035771758",
-      "classid": "8246944780",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Sport Gloves | Ultra Violent",
-      "market_hash_name": "★ Sport Gloves | Ultra Violent (Field-Tested)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
+      ],
+      "float": 0.007946782745,
+      "seed": 336,
+      "phase": "Sapphire"
     },
     {
       "assetid": "50277238178",
@@ -2938,14 +2909,14 @@
       ]
     },
     {
-      "assetid": "51892882355",
+      "assetid": "51892882352",
       "classid": "8490803670",
       "instanceid": "143865972",
-      "amount": 3,
+      "amount": 1,
       "name": "Sticker | NiKo (Holo) | Cologne 2026",
       "market_hash_name": "Sticker | NiKo (Holo) | Cologne 2026",
       "type": "Exotic Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E3F3E3FB5AEAC3E3CBE6D3E781E6EBE3F333B18BE393E1BCF84969",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208696869E3F8FA686AE83B682E4838E869656D4EE86F684419278C1",
       "tags": [
         {
           "category": "Type",
@@ -2981,8 +2952,6 @@
         }
       ],
       "assetids": [
-        "51892882355",
-        "51892882353",
         "51892882352"
       ]
     },
@@ -3584,6 +3553,37 @@
       ],
       "assetids": [
         "47779284384"
+      ]
+    },
+    {
+      "assetid": "53965509777",
+      "classid": "6216346866",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "Charm | Hot Sauce",
+      "market_hash_name": "Charm | Hot Sauce",
+      "type": "High Grade Charm",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53965509777"
       ]
     },
     {
@@ -6898,6 +6898,42 @@
       ]
     },
     {
+      "assetid": "54161030410",
+      "classid": "8637412690",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Tec-9 | Sultan",
+      "market_hash_name": "Tec-9 | Sultan (Minimal Wear)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "41156392418",
       "classid": "7993035982",
       "instanceid": "519977179",
@@ -8900,14 +8936,14 @@
       ]
     },
     {
-      "assetid": "52943898043",
+      "assetid": "53521600549",
       "classid": "8490930554",
       "instanceid": "143865972",
-      "amount": 4,
+      "amount": 5,
       "name": "Sticker | ryu (Foil) | Cologne 2026",
       "market_hash_name": "Sticker | ryu (Foil) | Cologne 2026",
       "type": "Remarkable Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BCACBCA405B59CBC94B88CB8DEB9B4BCAC4BEFD4BCCCBE3B435EF2",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EAFAEAF253E3CAEAC2EEDAEE88EFE2EAFA1DB982EA9AE862569056",
       "tags": [
         {
           "category": "Type",
@@ -8943,6 +8979,7 @@
         }
       ],
       "assetids": [
+        "53521600549",
         "52943898043",
         "52943898042",
         "52943898041",
@@ -9725,6 +9762,54 @@
       ]
     },
     {
+      "assetid": "54383683311",
+      "classid": "7993040750",
+      "instanceid": "6932167673",
+      "amount": 1,
+      "name": "Souvenir M4A1-S | Welcome to the Jungle",
+      "market_hash_name": "Souvenir M4A1-S | Welcome to the Jungle (Well-Worn)",
+      "type": "Souvenir Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52943882158",
       "classid": "8611523269",
       "instanceid": "143865972",
@@ -9822,7 +9907,7 @@
     {
       "assetid": "51644285219",
       "classid": "7993045634",
-      "instanceid": "8817110462",
+      "instanceid": "9149958620",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Hyper Beast",
       "market_hash_name": "StatTrak™ M4A1-S | Hyper Beast (Minimal Wear)",
@@ -10082,7 +10167,7 @@
     {
       "assetid": "48410662657",
       "classid": "7993048390",
-      "instanceid": "188530809",
+      "instanceid": "188531424",
       "amount": 1,
       "name": "StatTrak™ MP7 | Mischief",
       "market_hash_name": "StatTrak™ MP7 | Mischief (Well-Worn)",
@@ -10226,7 +10311,7 @@
     {
       "assetid": "52170767504",
       "classid": "7993037666",
-      "instanceid": "8767519192",
+      "instanceid": "9253641072",
       "amount": 1,
       "name": "StatTrak™ MAG-7 | Monster Call",
       "market_hash_name": "StatTrak™ MAG-7 | Monster Call (Field-Tested)",
@@ -10274,7 +10359,7 @@
     {
       "assetid": "50536234479",
       "classid": "7993040471",
-      "instanceid": "188539857",
+      "instanceid": "188537742",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Saibā Oni",
       "market_hash_name": "StatTrak™ MAC-10 | Saibā Oni (Factory New)",

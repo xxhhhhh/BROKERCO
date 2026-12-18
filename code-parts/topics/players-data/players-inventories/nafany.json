@@ -7,18 +7,16 @@
   "name": "Vladislav Gorshkov",
   "nationality": "Russia",
   "born": "15.06.2001",
-  "isContentCreator": false,
   "twitch": "nafany_",
   "faceit": "https://faceitdb.com/profile/faceit/7d441097-f75b-43b0-b0f6-3d1242a0e173",
-  "appid": 730,
-  "contextid": "2",
-  "updatedAt": "2026-09-02T08:27:08.195Z",
-  "inventoryVisible": true,
-  "fetchOk": true,
-  "fetchStatus": 200,
-  "fetchError": "",
-  "totalItemsRaw": 235,
-  "totalItemsGrouped": 230,
+  "isContentCreator": false,
+  "updatedAt": "2026-09-11T08:36:40.957Z",
+  "fetchOk": false,
+  "fetchStatus": 403,
+  "fetchError": "Steam profile is private (private)",
+  "inventoryVisible": false,
+  "totalItemsRaw": 237,
+  "totalItemsGrouped": 232,
   "items": [
     {
       "assetid": "49553708267",
@@ -99,6 +97,34 @@
       "phase": "Phase 4"
     },
     {
+      "assetid": "53576750506",
+      "classid": "7993035787",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "★ Driver Gloves | Black Tie",
+      "market_hash_name": "★ Driver Gloves | Black Tie (Minimal Wear)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "48282262969",
       "classid": "7993037311",
       "instanceid": "188530139",
@@ -127,17 +153,33 @@
       ]
     },
     {
-      "assetid": "49507842637",
-      "classid": "7993038043",
-      "instanceid": "188530139",
+      "assetid": "53538383549",
+      "classid": "7993045583",
+      "instanceid": "188530305",
       "amount": 1,
-      "name": "★ Sport Gloves | Vice",
-      "market_hash_name": "★ Sport Gloves | Vice (Field-Tested)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2082924F7614353A839A24A5A242CCAA84B281BA10342C7081C21380EA0B83F28A0D0C8C1C",
+      "name": "★ StatTrak™ Bowie Knife | Bright Water",
+      "market_hash_name": "★ StatTrak™ Bowie Knife | Bright Water (Field-Tested)",
+      "type": "★ StatTrak™ Covert Knife",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
           "name": ""
         },
         {
@@ -157,7 +199,7 @@
     {
       "assetid": "49507842610",
       "classid": "7993051899",
-      "instanceid": "188531312",
+      "instanceid": "188531311",
       "amount": 1,
       "name": "★ StatTrak™ M9 Bayonet | Crimson Web",
       "market_hash_name": "★ StatTrak™ M9 Bayonet | Crimson Web (Minimal Wear)",
@@ -170,6 +212,50 @@
         },
         {
           "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53572329097",
+      "classid": "7993059485",
+      "instanceid": "188531501",
+      "amount": 1,
+      "name": "★ StatTrak™ Stiletto Knife | Slaughter",
+      "market_hash_name": "★ StatTrak™ Stiletto Knife | Slaughter (Minimal Wear)",
+      "type": "★ StatTrak™ Covert Knife",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -7351,7 +7437,7 @@
     {
       "assetid": "27306633073",
       "classid": "7993060432",
-      "instanceid": "6658951702",
+      "instanceid": "6662475710",
       "amount": 1,
       "name": "StatTrak™ P250 | Undertow",
       "market_hash_name": "StatTrak™ P250 | Undertow (Field-Tested)",
@@ -7473,14 +7559,14 @@
       ]
     },
     {
-      "assetid": "28170351422",
+      "assetid": "53728218470",
       "classid": "7993042179",
-      "instanceid": "8831840963",
+      "instanceid": "9019446855",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Printstream",
       "market_hash_name": "StatTrak™ Desert Eagle | Printstream (Battle-Scarred)",
       "type": "StatTrak™ Covert Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E4F45A02311C8CFCE5C426E3CCE2D4EDDC174F661CE7A440E7ACE4B469F986E1ECE4F40BC286E1ECE5F414E686E1ECE6F40BC286E1ECE7F426C78CAE94E0C91A82CC",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -7519,7 +7605,7 @@
     {
       "assetid": "46256820995",
       "classid": "7993038517",
-      "instanceid": "8831323166",
+      "instanceid": "8997169522",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Temukau",
       "market_hash_name": "StatTrak™ M4A4 | Temukau (Field-Tested)",
@@ -7555,7 +7641,7 @@
     {
       "assetid": "40035340878",
       "classid": "7993045850",
-      "instanceid": "8831840962",
+      "instanceid": "9019446857",
       "amount": 1,
       "name": "StatTrak™ MP9 | Starlight Protector",
       "market_hash_name": "StatTrak™ MP9 | Starlight Protector (Minimal Wear)",
@@ -7607,7 +7693,7 @@
     {
       "assetid": "28923627441",
       "classid": "7993039725",
-      "instanceid": "8821121159",
+      "instanceid": "9018536620",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Ice Cap",
       "market_hash_name": "StatTrak™ Tec-9 | Ice Cap (Minimal Wear)",
@@ -8091,7 +8177,7 @@
     {
       "assetid": "34416002236",
       "classid": "7993040619",
-      "instanceid": "188560661",
+      "instanceid": "188536857",
       "amount": 1,
       "name": "StatTrak™ XM1014 | Seasons",
       "market_hash_name": "StatTrak™ XM1014 | Seasons (Field-Tested)",

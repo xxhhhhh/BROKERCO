@@ -12,26 +12,30 @@
   "faceit": "https://faceitdb.com/profile/faceit/a755bb8d-17d2-4f7a-bd41-74c4f898db9c",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-19T04:17:10.048Z",
+  "updatedAt": "2026-12-11T19:33:38.694Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 16,
-  "totalItemsGrouped": 16,
+  "totalItemsRaw": 15,
+  "totalItemsGrouped": 15,
   "items": [
     {
-      "assetid": "52192455594",
-      "classid": "7993042207",
+      "assetid": "54724077894",
+      "classid": "7993038822",
       "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Sport Gloves | Hedge Maze",
-      "market_hash_name": "★ Sport Gloves | Hedge Maze (Minimal Wear)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
+      "name": "★ M9 Bayonet | Gamma Doppler",
+      "market_hash_name": "★ M9 Bayonet | Gamma Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206D7DABBFD183A66C75916E4DD669456B5D6E55DED6C4846E2D9C6805681D6945109567",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
           "name": ""
         },
         {
@@ -46,7 +50,10 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.041593264788,
+      "seed": 753,
+      "phase": "Phase 3"
     },
     {
       "assetid": "52177552378",
@@ -84,78 +91,6 @@
       "name": "Sawed-Off | Crimson Batik",
       "market_hash_name": "Sawed-Off | Crimson Batik (Factory New)",
       "type": "Consumer Grade Shotgun",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "50419227845",
-      "classid": "7993037246",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "AK-47 | Vulcan",
-      "market_hash_name": "AK-47 | Vulcan (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20435386FAA2AAF8425B4463ED416B4573477B97FCABA84003EF422B56334762A91173",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "50979774528",
-      "classid": "7993036472",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "M4A4 | Temukau",
-      "market_hash_name": "M4A4 | Temukau (Field-Tested)",
-      "type": "Covert Rifle",
       "inspectLink": "",
       "tags": [
         {
@@ -304,6 +239,54 @@
       ],
       "assetids": [
         "44484905306"
+      ]
+    },
+    {
+      "assetid": "53756086144",
+      "classid": "7993036620",
+      "instanceid": "7791202750",
+      "amount": 1,
+      "name": "USP-S | Tropical Breeze",
+      "market_hash_name": "USP-S | Tropical Breeze (Minimal Wear)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
       ]
     },
     {
@@ -525,7 +508,7 @@
     {
       "assetid": "49682487532",
       "classid": "7993044091",
-      "instanceid": "8839770338",
+      "instanceid": "9294048676",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Printstream",
       "market_hash_name": "StatTrak™ M4A1-S | Printstream (Field-Tested)",

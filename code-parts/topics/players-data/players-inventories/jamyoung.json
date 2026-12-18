@@ -7,26 +7,28 @@
   "name": "Yang Yi",
   "nationality": "China",
   "born": "23.07.2001",
+  "isContentCreator": false,
   "twitch": "",
   "faceit": "https://faceitdb.com/profile/faceit/775f4105-de70-4d88-ae5d-5ffff72d7bba",
-  "isContentCreator": false,
-  "updatedAt": "2026-08-12T05:06:16.275Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Steam profile is private (private)",
-  "inventoryVisible": false,
-  "totalItemsRaw": 52,
-  "totalItemsGrouped": 47,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-08T14:18:17.090Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 62,
+  "totalItemsGrouped": 57,
   "items": [
     {
-      "assetid": "53079530482",
+      "assetid": "54236739721",
       "classid": "7993040524",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Butterfly Knife | Doppler",
       "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20FBEB094C5E253EFAE378FFDB10FFD3FDCBF8C35461201FF8BB51FA93F48BF3987DC425",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203C2CB5CDB7BAF63D24BF381CD738143A0C3F0493A6E7D83F7C963D54334C3454274A5F",
       "tags": [
         {
           "category": "Type",
@@ -58,6 +60,73 @@
       "phase": "Sapphire"
     },
     {
+      "assetid": "54486846226",
+      "classid": "7993042134",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Stiletto Knife | Doppler",
+      "market_hash_name": "★ Stiletto Knife | Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EBFB797D461621EAF361EFCB4BE8C3EDDBE8D32D421908E8AB60EF83F19BE315CE342B",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.015416329727,
+      "seed": 523,
+      "phase": "Sapphire"
+    },
+    {
+      "assetid": "53569634863",
+      "classid": "7993043849",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Specialist Gloves | Crimson Kimono",
+      "market_hash_name": "★ Specialist Gloves | Crimson Kimono (Minimal Wear)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "41217834373",
       "classid": "7993040299",
       "instanceid": "188530139",
@@ -83,33 +152,6 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "51877992791",
-      "classid": "7729086074",
-      "instanceid": "143865972",
-      "amount": 1,
-      "name": "Sticker Slab",
-      "market_hash_name": "Sticker Slab",
-      "type": "Base Grade Charm",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2029392931893609290128192D4129592BAABA5A47",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "51877992791"
       ]
     },
     {
@@ -193,6 +235,62 @@
       ]
     },
     {
+      "assetid": "54236739720",
+      "classid": "7993042330",
+      "instanceid": "8627350078",
+      "amount": 1,
+      "name": "AK-47 | Hydroponic",
+      "market_hash_name": "AK-47 | Hydroponic (Factory New)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "36772027366",
       "classid": "7993036056",
       "instanceid": "6276511032",
@@ -237,9 +335,9 @@
       ]
     },
     {
-      "assetid": "52423542719",
+      "assetid": "53357346431",
       "classid": "7993037248",
-      "instanceid": "8582839364",
+      "instanceid": "8544480919",
       "amount": 1,
       "name": "M4A1-S | Hot Rod",
       "market_hash_name": "M4A1-S | Hot Rod (Factory New)",
@@ -333,6 +431,62 @@
       ]
     },
     {
+      "assetid": "54236739719",
+      "classid": "7993036601",
+      "instanceid": "8568773792",
+      "amount": 1,
+      "name": "M4A4 | Howl",
+      "market_hash_name": "M4A4 | Howl (Factory New)",
+      "type": "Contraband Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "37331647282",
       "classid": "7993035777",
       "instanceid": "7764091065",
@@ -382,6 +536,76 @@
           "category": "ProPlayer",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "53283863930",
+      "classid": "7729388313",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "Sticker Slab | kyousuke (Gold) | Budapest 2025",
+      "market_hash_name": "Sticker Slab | kyousuke (Gold) | Budapest 2025",
+      "type": "Customized Extraordinary Charm",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2079697961B2735979517F497111790979DB787E7179695C199832FFBA3DA9",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53283863930"
+      ]
+    },
+    {
+      "assetid": "53357378360",
+      "classid": "7729128754",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "Sticker Slab | Tyloo (Holo) | Stockholm 2021",
+      "market_hash_name": "Sticker Slab | Tyloo (Holo) | Stockholm 2021",
+      "type": "Customized Remarkable Charm",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206B7B6B73A0614B6B436F5B63036B1B6BC96A6C636B7B4E0BF44C040C1573",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53357378360"
       ]
     },
     {
@@ -669,6 +893,30 @@
       ]
     },
     {
+      "assetid": "54566726343",
+      "classid": "1778525353",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Guardian Elite Pin",
+      "market_hash_name": "Guardian Elite Pin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209D8D9D854BB2BD9DB59BAD99F59DED95A5FA2773",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "15480110643",
       "classid": "6276303335",
       "instanceid": "6276304247",
@@ -874,6 +1122,100 @@
           "category": "Tournament",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "54223869056",
+      "classid": "8711939961",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | JamYoung (Gold, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | JamYoung (Gold, Ranked) | Cologne 2026",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200C1C0C14B5052C0C240A3C086E09040C1CC957640C7C0EF9ED2E38",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54223869056"
+      ]
+    },
+    {
+      "assetid": "54306389979",
+      "classid": "7729274238",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | JamYoung (Gold) | Budapest 2025",
+      "market_hash_name": "Sticker | JamYoung (Gold) | Budapest 2025",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206777677FDE6E47674F61576305626F6777A62A0F67176F8B7338CC",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54306389979"
       ]
     },
     {
@@ -1154,6 +1496,37 @@
       ]
     },
     {
+      "assetid": "44417302555",
+      "classid": "6216381451",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sticker | Taste Buddy (Holo)",
+      "market_hash_name": "Sticker | Taste Buddy (Holo)",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2070607068C97950705874407412757870609C4D187000670603AB38",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "44417302555"
+      ]
+    },
+    {
       "assetid": "42031752420",
       "classid": "188530424",
       "instanceid": "6276526479",
@@ -1226,7 +1599,7 @@
       ]
     },
     {
-      "assetid": "51811760469",
+      "assetid": "54780458798",
       "classid": "188530425",
       "instanceid": "8491894773",
       "amount": 1,
@@ -1412,7 +1785,7 @@
     {
       "assetid": "42105359000",
       "classid": "7993045315",
-      "instanceid": "481036571",
+      "instanceid": "480560986",
       "amount": 1,
       "name": "StatTrak™ USP-S | The Traitor",
       "market_hash_name": "StatTrak™ USP-S | The Traitor (Minimal Wear)",
@@ -1448,7 +1821,7 @@
     {
       "assetid": "46164091486",
       "classid": "7993044752",
-      "instanceid": "3742722314",
+      "instanceid": "1428486521",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Leet Museo",
       "market_hash_name": "StatTrak™ AK-47 | Leet Museo (Factory New)",
@@ -1484,7 +1857,7 @@
     {
       "assetid": "46364355398",
       "classid": "7993039753",
-      "instanceid": "8526853361",
+      "instanceid": "9055664964",
       "amount": 1,
       "name": "StatTrak™ AK-47 | The Empress",
       "market_hash_name": "StatTrak™ AK-47 | The Empress (Minimal Wear)",
@@ -1532,7 +1905,7 @@
     {
       "assetid": "37331653972",
       "classid": "7993040023",
-      "instanceid": "8562222866",
+      "instanceid": "7402041069",
       "amount": 1,
       "name": "StatTrak™ P250 | Valence",
       "market_hash_name": "StatTrak™ P250 | Valence (Minimal Wear)",
@@ -1632,7 +2005,7 @@
     {
       "assetid": "39635804520",
       "classid": "7993038470",
-      "instanceid": "8752864531",
+      "instanceid": "9274930969",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Magnesium",
       "market_hash_name": "StatTrak™ M4A4 | Magnesium (Well-Worn)",
@@ -1684,7 +2057,7 @@
     {
       "assetid": "39635800439",
       "classid": "7993036112",
-      "instanceid": "6280357517",
+      "instanceid": "6356415669",
       "amount": 1,
       "name": "StatTrak™ P90 | Grim",
       "market_hash_name": "StatTrak™ P90 | Grim (Minimal Wear)",
@@ -1725,6 +2098,38 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53357383542",
+      "classid": "5835568404",
+      "instanceid": "8521449588",
+      "amount": 1,
+      "name": "C4 Explosive",
+      "market_hash_name": "C4 Explosive",
+      "type": "Stock C4",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         }
       ]

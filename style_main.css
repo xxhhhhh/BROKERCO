@@ -53,6 +53,10 @@ body {
     overflow: hidden;
     margin: 0 auto;
     padding: 0;
+
+    /* background: radial-gradient(circle at 0% -12%, rgba(206, 32, 61, .12), transparent 32rem), #0f0f0f; */
+    /* background-attachment: fixed; */
+    /* background-repeat: no-repeat; */
 }
 
 button {
@@ -289,6 +293,10 @@ nav .pages {
     margin-bottom: 2px;
     z-index: 10;
     order: 0;
+}
+
+#theme-toggle {
+    display: none;
 }
 
 #particles-toggle {
@@ -1054,7 +1062,7 @@ nav .pages {
     background-color: rgba(13, 13, 13, .9);
     user-select: none;
     pointer-events: none;
-    z-index: 10000;
+    z-index: 10001;
     visibility: visible;
     transition: all .15s ease-in-out;
     cursor: default;
@@ -4170,7 +4178,7 @@ h3 {
     position: relative;
     width: var(--centralized);
     margin: 0 auto;
-    padding: 25px;
+    padding: 25px 40px;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -4870,6 +4878,7 @@ nav img {
     top: 84px;
     height: 64px;
     display: flex;
+    z-index: 10000;
 }
 
 .category-selector:hover {
@@ -13100,7 +13109,7 @@ header {
 .boxes-holder-name .singlemod-icon.trade-skins::before,
 .boxes-holder-name .singlemod-icon.instant-sell::before,
 .boxes-holder-name .singlemod-icon.earning::before {
-    filter: invert(24%) sepia(65%) saturate(6150%) hue-rotate(319deg) brightness(95%) contrast(250%);
+    filter: brightness(0) saturate(100%) invert(16%) sepia(69%) saturate(4202%) hue-rotate(339deg) brightness(95%) contrast(90%);
 }
 
 .newest-boxes-title-box .singlemod-icon::before {
@@ -13317,7 +13326,7 @@ header {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 8px;
-    border-radius: 0 5px 10px 10px;
+    border-radius: 0 5px var(--main-border) var(--main-border);
     /* background: radial-gradient(300% 100% at 0% 0%, var(--darkgray), rgba(13, 13, 13, .3) 100%); */
     /* box-shadow: inset 0 0 5px 1px var(--darkgray); */
     /* background: var(--darkgray); */
@@ -19584,12 +19593,14 @@ a[href*="/?aff="][target="_blank"] {
     mask-composite: exclude;
 
     pointer-events: none;
+    opacity: .5;
 }
 
 .radar-smoke-icon:hover:before,
 .radar-smoke-icon.active:before,
 .radar-smoke-icon.show:before {
     filter: grayscale(0);
+    opacity: 1;
     animation: spin 5s linear infinite;
 }
 

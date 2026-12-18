@@ -7,16 +7,18 @@
   "name": "João Cabral",
   "nationality": "Brazil",
   "born": "16.12.1996",
+  "isContentCreator": false,
   "twitch": "fpsfelps",
   "faceit": "https://faceitdb.com/profile/faceit/4613e6a8-e551-4e48-bb6c-f7d6569ce45d",
-  "isContentCreator": false,
-  "updatedAt": "2026-08-18T04:24:20.592Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Inventory is private or unavailable",
-  "inventoryVisible": false,
-  "totalItemsRaw": 127,
-  "totalItemsGrouped": 102,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-16T14:38:53.972Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 44,
+  "totalItemsGrouped": 29,
   "items": [
     {
       "assetid": "26666963680",
@@ -81,14 +83,14 @@
       ]
     },
     {
-      "assetid": "19092647987",
-      "classid": "1989300011",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Backstab (Desert Amber)",
-      "market_hash_name": "Sealed Graffiti | Backstab (Desert Amber)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E2F2E2FA26E8C2E2CAE3D2E680E5EAE2F256EFD2E78AE292FADA7FD614",
+      "assetid": "54800011403",
+      "classid": "5799820903",
+      "instanceid": "188530139",
+      "amount": 3,
+      "name": "Sticker | felps (Holo) | Copenhagen 2024",
+      "market_hash_name": "Sticker | felps (Holo) | Copenhagen 2024",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CBDBCBD372C2EBCBE3CEFBCFA9CEC3CBDB66F7A3CBBBC35FD49058",
       "tags": [
         {
           "category": "Type",
@@ -103,638 +105,7 @@
           "name": ""
         },
         {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "19092647987"
-      ]
-    },
-    {
-      "assetid": "18827621204",
-      "classid": "1989285742",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Chess King (Frog Green)",
-      "market_hash_name": "Sealed Graffiti | Chess King (Frog Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201E0E1E06DA143E1E361F2E1A7C19161E0EBD132E17761E6E06572161E7",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "18827621204"
-      ]
-    },
-    {
-      "assetid": "18294112516",
-      "classid": "3608086266",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Sealed Graffiti | Choke (Tiger Orange)",
-      "market_hash_name": "Sealed Graffiti | Choke (Tiger Orange)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200313031BC70923032B02330761040B0313991C33006B0373142C9CB06F",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        },
-        {
-          "category": "SprayCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "18294112516"
-      ]
-    },
-    {
-      "assetid": "12827008771",
-      "classid": "1989311646",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Piggles (Desert Amber)",
-      "market_hash_name": "Sealed Graffiti | Piggles (Desert Amber)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C5D5C5DD01CFE5C5EDC4F5C1A7C2CDC5D507C8F5C0ADC5B5DD9B4732B8",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "12827008771"
-      ]
-    },
-    {
-      "assetid": "18294116021",
-      "classid": "3608085118",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Sealed Graffiti | Thoughtfull (Monster Purple)",
-      "market_hash_name": "Sealed Graffiti | Thoughtfull (Monster Purple)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C7D7C7DF03CDE7C7EFC6F7C3A5C0CFC7D776D8F7C8AFC7B7D04F6C5F9B",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        },
-        {
-          "category": "SprayCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "18294116021"
-      ]
-    },
-    {
-      "assetid": "12914340462",
-      "classid": "1989288246",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Toasted (Monster Purple)",
-      "market_hash_name": "Sealed Graffiti | Toasted (Monster Purple)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209686968E529CB696BE97A692F4919E9686299BA699FE96E68E44AAC4AF",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "12914340462"
-      ]
-    },
-    {
-      "assetid": "18294127585",
-      "classid": "1989320848",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Worry (Frog Green)",
-      "market_hash_name": "Sealed Graffiti | Worry (Frog Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208D9D8D954987AD8DA58CBD89EF8A858D9D2080BD84E58DFD95DBB30D68",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "18294127585"
-      ]
-    },
-    {
-      "assetid": "12749132207",
-      "classid": "1989275456",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | X-Knives (Battle Green)",
-      "market_hash_name": "Sealed Graffiti | X-Knives (Battle Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204C5C4C5488466C4C644D7C482E4B444C5CF2417C4B244C3C54D5C3367C",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "12749132207"
-      ]
-    },
-    {
-      "assetid": "19159095437",
-      "classid": "1989302901",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | X-Knives (Jungle Green)",
-      "market_hash_name": "Sealed Graffiti | X-Knives (Jungle Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205646564E925C76567E57665234515E5646E85B665E3E56264E512954CB",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "19159095437"
-      ]
-    },
-    {
-      "assetid": "51965087652",
-      "classid": "7993036307",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "USP-S | Jawbreaker",
-      "market_hash_name": "USP-S | Jawbreaker (Field-Tested)",
-      "type": "Classified Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "51964497607",
-      "classid": "7993037978",
-      "instanceid": "6276409937",
-      "amount": 1,
-      "name": "MAC-10 | Disco Tech",
-      "market_hash_name": "MAC-10 | Disco Tech (Minimal Wear)",
-      "type": "Classified SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "14529061984",
-      "classid": "241577254",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Dual Berettas | Colony",
-      "market_hash_name": "Dual Berettas | Colony (Field-Tested)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "13982682818",
-      "classid": "241576764",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Dual Berettas | Contractor",
-      "market_hash_name": "Dual Berettas | Contractor (Field-Tested)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18602724809",
-      "classid": "241576764",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Dual Berettas | Contractor",
-      "market_hash_name": "Dual Berettas | Contractor (Field-Tested)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18141113778",
-      "classid": "241577634",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Dual Berettas | Contractor",
-      "market_hash_name": "Dual Berettas | Contractor (Well-Worn)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18620386082",
-      "classid": "241584754",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "P250 | Boreal Forest",
-      "market_hash_name": "P250 | Boreal Forest (Battle-Scarred)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "14513820709",
-      "classid": "241578439",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "P250 | Boreal Forest",
-      "market_hash_name": "P250 | Boreal Forest (Field-Tested)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "38514785453",
-      "classid": "7993038045",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Tec-9 | Urban DDPAT",
-      "market_hash_name": "Tec-9 | Urban DDPAT (Battle-Scarred)",
-      "type": "Consumer Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F3E35E0A504E7CF2EBEDD3E2DBF2C3F7CB7C280C0AF0B365F29BE583EBA2A309D9",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18021067271",
-      "classid": "241575744",
-      "instanceid": "8474276600",
-      "amount": 1,
-      "name": "AUG | Storm",
-      "market_hash_name": "AUG | Storm (Field-Tested)",
-      "type": "Consumer Grade Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
+          "category": "StickerCategory",
           "name": ""
         },
         {
@@ -746,10 +117,98 @@
           "name": ""
         },
         {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54800011403",
+        "54800001297",
+        "54799999557"
+      ]
+    },
+    {
+      "assetid": "54803984434",
+      "classid": "5327980979",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | felps (Holo) | Paris 2023",
+      "market_hash_name": "Sticker | felps (Holo) | Paris 2023",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F7E7F7EF4EFED7F7DFF2C7F395F2FFF7E770CF9FF787FF4EADF623",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
           "category": "TournamentTeam",
           "name": ""
         },
         {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54803984434"
+      ]
+    },
+    {
+      "assetid": "54801081003",
+      "classid": "6360322434",
+      "instanceid": "188530139",
+      "amount": 2,
+      "name": "Sticker | felps (Holo) | Shanghai 2024",
+      "market_hash_name": "Sticker | felps (Holo) | Shanghai 2024",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F4E4F4EC4DFDD4F4DCF1C4F096F1FCF4E433B69CF484FC4112FF75",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
           "category": "TournamentTeam",
           "name": ""
         },
@@ -758,481 +217,13 @@
           "name": ""
         },
         {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
+          "category": "StickerCapsule",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "12300129363",
-      "classid": "241583890",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "AUG | Storm",
-      "market_hash_name": "AUG | Storm (Minimal Wear)",
-      "type": "Consumer Grade Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18021350597",
-      "classid": "7993039993",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "SG 553 | Army Sheen",
-      "market_hash_name": "SG 553 | Army Sheen (Field-Tested)",
-      "type": "Consumer Grade Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18134867293",
-      "classid": "7993035978",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "SG 553 | Army Sheen",
-      "market_hash_name": "SG 553 | Army Sheen (Minimal Wear)",
-      "type": "Consumer Grade Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "17850088213",
-      "classid": "7993035595",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "MAG-7 | Rust Coat",
-      "market_hash_name": "MAG-7 | Rust Coat (Well-Worn)",
-      "type": "Consumer Grade Shotgun",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "15444115746",
-      "classid": "7993036100",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "MP5-SD | Dirt Drop",
-      "market_hash_name": "MP5-SD | Dirt Drop (Field-Tested)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18842619777",
-      "classid": "7993037256",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "MP7 | Forest DDPAT",
-      "market_hash_name": "MP7 | Forest DDPAT (Minimal Wear)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "19047805203",
-      "classid": "7993040094",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "MP7 | Forest DDPAT",
-      "market_hash_name": "MP7 | Forest DDPAT (Well-Worn)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "40390538604",
-      "classid": "7993035492",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "MP9 | Slide",
-      "market_hash_name": "MP9 | Slide (Field-Tested)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20ACBC404676173AADB48E8C5FA984AD9CA89414157659AFEC6AA9C4B0DCB499AF2B84",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "12300161638",
-      "classid": "241579765",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "P90 | Sand Spray",
-      "market_hash_name": "P90 | Sand Spray (Field-Tested)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18172456977",
-      "classid": "241580251",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "P90 | Sand Spray",
-      "market_hash_name": "P90 | Sand Spray (Well-Worn)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18996910564",
-      "classid": "7993035575",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "PP-Bizon | Facility Sketch",
-      "market_hash_name": "PP-Bizon | Facility Sketch (Field-Tested)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16191580972",
-      "classid": "241588072",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "UMP-45 | Urban DDPAT",
-      "market_hash_name": "UMP-45 | Urban DDPAT (Minimal Wear)",
-      "type": "Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "18250803914",
-      "classid": "241576460",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "G3SG1 | Polar Camo",
-      "market_hash_name": "G3SG1 | Polar Camo (Field-Tested)",
-      "type": "Consumer Grade Sniper Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
+      ],
+      "assetids": [
+        "54801081003",
+        "54800000106"
       ]
     },
     {
@@ -1588,14 +579,14 @@
       ]
     },
     {
-      "assetid": "48292703867",
-      "classid": "6360350671",
+      "assetid": "54801578414",
+      "classid": "5799821072",
       "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | felps (Gold) | Shanghai 2024",
-      "market_hash_name": "Sticker | felps (Gold) | Shanghai 2024",
+      "amount": 4,
+      "name": "Sticker | felps (Gold) | Copenhagen 2024",
+      "market_hash_name": "Sticker | felps (Gold) | Copenhagen 2024",
       "type": "Extraordinary Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200F1F0F17B6062F0F27093F0B6D0A070F1FC74D670F7F07E8D83FD1",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207A6A7A62C3735A7A527C4A7E187F727A6AD446127A0A72DEA4E3F2",
       "tags": [
         {
           "category": "Type",
@@ -1631,18 +622,21 @@
         }
       ],
       "assetids": [
-        "48292703867"
+        "54801578414",
+        "54801577737",
+        "54801577054",
+        "54800381276"
       ]
     },
     {
-      "assetid": "14943089715",
-      "classid": "1999672579",
+      "assetid": "54801380394",
+      "classid": "5327988137",
       "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sealed Graffiti | Banana",
-      "market_hash_name": "Sealed Graffiti | Banana",
-      "type": "High Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D1C1D1C915DBF1D1F9D2E1D5B3D4D9D1C159DCB9D1A1D92AE0AAF1",
+      "amount": 3,
+      "name": "Sticker | felps (Gold) | Paris 2023",
+      "market_hash_name": "Sticker | felps (Gold) | Paris 2023",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203E2E3E2687371E3E16380E3A5C3B363E2EB606563E4E36FEE4430E",
       "tags": [
         {
           "category": "Type",
@@ -1657,16 +651,80 @@
           "name": ""
         },
         {
-          "category": "SprayColorCategory",
+          "category": "StickerCategory",
           "name": ""
         },
         {
-          "category": "SprayCapsule",
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
           "name": ""
         }
       ],
       "assetids": [
-        "14943089715"
+        "54801380394",
+        "54800146110",
+        "54800145046"
+      ]
+    },
+    {
+      "assetid": "54800007769",
+      "classid": "6360350671",
+      "instanceid": "188530139",
+      "amount": 4,
+      "name": "Sticker | felps (Gold) | Shanghai 2024",
+      "market_hash_name": "Sticker | felps (Gold) | Shanghai 2024",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206A7A6A72D3634A6A426C5A6E086F626A7AA228026A1A6215B90769",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54800007769",
+        "54800007768",
+        "54800007767",
+        "54800007766"
       ]
     },
     {
@@ -1697,377 +755,13 @@
       ]
     },
     {
-      "assetid": "27900725088",
-      "classid": "3485689224",
-      "instanceid": "188530139",
+      "assetid": "54650900339",
+      "classid": "7993066319",
+      "instanceid": "9255351947",
       "amount": 1,
-      "name": "Sticker | dupreeh | Berlin 2019",
-      "market_hash_name": "Sticker | dupreeh | Berlin 2019",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209A8A9A822393BA9AB299AA9EF89F929A8A23BAF29AEA92AA963C79",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "27900725088"
-      ]
-    },
-    {
-      "assetid": "16686866326",
-      "classid": "3186045355",
-      "instanceid": "188530139",
-      "amount": 26,
-      "name": "Sticker | felps | Katowice 2019",
-      "market_hash_name": "Sticker | felps | Katowice 2019",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D5C5D5CD6CDCF5D5FDD6E5D1B7D0DDD5C56DC8BDD5A5DD5CB87AD8",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "16686866326",
-        "16686866090",
-        "16686866008",
-        "16686865990",
-        "16686865973",
-        "16686865949",
-        "16686865945",
-        "16686865939",
-        "16686865928",
-        "16686865897",
-        "16686865891",
-        "16686865856",
-        "16686865808",
-        "16686865786",
-        "16686865777",
-        "16635135174",
-        "16635135130",
-        "16635135058",
-        "16635134938",
-        "16635134853",
-        "16635134595",
-        "16635134383",
-        "16635134224",
-        "16635134086",
-        "16635133929",
-        "16635133825"
-      ]
-    },
-    {
-      "assetid": "30493627044",
-      "classid": "5327976193",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | Fluxo | Paris 2023",
-      "market_hash_name": "Sticker | Fluxo | Paris 2023",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20908090882999B090B893A094F29598908038A4F890E098F193AC4A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "30493627044"
-      ]
-    },
-    {
-      "assetid": "28000547543",
-      "classid": "4839651487",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | juanflatroo | Antwerp 2022",
-      "market_hash_name": "Sticker | juanflatroo | Antwerp 2022",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CBDBCBD372C2EBCBE3C8FBCFA9CEC3CBDB0FE7A3CBBBC3F2513552",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "28000547543"
-      ]
-    },
-    {
-      "assetid": "51717464212",
-      "classid": "4839651108",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | maden | Antwerp 2022",
-      "market_hash_name": "Sticker | maden | Antwerp 2022",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202C3C2C3495250C2C042F1C284E29242C3CE807442C5C24401AB38F",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCategory",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "51717464212"
-      ]
-    },
-    {
-      "assetid": "18250730548",
-      "classid": "241585119",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Five-SeveN | Orange Peel",
-      "market_hash_name": "Five-SeveN | Orange Peel (Battle-Scarred)",
-      "type": "Industrial Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16586903811",
-      "classid": "241579605",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Tec-9 | VariCamo",
-      "market_hash_name": "Tec-9 | VariCamo (Minimal Wear)",
-      "type": "Industrial Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "35330930866",
-      "classid": "7993036177",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "M4A4 | Mainframe",
-      "market_hash_name": "M4A4 | Mainframe (Factory New)",
+      "name": "M4A4 | Aeolian Dark",
+      "market_hash_name": "M4A4 | Aeolian Dark (Factory New)",
       "type": "Industrial Grade Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205E4EECAFD291DD5F464E7ED258765C6E5A66BCEB8CB55D1EDB5836582E4659CC0436",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042178",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -2093,520 +787,28 @@
         {
           "category": "Exterior",
           "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042310",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
+        },
         {
-          "category": "Type",
+          "category": "Tournament",
           "name": ""
         },
         {
-          "category": "Weapon",
+          "category": "TournamentTeam",
           "name": ""
         },
         {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
+          "category": "ProPlayer",
           "name": ""
         }
       ]
     },
     {
-      "assetid": "16563042327",
-      "classid": "7993037932",
-      "instanceid": "188530139",
+      "assetid": "54650937025",
+      "classid": "241584200",
+      "instanceid": "8772772971",
       "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042376",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042449",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042658",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042867",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043363",
-      "classid": "7993037932",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Desert Eagle | Oxide Blaze",
-      "market_hash_name": "Desert Eagle | Oxide Blaze (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042164",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042725",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043214",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043336",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043351",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043455",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043558",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043729",
-      "classid": "7993038660",
-      "instanceid": "6276583671",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
+      "name": "Five-SeveN | Silver Quartz",
+      "market_hash_name": "Five-SeveN | Silver Quartz (Factory New)",
       "type": "Mil-Spec Grade Pistol",
       "inspectLink": "",
       "tags": [
@@ -2649,25 +851,17 @@
       ]
     },
     {
-      "assetid": "16563043743",
-      "classid": "7993038660",
+      "assetid": "54763472805",
+      "classid": "4302203208",
       "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
+      "amount": 3,
+      "name": "Sticker | Astralis (Holo) | 2020 RMR",
+      "market_hash_name": "Sticker | Astralis (Holo) | 2020 RMR",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C2D2C2DA7BCBE2C2EAC6F2C6A0C7CAC2D228E6AAC2B2CAA9A582C8",
       "tags": [
         {
           "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -2679,31 +873,40 @@
           "name": ""
         },
         {
-          "category": "Exterior",
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
           "name": ""
         }
+      ],
+      "assetids": [
+        "54763472805",
+        "54763444930",
+        "54763443300"
       ]
     },
     {
-      "assetid": "16563043755",
-      "classid": "7993038660",
+      "assetid": "54801381043",
+      "classid": "5799821373",
       "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
+      "amount": 3,
+      "name": "Sticker | felps (Glitter) | Copenhagen 2024",
+      "market_hash_name": "Sticker | felps (Glitter) | Copenhagen 2024",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2068786870D1614868406C586C0A6D606878C45400681860775EE1A1",
       "tags": [
         {
           "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -2715,343 +918,40 @@
           "name": ""
         },
         {
-          "category": "Exterior",
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
           "name": ""
         }
+      ],
+      "assetids": [
+        "54801381043",
+        "54801379642",
+        "54800000843"
       ]
     },
     {
-      "assetid": "16563043765",
-      "classid": "7993038660",
-      "instanceid": "188530139",
+      "assetid": "54650956014",
+      "classid": "7993039752",
+      "instanceid": "9273048601",
       "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043797",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043811",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043821",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043830",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043835",
-      "classid": "7993038660",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042541",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042556",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043005",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043571",
-      "classid": "7993037023",
-      "instanceid": "6276400605",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
+      "name": "StatTrak™ Desert Eagle | Directive",
+      "market_hash_name": "StatTrak™ Desert Eagle | Directive (Field-Tested)",
+      "type": "StatTrak™ Restricted Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -3093,13 +993,13 @@
       ]
     },
     {
-      "assetid": "16563043690",
-      "classid": "7993037023",
-      "instanceid": "188530139",
+      "assetid": "54445044405",
+      "classid": "5835584431",
+      "instanceid": "9172839711",
       "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
+      "name": "USP-S",
+      "market_hash_name": "USP-S",
+      "type": "Stock Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -3108,370 +1008,6 @@
         },
         {
           "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043701",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043845",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043854",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043882",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563043909",
-      "classid": "7993037023",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Off World",
-      "market_hash_name": "Glock-18 | Off World (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "16563042184",
-      "classid": "7993036382",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Glock-18 | Warhawk",
-      "market_hash_name": "Glock-18 | Warhawk (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "51916239335",
-      "classid": "8246905126",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "USP-S | Silent Shot",
-      "market_hash_name": "USP-S | Silent Shot (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "51947309614",
-      "classid": "7993054945",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "MP9 | Pandora's Box",
-      "market_hash_name": "MP9 | Pandora's Box (Minimal Wear)",
-      "type": "Mil-Spec Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "51502494889",
-      "classid": "7993037585",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Five-SeveN | Heat Treated",
-      "market_hash_name": "Five-SeveN | Heat Treated (Field-Tested)",
-      "type": "Restricted Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "51965061149",
-      "classid": "7993036294",
-      "instanceid": "8080412380",
-      "amount": 1,
-      "name": "Tec-9 | Whiteout",
-      "market_hash_name": "Tec-9 | Whiteout (Minimal Wear)",
-      "type": "Restricted Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -3500,218 +1036,6 @@
         },
         {
           "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "15997337466",
-      "classid": "7993037364",
-      "instanceid": "7628425986",
-      "amount": 1,
-      "name": "Souvenir AUG | Sweeper",
-      "market_hash_name": "Souvenir AUG | Sweeper (Factory New)",
-      "type": "Souvenir Consumer Grade Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "17364669121",
-      "classid": "7993045565",
-      "instanceid": "7628425844",
-      "amount": 1,
-      "name": "Souvenir MP9 | Sand Dashed",
-      "market_hash_name": "Souvenir MP9 | Sand Dashed (Battle-Scarred)",
-      "type": "Souvenir Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "15661801553",
-      "classid": "7993036198",
-      "instanceid": "7628422855",
-      "amount": 1,
-      "name": "Souvenir MP9 | Storm",
-      "market_hash_name": "Souvenir MP9 | Storm (Field-Tested)",
-      "type": "Souvenir Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "15661800761",
-      "classid": "7993039541",
-      "instanceid": "7628435138",
-      "amount": 1,
-      "name": "Souvenir UMP-45 | Mudder",
-      "market_hash_name": "Souvenir UMP-45 | Mudder (Field-Tested)",
-      "type": "Souvenir Consumer Grade SMG",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
           "name": ""
         }
       ]

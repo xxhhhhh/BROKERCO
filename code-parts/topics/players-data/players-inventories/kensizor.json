@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/657680fd-36af-4fa3-a506-8e1f6e64a1ff",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-01T08:35:18.114Z",
+  "updatedAt": "2026-12-09T16:13:22.365Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 104,
-  "totalItemsGrouped": 101,
+  "totalItemsRaw": 121,
+  "totalItemsGrouped": 114,
   "items": [
     {
-      "assetid": "53439531487",
-      "classid": "7993041446",
-      "instanceid": "480085569",
+      "assetid": "54666969541",
+      "classid": "7993038920",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Karambit | Gamma Doppler",
-      "market_hash_name": "★ Karambit | Gamma Doppler (Factory New)",
+      "name": "★ M9 Bayonet | Doppler",
+      "market_hash_name": "★ M9 Bayonet | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206E7EB1FD94E7A96F76956D4ED76A46685E6D56958EB7886D2EB06F06511E6A56A4A4F8",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202030E5A3BFF3EB2138DC230083230826102318EA84E2C52360D02248025028F03BCBAA",
       "tags": [
         {
           "category": "Type",
@@ -51,26 +51,50 @@
           "name": ""
         }
       ],
-      "float": 0.026176681742,
-      "seed": 222,
-      "phase": "Phase 1"
+      "float": 0.021554131061,
+      "seed": 368,
+      "phase": "Phase 2"
     },
     {
-      "assetid": "53233542665",
-      "classid": "7993038924",
+      "assetid": "54666995662",
+      "classid": "7993038043",
       "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Talon Knife | Doppler",
-      "market_hash_name": "★ Talon Knife | Doppler (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EFFF6623324829EEF764EBCF3BE9C7E9DFECD7546F1305ECAF7BEE87D89FEB88AC46AD",
+      "name": "★ Sport Gloves | Vice",
+      "market_hash_name": "★ Sport Gloves | Vice (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
           "name": ""
         },
         {
-          "category": "Weapon",
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54601020688",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
           "name": ""
         },
         {
@@ -84,15 +108,8 @@
         {
           "category": "Rarity",
           "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
         }
-      ],
-      "float": 0.054443579167,
-      "seed": 148,
-      "phase": "Phase 1"
+      ]
     },
     {
       "assetid": "51930893209",
@@ -167,6 +184,42 @@
       ]
     },
     {
+      "assetid": "54044845103",
+      "classid": "7993038185",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "M4A1-S | Blue Phosphor",
+      "market_hash_name": "M4A1-S | Blue Phosphor (Factory New)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "45633491979",
       "classid": "7993037070",
       "instanceid": "302028390",
@@ -174,6 +227,42 @@
       "name": "Zeus x27 | Swamp DDPAT",
       "market_hash_name": "Zeus x27 | Swamp DDPAT (Factory New)",
       "type": "Consumer Grade Equipment",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53891861879",
+      "classid": "7993037725",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Five-SeveN | Autumn Thicket",
+      "market_hash_name": "Five-SeveN | Autumn Thicket (Battle-Scarred)",
+      "type": "Consumer Grade Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -287,6 +376,42 @@
       ]
     },
     {
+      "assetid": "54784649124",
+      "classid": "7993036220",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MP7 | Short Ochre",
+      "market_hash_name": "MP7 | Short Ochre (Field-Tested)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49500622881",
       "classid": "7993036965",
       "instanceid": "302028390",
@@ -395,12 +520,12 @@
       ]
     },
     {
-      "assetid": "51931518763",
-      "classid": "7993037424",
-      "instanceid": "8538890670",
+      "assetid": "54718465158",
+      "classid": "7993038319",
+      "instanceid": "7760605690",
       "amount": 1,
-      "name": "M4A1-S | Golden Coil",
-      "market_hash_name": "M4A1-S | Golden Coil (Factory New)",
+      "name": "M4A1-S | Player Two",
+      "market_hash_name": "M4A1-S | Player Two (Field-Tested)",
       "type": "Covert Rifle",
       "inspectLink": "",
       "tags": [
@@ -433,19 +558,43 @@
           "name": ""
         },
         {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
           "category": "TournamentTeam",
           "name": ""
         },
         {
-          "category": "TournamentTeam",
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53937969547",
+      "classid": "8712159050",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | kensizor (Holo, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | kensizor (Holo, Ranked) | Cologne 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A0B0A0B819A980A088A590A4C2A5A8A0B072FAC8A0D0A23F78CCDF",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
           "name": ""
         },
         {
@@ -455,7 +604,14 @@
         {
           "category": "ProPlayer",
           "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
         }
+      ],
+      "assetids": [
+        "53937969547"
       ]
     },
     {
@@ -829,6 +985,30 @@
       ]
     },
     {
+      "assetid": "54671783326",
+      "classid": "2750357959",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Howl Pin",
+      "market_hash_name": "Howl Pin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209686968E62B9B696BE90A692FE96E69E1E5D3FB8",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "41634945555",
       "classid": "6610970132",
       "instanceid": "565664004",
@@ -933,6 +1113,129 @@
       ]
     },
     {
+      "assetid": "53937969550",
+      "classid": "8712130892",
+      "instanceid": "143865972",
+      "amount": 5,
+      "name": "Sticker | kensizor (Gold, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | kensizor (Gold, Ranked) | Cologne 2026",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2001110119B8082101290731056304090111D25B690171036D967A78",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53937969550",
+        "53937969549",
+        "53937963022",
+        "53937963021",
+        "53937963020"
+      ]
+    },
+    {
+      "assetid": "54671782923",
+      "classid": "1988135454",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Bravo Pin",
+      "market_hash_name": "Bravo Pin",
+      "type": "High Grade Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C7D7C7DF26E8E7C7EFC4F7C3AFC7B7CF27875F69",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54671782377",
+      "classid": "2750358583",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Canals Pin",
+      "market_hash_name": "Canals Pin",
+      "type": "High Grade Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202333233BCF0C03230B2013274B23532B6E1C01CD",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54671783716",
+      "classid": "3759395308",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "City 17 Pin",
+      "market_hash_name": "City 17 Pin",
+      "type": "High Grade Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D4C4D4CC00F0F4D4FCD7E4D0BCD4A4DCE86B829A",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "35700028173",
       "classid": "3759394750",
       "instanceid": "188530139",
@@ -941,6 +1244,30 @@
       "market_hash_name": "CMB Pin",
       "type": "High Grade Collectible",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D0C0D0C801F4F0D0F8D3E0D4B8D0A0D8EFBECCD0",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54671784161",
+      "classid": "2750363399",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Guardian 3 Pin",
+      "market_hash_name": "Guardian 3 Pin",
+      "type": "High Grade Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E7F7E7FF0CC8C7E7CFE4D7E38FE797EF1B584DE9",
       "tags": [
         {
           "category": "Type",
@@ -2179,102 +2506,6 @@
       ]
     },
     {
-      "assetid": "49792678205",
-      "classid": "7993038071",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "P250 | Small Game",
-      "market_hash_name": "P250 | Small Game (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20DACA6728256463DBC2FEFA5CDCF2D9EADEE2046D562FD99AA9B2F8AADEE2C6DD50",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "27684150902",
-      "classid": "7993037982",
-      "instanceid": "6290968619",
-      "amount": 1,
-      "name": "P2000 | Oceanic",
-      "market_hash_name": "P2000 | Oceanic (Field-Tested)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208C9C7A30661CEB94ACAC2A88A48FBC88B4234D4D798FCC0D88EE89848C9C2F99EE86848D9C119991A3BB87B2EE86848E9C1B99919B3198B2EE89848F9C1699E4AFFC8472F77F04",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "34743494407",
       "classid": "7993036485",
       "instanceid": "6276368144",
@@ -2318,6 +2549,42 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54601020689",
+      "classid": "7993036672",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "FAMAS | Yeti Camo",
+      "market_hash_name": "FAMAS | Yeti Camo (Minimal Wear)",
+      "type": "Mil-Spec Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         }
       ]
@@ -2503,6 +2770,30 @@
       ]
     },
     {
+      "assetid": "54671784556",
+      "classid": "2750357196",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Easy Peasy Pin",
+      "market_hash_name": "Easy Peasy Pin",
+      "type": "Remarkable Collectible",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EDFDEDF51CC2CDEDC5E9DDE985ED9DE57AD34A9D",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49500418150",
       "classid": "3759394947",
       "instanceid": "188530139",
@@ -2570,37 +2861,6 @@
       ]
     },
     {
-      "assetid": "42026587410",
-      "classid": "6216373568",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Sticker | Hypnoteyes (Holo)",
-      "market_hash_name": "Sticker | Hypnoteyes (Holo)",
-      "type": "Remarkable Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206272627ADB6B42624A66526600676A6272935F0A62127517D7D78A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "42026587410"
-      ]
-    },
-    {
       "assetid": "46164680542",
       "classid": "7104650881",
       "instanceid": "188530139",
@@ -2641,6 +2901,100 @@
       ],
       "assetids": [
         "46164680542"
+      ]
+    },
+    {
+      "assetid": "53937969542",
+      "classid": "8711961757",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | kensizor (Foil, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | kensizor (Foil, Ranked) | Cologne 2026",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207666766ECF7F56765E72467214737E7666A72C1E760674993AD4CB",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53937969542"
+      ]
+    },
+    {
+      "assetid": "53937969541",
+      "classid": "8491421139",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | kensizor (Foil) | Cologne 2026",
+      "market_hash_name": "Sticker | kensizor (Foil) | Cologne 2026",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200616061EBF0F26062E02360264030E06168D536E067604715F5107",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53937969541"
       ]
     },
     {
@@ -3020,42 +3374,6 @@
       ]
     },
     {
-      "assetid": "46163727667",
-      "classid": "7993037292",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "P90 | Neoqueen",
-      "market_hash_name": "P90 | Neoqueen (Minimal Wear)",
-      "type": "Restricted SMG",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20DCCC6F76162077DDC4CFFC0DD5F4D8ECD8E46F083630DF9C64DDB4E7ACD46EE7DBA0",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "46164471119",
       "classid": "241581655",
       "instanceid": "6285611944",
@@ -3240,9 +3558,73 @@
       ]
     },
     {
+      "assetid": "54695948281",
+      "classid": "7993042570",
+      "instanceid": "9292225669",
+      "amount": 1,
+      "name": "StatTrak™ USP-S | Kill Confirmed",
+      "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Battle-Scarred)",
+      "type": "StatTrak™ Covert Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "51493260128",
       "classid": "7993043736",
-      "instanceid": "8835658683",
+      "instanceid": "9292811024",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Fire Serpent",
       "market_hash_name": "StatTrak™ AK-47 | Fire Serpent (Minimal Wear)",
@@ -3286,7 +3668,7 @@
     {
       "assetid": "51493260127",
       "classid": "7993043538",
-      "instanceid": "8617055986",
+      "instanceid": "9292811025",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Full Throttle",
       "market_hash_name": "StatTrak™ M4A4 | Full Throttle (Factory New)",
@@ -3330,7 +3712,7 @@
     {
       "assetid": "53319240943",
       "classid": "7993036413",
-      "instanceid": "8797615940",
+      "instanceid": "9244743414",
       "amount": 1,
       "name": "StatTrak™ AWP | Printstream",
       "market_hash_name": "StatTrak™ AWP | Printstream (Field-Tested)",
@@ -3382,7 +3764,7 @@
     {
       "assetid": "46163711450",
       "classid": "7993038707",
-      "instanceid": "188538805",
+      "instanceid": "188560604",
       "amount": 1,
       "name": "StatTrak™ P250 | Re.built",
       "market_hash_name": "StatTrak™ P250 | Re.built (Field-Tested)",
@@ -3418,7 +3800,7 @@
     {
       "assetid": "46163657596",
       "classid": "7993042175",
-      "instanceid": "188548322",
+      "instanceid": "188536825",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Hybrid",
       "market_hash_name": "StatTrak™ Five-SeveN | Hybrid (Well-Worn)",
@@ -3491,6 +3873,50 @@
         },
         {
           "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54662700307",
+      "classid": "5835570098",
+      "instanceid": "9232420912",
+      "amount": 1,
+      "name": "Desert Eagle",
+      "market_hash_name": "Desert Eagle",
+      "type": "Stock Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
           "name": ""
         },
         {

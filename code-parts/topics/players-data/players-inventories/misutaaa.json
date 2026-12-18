@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/931044ec-5357-4a84-905e-924b52c4a518",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-02T07:51:07.841Z",
+  "updatedAt": "2026-11-09T11:08:33.922Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 889,
-  "totalItemsGrouped": 835,
+  "totalItemsRaw": 894,
+  "totalItemsGrouped": 840,
   "items": [
     {
       "assetid": "53451669737",
@@ -58,7 +58,7 @@
     },
     {
       "assetid": "47326864845",
-      "classid": "7993040030",
+      "classid": "9214788776",
       "instanceid": "480085569",
       "amount": 1,
       "name": "★ Butterfly Knife | Crimson Web",
@@ -4402,6 +4402,34 @@
       "amount": 1,
       "name": "Danger Zone Case",
       "market_hash_name": "Danger Zone Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54480025444",
+      "classid": "4717330486",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Dreams & Nightmares Case",
+      "market_hash_name": "Dreams & Nightmares Case",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -9772,6 +9800,34 @@
       ]
     },
     {
+      "assetid": "54168948610",
+      "classid": "8246873714",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Dead Hand Terminal",
+      "market_hash_name": "Sealed Dead Hand Terminal",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "11114631845",
       "classid": "1293508920",
       "instanceid": "0",
@@ -13512,6 +13568,42 @@
       ]
     },
     {
+      "assetid": "54168948611",
+      "classid": "7993065807",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "SSG 08 | Sans Comic",
+      "market_hash_name": "SSG 08 | Sans Comic (Field-Tested)",
+      "type": "Consumer Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "32329343550",
       "classid": "7993035509",
       "instanceid": "188530139",
@@ -14061,6 +14153,30 @@
       "amount": 1,
       "name": "2024 Service Medal",
       "market_hash_name": "2024 Service Medal",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54169118235",
+      "classid": "7917182209",
+      "instanceid": "9099251663",
+      "amount": 1,
+      "name": "2026 Service Medal",
+      "market_hash_name": "2026 Service Medal",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -16922,6 +17038,42 @@
       "market_hash_name": "Tec-9 | VariCamo (Minimal Wear)",
       "type": "Industrial Grade Pistol",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%208999631A4B3F29889197A96288A18BB98DB1592601798AC97F8BE12188F98D6EAB6FD7",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54480025445",
+      "classid": "7993037589",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AK-47 | VariCamo Grey",
+      "market_hash_name": "AK-47 | VariCamo Grey (Battle-Scarred)",
+      "type": "Industrial Grade Rifle",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -25872,7 +26024,7 @@
     {
       "assetid": "42583186752",
       "classid": "7993060432",
-      "instanceid": "188540354",
+      "instanceid": "480093740",
       "amount": 1,
       "name": "StatTrak™ P250 | Undertow",
       "market_hash_name": "StatTrak™ P250 | Undertow (Field-Tested)",
@@ -25908,7 +26060,7 @@
     {
       "assetid": "20750090658",
       "classid": "7993044130",
-      "instanceid": "484927600",
+      "instanceid": "481000393",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Cyber Security",
       "market_hash_name": "StatTrak™ M4A4 | Cyber Security (Factory New)",
@@ -25944,7 +26096,7 @@
     {
       "assetid": "23254903739",
       "classid": "7993039572",
-      "instanceid": "480106978",
+      "instanceid": "480103267",
       "amount": 1,
       "name": "StatTrak™ MP9 | Hydra",
       "market_hash_name": "StatTrak™ MP9 | Hydra (Field-Tested)",
@@ -25980,7 +26132,7 @@
     {
       "assetid": "20750159037",
       "classid": "7993043782",
-      "instanceid": "188754880",
+      "instanceid": "188678280",
       "amount": 1,
       "name": "StatTrak™ P250 | See Ya Later",
       "market_hash_name": "StatTrak™ P250 | See Ya Later (Minimal Wear)",
@@ -26016,7 +26168,7 @@
     {
       "assetid": "40187980634",
       "classid": "7993044477",
-      "instanceid": "8835347860",
+      "instanceid": "9292242650",
       "amount": 1,
       "name": "StatTrak™ USP-S | The Traitor",
       "market_hash_name": "StatTrak™ USP-S | The Traitor (Factory New)",
@@ -26060,7 +26212,7 @@
     {
       "assetid": "20738969569",
       "classid": "7993042377",
-      "instanceid": "480152892",
+      "instanceid": "480131033",
       "amount": 1,
       "name": "StatTrak™ FAMAS | Commemoration",
       "market_hash_name": "StatTrak™ FAMAS | Commemoration (Factory New)",
@@ -27716,7 +27868,7 @@
     {
       "assetid": "23685489929",
       "classid": "7993039465",
-      "instanceid": "480091096",
+      "instanceid": "480088133",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Boost Protocol",
       "market_hash_name": "StatTrak™ Five-SeveN | Boost Protocol (Factory New)",

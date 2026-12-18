@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/a1d1b853-0d85-437f-9e21-2e9dea4976f5",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-26T04:45:44.991Z",
+  "updatedAt": "2026-12-15T23:32:30.006Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 354,
-  "totalItemsGrouped": 189,
+  "totalItemsRaw": 369,
+  "totalItemsGrouped": 204,
   "items": [
     {
       "assetid": "52191195947",
@@ -57,17 +57,21 @@
       ]
     },
     {
-      "assetid": "53381842719",
-      "classid": "3600651843",
-      "instanceid": "519977179",
+      "assetid": "54708532351",
+      "classid": "7993037250",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "Graffiti | Choke (Jungle Green)",
-      "market_hash_name": "Graffiti | Choke (Jungle Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E7F7E7FF22EDC7E7CFE6D7E385E0EFE7F77DF8D7EF8FE797F0A4897F19",
+      "name": "★ Karambit | Marble Fade",
+      "market_hash_name": "★ Karambit | Marble Fade (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
           "name": ""
         },
         {
@@ -79,16 +83,9 @@
           "name": ""
         },
         {
-          "category": "SprayColorCategory",
-          "name": ""
-        },
-        {
-          "category": "SprayCapsule",
+          "category": "Exterior",
           "name": ""
         }
-      ],
-      "assetids": [
-        "53381842719"
       ]
     },
     {
@@ -123,41 +120,6 @@
       ]
     },
     {
-      "assetid": "50917574454",
-      "classid": "3608084145",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "Sealed Graffiti | Choke (Jungle Green)",
-      "market_hash_name": "Sealed Graffiti | Choke (Jungle Green)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%207D6D7D65B9775D7D557C4D791F7A757D6DE7624D75157D0D6A9BFCD5D2",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        },
-        {
-          "category": "SprayCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "50917574454"
-      ]
-    },
-    {
       "assetid": "36160874301",
       "classid": "1989304901",
       "instanceid": "302028390",
@@ -189,14 +151,14 @@
       ]
     },
     {
-      "assetid": "30835780822",
-      "classid": "1989318261",
+      "assetid": "54746763311",
+      "classid": "1989302996",
       "instanceid": "302028390",
       "amount": 1,
-      "name": "Sealed Graffiti | Eye Spy (Jungle Green)",
-      "market_hash_name": "Sealed Graffiti | Eye Spy (Jungle Green)",
+      "name": "Sealed Graffiti | GGEZ (Battle Green)",
+      "market_hash_name": "Sealed Graffiti | GGEZ (Battle Green)",
       "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B4A4B4AC70BE94B49CB584B0D6B3BCB4A41BB984BCDCB4C4AC252D96A7",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2060706078A46A4060486150640267686070D06D5067086010788B53F6C2",
       "tags": [
         {
           "category": "Type",
@@ -216,7 +178,7 @@
         }
       ],
       "assetids": [
-        "30835780822"
+        "54746763311"
       ]
     },
     {
@@ -306,6 +268,106 @@
       ],
       "assetids": [
         "40217253764"
+      ]
+    },
+    {
+      "assetid": "54308045349",
+      "classid": "7993036958",
+      "instanceid": "6935039674",
+      "amount": 1,
+      "name": "AK-47 | Redline",
+      "market_hash_name": "AK-47 | Redline (Field-Tested)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54687862930",
+      "classid": "7993037836",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "M4A4 | Desolate Space",
+      "market_hash_name": "M4A4 | Desolate Space (Field-Tested)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
       ]
     },
     {
@@ -453,6 +515,42 @@
       ]
     },
     {
+      "assetid": "54041410680",
+      "classid": "7993035538",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MP9 | Buff Blue",
+      "market_hash_name": "MP9 | Buff Blue (Field-Tested)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52742679312",
       "classid": "7993036631",
       "instanceid": "302028390",
@@ -460,6 +558,42 @@
       "name": "SCAR-20 | Short Ochre",
       "market_hash_name": "SCAR-20 | Short Ochre (Field-Tested)",
       "type": "Consumer Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54308045350",
+      "classid": "7993035509",
+      "instanceid": "6311211211",
+      "amount": 1,
+      "name": "Desert Eagle | Printstream",
+      "market_hash_name": "Desert Eagle | Printstream (Minimal Wear)",
+      "type": "Covert Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -1801,6 +1935,30 @@
       ]
     },
     {
+      "assetid": "54041406830",
+      "classid": "7917182209",
+      "instanceid": "9067900945",
+      "amount": 1,
+      "name": "2026 Service Medal",
+      "market_hash_name": "2026 Service Medal",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "44314561339",
       "classid": "7153576678",
       "instanceid": "7104632311",
@@ -2123,6 +2281,34 @@
       "amount": 1,
       "name": "Shanghai 2024 Gold Coin",
       "market_hash_name": "Shanghai 2024 Gold Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54660183884",
+      "classid": "9265915710",
+      "instanceid": "9214799868",
+      "amount": 1,
+      "name": "Singapore 2026 Gold Coin",
+      "market_hash_name": "Singapore 2026 Gold Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -2503,10 +2689,10 @@
       ]
     },
     {
-      "assetid": "51140658535",
+      "assetid": "54046176197",
       "classid": "6216347811",
       "instanceid": "519977179",
-      "amount": 1,
+      "amount": 2,
       "name": "Charm | Lil' Cap Gun",
       "market_hash_name": "Charm | Lil' Cap Gun",
       "type": "High Grade Charm",
@@ -2530,7 +2716,70 @@
         }
       ],
       "assetids": [
+        "54046176197",
         "51140658535"
+      ]
+    },
+    {
+      "assetid": "53932381811",
+      "classid": "7545310511",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Charm | Splatter Cat",
+      "market_hash_name": "Charm | Splatter Cat",
+      "type": "High Grade Charm",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53932381811"
+      ]
+    },
+    {
+      "assetid": "53932382887",
+      "classid": "7545311092",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Charm | Whittle Guy",
+      "market_hash_name": "Charm | Whittle Guy",
+      "type": "High Grade Charm",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "KeychainCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53932382887"
       ]
     },
     {
@@ -4313,7 +4562,7 @@
       "assetid": "32079599742",
       "classid": "5327976239",
       "instanceid": "188530139",
-      "amount": 8,
+      "amount": 7,
       "name": "Sticker | kRaSnaL | Paris 2023",
       "market_hash_name": "Sticker | kRaSnaL | Paris 2023",
       "type": "High Grade Sticker",
@@ -4358,7 +4607,6 @@
         "32079517900",
         "32079510867",
         "32079508458",
-        "32079433403",
         "32079433013",
         "31562067254"
       ]
@@ -5957,6 +6205,134 @@
       ]
     },
     {
+      "assetid": "53991044523",
+      "classid": "7993036467",
+      "instanceid": "8841657847",
+      "amount": 1,
+      "name": "Desert Eagle | Tilted",
+      "market_hash_name": "Desert Eagle | Tilted (Factory New)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54225634048",
+      "classid": "7993035991",
+      "instanceid": "7138800012",
+      "amount": 1,
+      "name": "Glock-18 | High Beam",
+      "market_hash_name": "Glock-18 | High Beam (Factory New)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54665760768",
+      "classid": "7993038594",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Galil AR | O-Ranger",
+      "market_hash_name": "Galil AR | O-Ranger (Battle-Scarred)",
+      "type": "Industrial Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "29882511054",
       "classid": "7993036607",
       "instanceid": "188530139",
@@ -6137,6 +6513,42 @@
       ]
     },
     {
+      "assetid": "54225634046",
+      "classid": "7993035570",
+      "instanceid": "6277213348",
+      "amount": 1,
+      "name": "USP-S | Check Engine",
+      "market_hash_name": "USP-S | Check Engine (Minimal Wear)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "29441257974",
       "classid": "7993035745",
       "instanceid": "188530139",
@@ -6245,6 +6657,42 @@
       ]
     },
     {
+      "assetid": "54041458362",
+      "classid": "7993036233",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "MAG-7 | Foresight",
+      "market_hash_name": "MAG-7 | Foresight (Field-Tested)",
+      "type": "Mil-Spec Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "29537552828",
       "classid": "7993036611",
       "instanceid": "188530139",
@@ -6253,6 +6701,42 @@
       "market_hash_name": "Nova | Windblown (Minimal Wear)",
       "type": "Mil-Spec Grade Shotgun",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%205949E5CA94DD37417A79C251715A695D61A98DACB65A199958317729516B3229DD",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54046179284",
+      "classid": "8637410988",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "MAC-10 | Arabesque Mosaic",
+      "market_hash_name": "MAC-10 | Arabesque Mosaic (Field-Tested)",
+      "type": "Mil-Spec Grade SMG",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -6541,6 +7025,42 @@
       "market_hash_name": "UMP-45 | Roadblock (Field-Tested)",
       "type": "Mil-Spec Grade SMG",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BEAE05351F63CEA6A69E3BB796BD8EBA861A25224DBDFE26BBD679BFCEB66B20738A",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54225634047",
+      "classid": "7993036266",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AWP | Acheron",
+      "market_hash_name": "AWP | Acheron (Field-Tested)",
+      "type": "Mil-Spec Grade Sniper Rifle",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -7827,6 +8347,54 @@
       ]
     },
     {
+      "assetid": "54231756667",
+      "classid": "7993040280",
+      "instanceid": "6276506422",
+      "amount": 1,
+      "name": "Souvenir M4A1-S | Mud-Spec",
+      "market_hash_name": "Souvenir M4A1-S | Mud-Spec (Field-Tested)",
+      "type": "Souvenir Industrial Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "28795301296",
       "classid": "7993040694",
       "instanceid": "6276316186",
@@ -7925,7 +8493,7 @@
     {
       "assetid": "36796161678",
       "classid": "7993038803",
-      "instanceid": "480262988",
+      "instanceid": "480147977",
       "amount": 1,
       "name": "StatTrak™ Galil AR | Chromatic Aberration",
       "market_hash_name": "StatTrak™ Galil AR | Chromatic Aberration (Minimal Wear)",

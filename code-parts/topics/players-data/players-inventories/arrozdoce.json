@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/c2909bae-8d95-4573-a9b3-d292aeae9802",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-27T14:30:31.005Z",
+  "updatedAt": "2026-12-13T17:48:53.072Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 121,
-  "totalItemsGrouped": 121,
+  "totalItemsRaw": 95,
+  "totalItemsGrouped": 94,
   "items": [
     {
       "assetid": "47157176420",
@@ -129,7 +129,7 @@
     },
     {
       "assetid": "42272855767",
-      "classid": "7993041006",
+      "classid": "9214789115",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Talon Knife | Case Hardened",
@@ -147,62 +147,6 @@
         },
         {
           "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "52901216053",
-      "classid": "8247316025",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "★ Driver Gloves | Brocade Flowers",
-      "market_hash_name": "★ Driver Gloves | Brocade Flowers (Minimal Wear)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "52900849980",
-      "classid": "8247419295",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Driver Gloves | Garden",
-      "market_hash_name": "★ Driver Gloves | Garden (Field-Tested)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
           "name": ""
         },
         {
@@ -668,34 +612,6 @@
       ]
     },
     {
-      "assetid": "52920921038",
-      "classid": "5710094579",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Kilowatt Case",
-      "market_hash_name": "Kilowatt Case",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "50258134107",
       "classid": "5189384637",
       "instanceid": "302028390",
@@ -814,6 +730,30 @@
       ]
     },
     {
+      "assetid": "34246191806",
+      "classid": "191923205",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Name Tag",
+      "market_hash_name": "Name Tag",
+      "type": "Base Grade Tag",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20819181993188A181A980B185E981F1832B2E052F",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52776365010",
       "classid": "6195246388",
       "instanceid": "302028390",
@@ -877,6 +817,90 @@
       ]
     },
     {
+      "assetid": "54683040376",
+      "classid": "7993037632",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "USP-S | Orion",
+      "market_hash_name": "USP-S | Orion (Factory New)",
+      "type": "Classified Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "37158907890",
+      "classid": "188530330",
+      "instanceid": "9236342569",
+      "amount": 1,
+      "name": "AK-47 | Case Hardened",
+      "market_hash_name": "AK-47 | Case Hardened (Field-Tested)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "45980042615",
       "classid": "188530280",
       "instanceid": "6286838820",
@@ -924,6 +948,50 @@
         },
         {
           "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "43018455189",
+      "classid": "7993035908",
+      "instanceid": "6276336777",
+      "amount": 1,
+      "name": "AK-47 | Searing Rage",
+      "market_hash_name": "AK-47 | Searing Rage (Field-Tested)",
+      "type": "Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
           "name": ""
         },
         {
@@ -1077,333 +1145,13 @@
       ]
     },
     {
-      "assetid": "49624865710",
-      "classid": "7993043562",
-      "instanceid": "8077102237",
-      "amount": 1,
-      "name": "M4A4 | Howl",
-      "market_hash_name": "M4A4 | Howl (Field-Tested)",
-      "type": "Contraband Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205242FCE5AFBCEA534A4272E7507A5562566AFDF296A35112AD50304B5A5442BE6F4F5252D26D7F52528A136F927D56EE1752C73A6E304B5A5442FC114F5252D26D7F525212106FD21FD6E917F2704DEF3A41225A0AF5CA88",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021539",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021544",
-      "classid": "7993040159",
-      "instanceid": "6277515253",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021550",
-      "classid": "7993040159",
-      "instanceid": "6278081021",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021552",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021558",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021567",
-      "classid": "7993040159",
-      "instanceid": "6276355164",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021573",
-      "classid": "7993040159",
-      "instanceid": "6276766896",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021585",
-      "classid": "7993040159",
+      "assetid": "38822986052",
+      "classid": "7993037299",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
+      "name": "AK-47 | Inheritance",
+      "market_hash_name": "AK-47 | Inheritance (Minimal Wear)",
+      "type": "Covert Rifle",
       "inspectLink": "",
       "tags": [
         {
@@ -1433,849 +1181,13 @@
       ]
     },
     {
-      "assetid": "47882021591",
-      "classid": "7993040159",
-      "instanceid": "480085569",
+      "assetid": "44525428603",
+      "classid": "7993037299",
+      "instanceid": "7571670769",
       "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021598",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021606",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021624",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021629",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021633",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021641",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021654",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021656",
-      "classid": "7993040159",
-      "instanceid": "6276844540",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021666",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021688",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021696",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021704",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021721",
-      "classid": "7993040159",
-      "instanceid": "7418710498",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021736",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021772",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021776",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021785",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021797",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021801",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021807",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021825",
-      "classid": "7993040159",
-      "instanceid": "6296850600",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021829",
-      "classid": "7993040159",
-      "instanceid": "6277382785",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
+      "name": "AK-47 | Inheritance",
+      "market_hash_name": "AK-47 | Inheritance (Minimal Wear)",
+      "type": "Covert Rifle",
       "inspectLink": "",
       "tags": [
         {
@@ -2313,401 +1225,9 @@
         {
           "category": "ProPlayer",
           "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021844",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
         },
         {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021852",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021859",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021867",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021876",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021880",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021886",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021915",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021921",
-      "classid": "7993040159",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021932",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "47882021944",
-      "classid": "7993040159",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "Five-SeveN | Angry Mob",
-      "market_hash_name": "Five-SeveN | Angry Mob (Minimal Wear)",
-      "type": "Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
+          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -3149,6 +1669,148 @@
       ]
     },
     {
+      "assetid": "47835376234",
+      "classid": "7729529279",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | fEAR (Gold) | Budapest 2025",
+      "market_hash_name": "Sticker | fEAR (Gold) | Budapest 2025",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204C5C4C54F5456C4C644A7C482E49444C5C9D02244C3C44170668DF",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "47835376234"
+      ]
+    },
+    {
+      "assetid": "47780243005",
+      "classid": "7729780647",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | History (Gold) | Budapest 2025",
+      "market_hash_name": "Sticker | History (Gold) | Budapest 2025",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206A7A6A72D3634A6A426C5A6E086F626A7A9B25026A1A628C2FF085",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "47780243005"
+      ]
+    },
+    {
+      "assetid": "37409324764",
+      "classid": "5800032894",
+      "instanceid": "188530139",
+      "amount": 2,
+      "name": "Sticker | isak (Gold) | Copenhagen 2024",
+      "market_hash_name": "Sticker | isak (Gold) | Copenhagen 2024",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2078687860C1715878507E487C1A7D7078688A431078087054A4B5CB",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "37409324764",
+        "37409302254"
+      ]
+    },
+    {
       "assetid": "38011333885",
       "classid": "1989292451",
       "instanceid": "188530139",
@@ -3184,6 +1846,33 @@
       ]
     },
     {
+      "assetid": "54667818695",
+      "classid": "9214798518",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Music Kit | Noisestorm, Crab Rave",
+      "market_hash_name": "Music Kit | Noisestorm, Crab Rave",
+      "type": "High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20283828308A220828002B182C4028582AA0294566E8E2DA",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54667818695"
+      ]
+    },
+    {
       "assetid": "33543442779",
       "classid": "5537026493",
       "instanceid": "0",
@@ -3208,6 +1897,81 @@
       ],
       "assetids": [
         "33543442779"
+      ]
+    },
+    {
+      "assetid": "54667819403",
+      "classid": "9214798520",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Music Kit | Vicetone & Cozi Zuehlsdorff, Nevada",
+      "market_hash_name": "Music Kit | Vicetone & Cozi Zuehlsdorff, Nevada",
+      "type": "High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D8C8D8C07AD2F8D8F0DBE8DCB0D8A8DA50D9A8827B091B",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54667819403"
+      ]
+    },
+    {
+      "assetid": "40067232916",
+      "classid": "201731116",
+      "instanceid": "9236342568",
+      "amount": 1,
+      "name": "Glock-18 | Sand Dune",
+      "market_hash_name": "Glock-18 | Sand Dune (Factory New)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
       ]
     },
     {
@@ -3407,6 +2171,42 @@
       ]
     },
     {
+      "assetid": "34246479857",
+      "classid": "7993035927",
+      "instanceid": "6276426778",
+      "amount": 1,
+      "name": "M4A4 | Converter",
+      "market_hash_name": "M4A4 | Converter (Factory New)",
+      "type": "Mil-Spec Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "47238217492",
       "classid": "7993036650",
       "instanceid": "188530139",
@@ -3482,42 +2282,6 @@
       "market_hash_name": "Zeus x27 | Tosai (Factory New)",
       "type": "Restricted Equipment",
       "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "45889783664",
-      "classid": "188530424",
-      "instanceid": "6276525351",
-      "amount": 1,
-      "name": "Desert Eagle | Blaze",
-      "market_hash_name": "Desert Eagle | Blaze (Factory New)",
-      "type": "Restricted Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203626C6B8CCCF9C372E3716131E3206320ED7EFFAD03576B131543C3E3226E5122B3636B6095E31462132FAC143",
       "tags": [
         {
           "category": "Type",
@@ -3690,14 +2454,14 @@
       ]
     },
     {
-      "assetid": "45918256249",
-      "classid": "188530425",
-      "instanceid": "6276313411",
+      "assetid": "47923771912",
+      "classid": "7993042793",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "Glock-18 | Fade",
-      "market_hash_name": "Glock-18 | Fade (Factory New)",
+      "name": "Glock-18 | Ramese's Reach",
+      "market_hash_name": "Glock-18 | Ramese's Reach (Minimal Wear)",
       "type": "Restricted Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204A5AB3B289CDE14B524E6A6C624E7A4E72EECED3AE490AF74E284E424A5A6F226D3A4A563FB701",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -3922,6 +2686,42 @@
       ]
     },
     {
+      "assetid": "47923771996",
+      "classid": "7993040929",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "MAC-10 | Heat",
+      "market_hash_name": "MAC-10 | Heat (Field-Tested)",
+      "type": "Restricted SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "41738523614",
       "classid": "7993038522",
       "instanceid": "188530139",
@@ -3953,6 +2753,58 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "28565457444",
+      "classid": "7993042927",
+      "instanceid": "7628574968",
+      "amount": 1,
+      "name": "Souvenir USP-S | Royal Blue",
+      "market_hash_name": "Souvenir USP-S | Royal Blue (Field-Tested)",
+      "type": "Souvenir Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -3994,9 +2846,126 @@
       ]
     },
     {
+      "assetid": "43099486233",
+      "classid": "7993041903",
+      "instanceid": "188530170",
+      "amount": 1,
+      "name": "StatTrak™ UMP-45 | K.O. Factory",
+      "market_hash_name": "StatTrak™ UMP-45 | K.O. Factory (Well-Worn)",
+      "type": "StatTrak™ Classified SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54667794234",
+      "classid": "4597434498",
+      "instanceid": "1309594166",
+      "amount": 1,
+      "name": "StatTrak™ Music Kit | bbno$, u mad!",
+      "market_hash_name": "StatTrak™ Music Kit | bbno$, u mad!",
+      "type": "StatTrak™ High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204252425AE04862426A41724B0A4312422A423240CA437ED12652B1",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54667794234"
+      ]
+    },
+    {
+      "assetid": "54667795569",
+      "classid": "6140433887",
+      "instanceid": "188530170",
+      "amount": 1,
+      "name": "StatTrak™ Music Kit | Dren McDonald, Coffee! Kofe! Kahveh!",
+      "market_hash_name": "StatTrak™ Music Kit | Dren McDonald, Coffee! Kofe! Kahveh!",
+      "type": "StatTrak™ High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200E1E0E16AC042E0E260D3E07460F5E0E660E7E06860F5F2BA09CA1",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54667795569"
+      ]
+    },
+    {
+      "assetid": "54667811340",
+      "classid": "4365741454",
+      "instanceid": "1309594166",
+      "amount": 1,
+      "name": "StatTrak™ Music Kit | Neck Deep, The Lowlife Pack",
+      "market_hash_name": "StatTrak™ Music Kit | Neck Deep, The Lowlife Pack",
+      "type": "StatTrak™ High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205747574FF55D77577F54675E1F5607573F572755DF5663C28C42FB",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54667811340"
+      ]
+    },
+    {
       "assetid": "42275184547",
       "classid": "7993037503",
-      "instanceid": "8810939421",
+      "instanceid": "8352546554",
       "amount": 1,
       "name": "StatTrak™ USP-S | Torque",
       "market_hash_name": "StatTrak™ USP-S | Torque (Factory New)",
@@ -4038,9 +3007,57 @@
       ]
     },
     {
+      "assetid": "36616798370",
+      "classid": "7993036765",
+      "instanceid": "6652843889",
+      "amount": 1,
+      "name": "StatTrak™ Desert Eagle | Naga",
+      "market_hash_name": "StatTrak™ Desert Eagle | Naga (Well-Worn)",
+      "type": "StatTrak™ Restricted Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "46451946093",
       "classid": "7993037232",
-      "instanceid": "188532627",
+      "instanceid": "188547281",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Liquidation",
       "market_hash_name": "StatTrak™ M4A1-S | Liquidation (Minimal Wear)",

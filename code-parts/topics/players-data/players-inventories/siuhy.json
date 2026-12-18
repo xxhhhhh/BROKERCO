@@ -7,26 +7,28 @@
   "name": "Kamil Szkaradek",
   "nationality": "Poland",
   "born": "26.08.2002",
+  "isContentCreator": false,
   "twitch": "siuhy",
   "faceit": "https://faceitdb.com/profile/faceit/12f88420-2da0-497e-92bd-8270d246b428",
-  "isContentCreator": false,
-  "updatedAt": "2026-04-22T12:48:15.339Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Steam profile is private (private)",
-  "inventoryVisible": false,
-  "totalItemsRaw": 29,
-  "totalItemsGrouped": 29,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-08T14:18:20.847Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 36,
+  "totalItemsGrouped": 36,
   "items": [
     {
-      "assetid": "47338726126",
-      "classid": "7993039401",
-      "instanceid": "480085569",
+      "assetid": "54638662952",
+      "classid": "7993042363",
+      "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Bowie Knife | Black Laminate",
-      "market_hash_name": "★ Bowie Knife | Black Laminate (Field-Tested)",
+      "name": "★ Bayonet | Doppler",
+      "market_hash_name": "★ Bayonet | Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2060708EA58ECCD06178E26440B5684866506358EEFFAD916320BE61087A106468AA0A25",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206777CFCDB8A2AC667F936447F8644F6157645F8AE5C68F6427DC620F71176F4D9647AB",
       "tags": [
         {
           "category": "Type",
@@ -34,10 +36,6 @@
         },
         {
           "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
           "name": ""
         },
         {
@@ -52,17 +50,20 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.033265519887,
+      "seed": 699,
+      "phase": "Ruby"
     },
     {
-      "assetid": "49874235338",
-      "classid": "7993040251",
+      "assetid": "54436175117",
+      "classid": "7993039401",
       "instanceid": "480085569",
       "amount": 1,
-      "name": "★ Butterfly Knife | Bright Water",
-      "market_hash_name": "★ Butterfly Knife | Bright Water (Factory New)",
+      "name": "★ Bowie Knife | Black Laminate",
+      "market_hash_name": "★ Bowie Knife | Black Laminate (Field-Tested)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204353899CB2A6FA425BC0476380476B4573407B839BF1AB4003F4412B40334761C3B171",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -155,6 +156,34 @@
       ]
     },
     {
+      "assetid": "54713791992",
+      "classid": "8256297577",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Specialist Gloves | Pillow Punchers",
+      "market_hash_name": "★ Specialist Gloves | Pillow Punchers (Factory New)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50209932802",
       "classid": "7993039827",
       "instanceid": "188530139",
@@ -178,6 +207,34 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53894231873",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
           "name": ""
         }
       ]
@@ -286,6 +343,90 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53894239802",
+      "classid": "7993037513",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MP9 | Pine",
+      "market_hash_name": "MP9 | Pine (Factory New)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "28517491712",
+      "classid": "7993035620",
+      "instanceid": "6341428547",
+      "amount": 1,
+      "name": "AK-47 | Asiimov",
+      "market_hash_name": "AK-47 | Asiimov (Minimal Wear)",
+      "type": "Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -789,6 +930,114 @@
       ]
     },
     {
+      "assetid": "54195084766",
+      "classid": "8637410991",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Nova | Morning Sun",
+      "market_hash_name": "Nova | Morning Sun (Minimal Wear)",
+      "type": "Industrial Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54195081584",
+      "classid": "8637410424",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "PP-Bizon | Traitor",
+      "market_hash_name": "PP-Bizon | Traitor (Well-Worn)",
+      "type": "Industrial Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54195085624",
+      "classid": "8637410423",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "SCAR-20 | Sirocco Script",
+      "market_hash_name": "SCAR-20 | Sirocco Script (Minimal Wear)",
+      "type": "Industrial Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "50653254423",
       "classid": "8246892803",
       "instanceid": "188530139",
@@ -863,7 +1112,7 @@
     {
       "assetid": "50653231070",
       "classid": "8246999731",
-      "instanceid": "188532466",
+      "instanceid": "188532978",
       "amount": 1,
       "name": "StatTrak™ P250 | Kintsugi",
       "market_hash_name": "StatTrak™ P250 | Kintsugi (Well-Worn)",

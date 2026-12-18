@@ -7,22 +7,20 @@
   "name": "Maximiliano Gonzalez",
   "nationality": "Uruguay",
   "born": "15.06.1999",
-  "isContentCreator": false,
   "twitch": "maxgzez",
   "faceit": "https://faceitdb.com/profile/faceit/591bb340-cb1b-4407-8e95-84e951830e64",
-  "appid": 730,
-  "contextid": "2",
-  "updatedAt": "2026-07-29T06:04:40.715Z",
-  "inventoryVisible": true,
-  "fetchOk": true,
-  "fetchStatus": 200,
-  "fetchError": "",
-  "totalItemsRaw": 55,
-  "totalItemsGrouped": 54,
+  "isContentCreator": false,
+  "updatedAt": "2026-11-28T11:35:27.681Z",
+  "fetchOk": false,
+  "fetchStatus": 403,
+  "fetchError": "Steam profile is private (private)",
+  "inventoryVisible": false,
+  "totalItemsRaw": 62,
+  "totalItemsGrouped": 60,
   "items": [
     {
       "assetid": "51614840926",
-      "classid": "7993038523",
+      "classid": "9214794254",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Talon Knife | Blue Steel",
@@ -59,7 +57,7 @@
     {
       "assetid": "40127092444",
       "classid": "7993056714",
-      "instanceid": "188639461",
+      "instanceid": "188704359",
       "amount": 1,
       "name": "★ StatTrak™ Butterfly Knife | Night",
       "market_hash_name": "★ StatTrak™ Butterfly Knife | Night (Minimal Wear)",
@@ -724,6 +722,49 @@
       ]
     },
     {
+      "assetid": "54583130840",
+      "classid": "9214807376",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | 9z Team (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker | 9z Team (Holo) | Singapore 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200515051DBC0C25052D00350167000D051581586D057507D086D8F1",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54583130840"
+      ]
+    },
+    {
       "assetid": "51831099267",
       "classid": "8490840351",
       "instanceid": "143865972",
@@ -768,6 +809,53 @@
       ],
       "assetids": [
         "51831099267"
+      ]
+    },
+    {
+      "assetid": "54583130843",
+      "classid": "9214887108",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | max (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker | max (Holo) | Singapore 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201202120AAB1B32123A17221670171A1202B7737A1262107E409864",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54583130843"
       ]
     },
     {
@@ -967,6 +1055,49 @@
       ]
     },
     {
+      "assetid": "53954124397",
+      "classid": "8711989101",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | 9z Team (Gold, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | 9z Team (Gold, Ranked) | Cologne 2026",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20AABAAAB213A38AAA82AC9AAEC8AFA2AABA38F2C2AADAA85F2950FD",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53954124397"
+      ]
+    },
+    {
       "assetid": "25702045008",
       "classid": "4840481080",
       "instanceid": "188530139",
@@ -1014,14 +1145,14 @@
       ]
     },
     {
-      "assetid": "51831099266",
+      "assetid": "53954124396",
       "classid": "8491063003",
       "instanceid": "143865972",
-      "amount": 1,
+      "amount": 2,
       "name": "Sticker | max (Gold) | Cologne 2026",
       "market_hash_name": "Sticker | max (Gold) | Cologne 2026",
       "type": "Extraordinary Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E8F8E8F051E1C8E8C0EED8EC8AEDE0E8F83DBC80E898EA625EF8BB",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%200B1B0B13B2022B0B230D3B0F690E030B1BDE5F630B7B09B4A6D4E3",
       "tags": [
         {
           "category": "Type",
@@ -1057,7 +1188,55 @@
         }
       ],
       "assetids": [
+        "53954124396",
         "51831099266"
+      ]
+    },
+    {
+      "assetid": "54583130844",
+      "classid": "9214887106",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | max (Gold) | Singapore 2026",
+      "market_hash_name": "Sticker | max (Gold) | Singapore 2026",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206575657DDC6C45654D63556107606D6575C3040D651567EBB2E97E",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54583130844"
       ]
     },
     {
@@ -1132,6 +1311,53 @@
       ],
       "assetids": [
         "51831099269"
+      ]
+    },
+    {
+      "assetid": "54583130841",
+      "classid": "9214833026",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | max | Singapore 2026",
+      "market_hash_name": "Sticker | max | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205444544CED5D74547C57645036515C5444F7353C5424565F13852D",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54583130841"
       ]
     },
     {
@@ -1623,6 +1849,53 @@
       ],
       "assetids": [
         "51831099268"
+      ]
+    },
+    {
+      "assetid": "54583130842",
+      "classid": "9214887109",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | max (Foil) | Singapore 2026",
+      "market_hash_name": "Sticker | max (Foil) | Singapore 2026",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2068786870D1614868406C586C0A6D606878CC090068186A2F124076",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54583130842"
       ]
     },
     {

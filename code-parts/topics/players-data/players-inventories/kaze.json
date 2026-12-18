@@ -7,16 +7,18 @@
   "name": "Andrew Keong",
   "nationality": "Malaysia",
   "born": "22.07.1994",
+  "isContentCreator": false,
   "twitch": "kaze1",
   "faceit": "https://faceitdb.com/profile/faceit/7125ec04-77d6-45f0-b932-1a8b4f37628b",
-  "isContentCreator": false,
-  "updatedAt": "2026-06-25T07:40:44.898Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Inventory is private or unavailable",
-  "inventoryVisible": false,
-  "totalItemsRaw": 91,
-  "totalItemsGrouped": 81,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-14T19:21:39.255Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 88,
+  "totalItemsGrouped": 78,
   "items": [
     {
       "assetid": "34175862821",
@@ -27,42 +29,6 @@
       "market_hash_name": "★ Butterfly Knife | Slaughter (Factory New)",
       "type": "★ Covert Knife",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20FEEE5B6E575681E67DFADEC5D6F8CEFDC6424F1119FDBE11FC96F78EF692D6C46A",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "38323050263",
-      "classid": "7622299488",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Skeleton Knife",
-      "market_hash_name": "★ Skeleton Knife",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20160681B8FBF798170E9B1236163E1026152EEDBC99E71556F0127E12661E14D3B5C2",
       "tags": [
         {
           "category": "Type",
@@ -147,37 +113,6 @@
       ],
       "assetids": [
         "42841306417"
-      ]
-    },
-    {
-      "assetid": "48993044602",
-      "classid": "1989296088",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Graffiti | Ninja (Princess Pink)",
-      "market_hash_name": "Sealed Graffiti | Ninja (Princess Pink)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209B8B9B835F91BB9BB39AAB9FF99C939B8B3796AB8AF39BEB83B107AA13",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "48993044602"
       ]
     },
     {
@@ -309,6 +244,42 @@
       "market_hash_name": "SSG 08 | Death Strike (Factory New)",
       "type": "Classified Sniper Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%205C4CA2F6B8C8C95D44747CC05474596C5864F7F4BCB55F1CEB5834562C58FE5D4B545C4C5E61EC4B971D19F356306311ED9D561C0C93F95F4E2162EC",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "42952799704",
+      "classid": "241575744",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AUG | Storm",
+      "market_hash_name": "AUG | Storm (Field-Tested)",
+      "type": "Consumer Grade Rifle",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -1297,6 +1268,34 @@
       ]
     },
     {
+      "assetid": "54632987172",
+      "classid": "9241415173",
+      "instanceid": "9214799242",
+      "amount": 1,
+      "name": "Singapore 2026 Silver Coin",
+      "market_hash_name": "Singapore 2026 Silver Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "24805909030",
       "classid": "3186110273",
       "instanceid": "188530139",
@@ -1544,37 +1543,6 @@
       ]
     },
     {
-      "assetid": "46687396197",
-      "classid": "4966008657",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "Sticker | Rush More",
-      "market_hash_name": "Sticker | Rush More",
-      "type": "High Grade Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CBDBCBD372C2EBCBE3C8FBCFA9CEC3CBDB63E5A3CBBBC302085FBD",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "StickerCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "46687396197"
-      ]
-    },
-    {
       "assetid": "41740109367",
       "classid": "7993036349",
       "instanceid": "519977179",
@@ -1707,6 +1675,49 @@
       ]
     },
     {
+      "assetid": "52875835043",
+      "classid": "8490814301",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | TYLOO (Foil) | Cologne 2026",
+      "market_hash_name": "Sticker | TYLOO (Foil) | Cologne 2026",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E4F4E4FC5DEDC4E4CCE0D4E086E1ECE4F402B58CE494E6550E4306",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "52875835043"
+      ]
+    },
+    {
       "assetid": "18577881475",
       "classid": "7993041182",
       "instanceid": "188530139",
@@ -1823,178 +1834,6 @@
       ]
     },
     {
-      "assetid": "52488071596",
-      "classid": "7993036409",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "M4A1-S | Glitched Paint",
-      "market_hash_name": "M4A1-S | Glitched Paint (Field-Tested)",
-      "type": "Restricted Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "46687979153",
-      "classid": "7993035945",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "M4A1-S | Liquidation",
-      "market_hash_name": "M4A1-S | Liquidation (Field-Tested)",
-      "type": "Restricted Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206979F8E4A19FC468715549D563416D596D51C7F9F89D6A298C6B0143196179C528E9",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "44928227250",
-      "classid": "7993037153",
-      "instanceid": "7274765403",
-      "amount": 1,
-      "name": "Souvenir P250 | Drought",
-      "market_hash_name": "Souvenir P250 | Drought (Field-Tested)",
-      "type": "Souvenir Consumer Grade Pistol",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20D3C3617C6A7C74D2CBF7F36AD5FBD2E3DFEB7C180822D093D0B1D6DBD0C33E90B1D6DBD3C302EEB1D6DBD7C34290B1D6DBD6C32A91BB9DA3DB71D2C5DBD3C3F7EE68A46B939639FA3AED9E34DA78938B0DD26150D7D3",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "40769310843",
-      "classid": "7993041691",
-      "instanceid": "6434592528",
-      "amount": 1,
-      "name": "Souvenir AUG | Sweeper",
-      "market_hash_name": "Souvenir AUG | Sweeper (Minimal Wear)",
-      "type": "Souvenir Consumer Grade Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CCDC376C653C5BCDD4C4EC56CAE4CDFCC0F47D4C5321CF8CD8AEC9C4CEDC17F2AEC9C4C8DC57C1AEC9C4CDDC37F1AEC9C4CCDC7FF2A4CDBCC4BD7EB73E",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "44928202676",
       "classid": "7993036174",
       "instanceid": "7274763822",
@@ -2047,58 +1886,6 @@
       ]
     },
     {
-      "assetid": "16673920150",
-      "classid": "7993039010",
-      "instanceid": "7628431211",
-      "amount": 1,
-      "name": "Souvenir UMP-45 | Facility Dark",
-      "market_hash_name": "Souvenir UMP-45 | Facility Dark (Minimal Wear)",
-      "type": "Souvenir Consumer Grade SMG",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%208292142B5D0CBC9A9AA20884AA83B28EBA6B3D4A7281C23786E0968A829214A29F82828282A7828202BDAF82828282E0968A8392609D9F82828282A7828202BDAF82828282E0968A8092349D9F82828282A7828202BDAF82828282E0968A819237A29F82828282A7828202BDAF82828282EA83F28A66BD370E",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "21560900193",
       "classid": "7993040688",
       "instanceid": "7635279734",
@@ -2146,58 +1933,6 @@
         },
         {
           "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "48862667049",
-      "classid": "7993036553",
-      "instanceid": "7907037413",
-      "amount": 1,
-      "name": "Souvenir M4A1-S | Wash me plz",
-      "market_hash_name": "Souvenir M4A1-S | Wash me plz (Field-Tested)",
-      "type": "Souvenir Industrial Grade Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204A5AE3888EC9FC4B52766AEA4B62487A4672989BCCBE490AD649284F42485ADE01284F424A5A9877284F424B5AD200284F424E5A9200220D3A42E84B5C424A5A19773C7B560A0FE6ACE37407864ABF0A129B4C633F926C",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
           "name": ""
         }
       ]
@@ -2361,7 +2096,7 @@
     {
       "assetid": "12894804854",
       "classid": "7993043784",
-      "instanceid": "480406669",
+      "instanceid": "481513146",
       "amount": 1,
       "name": "StatTrak™ CZ75-Auto | Xiangliu",
       "market_hash_name": "StatTrak™ CZ75-Auto | Xiangliu (Factory New)",
@@ -2397,7 +2132,7 @@
     {
       "assetid": "28793544955",
       "classid": "7993045069",
-      "instanceid": "188530564",
+      "instanceid": "188530292",
       "amount": 1,
       "name": "StatTrak™ Dual Berettas | Melondrama",
       "market_hash_name": "StatTrak™ Dual Berettas | Melondrama (Factory New)",
@@ -2431,9 +2166,45 @@
       ]
     },
     {
+      "assetid": "16503100568",
+      "classid": "7993042369",
+      "instanceid": "188726689",
+      "amount": 1,
+      "name": "StatTrak™ AUG | Stymphalian",
+      "market_hash_name": "StatTrak™ AUG | Stymphalian (Minimal Wear)",
+      "type": "StatTrak™ Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "16425321779",
       "classid": "7993041727",
-      "instanceid": "7755811175",
+      "instanceid": "9137096598",
       "amount": 1,
       "name": "StatTrak™ SG 553 | Cyrex",
       "market_hash_name": "StatTrak™ SG 553 | Cyrex (Field-Tested)",
@@ -2481,7 +2252,7 @@
     {
       "assetid": "16424828425",
       "classid": "7993039992",
-      "instanceid": "188653244",
+      "instanceid": "188566725",
       "amount": 1,
       "name": "StatTrak™ XM1014 | Incinegator",
       "market_hash_name": "StatTrak™ XM1014 | Incinegator (Field-Tested)",
@@ -2517,7 +2288,7 @@
     {
       "assetid": "38830184550",
       "classid": "7993038800",
-      "instanceid": "8636064399",
+      "instanceid": "9203909366",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Printstream",
       "market_hash_name": "StatTrak™ Desert Eagle | Printstream (Minimal Wear)",
@@ -2561,7 +2332,7 @@
     {
       "assetid": "19667468898",
       "classid": "7993039529",
-      "instanceid": "8642041005",
+      "instanceid": "9254062168",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Asiimov",
       "market_hash_name": "StatTrak™ AK-47 | Asiimov (Field-Tested)",
@@ -2607,9 +2378,36 @@
       ]
     },
     {
+      "assetid": "54781762394",
+      "classid": "9214800417",
+      "instanceid": "9258682827",
+      "amount": 1,
+      "name": "StatTrak™ Music Kit | Vicetone & Cozi Zuehlsdorff, Nevada",
+      "market_hash_name": "StatTrak™ Music Kit | Vicetone & Cozi Zuehlsdorff, Nevada",
+      "type": "StatTrak™ High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2009190911AB032909210A3900410859096109790B81087943DD148A",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54781762394"
+      ]
+    },
+    {
       "assetid": "5995926816",
       "classid": "7993040853",
-      "instanceid": "480093787",
+      "instanceid": "480176475",
       "amount": 1,
       "name": "StatTrak™ FAMAS | Survivor Z",
       "market_hash_name": "StatTrak™ FAMAS | Survivor Z (Field-Tested)",
@@ -2645,7 +2443,7 @@
     {
       "assetid": "26910127831",
       "classid": "7993043919",
-      "instanceid": "188627816",
+      "instanceid": "188642649",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Buddy",
       "market_hash_name": "StatTrak™ Five-SeveN | Buddy (Factory New)",
@@ -2681,7 +2479,7 @@
     {
       "assetid": "38847593019",
       "classid": "7993044971",
-      "instanceid": "8636064397",
+      "instanceid": "9216846796",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Brother",
       "market_hash_name": "StatTrak™ Tec-9 | Brother (Factory New)",
@@ -2766,6 +2564,46 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54774199437",
+      "classid": "5835568404",
+      "instanceid": "9257220427",
+      "amount": 1,
+      "name": "C4 Explosive",
+      "market_hash_name": "C4 Explosive",
+      "type": "Stock C4",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
           "name": ""
         }
       ]

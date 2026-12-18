@@ -12,21 +12,84 @@
   "faceit": "https://faceitdb.com/profile/faceit/d0006176-6704-465e-8c7a-524e42c3a477",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-08-31T09:52:37.674Z",
+  "updatedAt": "2026-12-11T19:33:40.569Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 39,
-  "totalItemsGrouped": 39,
+  "totalItemsRaw": 51,
+  "totalItemsGrouped": 51,
   "items": [
     {
-      "assetid": "52589345919",
-      "classid": "7488632023",
+      "assetid": "54728400988",
+      "classid": "7993038920",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "★ M9 Bayonet | Doppler",
+      "market_hash_name": "★ M9 Bayonet | Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202D3DF1EDE9DDE62C35D12E0D8E2E052B1D2E1599E987CA2E6DE72E45345D292434A17F",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.028641797602,
+      "seed": 458,
+      "phase": "Phase 2"
+    },
+    {
+      "assetid": "54728400987",
+      "classid": "7993043849",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "★ Specialist Gloves | Crimson Kimono",
+      "market_hash_name": "★ Specialist Gloves | Crimson Kimono (Minimal Wear)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54818708215",
+      "classid": "5710094579",
       "instanceid": "302028390",
       "amount": 1,
-      "name": "Sealed Genesis Terminal",
-      "market_hash_name": "Sealed Genesis Terminal",
+      "name": "Kilowatt Case",
+      "market_hash_name": "Kilowatt Case",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -49,35 +112,7 @@
       ]
     },
     {
-      "assetid": "52591334683",
-      "classid": "7488632023",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Sealed Genesis Terminal",
-      "market_hash_name": "Sealed Genesis Terminal",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "52988452025",
+      "assetid": "54535195375",
       "classid": "7488632023",
       "instanceid": "302028390",
       "amount": 1,
@@ -136,14 +171,14 @@
       ]
     },
     {
-      "assetid": "40152148988",
+      "assetid": "54535195376",
       "classid": "6195246388",
       "instanceid": "302028390",
       "amount": 1,
       "name": "Charm Detachment Pack",
       "market_hash_name": "Charm Detachment Pack",
       "type": "Base Grade Tool",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E3F3E3FB35C5C3E3CBE2D3E78BE393FBB3523EFF",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20AFBFAFB779898FAF87AE9FABC7AFDFB790B8826F",
       "tags": [
         {
           "category": "Type",
@@ -159,16 +194,16 @@
         }
       ],
       "assetids": [
-        "40152148988"
+        "54535195376"
       ]
     },
     {
-      "assetid": "53204819032",
-      "classid": "7993038091",
-      "instanceid": "7755913701",
+      "assetid": "53809352713",
+      "classid": "7993038185",
+      "instanceid": "8663666129",
       "amount": 1,
-      "name": "AK-47 | Redline",
-      "market_hash_name": "AK-47 | Redline (Battle-Scarred)",
+      "name": "M4A1-S | Blue Phosphor",
+      "market_hash_name": "M4A1-S | Blue Phosphor (Factory New)",
       "type": "Classified Rifle",
       "inspectLink": "",
       "tags": [
@@ -202,6 +237,46 @@
         },
         {
           "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "51020379703",
+      "classid": "7993035505",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Dual Berettas | BorDeux",
+      "market_hash_name": "Dual Berettas | BorDeux (Field-Tested)",
+      "type": "Consumer Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         }
       ]
@@ -279,6 +354,114 @@
       ]
     },
     {
+      "assetid": "51094681044",
+      "classid": "7993035994",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Tec-9 | Raw Ceramic",
+      "market_hash_name": "Tec-9 | Raw Ceramic (Field-Tested)",
+      "type": "Consumer Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54438416506",
+      "classid": "7993036104",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AUG | Commando Company",
+      "market_hash_name": "AUG | Commando Company (Factory New)",
+      "type": "Consumer Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54669424462",
+      "classid": "7993064952",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sawed-Off | Crimson Batik",
+      "market_hash_name": "Sawed-Off | Crimson Batik (Minimal Wear)",
+      "type": "Consumer Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52837136308",
       "classid": "7993035547",
       "instanceid": "302028390",
@@ -315,7 +498,79 @@
       ]
     },
     {
+      "assetid": "51353247780",
+      "classid": "7993035666",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "P90 | Blue Tac",
+      "market_hash_name": "P90 | Blue Tac (Field-Tested)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52591334686",
+      "classid": "7993035597",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "P90 | Desert Halftone",
+      "market_hash_name": "P90 | Desert Halftone (Factory New)",
+      "type": "Consumer Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54857285159",
       "classid": "7993035597",
       "instanceid": "302028390",
       "amount": 1,
@@ -863,6 +1118,34 @@
       ]
     },
     {
+      "assetid": "54624845222",
+      "classid": "9265915710",
+      "instanceid": "9214840199",
+      "amount": 1,
+      "name": "Singapore 2026 Gold Coin",
+      "market_hash_name": "Singapore 2026 Gold Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "33553672720",
       "classid": "5537026493",
       "instanceid": "0",
@@ -887,6 +1170,37 @@
       ],
       "assetids": [
         "33553672720"
+      ]
+    },
+    {
+      "assetid": "54415938123",
+      "classid": "4741262213",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | Rat Pack",
+      "market_hash_name": "Sticker | Rat Pack",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201E0E1E06A7173E1E361D2E1A7C1B161E0E9437761E6E1692BADF6A",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54415938123"
       ]
     },
     {
@@ -962,13 +1276,49 @@
       ]
     },
     {
-      "assetid": "53460718218",
+      "assetid": "54340658078",
       "classid": "7993035590",
       "instanceid": "302028390",
       "amount": 1,
       "name": "M4A4 | Steel Work",
       "market_hash_name": "M4A4 | Steel Work (Minimal Wear)",
       "type": "Industrial Grade Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54818708216",
+      "classid": "7993057894",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "MAC-10 | Snow Splash",
+      "market_hash_name": "MAC-10 | Snow Splash (Battle-Scarred)",
+      "type": "Industrial Grade SMG",
       "inspectLink": "",
       "tags": [
         {
@@ -1042,9 +1392,45 @@
       ]
     },
     {
-      "assetid": "53223412358",
+      "assetid": "54340669752",
+      "classid": "7993038273",
+      "instanceid": "7810910064",
+      "amount": 1,
+      "name": "AWP | Arsenic Spill",
+      "market_hash_name": "AWP | Arsenic Spill (Field-Tested)",
+      "type": "Mil-Spec Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54212743357",
       "classid": "8246951088",
-      "instanceid": "8769007794",
+      "instanceid": "6281034579",
       "amount": 1,
       "name": "Galil AR | Galigator",
       "market_hash_name": "Galil AR | Galigator (Minimal Wear)",
@@ -1078,13 +1464,49 @@
       ]
     },
     {
-      "assetid": "53204819033",
-      "classid": "7993038336",
-      "instanceid": "6280084839",
+      "assetid": "54340649145",
+      "classid": "7993036323",
+      "instanceid": "7583351510",
       "amount": 1,
-      "name": "M4A1-S | Basilisk",
-      "market_hash_name": "M4A1-S | Basilisk (Field-Tested)",
+      "name": "M4A4 | Sheet Lightning",
+      "market_hash_name": "M4A4 | Sheet Lightning (Minimal Wear)",
       "type": "Restricted Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54263541404",
+      "classid": "7993045424",
+      "instanceid": "7199700493",
+      "amount": 1,
+      "name": "Souvenir Desert Eagle | Fennec Fox",
+      "market_hash_name": "Souvenir Desert Eagle | Fennec Fox (Well-Worn)",
+      "type": "Souvenir Classified Pistol",
       "inspectLink": "",
       "tags": [
         {
@@ -1113,6 +1535,26 @@
         },
         {
           "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]

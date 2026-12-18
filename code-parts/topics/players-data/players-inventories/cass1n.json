@@ -7,55 +7,17 @@
   "name": "Cássio Ferreira",
   "nationality": "Brazil",
   "born": "09.03.2002",
-  "isContentCreator": false,
   "twitch": "cass1n_",
   "faceit": "https://faceitdb.com/profile/faceit/9e90daa5-432f-413f-bd49-30dbc36c13b8",
-  "appid": 730,
-  "contextid": "2",
-  "updatedAt": "2026-08-29T10:16:03.657Z",
-  "inventoryVisible": true,
-  "fetchOk": true,
-  "fetchStatus": 200,
-  "fetchError": "",
-  "totalItemsRaw": 34,
-  "totalItemsGrouped": 34,
+  "isContentCreator": false,
+  "updatedAt": "2026-09-19T08:21:19.309Z",
+  "fetchOk": false,
+  "fetchStatus": 403,
+  "fetchError": "Inventory is private or unavailable",
+  "inventoryVisible": false,
+  "totalItemsRaw": 32,
+  "totalItemsGrouped": 32,
   "items": [
-    {
-      "assetid": "53170022236",
-      "classid": "7993042582",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Butterfly Knife | Fade",
-      "market_hash_name": "★ Butterfly Knife | Fade (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
     {
       "assetid": "53386811287",
       "classid": "7993037924",
@@ -90,6 +52,41 @@
       "float": 0.032935041934,
       "seed": 687,
       "phase": "Phase 2"
+    },
+    {
+      "assetid": "53688147949",
+      "classid": "7993045582",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ M9 Bayonet | Doppler",
+      "market_hash_name": "★ M9 Bayonet | Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20CDDD20720D4D05CCD531CEED52CEE5CBFDCEF53F044125CE8D10CFA5C5BDC5ECB574CC",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.032017655671,
+      "seed": 349,
+      "phase": "Ruby"
     },
     {
       "assetid": "53381378408",
@@ -401,50 +398,6 @@
         },
         {
           "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "52811347067",
-      "classid": "7993036534",
-      "instanceid": "6276772001",
-      "amount": 1,
-      "name": "M4A1-S | Fade",
-      "market_hash_name": "M4A1-S | Fade (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
           "name": ""
         }
       ]
@@ -875,7 +828,7 @@
     {
       "assetid": "35857760025",
       "classid": "7993045091",
-      "instanceid": "6495780513",
+      "instanceid": "6526547924",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Snack Attack",
       "market_hash_name": "StatTrak™ Glock-18 | Snack Attack (Field-Tested)",
@@ -964,66 +917,6 @@
         },
         {
           "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "52811191899",
-      "classid": "7993043286",
-      "instanceid": "8837501456",
-      "amount": 1,
-      "name": "StatTrak™ AK-47 | The Oligarch",
-      "market_hash_name": "StatTrak™ AK-47 | The Oligarch (Minimal Wear)",
-      "type": "StatTrak™ Covert Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
           "name": ""
         },
         {

@@ -7,20 +7,22 @@
   "name": "Corey Browne",
   "nationality": "New Zealand",
   "born": "30.07.2003",
+  "isContentCreator": false,
   "twitch": "nettiknz",
   "faceit": "https://faceitdb.com/profile/faceit/f18bdb75-33cd-444f-b886-7729f9d6bf74",
-  "isContentCreator": false,
-  "updatedAt": "2026-08-10T05:16:12.734Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Inventory is private or unavailable",
-  "inventoryVisible": false,
-  "totalItemsRaw": 74,
-  "totalItemsGrouped": 74,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-17T10:02:01.781Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 88,
+  "totalItemsGrouped": 88,
   "items": [
     {
       "assetid": "42180927118",
-      "classid": "7993040721",
+      "classid": "9214788922",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Butterfly Knife | Blue Steel",
@@ -56,7 +58,7 @@
     },
     {
       "assetid": "39724996846",
-      "classid": "7993044792",
+      "classid": "9214790134",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Gut Knife | Boreal Forest",
@@ -232,6 +234,130 @@
           "category": "Exterior",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "54353114144",
+      "classid": "1989271276",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Graffiti | Cocky (Tiger Orange)",
+      "market_hash_name": "Graffiti | Cocky (Tiger Orange)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209C8C9C845996BC9CB49DAC98FE9B949C8C5891AC9FF49CEC846560B6BE",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54353114144"
+      ]
+    },
+    {
+      "assetid": "54892503782",
+      "classid": "1989274046",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Graffiti | Eat It (Monarch Blue)",
+      "market_hash_name": "Graffiti | Eat It (Monarch Blue)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B5A5B5AD70BF95B59DB485B1D7B2BDB5A572B885B9DDB5C5ADB6E5F508",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54892503782"
+      ]
+    },
+    {
+      "assetid": "54783275814",
+      "classid": "1989283000",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | GLHF (Tracer Yellow)",
+      "market_hash_name": "Sealed Graffiti | GLHF (Tracer Yellow)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202232223AE62802220A23122640252A2232902F12244A22523A294CE5D1",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54783275814"
+      ]
+    },
+    {
+      "assetid": "54915332084",
+      "classid": "1989294091",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | King Me (Brick Red)",
+      "market_hash_name": "Sealed Graffiti | King Me (Brick Red)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%206272627AA66842624A63526600656A6272C66F52630A62127AB56F3C8C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54915332084"
       ]
     },
     {
@@ -770,12 +896,83 @@
       ]
     },
     {
+      "assetid": "53948432693",
+      "classid": "8491167242",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | nettik (Holo) | Cologne 2026",
+      "market_hash_name": "Sticker | nettik (Holo) | Cologne 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20B8A8B8A001B198B890BD88BCDABDB0B8A81CEFD0B8C8BA3D9F7472",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53948432693"
+      ]
+    },
+    {
       "assetid": "23757308122",
       "classid": "778383679",
       "instanceid": "0",
       "amount": 1,
       "name": "5 Year Veteran Coin",
       "market_hash_name": "5 Year Veteran Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54367807936",
+      "classid": "3117298605",
+      "instanceid": "0",
+      "amount": 1,
+      "name": "10 Year Veteran Coin",
+      "market_hash_name": "10 Year Veteran Coin",
       "type": "Extraordinary Collectible",
       "inspectLink": "",
       "tags": [
@@ -896,7 +1093,7 @@
     {
       "assetid": "51835835363",
       "classid": "8534113218",
-      "instanceid": "8490795240",
+      "instanceid": "8490785886",
       "amount": 1,
       "name": "Cologne 2026 Silver Coin",
       "market_hash_name": "Cologne 2026 Silver Coin",
@@ -1094,6 +1291,34 @@
       ]
     },
     {
+      "assetid": "54587899674",
+      "classid": "9214794286",
+      "instanceid": "9214829892",
+      "amount": 1,
+      "name": "Singapore 2026 Coin",
+      "market_hash_name": "Singapore 2026 Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "23673036905",
       "classid": "6276299588",
       "instanceid": "6276325036",
@@ -1119,6 +1344,53 @@
           "category": "Tournament",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "53948432694",
+      "classid": "8712031791",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | nettik (Gold, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | nettik (Gold, Ranked) | Cologne 2026",
+      "type": "Extraordinary Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203828382081311838103E083C5A3D3038289D645038483A3665911F",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53948432694"
       ]
     },
     {
@@ -1224,6 +1496,114 @@
       ]
     },
     {
+      "assetid": "54353577845",
+      "classid": "8637411770",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "XM1014 | Black Site",
+      "market_hash_name": "XM1014 | Black Site (Well-Worn)",
+      "type": "Industrial Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54688596570",
+      "classid": "8637413806",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "MP7 | Base-2",
+      "market_hash_name": "MP7 | Base-2 (Battle-Scarred)",
+      "type": "Industrial Grade SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53906902549",
+      "classid": "8637415046",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "SCAR-20 | Arctic Camo Panels",
+      "market_hash_name": "SCAR-20 | Arctic Camo Panels (Battle-Scarred)",
+      "type": "Industrial Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "24836849918",
       "classid": "7993040435",
       "instanceid": "519977179",
@@ -1231,6 +1611,42 @@
       "name": "Tec-9 | Safety Net",
       "market_hash_name": "Tec-9 | Safety Net (Minimal Wear)",
       "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54783277069",
+      "classid": "8637413010",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Sawed-Off | Lunar Wyrm",
+      "market_hash_name": "Sawed-Off | Lunar Wyrm (Field-Tested)",
+      "type": "Mil-Spec Grade Shotgun",
       "inspectLink": "",
       "tags": [
         {
@@ -1404,9 +1820,9 @@
       ]
     },
     {
-      "assetid": "31862158755",
+      "assetid": "54191152615",
       "classid": "7993039410",
-      "instanceid": "188530139",
+      "instanceid": "6276310309",
       "amount": 1,
       "name": "MAG-7 | Monster Call",
       "market_hash_name": "MAG-7 | Monster Call (Well-Worn)",
@@ -1476,9 +1892,9 @@
       ]
     },
     {
-      "assetid": "42997930912",
+      "assetid": "54353128358",
       "classid": "7993040397",
-      "instanceid": "519977179",
+      "instanceid": "6277340351",
       "amount": 1,
       "name": "XM1014 | Solitude",
       "market_hash_name": "XM1014 | Solitude (Field-Tested)",
@@ -1507,6 +1923,18 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -1548,9 +1976,45 @@
       ]
     },
     {
+      "assetid": "54565861151",
+      "classid": "7993037376",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "PP-Bizon | Space Cat",
+      "market_hash_name": "PP-Bizon | Space Cat (Field-Tested)",
+      "type": "Restricted SMG",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "40587988257",
       "classid": "7993039467",
-      "instanceid": "8761122671",
+      "instanceid": "9289926233",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Conspiracy",
       "market_hash_name": "StatTrak™ Desert Eagle | Conspiracy (Factory New)",
@@ -1598,7 +2062,7 @@
     {
       "assetid": "43371883193",
       "classid": "7993039195",
-      "instanceid": "188549160",
+      "instanceid": "188577966",
       "amount": 1,
       "name": "StatTrak™ Dual Berettas | Melondrama",
       "market_hash_name": "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)",
@@ -1634,7 +2098,7 @@
     {
       "assetid": "48582664029",
       "classid": "7993039759",
-      "instanceid": "908085027",
+      "instanceid": "911787094",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Water Elemental",
       "market_hash_name": "StatTrak™ Glock-18 | Water Elemental (Factory New)",
@@ -1706,7 +2170,7 @@
     {
       "assetid": "43371307206",
       "classid": "7993040136",
-      "instanceid": "188594650",
+      "instanceid": "188544639",
       "amount": 1,
       "name": "StatTrak™ Tec-9 | Fuel Injector",
       "market_hash_name": "StatTrak™ Tec-9 | Fuel Injector (Field-Tested)",
@@ -1742,7 +2206,7 @@
     {
       "assetid": "53076163442",
       "classid": "7993038472",
-      "instanceid": "8760675765",
+      "instanceid": "9250634477",
       "amount": 1,
       "name": "StatTrak™ USP-S | Orion",
       "market_hash_name": "StatTrak™ USP-S | Orion (Factory New)",
@@ -1786,7 +2250,7 @@
     {
       "assetid": "52037675532",
       "classid": "7993044408",
-      "instanceid": "4663242873",
+      "instanceid": "2420146285",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Case Hardened",
       "market_hash_name": "StatTrak™ AK-47 | Case Hardened (Field-Tested)",
@@ -1858,7 +2322,7 @@
     {
       "assetid": "43381115886",
       "classid": "7993041485",
-      "instanceid": "902974733",
+      "instanceid": "903286774",
       "amount": 1,
       "name": "StatTrak™ UMP-45 | Momentum",
       "market_hash_name": "StatTrak™ UMP-45 | Momentum (Minimal Wear)",
@@ -1892,45 +2356,9 @@
       ]
     },
     {
-      "assetid": "40588804418",
-      "classid": "7993037434",
-      "instanceid": "483906976",
-      "amount": 1,
-      "name": "StatTrak™ USP-S | Printstream",
-      "market_hash_name": "StatTrak™ USP-S | Printstream (Field-Tested)",
-      "type": "StatTrak™ Covert Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "52037675533",
       "classid": "7993036555",
-      "instanceid": "8521425497",
+      "instanceid": "8696584164",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Inheritance",
       "market_hash_name": "StatTrak™ AK-47 | Inheritance (Field-Tested)",
@@ -1966,7 +2394,7 @@
     {
       "assetid": "50851050687",
       "classid": "7993040447",
-      "instanceid": "6279675290",
+      "instanceid": "6289570506",
       "amount": 1,
       "name": "StatTrak™ FAMAS | Bad Trip",
       "market_hash_name": "StatTrak™ FAMAS | Bad Trip (Field-Tested)",
@@ -2002,7 +2430,7 @@
     {
       "assetid": "49183520756",
       "classid": "7993041046",
-      "instanceid": "932037697",
+      "instanceid": "905413419",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Cyrex",
       "market_hash_name": "StatTrak™ M4A1-S | Cyrex (Factory New)",
@@ -2038,7 +2466,7 @@
     {
       "assetid": "51755728395",
       "classid": "7993044178",
-      "instanceid": "480188766",
+      "instanceid": "480273917",
       "amount": 1,
       "name": "StatTrak™ M4A4 | The Emperor",
       "market_hash_name": "StatTrak™ M4A4 | The Emperor (Minimal Wear)",
@@ -2074,7 +2502,7 @@
     {
       "assetid": "43371579440",
       "classid": "7993041688",
-      "instanceid": "188535029",
+      "instanceid": "188540773",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Neon Rider",
       "market_hash_name": "StatTrak™ MAC-10 | Neon Rider (Field-Tested)",
@@ -2110,7 +2538,7 @@
     {
       "assetid": "53075926568",
       "classid": "7993040263",
-      "instanceid": "188537557",
+      "instanceid": "480099181",
       "amount": 1,
       "name": "StatTrak™ AWP | Asiimov",
       "market_hash_name": "StatTrak™ AWP | Asiimov (Field-Tested)",
@@ -2146,7 +2574,7 @@
     {
       "assetid": "43377933722",
       "classid": "7993044598",
-      "instanceid": "480086526",
+      "instanceid": "480179921",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Dragonfire",
       "market_hash_name": "StatTrak™ SSG 08 | Dragonfire (Field-Tested)",
@@ -2180,9 +2608,36 @@
       ]
     },
     {
+      "assetid": "54589093838",
+      "classid": "9214802012",
+      "instanceid": "1312588068",
+      "amount": 1,
+      "name": "StatTrak™ Music Kit | Noisestorm, Crab Rave",
+      "market_hash_name": "StatTrak™ Music Kit | Noisestorm, Crab Rave",
+      "type": "StatTrak™ High Grade Music Kit",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20F9E9F9E15BF3D9F9D1FAC9F0B1F8A9EC91F989FB71F894C324A15C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54589093838"
+      ]
+    },
+    {
       "assetid": "39878074419",
       "classid": "7993046755",
-      "instanceid": "8755212066",
+      "instanceid": "9289926234",
       "amount": 1,
       "name": "StatTrak™ Galil AR | Orange DDPAT",
       "market_hash_name": "StatTrak™ Galil AR | Orange DDPAT (Minimal Wear)",
@@ -2226,7 +2681,7 @@
     {
       "assetid": "16403746256",
       "classid": "7993040467",
-      "instanceid": "480119584",
+      "instanceid": "480140635",
       "amount": 1,
       "name": "StatTrak™ SG 553 | Pulse",
       "market_hash_name": "StatTrak™ SG 553 | Pulse (Field-Tested)",
@@ -2298,7 +2753,7 @@
     {
       "assetid": "43372425618",
       "classid": "7993038532",
-      "instanceid": "188652448",
+      "instanceid": "480087289",
       "amount": 1,
       "name": "StatTrak™ MP9 | Mount Fuji",
       "market_hash_name": "StatTrak™ MP9 | Mount Fuji (Field-Tested)",
@@ -2387,6 +2842,38 @@
         },
         {
           "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54701079571",
+      "classid": "5835568404",
+      "instanceid": "7583356618",
+      "amount": 1,
+      "name": "C4 Explosive",
+      "market_hash_name": "C4 Explosive",
+      "type": "Stock C4",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
           "name": ""
         },
         {

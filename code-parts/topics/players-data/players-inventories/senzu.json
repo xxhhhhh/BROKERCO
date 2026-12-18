@@ -7,18 +7,16 @@
   "name": "Azbayar Munkhbold",
   "nationality": "Mongolia",
   "born": "11.08.2006",
-  "isContentCreator": false,
   "twitch": "",
   "faceit": "https://faceitdb.com/profile/faceit/53771794-0678-4e00-b12b-605404c711f0",
-  "appid": 730,
-  "contextid": "2",
-  "updatedAt": "2026-09-02T08:03:56.507Z",
-  "inventoryVisible": true,
-  "fetchOk": true,
-  "fetchStatus": 200,
-  "fetchError": "",
-  "totalItemsRaw": 82,
-  "totalItemsGrouped": 79,
+  "isContentCreator": false,
+  "updatedAt": "2026-11-17T11:57:28.495Z",
+  "fetchOk": false,
+  "fetchStatus": 403,
+  "fetchError": "Steam profile is private (private)",
+  "inventoryVisible": false,
+  "totalItemsRaw": 89,
+  "totalItemsGrouped": 86,
   "items": [
     {
       "assetid": "49730476738",
@@ -57,17 +55,25 @@
       ]
     },
     {
-      "assetid": "52997070482",
-      "classid": "8247668937",
+      "assetid": "53960342914",
+      "classid": "7993040007",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Specialist Gloves | Pillow Punchers",
-      "market_hash_name": "★ Specialist Gloves | Pillow Punchers (Minimal Wear)",
-      "type": "★ Extraordinary Gloves",
-      "inspectLink": "",
+      "name": "★ Butterfly Knife | Gamma Doppler",
+      "market_hash_name": "★ Butterfly Knife | Gamma Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202838AAD38DAAE12930AB2C08902C002E182B10B884A7CC2B6853407D582040B204E8",
       "tags": [
         {
           "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -82,15 +88,18 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
+      ],
+      "float": 0.016093283892,
+      "seed": 123,
+      "phase": "Emerald"
     },
     {
-      "assetid": "53058719728",
-      "classid": "7993040299",
+      "assetid": "52997070482",
+      "classid": "8247668937",
       "instanceid": "188530139",
       "amount": 1,
-      "name": "★ Sport Gloves | Hedge Maze",
-      "market_hash_name": "★ Sport Gloves | Hedge Maze (Field-Tested)",
+      "name": "★ Specialist Gloves | Pillow Punchers",
+      "market_hash_name": "★ Specialist Gloves | Pillow Punchers (Minimal Wear)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "",
       "tags": [
@@ -141,9 +150,37 @@
       ]
     },
     {
+      "assetid": "53960342915",
+      "classid": "8246944780",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Ultra Violent",
+      "market_hash_name": "★ Sport Gloves | Ultra Violent (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "52875996567",
       "classid": "7993043109",
-      "instanceid": "188530415",
+      "instanceid": "188530323",
       "amount": 1,
       "name": "★ StatTrak™ M9 Bayonet | Doppler",
       "market_hash_name": "★ StatTrak™ M9 Bayonet | Doppler (Factory New)",
@@ -677,6 +714,70 @@
         },
         {
           "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53963189735",
+      "classid": "7993037614",
+      "instanceid": "8187979831",
+      "amount": 1,
+      "name": "AWP | Asiimov",
+      "market_hash_name": "AWP | Asiimov (Battle-Scarred)",
+      "type": "Covert Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]
@@ -1303,6 +1404,89 @@
       ]
     },
     {
+      "assetid": "53766804005",
+      "classid": "5327976166",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sticker | CRUC1AL | Paris 2023",
+      "market_hash_name": "Sticker | CRUC1AL | Paris 2023",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203121312988381131193201355334393121F40459314139A29141A3",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53766804005"
+      ]
+    },
+    {
+      "assetid": "53592592598",
+      "classid": "8637411351",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "Dual Berettas | Mystic Conjunction",
+      "market_hash_name": "Dual Berettas | Mystic Conjunction (Well-Worn)",
+      "type": "Industrial Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "53158642450",
       "classid": "8637411352",
       "instanceid": "519977179",
@@ -1339,13 +1523,13 @@
       ]
     },
     {
-      "assetid": "53158641487",
-      "classid": "8637415597",
+      "assetid": "53529227915",
+      "classid": "8637408571",
       "instanceid": "519977179",
       "amount": 1,
-      "name": "MAC-10 | Video Cam",
-      "market_hash_name": "MAC-10 | Video Cam (Battle-Scarred)",
-      "type": "Industrial Grade SMG",
+      "name": "XM1014 | Black Site",
+      "market_hash_name": "XM1014 | Black Site (Minimal Wear)",
+      "type": "Industrial Grade Shotgun",
       "inspectLink": "",
       "tags": [
         {
@@ -1375,9 +1559,45 @@
       ]
     },
     {
-      "assetid": "52925382909",
+      "assetid": "53529226619",
+      "classid": "8637410468",
+      "instanceid": "519977179",
+      "amount": 1,
+      "name": "SCAR-20 | Arctic Camo Panels",
+      "market_hash_name": "SCAR-20 | Arctic Camo Panels (Minimal Wear)",
+      "type": "Industrial Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53963189733",
       "classid": "7993166437",
-      "instanceid": "8469134528",
+      "instanceid": "8778065564",
       "amount": 1,
       "name": "SSG 08 | Calligrafaux",
       "market_hash_name": "SSG 08 | Calligrafaux (Factory New)",
@@ -1418,6 +1638,78 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53590061875",
+      "classid": "7993037127",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Sawed-Off | Spirit Board",
+      "market_hash_name": "Sawed-Off | Spirit Board (Field-Tested)",
+      "type": "Mil-Spec Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53590066018",
+      "classid": "7993035713",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "SSG 08 | Mainframe 001",
+      "market_hash_name": "SSG 08 | Mainframe 001 (Minimal Wear)",
+      "type": "Mil-Spec Grade Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         }
       ]
@@ -2442,7 +2734,7 @@
     {
       "assetid": "52997070481",
       "classid": "7993037966",
-      "instanceid": "8806629853",
+      "instanceid": "9212052741",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Redline",
       "market_hash_name": "StatTrak™ AK-47 | Redline (Field-Tested)",
@@ -2486,7 +2778,7 @@
     {
       "assetid": "52925382910",
       "classid": "7993038674",
-      "instanceid": "8652641674",
+      "instanceid": "9208686870",
       "amount": 1,
       "name": "StatTrak™ FAMAS | Mecha Industries",
       "market_hash_name": "StatTrak™ FAMAS | Mecha Industries (Factory New)",
@@ -2544,9 +2836,69 @@
       ]
     },
     {
+      "assetid": "53963189734",
+      "classid": "7993040848",
+      "instanceid": "8948195579",
+      "amount": 1,
+      "name": "StatTrak™ Galil AR | Eco",
+      "market_hash_name": "StatTrak™ Galil AR | Eco (Field-Tested)",
+      "type": "StatTrak™ Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "53111688428",
       "classid": "7993040817",
-      "instanceid": "8835108826",
+      "instanceid": "9211918423",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Printstream",
       "market_hash_name": "StatTrak™ Desert Eagle | Printstream (Factory New)",
@@ -2590,7 +2942,7 @@
     {
       "assetid": "38750483680",
       "classid": "7993046254",
-      "instanceid": "7755493207",
+      "instanceid": "9195106557",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Printstream",
       "market_hash_name": "StatTrak™ Desert Eagle | Printstream (Well-Worn)",
@@ -2638,7 +2990,7 @@
     {
       "assetid": "49748482260",
       "classid": "7993036844",
-      "instanceid": "918153663",
+      "instanceid": "920025467",
       "amount": 1,
       "name": "StatTrak™ USP-S | Neo-Noir",
       "market_hash_name": "StatTrak™ USP-S | Neo-Noir (Minimal Wear)",
@@ -2674,7 +3026,7 @@
     {
       "assetid": "52875840591",
       "classid": "7993041410",
-      "instanceid": "8835108831",
+      "instanceid": "9125454121",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Bloodsport",
       "market_hash_name": "StatTrak™ AK-47 | Bloodsport (Factory New)",
@@ -2720,53 +3072,9 @@
       ]
     },
     {
-      "assetid": "53104510967",
-      "classid": "7993043676",
-      "instanceid": "8835108828",
-      "amount": 1,
-      "name": "StatTrak™ M4A1-S | Printstream",
-      "market_hash_name": "StatTrak™ M4A1-S | Printstream (Factory New)",
-      "type": "StatTrak™ Covert Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "52925382908",
       "classid": "7993040072",
-      "instanceid": "8826938957",
+      "instanceid": "9211918425",
       "amount": 1,
       "name": "StatTrak™ MP7 | Bloodsport",
       "market_hash_name": "StatTrak™ MP7 | Bloodsport (Factory New)",
@@ -2822,7 +3130,7 @@
     {
       "assetid": "52925382907",
       "classid": "7993041966",
-      "instanceid": "8457091088",
+      "instanceid": "9208118939",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Kami",
       "market_hash_name": "StatTrak™ Five-SeveN | Kami (Minimal Wear)",
@@ -2906,7 +3214,7 @@
     {
       "assetid": "36964913459",
       "classid": "7993042678",
-      "instanceid": "7558126880",
+      "instanceid": "9125454123",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Crimson Web",
       "market_hash_name": "StatTrak™ Desert Eagle | Crimson Web (Well-Worn)",

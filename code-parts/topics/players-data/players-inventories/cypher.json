@@ -12,17 +12,17 @@
   "faceit": "https://faceitdb.com/profile/faceit/910dbae1-76ed-4b6d-bcb8-252bca459687",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-01T09:09:16.822Z",
+  "updatedAt": "2026-12-11T19:52:33.528Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 474,
-  "totalItemsGrouped": 307,
+  "totalItemsRaw": 480,
+  "totalItemsGrouped": 312,
   "items": [
     {
       "assetid": "52834606467",
-      "classid": "7993045554",
+      "classid": "9214789318",
       "instanceid": "188530139",
       "amount": 1,
       "name": "★ Karambit | Case Hardened",
@@ -36,6 +36,34 @@
         },
         {
           "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53582278495",
+      "classid": "8247057150",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Driver Gloves | Plum Quill",
+      "market_hash_name": "★ Driver Gloves | Plum Quill (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
           "name": ""
         },
         {
@@ -221,62 +249,6 @@
       ]
     },
     {
-      "assetid": "50284295794",
-      "classid": "5710094579",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Kilowatt Case",
-      "market_hash_name": "Kilowatt Case",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "53358623911",
-      "classid": "5710094579",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Kilowatt Case",
-      "market_hash_name": "Kilowatt Case",
-      "type": "Base Grade Container",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "33255486309",
       "classid": "5327976140",
       "instanceid": "143865972",
@@ -326,6 +298,62 @@
       "amount": 1,
       "name": "Revolution Case",
       "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54730572359",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54855463901",
+      "classid": "8246873714",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Dead Hand Terminal",
+      "market_hash_name": "Sealed Dead Hand Terminal",
       "type": "Base Grade Container",
       "inspectLink": "",
       "tags": [
@@ -675,6 +703,37 @@
       ],
       "assetids": [
         "17275791926"
+      ]
+    },
+    {
+      "assetid": "54044934344",
+      "classid": "1989295883",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Death Sentence (Violent Violet)",
+      "market_hash_name": "Sealed Graffiti | Death Sentence (Violent Violet)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C0D0C0D804CAE0C0E8C1F0C4A2C7C8C0D062CDF0CEA8C0B0D8477F7CEA",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54044934344"
       ]
     },
     {
@@ -1341,6 +1400,37 @@
       ]
     },
     {
+      "assetid": "54855463902",
+      "classid": "1989293260",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Sheriff (Monster Purple)",
+      "market_hash_name": "Sealed Graffiti | Sheriff (Monster Purple)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20A5B5A5BD61AF85A58DA495A1C7A2ADA5B513A895AACDA5D5BD5DFAA646",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54855463902"
+      ]
+    },
+    {
       "assetid": "35475746678",
       "classid": "1989290387",
       "instanceid": "302028390",
@@ -1530,7 +1620,7 @@
       "assetid": "40688052490",
       "classid": "1989296367",
       "instanceid": "302028390",
-      "amount": 1,
+      "amount": 2,
       "name": "Sealed Graffiti | Tilt (Blood Red)",
       "market_hash_name": "Sealed Graffiti | Tilt (Blood Red)",
       "type": "Base Grade Graffiti",
@@ -1554,7 +1644,8 @@
         }
       ],
       "assetids": [
-        "40688052490"
+        "40688052490",
+        "54730572360"
       ]
     },
     {
@@ -1916,42 +2007,6 @@
       "market_hash_name": "SCAR-20 | Short Ochre (Well-Worn)",
       "type": "Consumer Grade Sniper Rifle",
       "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "48305406673",
-      "classid": "7993048308",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "AK-47 | Wild Lotus",
-      "market_hash_name": "AK-47 | Wild Lotus (Well-Worn)",
-      "type": "Covert Rifle",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201101C094F9E8A210091631C5143917211529F7B1B4E7125189137991136106B1C470EC",
       "tags": [
         {
           "category": "Type",
@@ -8826,6 +8881,42 @@
       ]
     },
     {
+      "assetid": "53641866074",
+      "classid": "7993037130",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Tec-9 | Slag",
+      "market_hash_name": "Tec-9 | Slag (Field-Tested)",
+      "type": "Mil-Spec Grade Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "39998996578",
       "classid": "7993037423",
       "instanceid": "188530139",
@@ -8942,6 +9033,42 @@
       "market_hash_name": "Galil AR | Metallic Squeezer (Field-Tested)",
       "type": "Mil-Spec Grade Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%20BEAE6E685C0B0CBFA6B39E51BF96BD8EBA860378234DBDFE0CB8D63CBCCEA9F055D321",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "53641869647",
+      "classid": "7993037990",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "Nova | Dark Sigil",
+      "market_hash_name": "Nova | Dark Sigil (Battle-Scarred)",
+      "type": "Mil-Spec Grade Shotgun",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -11182,6 +11309,42 @@
       ]
     },
     {
+      "assetid": "54626649865",
+      "classid": "7993071439",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "AWP | Exothermic",
+      "market_hash_name": "AWP | Exothermic (Minimal Wear)",
+      "type": "Restricted Sniper Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "31897841664",
       "classid": "7993042479",
       "instanceid": "6276495441",
@@ -11896,7 +12059,7 @@
     {
       "assetid": "47909667750",
       "classid": "7993074744",
-      "instanceid": "8825363967",
+      "instanceid": "9293365630",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Fire Serpent",
       "market_hash_name": "StatTrak™ AK-47 | Fire Serpent (Battle-Scarred)",
@@ -12240,7 +12403,7 @@
     {
       "assetid": "43249238874",
       "classid": "7993036694",
-      "instanceid": "188539857",
+      "instanceid": "188530809",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Dezastre",
       "market_hash_name": "StatTrak™ SSG 08 | Dezastre (Well-Worn)",
@@ -12420,7 +12583,7 @@
     {
       "assetid": "32194447536",
       "classid": "7993046666",
-      "instanceid": "902752908",
+      "instanceid": "902709503",
       "amount": 1,
       "name": "StatTrak™ MP7 | Powercore",
       "market_hash_name": "StatTrak™ MP7 | Powercore (Field-Tested)",

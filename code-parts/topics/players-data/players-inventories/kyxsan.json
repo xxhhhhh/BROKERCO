@@ -7,16 +7,18 @@
   "name": "Damjan Stoilkovski",
   "nationality": "North Macedonia",
   "born": "26.05.2000",
+  "isContentCreator": false,
   "twitch": "kyxsancs",
   "faceit": "https://faceitdb.com/profile/faceit/943d03c7-9278-4add-8675-145f90373e28",
-  "isContentCreator": false,
-  "updatedAt": "2026-06-11T07:35:27.173Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Inventory is private or unavailable",
-  "inventoryVisible": false,
-  "totalItemsRaw": 62,
-  "totalItemsGrouped": 59,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-14T18:32:10.140Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 71,
+  "totalItemsGrouped": 64,
   "items": [
     {
       "assetid": "51741071475",
@@ -88,6 +90,42 @@
       "float": 0.043206915259,
       "seed": 975,
       "phase": "Phase 2"
+    },
+    {
+      "assetid": "54629779069",
+      "classid": "7993040429",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Stiletto Knife | Slaughter",
+      "market_hash_name": "★ Stiletto Knife | Slaughter (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
     },
     {
       "assetid": "47274295677",
@@ -181,37 +219,6 @@
       ],
       "assetids": [
         "43023513924"
-      ]
-    },
-    {
-      "assetid": "41894264045",
-      "classid": "1989273675",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Graffiti | Mr. Teeth (Tracer Yellow)",
-      "market_hash_name": "Graffiti | Mr. Teeth (Tracer Yellow)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205545554D905F75557D54655137525D5545FE5865533D55254D4C9A16C3",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "41894264045"
       ]
     },
     {
@@ -594,6 +601,50 @@
       ]
     },
     {
+      "assetid": "53954536313",
+      "classid": "8711931853",
+      "instanceid": "143865972",
+      "amount": 2,
+      "name": "Sticker | Aurora (Holo, Ranked) | Cologne 2026",
+      "market_hash_name": "Sticker | Aurora (Holo, Ranked) | Cologne 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204454445CFD4D64446C41744026414C4454B7132C443446C030B324",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53954536313",
+        "53954536312"
+      ]
+    },
+    {
       "assetid": "49569187956",
       "classid": "7104657295",
       "instanceid": "188530139",
@@ -638,6 +689,53 @@
       ],
       "assetids": [
         "49569187956"
+      ]
+    },
+    {
+      "assetid": "54601398556",
+      "classid": "9217492310",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | kyxsan (Holo) | Singapore 2026",
+      "market_hash_name": "Sticker | kyxsan (Holo) | Singapore 2026",
+      "type": "Exotic Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%201404140CAD1D34143C11241076111C1404994A7C1464168B7E9F60",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54601398556"
       ]
     },
     {
@@ -1081,6 +1179,34 @@
       ]
     },
     {
+      "assetid": "54601335033",
+      "classid": "9241415173",
+      "instanceid": "9214807612",
+      "amount": 1,
+      "name": "Singapore 2026 Silver Coin",
+      "market_hash_name": "Singapore 2026 Silver Coin",
+      "type": "Extraordinary Collectible",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "48147392418",
       "classid": "7729180080",
       "instanceid": "188530139",
@@ -1247,6 +1373,56 @@
       ],
       "assetids": [
         "50698583245"
+      ]
+    },
+    {
+      "assetid": "54601398555",
+      "classid": "9214867209",
+      "instanceid": "143865972",
+      "amount": 4,
+      "name": "Sticker | kyxsan | Singapore 2026",
+      "market_hash_name": "Sticker | kyxsan | Singapore 2026",
+      "type": "High Grade Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20908090882999B090B893A094F2959890801BCEF890E092FA0D910C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54601398555",
+        "54601398554",
+        "54601398553",
+        "54601398552"
       ]
     },
     {
@@ -1545,6 +1721,49 @@
       ]
     },
     {
+      "assetid": "53954548949",
+      "classid": "8490882397",
+      "instanceid": "143865972",
+      "amount": 1,
+      "name": "Sticker | Aurora (Foil) | Cologne 2026",
+      "market_hash_name": "Sticker | Aurora (Foil) | Cologne 2026",
+      "type": "Remarkable Sticker",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202636263E9F2F06260E22162244232E2636B0774E2656246F9EE3EC",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "StickerCategory",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "StickerCapsule",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "53954548949"
+      ]
+    },
+    {
       "assetid": "52025942189",
       "classid": "7993040607",
       "instanceid": "480085569",
@@ -1763,7 +1982,7 @@
     {
       "assetid": "47311112971",
       "classid": "7993040848",
-      "instanceid": "903944558",
+      "instanceid": "902906787",
       "amount": 1,
       "name": "StatTrak™ Galil AR | Eco",
       "market_hash_name": "StatTrak™ Galil AR | Eco (Field-Tested)",
@@ -1799,7 +2018,7 @@
     {
       "assetid": "49569369043",
       "classid": "7993040539",
-      "instanceid": "8601893406",
+      "instanceid": "9278271494",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Neo-Noir",
       "market_hash_name": "StatTrak™ Glock-18 | Neo-Noir (Field-Tested)",
@@ -1847,7 +2066,7 @@
     {
       "assetid": "48162901811",
       "classid": "7993036844",
-      "instanceid": "8610924399",
+      "instanceid": "9290328179",
       "amount": 1,
       "name": "StatTrak™ USP-S | Neo-Noir",
       "market_hash_name": "StatTrak™ USP-S | Neo-Noir (Minimal Wear)",
@@ -1895,7 +2114,7 @@
     {
       "assetid": "51988345418",
       "classid": "7993044091",
-      "instanceid": "8601893405",
+      "instanceid": "9278133669",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Printstream",
       "market_hash_name": "StatTrak™ M4A1-S | Printstream (Field-Tested)",
@@ -1939,7 +2158,7 @@
     {
       "assetid": "36658397039",
       "classid": "7993041740",
-      "instanceid": "8607885365",
+      "instanceid": "9132638796",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Neo-Noir",
       "market_hash_name": "StatTrak™ M4A4 | Neo-Noir (Minimal Wear)",
@@ -1987,7 +2206,7 @@
     {
       "assetid": "41851900478",
       "classid": "7993038744",
-      "instanceid": "188532418",
+      "instanceid": "188578445",
       "amount": 1,
       "name": "StatTrak™ Negev | Drop Me",
       "market_hash_name": "StatTrak™ Negev | Drop Me (Field-Tested)",
@@ -2023,7 +2242,7 @@
     {
       "assetid": "46025757982",
       "classid": "7993036902",
-      "instanceid": "188531615",
+      "instanceid": "188532461",
       "amount": 1,
       "name": "StatTrak™ XM1014 | Mockingbird",
       "market_hash_name": "StatTrak™ XM1014 | Mockingbird (Minimal Wear)",
@@ -2059,7 +2278,7 @@
     {
       "assetid": "45275008332",
       "classid": "7993046641",
-      "instanceid": "8601984738",
+      "instanceid": "6839739304",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Copper Galaxy",
       "market_hash_name": "StatTrak™ Five-SeveN | Copper Galaxy (Field-Tested)",
@@ -2107,7 +2326,7 @@
     {
       "assetid": "41851915883",
       "classid": "7993040946",
-      "instanceid": "480087348",
+      "instanceid": "480086487",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Saibā Oni",
       "market_hash_name": "StatTrak™ MAC-10 | Saibā Oni (Field-Tested)",

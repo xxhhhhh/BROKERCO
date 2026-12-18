@@ -6,26 +6,14 @@ const fssync = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const TRANSFORM_VERSION = "2026-07-28-v7-googlebot-to-yandex-noindex";
+const TRANSFORM_VERSION = "2026-12-18-v8-cc-to-com-indexable";
 
 const SCRIPT_DIR = __dirname;
 
 // --- HTML transformations --------------------------------------------------
-// <meta name="googlebot" content="noindex"> is always replaced with
-// <meta name="yandex" content="noindex"> while cloning HTML/PHP files.
-//
-// yandexNoindex:
-//   0 = do not insert an additional tag (default)
-//   1 = also insert the Yandex noindex tag after
-//       <meta name="robots"> when missing
-const DEFAULT_YANDEX_NOINDEX = 0;
-
-// Optional cleanup (OFF by default):
-// if enabled, removes <meta name="googlebot" ...>
-// lines from HTML/PHP.
-const DEFAULT_CLEANUP_GOOGLEBOT_NOINDEX = false;
-
-const YANDEX_NOINDEX_META_LINE = '<meta name="yandex" content="noindex">';
+// The source (.cc) generates Googlebot noindex.
+// The destination (.com) must be indexable by Google and Yandex.
+// Strip index-blocking bot-specific meta tags while copying HTML/PHP files.
 
 // default:
 // ...\CSGOBROKER\code-parts\offline-scripts\sync-to-brokerco.js
@@ -54,12 +42,12 @@ const EXCLUDED_ROOT_DIRS = new Set([
 const DEFAULT_EXCLUDE_GIT_IN_SRC = true;
 
 // Domain/token rewrite
-const FROM_DOMAIN = "csgobroker.net";
-const TO_DOMAIN = "csgobroker.net";
+const FROM_DOMAIN = "csgobroker.com";
+const TO_DOMAIN = "csgobroker.com";
 
 const CF_TOKEN_CC = "2d497f228e8d43a6bdfd57fe256a88ba";
 
-const CF_TOKEN_CO = "2d497f228e8d43a6bdfd57fe256a88ba";
+const CF_TOKEN_CO = process.env.BROKERCO_SITE_KEY || "2d497f228e8d43a6bdfd57fe256a88ba";
 
 // --- CLI --------------------------------------------------------------------
 
@@ -78,10 +66,6 @@ function parseArgs(argv) {
       out.includeGit = true;
     } else if (a === "--mirror") {
       out.mirror = true;
-    } else if (a === "--yandex-noindex") {
-      out.yandexNoindex = String(argv[++i] ?? "").trim();
-    } else if (a === "--cleanup-googlebot-noindex") {
-      out.cleanupGooglebotNoindex = true;
     } else if (a === "--help" || a === "-h") {
       out.help = true;
     }
@@ -93,7 +77,7 @@ function parseArgs(argv) {
 function printHelp() {
   console.log(`
 Usage:
-  node sync-to-brokerco.js
+  node clone_repo.js
 
 Options:
   --src "C:\\Users\\xh\\Documents\\GitHub\\CSGOBROKER"
@@ -108,16 +92,8 @@ Options:
       Delete files in DEST that are not in SRC,
       except excluded directories and DEST .git.
 
-  --yandex-noindex 0|1
-      0 = only replace Googlebot noindex with Yandex noindex.
-      1 = also insert:
-          <meta name="yandex" content="noindex">
-          after <meta name="robots"> when missing.
-
-  --cleanup-googlebot-noindex
-      Remove remaining <meta name="googlebot" ...>
-      tags from .html, .htm and .php files.
-      OFF by default.
+  The destination automatically removes Googlebot/Yandex noindex tags.
+  Set BROKERCO_SITE_KEY in the environment to use the .com Turnstile site key.
 `);
 }
 
@@ -264,102 +240,34 @@ function stripYandexMetrica(content) {
   return content.replace(metricaScriptRe, "").replace(metricaNoScriptRe, "");
 }
 
-/**
- * Replaces:
- *
- * <meta name="googlebot" content="noindex">
- *
- * with:
- *
- * <meta name="yandex" content="noindex">
- *
- * Attribute order and quotation style may differ.
- */
-function replaceGooglebotNoindexWithYandexNoindex(content) {
-  const googlebotNoindexRe =
-    /<meta\b(?=[^>]*\bname\s*=\s*(["']?)googlebot\1)(?=[^>]*\bcontent\s*=\s*(["']?)noindex\2)[^>]*>/gi;
-
-  const hasYandexNoindex =
-    /<meta\b(?=[^>]*\bname\s*=\s*(["']?)yandex\1)(?=[^>]*\bcontent\s*=\s*(["']?)noindex\2)[^>]*>/i.test(
-      content,
-    );
-
-  // If a Yandex noindex tag already exists,
-  // simply remove the Googlebot duplicate.
-  if (hasYandexNoindex) {
-    return content.replace(googlebotNoindexRe, "");
-  }
-
-  return content.replace(googlebotNoindexRe, YANDEX_NOINDEX_META_LINE);
-}
-
-function maybeRemoveGooglebotMeta(content, enableCleanup) {
-  if (!enableCleanup) {
-    return content;
-  }
-
-  return content.replace(
-    /^[ \t]*<meta\b[^>]*\bname\s*=\s*(["']?)googlebot\1[^>]*>\s*(\r?\n)?/gim,
-    "",
-  );
-}
-
-function maybeInsertYandexNoindexAfterRobots(content, yandexNoindexFlag) {
-  if (!yandexNoindexFlag) {
-    return content;
-  }
-
-  if (/<meta\b[^>]*\bname\s*=\s*(["']?)yandex\1\b/i.test(content)) {
-    return content;
-  }
-
-  const robotsMetaRe =
-    /(^[ \t]*<meta\b[^>]*\bname\s*=\s*(["']?)robots\2[^>]*>\s*)(\r?\n)?/im;
-
-  if (!robotsMetaRe.test(content)) {
-    return content;
-  }
-
-  return content.replace(
-    robotsMetaRe,
-    (match, robotsLine, quote, newlineMatch) => {
-      const newline = newlineMatch || "\n";
-
-      const indent = (robotsLine.match(/^[ \t]*/) || [""])[0];
-
-      return (
-        `${robotsLine}` +
-        `${newline}` +
-        `${indent}` +
-        `${YANDEX_NOINDEX_META_LINE}` +
-        `${newline}`
-      );
-    },
-  );
+// Remove only Googlebot/Yandex "noindex" / "none" meta rules.
+// Keep ordinary <meta name="robots"> directives (for example 404 noindex)
+// and any bot-specific rules that do not block indexing.
+function stripIndexBlockingBotMeta(content) {
+  return content.replace(/<meta\b[^>]*>/gi, (tag) => {
+    const matchName = tag.match(/\bname\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const matchContent = tag.match(/\bcontent\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+    const attr = (m) => (m && (m[1] ?? m[2] ?? m[3])) || "";
+    const bot = attr(matchName).toLowerCase();
+    const rule = attr(matchContent).toLowerCase();
+    return (
+      (bot === "googlebot" || bot === "yandex") &&
+      /(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/.test(rule)
+    ) ? "" : tag;
+  });
 }
 
 function rewriteDomainAndTokensEverywhere(content, relPosix, opts) {
-  content = content.replace(/csgobroker\.cc/gi, "csgobroker.net");
+  content = content.replace(/csgobroker\.(?:cc|net)/gi, TO_DOMAIN);
 
   content = content.replace(new RegExp(CF_TOKEN_CC, "g"), CF_TOKEN_CO);
 
   const ext = path.extname(relPosix).toLowerCase();
 
   if (ext === ".html" || ext === ".htm" || ext === ".php") {
-    // Mandatory replacement during cloning.
-    content = replaceGooglebotNoindexWithYandexNoindex(content);
-
-    // Optional cleanup of any other
-    // Googlebot meta tags.
-    content = maybeRemoveGooglebotMeta(content, opts.cleanupGooglebotNoindex);
-
-    // Optional insertion when the source page
-    // does not contain Googlebot noindex.
-    content = maybeInsertYandexNoindexAfterRobots(
-      content,
-      opts.yandexNoindex === 1,
-    );
-
+    // The .com site must not inherit Googlebot/Yandex noindex from .cc
+    // or from the previous .net clone.
+    content = stripIndexBlockingBotMeta(content);
     content = stripYandexMetrica(content);
   }
 
@@ -374,17 +282,17 @@ function transformSeoRewriteJs(content) {
 
   content = content.replace(
     /var\s+DOMAINS\s*=\s*\[[\s\S]*?\]\s*;/,
-    `var DOMAINS = ['csgobroker.net'];`,
+    `var DOMAINS = ['csgobroker.com'];`,
   );
 
   content = content.replace(
     /var\s+TOKENS\s*=\s*\{[\s\S]*?\}\s*;/,
-    `var TOKENS = { 'csgobroker.net': '${CF_TOKEN_CO}' };`,
+    `var TOKENS = { 'csgobroker.com': '${CF_TOKEN_CO}' };`,
   );
 
   content = content.replace(
     /var\s+SITE_NAMES\s*=\s*\{[\s\S]*?\}\s*;/,
-    `var SITE_NAMES = { 'csgobroker.net': 'CSGOBROKER' };`,
+    `var SITE_NAMES = { 'csgobroker.com': 'CSGOBROKER' };`,
   );
 
   content = content.replace(/var\s+isCc\s*=\s*[^;]+;/, `var isCc = false;`);
@@ -396,7 +304,7 @@ function transformSeoRewriteJs(content) {
 
   content = content.replace(/d\s*!==\s*['"]csgobroker\.cc['"]\s*&&\s*/gi, "");
 
-  content = content.replace(/csgobroker\.cc/gi, "csgobroker.net");
+  content = content.replace(/csgobroker\.(?:cc|net)/gi, TO_DOMAIN);
 
   content = content.replace(new RegExp(CF_TOKEN_CC, "g"), CF_TOKEN_CO);
 
@@ -409,7 +317,11 @@ function transformTextByPath(relPosix, text, opts) {
   const base = path.basename(relPosix).toLowerCase();
 
   if (base === "cname") {
-    return "csgobroker.net\n";
+    return TO_DOMAIN + "\n";
+  }
+
+  if (base === "robots.txt") {
+    return text.replace(/csgobroker\.(?:cc|net)/gi, TO_DOMAIN);
   }
 
   if (base.endsWith(".txt")) {
@@ -714,20 +626,7 @@ const excludeGitInSrc = wantIncludeGitInSrc
   ? false
   : DEFAULT_EXCLUDE_GIT_IN_SRC;
 
-const yandexNoindex =
-  args.yandexNoindex === "1"
-    ? 1
-    : args.yandexNoindex === "0"
-      ? 0
-      : DEFAULT_YANDEX_NOINDEX;
-
-const cleanupGooglebotNoindex =
-  Boolean(args.cleanupGooglebotNoindex) || DEFAULT_CLEANUP_GOOGLEBOT_NOINDEX;
-
-const runtimeOpts = {
-  yandexNoindex,
-  cleanupGooglebotNoindex,
-};
+const runtimeOpts = {};
 
 (async () => {
   const counts = {
@@ -763,9 +662,6 @@ const runtimeOpts = {
     toDomain: TO_DOMAIN,
     cfTokenCc: CF_TOKEN_CC,
     cfTokenCo: CF_TOKEN_CO,
-    yandexNoindex,
-    yandexNoindexMetaLine: YANDEX_NOINDEX_META_LINE,
-    cleanupGooglebotNoindex,
     excludedRootDirs: Array.from(EXCLUDED_ROOT_DIRS),
     excludeGitInSrc,
     destGitProtected: true,
@@ -808,10 +704,6 @@ const runtimeOpts = {
   console.log("Files written :", counts.written);
 
   console.log("Files skipped :", counts.skipped);
-
-  console.log("Yandex noindex:", yandexNoindex);
-
-  console.log("Cleanup googlebot meta:", cleanupGooglebotNoindex);
 
   console.log("DEST .git protected:", true);
 

@@ -47,8 +47,8 @@ const EXCLUDED_ROOT_DIRS = new Set([
 const DEFAULT_EXCLUDE_GIT_IN_SRC = true;
 
 // Domain/token rewrite
-const FROM_DOMAIN = 'csgobroker.net';
-const TO_DOMAIN = 'csgobroker.net';
+const FROM_DOMAIN = 'csgobroker.com';
+const TO_DOMAIN = 'csgobroker.com';
 
 const CF_TOKEN_CC = '2d497f228e8d43a6bdfd57fe256a88ba';
 const CF_TOKEN_CO = '2d497f228e8d43a6bdfd57fe256a88ba';
@@ -655,10 +655,10 @@ function normalizeSourceBoxForHome(block) {
     return `class=${q}${classes.join(' ')}${q}`;
   });
 
-  // На некоторых листингах могут быть data-title/data-* для фильтров — на главной не нужны.
+  // На некоторых листингах могут быть data-title/data-* для фильтров - на главной не нужны.
   out = out.replace(/\sdata-[\w-]+\s*=\s*(["'])[\s\S]*?\1/gi, '');
 
-  // Если в карточке есть кнопка Mirrors — убираем.
+  // Если в карточке есть кнопка Mirrors - убираем.
   out = out.replace(/<a\b[^>]*class\s*=\s*(["'])[^"']*\bmirror-visit\b[^"']*\1[\s\S]*?<\/a>\s*/gi, '');
 
   return out.trim();
@@ -1179,7 +1179,7 @@ function maybeInsertYandexNoindexAfterRobots(content, yandexNoindexFlag) {
 }
 
 function rewriteDomainAndTokensEverywhere(content, relPosix, opts) {
-  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.net');
+  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.com');
   content = content.replace(new RegExp(CF_TOKEN_CC, 'g'), CF_TOKEN_CO);
 
   const ext = path.extname(relPosix).toLowerCase();
@@ -1200,17 +1200,17 @@ function transformSeoRewriteJs(content) {
 
   content = content.replace(
     /var\s+DOMAINS\s*=\s*\[[\s\S]*?\]\s*;/,
-    `var DOMAINS = ['csgobroker.net'];`
+    `var DOMAINS = ['csgobroker.com'];`
   );
 
   content = content.replace(
     /var\s+TOKENS\s*=\s*\{[\s\S]*?\}\s*;/,
-    `var TOKENS = { 'csgobroker.net': '${CF_TOKEN_CO}' };`
+    `var TOKENS = { 'csgobroker.com': '${CF_TOKEN_CO}' };`
   );
 
   content = content.replace(
     /var\s+SITE_NAMES\s*=\s*\{[\s\S]*?\}\s*;/,
-    `var SITE_NAMES = { 'csgobroker.net': 'CSGOBROKER' };`
+    `var SITE_NAMES = { 'csgobroker.com': 'CSGOBROKER' };`
   );
 
   content = content.replace(/var\s+isCc\s*=\s*[^;]+;/, `var isCc = false;`);
@@ -1221,7 +1221,7 @@ function transformSeoRewriteJs(content) {
   );
 
   content = content.replace(/d\s*!==\s*['"]csgobroker\.cc['"]\s*&&\s*/gi, '');
-  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.net');
+  content = content.replace(/csgobroker\.cc/gi, 'csgobroker.com');
   content = content.replace(new RegExp(CF_TOKEN_CC, 'g'), CF_TOKEN_CO);
   content = stripYandexMetrica(content);
 
@@ -1232,7 +1232,7 @@ function transformTextByPath(relPosix, text, opts) {
   const base = path.basename(relPosix).toLowerCase();
 
   if (base === 'cname') {
-    return 'csgobroker.net\n';
+    return 'csgobroker.com\n';
   }
 
   if (base.endsWith('.txt')) {

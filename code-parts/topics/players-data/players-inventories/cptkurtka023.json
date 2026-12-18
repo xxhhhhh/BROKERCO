@@ -12,23 +12,23 @@
   "faceit": "https://faceitdb.com/profile/faceit/dba627b3-708d-47c6-a99b-2b8b89b556e8",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-09-04T08:19:38.382Z",
+  "updatedAt": "2026-12-15T23:13:27.501Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 59,
-  "totalItemsGrouped": 59,
+  "totalItemsRaw": 63,
+  "totalItemsGrouped": 63,
   "items": [
     {
-      "assetid": "53478614934",
-      "classid": "7993040441",
+      "assetid": "54405300881",
+      "classid": "7993040351",
       "instanceid": "480085569",
       "amount": 1,
-      "name": "★ M9 Bayonet | Gamma Doppler",
-      "market_hash_name": "★ M9 Bayonet | Gamma Doppler (Factory New)",
+      "name": "★ Butterfly Knife | Gamma Doppler",
+      "market_hash_name": "★ Butterfly Knife | Gamma Doppler (Factory New)",
       "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202B3BBDE4E0B7EC2A33D7280B912F032D1B28139CC8C3C2286BB72D43155B2F006535C4",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205F4FCEDAE389955E47DC5B7FE35B77596F5C67D594F8B95C1F985A37582F5BF8795E0D",
       "tags": [
         {
           "category": "Type",
@@ -36,6 +36,10 @@
         },
         {
           "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
           "name": ""
         },
         {
@@ -51,40 +55,9 @@
           "name": ""
         }
       ],
-      "float": 0.04545756802,
-      "seed": 796,
-      "phase": "Phase 2"
-    },
-    {
-      "assetid": "52506380928",
-      "classid": "1989273520",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "Graffiti | Loser (Monster Purple)",
-      "market_hash_name": "Graffiti | Loser (Monster Purple)",
-      "type": "Base Grade Graffiti",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2038283820FD3218381039083C5A3F3038288D350837503848209916BEE9",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "SprayColorCategory",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "52506380928"
-      ]
+      "float": 0.024645585567,
+      "seed": 711,
+      "phase": "Phase 4"
     },
     {
       "assetid": "52851758043",
@@ -184,6 +157,54 @@
         },
         {
           "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54649668020",
+      "classid": "7993035965",
+      "instanceid": "6276750216",
+      "amount": 1,
+      "name": "Glock-18 | Water Elemental",
+      "market_hash_name": "Glock-18 | Water Elemental (Minimal Wear)",
+      "type": "Classified Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         },
         {
@@ -597,6 +618,42 @@
       ]
     },
     {
+      "assetid": "54786637540",
+      "classid": "7993036004",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Nova | Mandrel",
+      "market_hash_name": "Nova | Mandrel (Field-Tested)",
+      "type": "Consumer Grade Shotgun",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "27993539647",
       "classid": "241594620",
       "instanceid": "302028390",
@@ -857,6 +914,42 @@
       ]
     },
     {
+      "assetid": "54457380289",
+      "classid": "7993041669",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "AK-47 | Fuel Injector",
+      "market_hash_name": "AK-47 | Fuel Injector (Minimal Wear)",
+      "type": "Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "49876051838",
       "classid": "7993037466",
       "instanceid": "6276316726",
@@ -909,6 +1002,42 @@
       "market_hash_name": "M4A1-S | Vaporwave (Field-Tested)",
       "type": "Covert Rifle",
       "inspectLink": "steam://run/730//+csgo_econ_action_preview%2069799DFA8E97C36871554903416F596D5185D0EB986A2968017A196DD8E677B9",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54457183742",
+      "classid": "7993040578",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "M4A4 | Full Throttle",
+      "market_hash_name": "M4A4 | Full Throttle (Factory New)",
+      "type": "Covert Rifle",
+      "inspectLink": "",
       "tags": [
         {
           "category": "Type",
@@ -1790,9 +1919,45 @@
       ]
     },
     {
+      "assetid": "53727535171",
+      "classid": "7993039195",
+      "instanceid": "188530170",
+      "amount": 1,
+      "name": "StatTrak™ Dual Berettas | Melondrama",
+      "market_hash_name": "StatTrak™ Dual Berettas | Melondrama (Minimal Wear)",
+      "type": "StatTrak™ Classified Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "35328423259",
       "classid": "7993039145",
-      "instanceid": "480521849",
+      "instanceid": "481346553",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Desolate Space",
       "market_hash_name": "StatTrak™ M4A4 | Desolate Space (Field-Tested)",
@@ -1828,7 +1993,7 @@
     {
       "assetid": "53455305987",
       "classid": "7993039118",
-      "instanceid": "188530170",
+      "instanceid": "188530326",
       "amount": 1,
       "name": "StatTrak™ AWP | Duality",
       "market_hash_name": "StatTrak™ AWP | Duality (Minimal Wear)",
@@ -1972,7 +2137,7 @@
     {
       "assetid": "50969352013",
       "classid": "7993046073",
-      "instanceid": "188535511",
+      "instanceid": "188536286",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Classic Crate",
       "market_hash_name": "StatTrak™ MAC-10 | Classic Crate (Factory New)",

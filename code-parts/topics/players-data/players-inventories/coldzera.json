@@ -7,58 +7,17 @@
   "name": "Marcelo David",
   "nationality": "Brazil",
   "born": "31.10.1994",
-  "isContentCreator": false,
   "twitch": "coldzin",
   "faceit": "https://faceitdb.com/profile/faceit/648af157-90c5-4e69-b0c3-31ae037f4bae",
-  "appid": 730,
-  "contextid": "2",
-  "updatedAt": "2026-08-11T05:14:15.140Z",
-  "inventoryVisible": true,
-  "fetchOk": true,
-  "fetchStatus": 200,
-  "fetchError": "",
-  "totalItemsRaw": 165,
-  "totalItemsGrouped": 161,
+  "isContentCreator": false,
+  "updatedAt": "2026-11-26T12:47:52.419Z",
+  "fetchOk": false,
+  "fetchStatus": 403,
+  "fetchError": "Steam profile is private (private)",
+  "inventoryVisible": false,
+  "totalItemsRaw": 164,
+  "totalItemsGrouped": 160,
   "items": [
-    {
-      "assetid": "48231626887",
-      "classid": "7993040883",
-      "instanceid": "188530139",
-      "amount": 1,
-      "name": "★ Butterfly Knife | Doppler",
-      "market_hash_name": "★ Butterfly Knife | Doppler (Factory New)",
-      "type": "★ Covert Knife",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%2094841365444227958C1790B40B97BC92A497AC717E277E97D46790FCDFE49CF7FAA078",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ],
-      "float": 0.050038713962,
-      "seed": 627,
-      "phase": "Ruby"
-    },
     {
       "assetid": "47731346253",
       "classid": "7993044870",
@@ -526,6 +485,37 @@
       ]
     },
     {
+      "assetid": "54353365138",
+      "classid": "1989294788",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | GLHF (Brick Red)",
+      "market_hash_name": "Sealed Graffiti | GLHF (Brick Red)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%205D4D5D4599577D5D755C6D593F5A555D4DEF506D5C355D2D45177DCD8A",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "54353365138"
+      ]
+    },
+    {
       "assetid": "28130380567",
       "classid": "1989273940",
       "instanceid": "302028390",
@@ -747,14 +737,14 @@
       ]
     },
     {
-      "assetid": "51352451333",
+      "assetid": "53101313222",
       "classid": "6195246388",
       "instanceid": "302028390",
       "amount": 4,
       "name": "Charm Detachment Pack",
       "market_hash_name": "Charm Detachment Pack",
       "type": "Base Grade Tool",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20E3F3E3FB35C5C3E3CBE2D3E78BE393FBB3523EFF",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20AFBFAFB779898FAF87AE9FABC7AFDFB790B8826F",
       "tags": [
         {
           "category": "Type",
@@ -770,10 +760,10 @@
         }
       ],
       "assetids": [
+        "53101313222",
         "51352451333",
         "42996460802",
-        "39899082670",
-        "53101313222"
+        "39899082670"
       ]
     },
     {
@@ -3287,42 +3277,6 @@
       ]
     },
     {
-      "assetid": "50118842230",
-      "classid": "7993037648",
-      "instanceid": "519977179",
-      "amount": 1,
-      "name": "USP-S | Alpine Camo",
-      "market_hash_name": "USP-S | Alpine Camo (Battle-Scarred)",
-      "type": "Mil-Spec Grade Pistol",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "34148869660",
       "classid": "7993036739",
       "instanceid": "188530139",
@@ -4683,7 +4637,7 @@
     {
       "assetid": "29580895144",
       "classid": "7993051533",
-      "instanceid": "8796311432",
+      "instanceid": "9218346962",
       "amount": 1,
       "name": "StatTrak™ M4A4 | Howl",
       "market_hash_name": "StatTrak™ M4A4 | Howl (Field-Tested)",
@@ -4719,7 +4673,7 @@
     {
       "assetid": "6768432126",
       "classid": "7993042872",
-      "instanceid": "8828410363",
+      "instanceid": "9218346964",
       "amount": 1,
       "name": "StatTrak™ USP-S | Kill Confirmed",
       "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Minimal Wear)",
@@ -4767,7 +4721,7 @@
     {
       "assetid": "14264765342",
       "classid": "7993040029",
-      "instanceid": "8828410360",
+      "instanceid": "9218346963",
       "amount": 1,
       "name": "StatTrak™ AK-47 | Fire Serpent",
       "market_hash_name": "StatTrak™ AK-47 | Fire Serpent (Field-Tested)",
@@ -4815,7 +4769,7 @@
     {
       "assetid": "6731968235",
       "classid": "7993043589",
-      "instanceid": "915211574",
+      "instanceid": "915023520",
       "amount": 1,
       "name": "StatTrak™ MAC-10 | Neon Rider",
       "market_hash_name": "StatTrak™ MAC-10 | Neon Rider (Minimal Wear)",
@@ -4851,7 +4805,7 @@
     {
       "assetid": "12505287606",
       "classid": "7993044598",
-      "instanceid": "480183792",
+      "instanceid": "480101969",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Dragonfire",
       "market_hash_name": "StatTrak™ SSG 08 | Dragonfire (Field-Tested)",
@@ -4887,7 +4841,7 @@
     {
       "assetid": "36059148248",
       "classid": "5721066357",
-      "instanceid": "188623083",
+      "instanceid": "188599862",
       "amount": 1,
       "name": "StatTrak™ Music Kit | KILL SCRIPT, All Night",
       "market_hash_name": "StatTrak™ Music Kit | KILL SCRIPT, All Night",
@@ -5210,7 +5164,7 @@
     {
       "assetid": "6768413957",
       "classid": "7993042013",
-      "instanceid": "7485255006",
+      "instanceid": "7205166317",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Abyss",
       "market_hash_name": "StatTrak™ SSG 08 | Abyss (Factory New)",
@@ -5338,7 +5292,7 @@
     {
       "assetid": "31907365939",
       "classid": "7993039184",
-      "instanceid": "188567306",
+      "instanceid": "188605334",
       "amount": 1,
       "name": "StatTrak™ Five-SeveN | Case Hardened",
       "market_hash_name": "StatTrak™ Five-SeveN | Case Hardened (Field-Tested)",
@@ -5374,7 +5328,7 @@
     {
       "assetid": "6768372873",
       "classid": "7993038697",
-      "instanceid": "8828410367",
+      "instanceid": "9218346965",
       "amount": 1,
       "name": "StatTrak™ Glock-18 | Grinder",
       "market_hash_name": "StatTrak™ Glock-18 | Grinder (Factory New)",
@@ -5494,7 +5448,7 @@
     {
       "assetid": "2175324684",
       "classid": "7993046627",
-      "instanceid": "8796311436",
+      "instanceid": "9218262298",
       "amount": 1,
       "name": "StatTrak™ Galil AR | Orange DDPAT",
       "market_hash_name": "StatTrak™ Galil AR | Orange DDPAT (Well-Worn)",
@@ -5538,7 +5492,7 @@
     {
       "assetid": "17507487018",
       "classid": "7993044422",
-      "instanceid": "922569491",
+      "instanceid": "922816975",
       "amount": 1,
       "name": "StatTrak™ SG 553 | Tiger Moth",
       "market_hash_name": "StatTrak™ SG 553 | Tiger Moth (Factory New)",
