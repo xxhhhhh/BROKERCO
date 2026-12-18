@@ -19,19 +19,21 @@ jobs:
         with:
           path: BROKERCO
 
-      - name: Checkout CSGOBROKER
+      - name: Checkout CSGOBROKER (public source)
         uses: actions/checkout@v4
         with:
           repository: xxhhhhh/CSGOBROKER
-          token: ${{ secrets.CROSS_REPO_PAT }}
           path: CSGOBROKER
+          persist-credentials: false
 
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Run sync script
+        env:
+          BROKERCO_SITE_KEY: ${{ secrets.BROKERCO_SITE_KEY }}
         run: |
           node CSGOBROKER/code-parts/offline-scripts/clone_repo.js \
             --src "$GITHUB_WORKSPACE/CSGOBROKER" \
