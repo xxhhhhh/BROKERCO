@@ -6,7 +6,10 @@ const path = require("path");
 // const { execSync } = require('child_process');
 
 const ROOT_DIR = path.resolve(__dirname, "../../");
-const BASE_ORIGIN = "https://csgobroker.net";
+const BASE_ORIGIN = "https://csgobroker.com";
+// The .cc source site stays live but must not be indexed by Google.
+// This file is also copied to .com: its rewritten BASE_ORIGIN disables this flag there.
+const GOOGLEBOT_NOINDEX = new URL(BASE_ORIGIN).hostname.endsWith(".cc");
 
 const LANGS = ["en", "ru", "pt", "es", "hi", "tr"];
 const ALT_ORDER = ["en", "ru", "pt", "es", "hi", "tr"];
@@ -285,7 +288,7 @@ function detectEol(s) {
 
 function detectHeadIndent(headInner) {
   // Берём отступ с первой нормальной строки
-  // внутри <head> — meta/link/script.
+  // внутри <head> - meta/link/script.
   const m = headInner.match(/(?:^|\r?\n)([ \t]+)<(?:meta|link|script)\b/i);
 
   return m ? m[1] : "    ";
@@ -331,18 +334,18 @@ function upsertCoreSeoHeadTags(html, canonicalHref, lang) {
   const eol = detectEol(inner);
   let lines = inner.split(/\r?\n/);
 
-  // Удаляем старые canonical/googlebot/og:url/og:locale,
+  // Удаляем старые canonical/og:url/og:locale,
   // чтобы не появлялись дубли.
   const removeRes = [
     /^\s*<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*\/?>\s*$/i,
-    /^\s*<meta\b[^>]*\bname\s*=\s*["']?\s*googlebot\s*["']?[^>]*\/?>\s*$/i,
+    /^\s*<meta\b[^>]*\bname\s*=\s*["']?googlebot\b[^>]*\/?>\s*$/i,
     /^\s*<meta\b[^>]*\bproperty\s*=\s*["']og:url["'][^>]*\/?>\s*$/i,
     /^\s*<meta\b[^>]*\bproperty\s*=\s*["']og:locale["'][^>]*\/?>\s*$/i,
   ];
 
   lines = lines.filter((line) => !removeRes.some((re) => re.test(line)));
 
-  // Вставка canonical/googlebot рядом с SEO-метами.
+  // Вставка canonical рядом с SEO-метами.
   const seoAnchorIdx = findEarliestIndex(lines, [
     /^\s*<meta\b[^>]*\bname\s*=\s*["']?\s*description\b/i,
     /^\s*<meta\b[^>]*\bname\s*=\s*["']?\s*robots\b/i,
@@ -370,25 +373,24 @@ function upsertCoreSeoHeadTags(html, canonicalHref, lang) {
 
   const canonicalLineIdx = baseInsertIdx;
 
-  // Вставляем точный тег Googlebot сразу после robots.
-  // Если robots отсутствует — сразу после canonical.
-  const robotsIdx = findFirstIndex(
-    lines,
-    /^\s*<meta\b[^>]*\bname\s*=\s*["']?\s*robots\b/i,
-  );
-
-  const gbInsertIdx = robotsIdx !== -1 ? robotsIdx + 1 : canonicalLineIdx + 1;
-
-  const indentGb =
-    gbInsertIdx >= 0 && gbInsertIdx < lines.length
-      ? getLineIndent(lines[gbInsertIdx], indentSeo)
-      : indentSeo;
-
-  lines.splice(
-    gbInsertIdx,
-    0,
-    `${indentGb}<meta name="googlebot" content="noindex">`,
-  );
+  // A Googlebot-only noindex belongs on .cc, never on .com.
+  // Normal robots tags are preserved for other search engines.
+  if (GOOGLEBOT_NOINDEX) {
+    const robotsIdx = findFirstIndex(
+      lines,
+      /^\s*<meta\b[^>]*\bname\s*=\s*["']?robots\b/i,
+    );
+    const gbIdx = robotsIdx !== -1 ? robotsIdx + 1 : canonicalLineIdx + 1;
+    const indentGb =
+      gbIdx < lines.length
+        ? getLineIndent(lines[gbIdx], indentSeo)
+        : indentSeo;
+    lines.splice(
+      gbIdx,
+      0,
+      `${indentGb}<meta name="googlebot" content="noindex">`,
+    );
+  }
 
   // OG-блок: og:url + og:locale рядом с остальными OG.
   const ogTypeIdx = findFirstIndex(
@@ -840,7 +842,7 @@ function main() {
     }
   }
 
-  // Step 2: buckets — только индексируемые.
+  // Step 2: buckets - только индексируемые.
   const buckets = {
     main_en: [],
     main_ru: [],
@@ -938,7 +940,7 @@ function main() {
     return changed;
   }
 
-  // Корень — старое поведение.
+  // Корень - старое поведение.
   let changedSitemaps = 0;
 
   changedSitemaps += writeBucketSitemaps("", BASE_ORIGIN);
