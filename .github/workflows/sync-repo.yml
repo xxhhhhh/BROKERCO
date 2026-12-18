@@ -3,11 +3,22 @@ name: Sync Repo
 on:
   workflow_dispatch:
 
+  # Run once when this workflow is merged into main.
+  # Subsequent content sync commits do not modify this file.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-repo.yml'
+
   schedule:
     - cron: "0 */3 * * *"
 
 permissions:
   contents: write
+
+concurrency:
+  group: brokerco-sync-main
+  cancel-in-progress: false
 
 jobs:
   sync:
