@@ -15,6 +15,7 @@
 
 const fs = require("fs/promises");
 const path = require("path");
+const seo = require("./seo-snapshot");
 
 // ---------------- PATHS ----------------
 const PLAYERS_LIST_DIR = "/code-parts/topics/players-data/players-list";
@@ -1227,7 +1228,7 @@ function formatPlayersUpdatedAt(updatedAt = ""){
 
   const dd = String(date.getUTCDate()).padStart(2, "0");
   const mm = String(date.getUTCMonth() + 1).padStart(2, "0");
-  const yy = String(date.getUTCFullYear()).slice(-2);
+  const yy = String(date.getUTCFullYear());
 
   return `${dd}.${mm}.${yy}`;
 }
@@ -2516,7 +2517,7 @@ function buildTopicExtraInfoHtml({ totalItems, updatedAt, lang = "ru" }){
     return [
       `<div class="topic-extra-info">`,
       `  <div class="topic-inventory-summary">${labelItems}: <span>${escapeHtml(String(totalItems))}</span>, ${labelValue}: <span></span></div>`,
-      `  <div class="topic-inventory-update">${labelUpdated}: <span></span></div>`,
+      `  <div class="topic-inventory-update">${labelUpdated}: <span>${formattedDate}</span></div>`,
       `</div>`
     ].join("\n");
   }
@@ -2541,6 +2542,7 @@ async function generatePlayerPagesForVersion({
   outputDirPath,
   lang,
 }) {
+  const prices = seo.loadPrices(root);
   const templateFile = abs(root, templatePath);
   const outputDir = abs(root, outputDirPath);
 
@@ -2627,7 +2629,7 @@ async function generatePlayerPagesForVersion({
 
       const summaryHtml = buildTopicExtraInfoHtml({
         totalItems: stats.totalItems,
-        updatedAt: playersUpdatedAt,
+        updatedAt: inventoryUpdatedAt,
         lang,
       });
 
@@ -2645,6 +2647,7 @@ async function generatePlayerPagesForVersion({
       if (res.changed) html = res.html;
     }
 
+    html = seo.lazyMenu(seo.normalizeRobots(html));
     const currentUpdatedAt = inventoryUpdatedAt;
     const normalizedPrevHtml = normalizeComparableHtml(prevHtml || html);
     const normalizedHtmlWithoutMarker = normalizeComparableHtml(html);
@@ -2675,6 +2678,7 @@ async function generatePlayerPagesForVersion({
       html = upsertInventoryUpdatedMarker(html, currentUpdatedAt);
     }
 
+    html = seo.renderInventory(html, prices);
     const finalPrevHtml = normalizeComparableHtml(prevHtml || "");
     const finalHtml = normalizeComparableHtml(html);
 

@@ -2,6 +2,7 @@
 /* eslint-disable no-console */
 
 const fs = require("fs");
+const seo = require("./seo-snapshot");
 const path = require("path");
 // const { execSync } = require('child_process');
 
@@ -66,6 +67,8 @@ function writeFileIfChanged(fp, next, label) {
 // ---------- scan ----------
 
 const IGNORE_DIRS = new Set([
+  "_downloaded",
+  "_artifact",
   "node_modules",
   ".git",
   ".next",
@@ -496,86 +499,6 @@ function insertAlternatesUnderLastStylesheet(html, keyNoLocale, presentLangs) {
 
 // ---------- sitemap hreflang helpers ----------
 
-function parseAlternatesFromHead(html) {
-  const m = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
-
-  const headInner = m ? m[1] : html;
-
-  const links =
-    headInner.match(/<link\b[^>]*\brel\s*=\s*["']alternate["'][^>]*>/gim) || [];
-
-  /** @type {Map<string,string>} */
-  const map = new Map();
-
-  for (const raw of links) {
-    const hreflangM = raw.match(
-      /\bhreflang\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))/i,
-    );
-
-    const hrefM = raw.match(
-      /\bhref\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))/i,
-    );
-
-    const lang = (
-      (hreflangM && (hreflangM[1] || hreflangM[2] || hreflangM[3])) ||
-      ""
-    )
-      .trim()
-      .toLowerCase();
-
-    const href = ((hrefM && (hrefM[1] || hrefM[2] || hrefM[3])) || "").trim();
-
-    if (!lang || !href) continue;
-
-    if (!map.has(lang)) {
-      map.set(lang, href);
-    }
-  }
-
-  const ordered = [];
-
-  for (const lang of ALT_ORDER) {
-    if (map.has(lang)) {
-      ordered.push({
-        lang,
-        href: map.get(lang),
-      });
-    }
-  }
-
-  if (map.has("x-default")) {
-    ordered.push({
-      lang: "x-default",
-      href: map.get("x-default"),
-    });
-  }
-
-  for (const [lang, href] of map.entries()) {
-    if (ALT_ORDER.includes(lang) || lang === "x-default") {
-      continue;
-    }
-
-    ordered.push({ lang, href });
-  }
-
-  return ordered;
-}
-
-function makeFallbackAlternatesForKey(keyNoLocale, presentLangs) {
-  const res = [];
-
-  for (const lang of ALT_ORDER) {
-    if (!presentLangs.has(lang)) continue;
-
-    res.push({
-      lang,
-      href: absoluteUrlNormalized(langUrlForKey(keyNoLocale, lang)),
-    });
-  }
-
-  return res;
-}
-
 function makeFallbackAlternatesForKeyWithOrigin(
   keyNoLocale,
   presentLangs,
@@ -692,7 +615,7 @@ function buildAlternatesByKeyForOrigin(presentLangsByKey, origin) {
 // ---------- main ----------
 
 function main() {
-  const files = collectHtmlFiles(ROOT_DIR);
+  const files = collectHtmlFiles(ROOT_DIR).sort();
 
   /**
    * @type {Array<{
@@ -707,14 +630,20 @@ function main() {
    */
   const pages = [];
 
-  // Все локали.
-  const presentLangsByKey = new Map();
-
-  // Только индексируемые локали.
+  // Indexable locales only.
   const indexableLangsByKey = new Map();
-
-  // key -> Array<{lang, href}>
-  const alternatesByKey = new Map();
+  const stateFile = path.join(__dirname, "page-revisions.json");
+  const previous = fs.existsSync(stateFile) ? JSON.parse(readFile(stateFile)) : {};
+  const revisions = {};
+  const initialBuild = !Object.keys(previous).length;
+  const now = new Date().toISOString();
+  const oldDates = new Map();
+  for (const file of fs.readdirSync(ROOT_DIR).filter(f => /^sitemap_\w+\.xml$/.test(f))) {
+    for (const [, loc, date] of readFile(path.join(ROOT_DIR, file)).matchAll(
+      /<loc>([^<]+)<\/loc>(?:(?!<\/url>)[^])*?<lastmod>([^<]+)<\/lastmod>/g)) {
+      if (Number.isFinite(Date.parse(date))) oldDates.set(loc, date);
+    }
+  }
 
   for (const fp of files) {
     const urlPath = filePathToUrlPath(fp);
@@ -724,10 +653,14 @@ function main() {
     const lang = detectLangFromUrl(urlPath);
     const key = stripLocale(urlPath);
     const abs = absoluteUrlNormalized(urlPath);
-    const html = readFile(fp);
+    const html = seo.normalizeRobots(readFile(fp));
     const ni = hasNoindex(html);
 
-    const lastmod = fs.statSync(fp).mtime.toISOString();
+    const schemaDate = html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1];
+    const fallback = !initialBuild ? null : oldDates.get(abs) || (Number.isFinite(Date.parse(schemaDate)) && schemaDate);
+    const rev = seo.revision(html, previous[urlPath], fallback, now);
+    revisions[urlPath] = rev;
+    const lastmod = rev.date;
 
     pages.push({
       filePath: fp,
@@ -739,76 +672,15 @@ function main() {
       noindex: ni,
     });
 
-    // Все локали.
-    const allSet = presentLangsByKey.get(key) || new Set();
-
-    allSet.add(lang);
-    presentLangsByKey.set(key, allSet);
-
-    // Только индексируемые локали.
     if (!ni) {
-      const idxSet = indexableLangsByKey.get(key) || new Set();
-
-      idxSet.add(lang);
-      indexableLangsByKey.set(key, idxSet);
-    }
-
-    // Парсим hreflang из HEAD.
-    const parsed = parseAlternatesFromHead(html);
-
-    if (parsed.length) {
-      const allowedLangs = indexableLangsByKey.get(key) || new Set();
-
-      const cur = alternatesByKey.get(key) || [];
-
-      const seen = new Map(cur.map((x) => [x.lang, x.href]));
-
-      for (const a of parsed) {
-        if (a.lang === "x-default") {
-          if (!seen.has(a.lang)) {
-            seen.set(a.lang, a.href);
-          }
-
-          continue;
-        }
-
-        if (!allowedLangs.has(a.lang)) {
-          continue;
-        }
-
-        if (!seen.has(a.lang)) {
-          seen.set(a.lang, a.href);
-        }
-      }
-
-      const ordered = [];
-
-      for (const l of ALT_ORDER) {
-        if (allowedLangs.has(l) && seen.has(l)) {
-          ordered.push({
-            lang: l,
-            href: seen.get(l),
-          });
-        }
-      }
-
-      if (seen.has("x-default")) {
-        ordered.push({
-          lang: "x-default",
-          href: seen.get("x-default"),
-        });
-      }
-
-      alternatesByKey.set(key, ordered);
+      const langs = indexableLangsByKey.get(key) || new Set();
+      langs.add(lang);
+      indexableLangsByKey.set(key, langs);
     }
   }
 
-  // Фолбэк для key без альтов.
-  for (const [key, langs] of indexableLangsByKey.entries()) {
-    if (!alternatesByKey.has(key) || alternatesByKey.get(key).length === 0) {
-      alternatesByKey.set(key, makeFallbackAlternatesForKey(key, langs));
-    }
-  }
+  const alternatesByKey = buildAlternatesByKeyForOrigin(indexableLangsByKey, BASE_ORIGIN);
+  const prices = seo.loadPrices(ROOT_DIR);
 
   // Step 1: обновляем head всех страниц.
   let changedHtmlCount = 0;
@@ -821,7 +693,12 @@ function main() {
     const canonicalHref = absoluteUrlNormalized(p.urlPath);
 
     const before = readFile(p.filePath);
-    let html = before;
+    let html = seo.normalizeRobots(before);
+    if (isTopicPath(p.urlPath)) html = seo.lazyMenu(html);
+    if (/^\/topic\/players\/inventories\/[^/]+$/.test(p.key)) {
+      html = seo.renderInventory(html, prices);
+      html = html.replace(/("dateModified"\s*:\s*")[^"]+"/, (_, start) => start + p.lastmod + '"');
+    }
 
     html = ensureHtmlLang(html, p.lang);
 
@@ -843,64 +720,17 @@ function main() {
   }
 
   // Step 2: buckets - только индексируемые.
-  const buckets = {
-    main_en: [],
-    main_ru: [],
-    reviews_en: [],
-    reviews_ru: [],
-    topics_en: [],
-    topics_ru: [],
-    reviews_es: [],
-  };
-
+  const buckets = {};
+  const rootNames = {};
   for (const p of pages) {
     if (p.noindex) continue;
-
-    const entry = {
-      loc: p.abs,
-      lastmod: p.lastmod,
-      priority: computePriority(p.urlPath),
-      key: p.key,
-    };
-
-    if (isTopicPath(p.urlPath)) {
-      if (p.lang === "en") {
-        buckets.topics_en.push(entry);
-      } else if (p.lang === "ru") {
-        buckets.topics_ru.push(entry);
-      }
-
-      continue;
-    }
-
-    if (isReviewsPath(p.urlPath)) {
-      if (p.lang === "en") {
-        buckets.reviews_en.push(entry);
-      } else if (p.lang === "ru") {
-        buckets.reviews_ru.push(entry);
-      } else if (p.lang === "es") {
-        buckets.reviews_es.push(entry);
-      }
-
-      continue;
-    }
-
-    if (p.lang === "en") {
-      buckets.main_en.push(entry);
-    } else if (p.lang === "ru") {
-      buckets.main_ru.push(entry);
-    }
+    const group = isTopicPath(p.urlPath) ? "topics" : isReviewsPath(p.urlPath) ? "reviews" : "main";
+    const bucket = group + (p.lang === "en" ? "" : "_" + p.lang);
+    rootNames[bucket] = "sitemap_" + bucket + ".xml";
+    (buckets[bucket] ??= []).push({
+      loc: p.abs, lastmod: p.lastmod, priority: computePriority(p.urlPath), key: p.key,
+    });
   }
-
-  const rootNames = {
-    main_en: "sitemap_main.xml",
-    main_ru: "sitemap_main_ru.xml",
-    reviews_en: "sitemap_reviews.xml",
-    reviews_ru: "sitemap_reviews_ru.xml",
-    topics_en: "sitemap_topics.xml",
-    topics_ru: "sitemap_topics_ru.xml",
-    reviews_es: "sitemap_reviews_es.xml",
-  };
 
   // Запись sitemap под нужный origin/директорию.
   function writeBucketSitemaps(targetDir, origin, opts = {}) {
@@ -944,6 +774,15 @@ function main() {
   let changedSitemaps = 0;
 
   changedSitemaps += writeBucketSitemaps("", BASE_ORIGIN);
+  const index = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...Object.values(rootNames).sort().map(name =>
+      '  <sitemap><loc>' + BASE_ORIGIN + '/' + name + '</loc></sitemap>'),
+    '</sitemapindex>', '',
+  ].join("\n");
+  writeFileIfChanged(path.join(ROOT_DIR, "sitemap.xml"), index);
+  writeFileIfChanged(stateFile, JSON.stringify(revisions, null, 2) + "\n");
 
   console.log(
     `🏁 Done. HTML changed: ${changedHtmlCount}, sitemaps changed: ${changedSitemaps}.`,

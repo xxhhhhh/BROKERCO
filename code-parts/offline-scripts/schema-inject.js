@@ -215,8 +215,15 @@ function preloadLastCommitMap() {
   }
 }
 
+const revisionFile = path.join(__dirname, "page-revisions.json");
+const pageRevisions = fs.existsSync(revisionFile) ? JSON.parse(fs.readFileSync(revisionFile, "utf8")) : {};
+
 function getGitLastCommitISO(pAbs) {
   const rel = toRel(pAbs);
+  if (/^(?:ru\/)?topic\/players\/inventories\/[^/]+\.html$/.test(rel)) {
+    const saved = pageRevisions["/" + rel.slice(0, -5)];
+    if (saved?.date) return saved.date;
+  }
   const fromMap = lastCommitMap.get(rel);
   if (fromMap) return fromMap;
   // fallback (rare)

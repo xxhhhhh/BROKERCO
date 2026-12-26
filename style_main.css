@@ -212,7 +212,8 @@ header {
 
 .review header,
 .nondef:has(.topic-craft) header,
-.nondef:has(.grenades) header {
+.nondef:has(.grenades) header,
+.nondef:has(.sitepage.skin) header {
     width: calc(1022px + 8px + 300px );
 }
 
@@ -1354,7 +1355,7 @@ nav .pages {
     padding-top: 3%;
     position: fixed;
     background-color: rgba(13, 13, 13, .9);
-    z-index: 10000;
+    z-index: 10001;
     visibility: visible;
     transition: opacity .15s .0s ease-in-out, visibility .15s 0s;
     cursor: default;
@@ -4897,6 +4898,7 @@ nav img {
 
 .review .category-selector,
 .nondef:has(.topic-craft) .category-selector,
+.nondef:has(.sitepage.skin) .category-selector,
 .nondef:has(.grenades) .category-selector {
     --visible-cards: 5;
     max-width: 1340px;
@@ -10947,7 +10949,7 @@ h2:active .boxtitle {
 .settings-menu:active,
 #back-to-top-btn:active,
 .contact-content a:active,
-.skin:active img,
+.skin:where(:not(.sitepage)):active img,
 .weapon-selection-unite:active,
 .navigation-weapon-sort:active,
 .pagination-holder button:not(.active):active,
@@ -19720,7 +19722,8 @@ a[href*="/?aff="][target="_blank"] {
     min-height: unset;
 }
 
-.sitepage.grenades .topicpage {
+.sitepage.grenades .topicpage,
+.sitepage.skin .topicpage {
     width: 1022px;
     padding-bottom: 9px;
 }

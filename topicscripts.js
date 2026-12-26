@@ -642,7 +642,7 @@ async function updateTopicTotalValue(totalValue) {
       .toLowerCase();
 
     if (!slug) {
-      updateSpan.textContent = "";
+      // Preserve the static snapshot when the request fails.
       return;
     }
 
@@ -652,14 +652,14 @@ async function updateTopicTotalValue(totalValue) {
     );
 
     if (!res.ok) {
-      updateSpan.textContent = "";
+      // Preserve the static snapshot when the request fails.
       return;
     }
 
     const data = await res.json();
-    updateSpan.textContent = formatInventoryUpdatedAt(data?.updatedAt);
+    updateSpan.textContent = formatInventoryUpdatedAt(data?.updatedAt) || updateSpan.textContent;
   } catch {
-    updateSpan.textContent = "";
+    // Preserve the static snapshot when the request fails.
   }
 }
 
