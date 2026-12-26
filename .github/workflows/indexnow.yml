@@ -10,6 +10,22 @@ jobs:
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          sparse-checkout: /sitemap.xml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Read deployed sitemap index
+        id: maps
+        shell: python
+        run: |
+          import os, re, xml.etree.ElementTree as ET
+          urls = [e.text for e in ET.parse("sitemap.xml").findall(".//{*}loc")]
+          if not urls or not all(re.fullmatch(r"https://csgobroker[.]com/sitemap_[a-z_]+[.]xml", url or "") for url in urls):
+              raise ValueError("Invalid sitemap index")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("urls=" + " ".join(urls), file=out)
       - name: IndexNow
         uses: jakob-bagterp/index-now-submit-sitemap-urls-action@v1
         with:
@@ -17,12 +33,5 @@ jobs:
           api_key: ${{ secrets.INDEX_NOW_API_KEY }}
           api_key_location: https://csgobroker.com/${{ secrets.INDEX_NOW_API_KEY }}.txt
           endpoint: indexnow
-          sitemap_locations: >
-            https://csgobroker.com/sitemap_main.xml
-            https://csgobroker.com/sitemap_main_ru.xml
-            https://csgobroker.com/sitemap_reviews.xml
-            https://csgobroker.com/sitemap_reviews_ru.xml
-            https://csgobroker.com/sitemap_reviews_es.xml
-            https://csgobroker.com/sitemap_topics.xml
-            https://csgobroker.com/sitemap_topics_ru.xml
+          sitemap_locations: ${{ steps.maps.outputs.urls }}
           sitemap_days_ago: 1
