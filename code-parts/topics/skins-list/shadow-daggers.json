@@ -8,12 +8,22 @@
   "Stained": {
     "class": "red",
     "image": "/img/skins/knives/sdaggers-stained.webp",
+    "image-fn": "/img/skins/knives/sdaggers-stained-factory-new.webp",
+    "image-mw": "/img/skins/knives/sdaggers-stained-factory-new.webp",
+    "image-ft": "/img/skins/knives/sdaggers-stained-field-tested.webp",
+    "image-ww": "/img/skins/knives/sdaggers-stained-field-tested.webp",
+    "image-bs": "/img/skins/knives/sdaggers-stained-battle-scarred.webp",
     "name": "Shadow Daggers | Stained",
-    "color": ["Gray", "White"]
+    "color": [
+      "Gray",
+      "White"
+    ]
   },
   "Rust Coat": {
     "class": "red",
     "image": "/img/skins/knives/sd-rust-coat.webp",
+    "image-ww": "/img/skins/knives/sd-rust-coat-well-worn.webp",
+    "image-bs": "/img/skins/knives/sd-rust-coat-battle-scarred.webp",
     "name": "Shadow Daggers | Rust Coat",
     "color": []
   },
@@ -21,119 +31,228 @@
     "class": "red",
     "image": "/img/skins/knives/sd-rust-coat-bs.webp",
     "name": "Shadow Daggers | Rust Coat (Battle-Scarred)",
-    "color": ["Brown"]
+    "color": [
+      "Brown"
+    ]
   },
   "Damascus Steel": {
     "class": "red",
     "image": "/img/skins/knives/sdaggers-damascus.webp",
+    "image-fn": "/img/skins/knives/sdaggers-damascus-factory-new.webp",
+    "image-mw": "/img/skins/knives/sdaggers-damascus-factory-new.webp",
+    "image-ft": "/img/skins/knives/sdaggers-damascus-field-tested.webp",
+    "image-ww": "/img/skins/knives/sdaggers-damascus-field-tested.webp",
+    "image-bs": "/img/skins/knives/sdaggers-damascus-battle-scarred.webp",
     "name": "Shadow Daggers | Damascus Steel",
-    "color": ["White"]
+    "color": [
+      "White"
+    ]
   },
   "Urban Masked": {
     "class": "red",
     "image": "/img/skins/knives/sd-urban-masked.webp",
+    "image-fn": "/img/skins/knives/sd-urban-masked-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-urban-masked-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-urban-masked-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-urban-masked-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-urban-masked-battle-scarred.webp",
     "name": "Shadow Daggers | Urban Masked",
-    "color": ["Gray"]
+    "color": [
+      "Gray"
+    ]
   },
   "Scorched": {
     "class": "red",
     "image": "/img/skins/knives/sd-scorched.webp",
+    "image-fn": "/img/skins/knives/sd-scorched-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-scorched-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-scorched-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-scorched-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-scorched-battle-scarred.webp",
     "name": "Shadow Daggers | Scorched",
-    "color": ["Black", "Gray"]
+    "color": [
+      "Black",
+      "Gray"
+    ]
   },
   "Black Laminate": {
     "class": "red",
     "image": "/img/skins/knives/sd-black-laminate.webp",
+    "image-fn": "/img/skins/knives/sd-black-laminate-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-black-laminate-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-black-laminate-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-black-laminate-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-black-laminate-battle-scarred.webp",
     "name": "Shadow Daggers | Black Laminate",
-    "color": ["Black", "Gray", "White"]
+    "color": [
+      "Black",
+      "Gray",
+      "White"
+    ]
   },
   "Night": {
     "class": "red",
     "image": "/img/skins/knives/sd-night.webp",
+    "image-fn": "/img/skins/knives/sd-night-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-night-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-night-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-night-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-night-battle-scarred.webp",
     "name": "Shadow Daggers | Night",
     "color": []
   },
   "Blue Steel": {
     "class": "red",
     "image": "/img/skins/knives/sd-blue-steel.webp",
+    "image-fn": "/img/skins/knives/sd-blue-steel-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-blue-steel-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-blue-steel-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-blue-steel-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-blue-steel-battle-scarred.webp",
     "name": "Shadow Daggers | Blue Steel",
     "color": []
   },
   "Safari Mesh": {
     "class": "red",
     "image": "/img/skins/knives/sd-safari-mesh.webp",
+    "image-fn": "/img/skins/knives/sd-safari-mesh-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-safari-mesh-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-safari-mesh-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-safari-mesh-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-safari-mesh-battle-scarred.webp",
     "name": "Shadow Daggers | Safari Mesh",
     "color": []
   },
   "Boreal Forest": {
     "class": "red",
     "image": "/img/skins/knives/shadow-daggers-boreal.webp",
+    "image-fn": "/img/skins/knives/shadow-daggers-boreal-factory-new.webp",
+    "image-mw": "/img/skins/knives/shadow-daggers-boreal-factory-new.webp",
+    "image-ft": "/img/skins/knives/shadow-daggers-boreal-field-tested.webp",
+    "image-ww": "/img/skins/knives/shadow-daggers-boreal-field-tested.webp",
+    "image-bs": "/img/skins/knives/shadow-daggers-boreal-battle-scarred.webp",
     "name": "Shadow Daggers | Boreal Forest",
-    "color": ["Green"]
+    "color": [
+      "Green"
+    ]
   },
   "Forest DDPAT": {
     "class": "red",
     "image": "/img/skins/knives/shadow-daggers-ddpat.webp",
+    "image-fn": "/img/skins/knives/shadow-daggers-ddpat-factory-new.webp",
+    "image-mw": "/img/skins/knives/shadow-daggers-ddpat-factory-new.webp",
+    "image-ft": "/img/skins/knives/shadow-daggers-ddpat-field-tested.webp",
+    "image-ww": "/img/skins/knives/shadow-daggers-ddpat-field-tested.webp",
+    "image-bs": "/img/skins/knives/shadow-daggers-ddpat-battle-scarred.webp",
     "name": "Shadow Daggers | Forest DDPAT",
-    "color": ["Green"]
+    "color": [
+      "Green"
+    ]
   },
   "Doppler Ruby": {
     "class": "red",
     "image": "/img/skins/knives/sd-ruby.webp",
     "name": "Shadow Daggers | Doppler Ruby",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Doppler Black Pearl": {
     "class": "red",
     "image": "/img/skins/knives/sd-doppler-black-pearl.webp",
     "name": "Shadow Daggers | Doppler Black Pearl",
-    "color": ["Purple"]
+    "color": [
+      "Purple"
+    ]
   },
   "Crimson Web": {
     "class": "red",
     "image": "/img/skins/knives/sd-crimson-web.webp",
+    "image-fn": "/img/skins/knives/sd-crimson-web-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-crimson-web-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-crimson-web-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-crimson-web-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-crimson-web-battle-scarred.webp",
     "name": "Shadow Daggers | Crimson Web",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Slaughter": {
     "class": "red",
     "image": "/img/skins/knives/sd-slaughter.webp",
+    "image-fn": "/img/skins/knives/sd-slaughter-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-slaughter-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-slaughter-field-tested.webp",
     "name": "Shadow Daggers | Slaughter",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Autotronic": {
     "class": "red",
     "image": "/img/skins/knives/sd-autotronic.webp",
+    "image-fn": "/img/skins/knives/sd-autotronic-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-autotronic-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-autotronic-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-autotronic-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-autotronic-battle-scarred.webp",
     "name": "Shadow Daggers | Autotronic",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Fade": {
     "class": "red",
     "image": "/img/skins/knives/sd-fade.webp",
+    "image-fn": "/img/skins/knives/sd-fade-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-fade-factory-new.webp",
     "name": "Shadow Daggers | Fade",
-    "color": ["Pink"]
+    "color": [
+      "Pink"
+    ]
   },
   "Marble Fade": {
     "class": "red",
     "image": "/img/skins/knives/sd-marble-fade.webp",
+    "image-fn": "/img/skins/knives/sd-marble-fade-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-marble-fade-factory-new.webp",
     "name": "Shadow Daggers | Marble Fade",
     "color": []
   },
   "Tiger Tooth": {
     "class": "red",
     "image": "/img/skins/knives/sd-tiger-tooth.webp",
+    "image-fn": "/img/skins/knives/sd-tiger-tooth-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-tiger-tooth-factory-new.webp",
     "name": "Shadow Daggers | Tiger Tooth",
-    "color": ["Orange", "Yellow"]
+    "color": [
+      "Orange",
+      "Yellow"
+    ]
   },
   "Lore": {
     "class": "red",
     "image": "/img/skins/knives/sd-lore.webp",
+    "image-fn": "/img/skins/knives/sd-lore-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-lore-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-lore-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-lore-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-lore-battle-scarred.webp",
     "name": "Shadow Daggers | Lore",
-    "color": ["Golden", "Yellow"]
+    "color": [
+      "Golden",
+      "Yellow"
+    ]
   },
   "Case Hardened": {
     "class": "red",
     "image": "/img/skins/knives/sd-case-hardened.webp",
+    "image-fn": "/img/skins/knives/sd-case-hardened-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-case-hardened-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-case-hardened-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-case-hardened-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-case-hardened-battle-scarred.webp",
     "name": "Shadow Daggers | Case Hardened",
     "color": []
   },
@@ -141,13 +260,18 @@
     "class": "red",
     "image": "/img/skins/knives/sd-gamma-doppler-phase-3.webp",
     "name": "Shadow Daggers | Gamma Doppler Phase 3",
-    "color": ["Cyan", "Green"]
+    "color": [
+      "Cyan",
+      "Green"
+    ]
   },
   "Gamma Doppler Phase 4": {
     "class": "red",
     "image": "/img/skins/knives/sd-gamma-doppler-phase-4.webp",
     "name": "Shadow Daggers | Gamma Doppler Phase 4",
-    "color": ["Cyan"]
+    "color": [
+      "Cyan"
+    ]
   },
   "Gamma Doppler Phase 2": {
     "class": "red",
@@ -159,7 +283,9 @@
     "class": "red",
     "image": "/img/skins/knives/shadow-daggers-emerald.webp",
     "name": "Shadow Daggers | Gamma Doppler Emerald",
-    "color": ["Green"]
+    "color": [
+      "Green"
+    ]
   },
   "Gamma Doppler Phase 1": {
     "class": "red",
@@ -171,48 +297,81 @@
     "class": "red",
     "image": "/img/skins/knives/sd-doppler-phase-3.webp",
     "name": "Shadow Daggers | Doppler Phase 3",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Doppler Phase 4": {
     "class": "red",
     "image": "/img/skins/knives/sd-doppler-phase-4.webp",
     "name": "Shadow Daggers | Doppler Phase 4",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Doppler Sapphire": {
     "class": "red",
     "image": "/img/skins/knives/sd-doppler-sapphire.webp",
     "name": "Shadow Daggers | Doppler Sapphire",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Bright Water": {
     "class": "red",
     "image": "/img/skins/knives/sd-bright-water.webp",
+    "image-fn": "/img/skins/knives/sd-bright-water-factory-new.webp",
+    "image-mw": "/img/skins/knives/sd-bright-water-factory-new.webp",
+    "image-ft": "/img/skins/knives/sd-bright-water-field-tested.webp",
+    "image-ww": "/img/skins/knives/sd-bright-water-field-tested.webp",
+    "image-bs": "/img/skins/knives/sd-bright-water-battle-scarred.webp",
     "name": "Shadow Daggers | Bright Water",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Doppler Phase 1": {
     "class": "red",
     "image": "/img/skins/knives/sd-doppler-phase-1.webp",
     "name": "Shadow Daggers | Doppler Phase 1",
-    "color": ["Purple"]
+    "color": [
+      "Purple"
+    ]
   },
   "Doppler Phase 2": {
     "class": "red",
     "image": "/img/skins/knives/sd-doppler-phase-2.webp",
     "name": "Shadow Daggers | Doppler Phase 2",
-    "color": ["Pink", "Purple"]
+    "color": [
+      "Pink",
+      "Purple"
+    ]
   },
   "Freehand": {
     "class": "red",
     "image": "/img/skins/knives/sdaggers-freehand.webp",
+    "image-fn": "/img/skins/knives/sdaggers-freehand-factory-new.webp",
+    "image-mw": "/img/skins/knives/sdaggers-freehand-factory-new.webp",
+    "image-ft": "/img/skins/knives/sdaggers-freehand-field-tested.webp",
+    "image-ww": "/img/skins/knives/sdaggers-freehand-field-tested.webp",
+    "image-bs": "/img/skins/knives/sdaggers-freehand-battle-scarred.webp",
     "name": "Shadow Daggers | Freehand",
-    "color": ["Purple"]
+    "color": [
+      "Purple"
+    ]
   },
   "Ultraviolet": {
     "class": "red",
     "image": "/img/skins/knives/sdaggers-ultraviolet.webp",
+    "image-fn": "/img/skins/knives/sdaggers-ultraviolet-factory-new.webp",
+    "image-mw": "/img/skins/knives/sdaggers-ultraviolet-factory-new.webp",
+    "image-ft": "/img/skins/knives/sdaggers-ultraviolet-field-tested.webp",
+    "image-ww": "/img/skins/knives/sdaggers-ultraviolet-field-tested.webp",
+    "image-bs": "/img/skins/knives/sdaggers-ultraviolet-battle-scarred.webp",
     "name": "Shadow Daggers | Ultraviolet",
-    "color": ["Black", "Purple"]
+    "color": [
+      "Black",
+      "Purple"
+    ]
   }
 }

@@ -16,6 +16,7 @@
 const fs = require("fs/promises");
 const path = require("path");
 const seo = require("./seo-snapshot");
+const { inventoryImage } = require("./skin-wear.cjs");
 
 // ---------------- PATHS ----------------
 const PLAYERS_LIST_DIR = "/code-parts/topics/players-data/players-list";
@@ -1624,7 +1625,7 @@ async function buildPlayerSkinRenderData(root, item){
     null;
 
   const className = matchedSkin?.class || detectItemClass(item);
-  const image = matchedSkin?.image || pickItemImage(item) || "";
+  const image = inventoryImage(matchedSkin, rawMarketName) || pickItemImage(item) || "";
 
   return {
     weapon,

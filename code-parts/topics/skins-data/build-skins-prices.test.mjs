@@ -78,6 +78,21 @@ test("Skin detail contains active minimum per provider, isolated by wear and var
   assert.equal(next.rows[0][1], 19);
 });
 
+test("Listing counts follow the winning quote for each market, wear and edition", () => {
+  const name = "AK-47 | Redline (Field-Tested)";
+  const mw = "AK-47 | Redline (Minimal Wear)";
+  const counts = new Map();
+  collect([
+    { market_hash_name: name, prices: [ask("steam", 25, 30), ask("steam", 23, 12), ask("steam", 24, 21),
+      ask("skinswap", 28, 4), ask("skinswap_cn", 24, 90), ask("dmarket", 10, 0), ask("skinport", 10, 99)] },
+    { market_hash_name: mw, prices: [ask("steam", 50, 7)] },
+    { market_hash_name: "StatTrak™ " + name, prices: [ask("steam", 45, 2)] },
+  ], { counts });
+  assert.deepEqual(counts.get(name), { steam: 12, skinswap: 4, skinswap_cn: 90 });
+  assert.equal(counts.get(mw).steam, 7);
+  assert.equal(counts.get("StatTrak™ " + name).steam, 2);
+});
+
 test("Weapon slugs cover knives, gloves, vanilla and souvenir without stickers", () => {
   const rows = ["★ StatTrak™ Butterfly Knife | Fade (Factory New)", "★ Karambit",
     "★ Sport Gloves | Vice (Field-Tested)", "Souvenir SG 553 | Test (Minimal Wear)",

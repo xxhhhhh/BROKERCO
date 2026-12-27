@@ -71,7 +71,7 @@ function itemNames(item) {
   return [name, name.replace("Doppler (", "Doppler " + label + " (")];
 }
 
-function collect(rows) {
+function collect(rows, { counts } = {}) {
   if (!Array.isArray(rows)) throw new Error("Invalid SkinsTrack catalog");
   const offers = new Map();
   for (const item of rows) {
@@ -83,7 +83,13 @@ function collect(rows) {
       for (const name of names) {
         if (!offers.has(name)) offers.set(name, new Map());
         const byMarket = offers.get(name);
-        byMarket.set(q.provider, Math.min(q.price, byMarket.get(q.provider) ?? Infinity));
+        // Keep the listing count from the same quote as the displayed price.
+        if (q.price >= (byMarket.get(q.provider) ?? Infinity)) continue;
+        byMarket.set(q.provider, q.price);
+        if (counts) {
+          if (!counts.has(name)) counts.set(name, {});
+          counts.get(name)[q.provider] = q.count;
+        }
       }
     }
   }
@@ -155,7 +161,7 @@ async function saveJson(file, data) {
   await fs.rename(file + ".tmp", file);
 }
 
-export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false) {
+export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null) {
   const list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list";
   const slugs = new Set((await fs.readdir(list)).filter(f => f.endsWith(".json")).map(f => f.slice(0,-5)));
   const groups = groupWeapons(offers, slugs);
@@ -173,7 +179,8 @@ export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial
     const daily = appendDay(previous, prices, generatedAt.slice(0,10));
     if (daily !== previous) await saveJson(file, daily);
     await saveJson(path.join(current, slug + ".json"), {
-      generated_at: generatedAt, currency: "USD", ...(partial ? {partial:true} : {}), prices
+      generated_at: generatedAt, currency: "USD", ...(partial ? {partial:true} : {}), prices,
+      ...(counts ? { counts: Object.fromEntries(Object.keys(prices).map(name => [name, counts.get(name) || {}])) } : {}),
     });
   }
 }
@@ -187,7 +194,14 @@ async function main(request = fetch) {
   if (!Number.isFinite(now.getTime())) throw new Error("Invalid SKINS_PRICES_NOW_ISO");
   const nowIso = now.toISOString();
 
-  const offers = collect(items);
+  const counts = new Map();
+  const offers = collect(items, { counts });
+  // Optional one-time export for the offline image importer. No extra API call.
+  if (process.env.SKINS_WEAR_CATALOG) {
+    const icons = items.filter(row => row?.icon_url)
+      .map(({ market_hash_name, slug, icon_url }) => ({ market_hash_name, slug, icon_url }));
+    await fs.writeFile(process.env.SKINS_WEAR_CATALOG, JSON.stringify(icons));
+  }
   const stickerOffers = collect(stickers);
   if (offers.size < 10000 || stickerOffers.size < 5000) {
     throw new Error("Insufficient active SkinsTrack prices; keeping previous files");
@@ -246,7 +260,7 @@ async function main(request = fetch) {
     price_model: PRICE_MODEL_VERSION,
   };
 
-  await writeWeapons(offers, nowIso);
+  await writeWeapons(offers, nowIso, DATA_DIR, false, counts);
   await fs.mkdir(DATA_DIR, { recursive: true });
   await Promise.all([
     fs.writeFile(OUT_FILE, JSON.stringify(merged), "utf8"),

@@ -1,7 +1,7 @@
 $(document).ready(function () {
   const currentPath = window.location.pathname;
   if (
-    currentPath.includes("items/") ||
+    document.getElementById("rd-similar") || currentPath.includes("items/") ||
     currentPath.includes("tournament-stickers/") ||
     currentPath.includes("stickers/") ||
     currentPath.includes("cases/") ||
@@ -188,6 +188,7 @@ const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba 
     try {
       const pathname = window.location.pathname.replace(/\/+$/, "");
 
+      if (/\/topic\/skin(?:\/|$)/i.test(pathname)) return;
       if (/\/topic\/sticker-crafts(?:\.html)?$/i.test(pathname)) return;
       if (REC_BOX_MODE === 0) return;
 
@@ -1856,7 +1857,7 @@ function findMatches(name, priceData, skinEl = null) {
     requestAnimationFrame(applyBatch);
   }
 
-  if ($(".skin").length) {
+  if (!document.getElementById("rd-similar") && $(".skin").length) {
     priceSkinsOnPage();
   }
 

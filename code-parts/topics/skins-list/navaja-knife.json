@@ -8,12 +8,22 @@
   "Stained": {
     "class": "red",
     "image": "/img/skins/knives/navaja-stained.webp",
+    "image-fn": "/img/skins/knives/navaja-stained-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-stained-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-stained-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-stained-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-stained-battle-scarred.webp",
     "name": "Navaja Knife | Stained",
-    "color": ["Gray", "White"]
+    "color": [
+      "Gray",
+      "White"
+    ]
   },
   "Rust Coat": {
     "class": "red",
     "image": "/img/skins/knives/navaja-rust-coat.webp",
+    "image-ww": "/img/skins/knives/navaja-rust-coat-well-worn.webp",
+    "image-bs": "/img/skins/knives/navaja-rust-coat-battle-scarred.webp",
     "name": "Navaja Knife | Rust Coat",
     "color": []
   },
@@ -21,101 +31,183 @@
     "class": "red",
     "image": "/img/skins/knives/navaja-rust-coat-bs.webp",
     "name": "Navaja Knife | Rust Coat (Battle-Scarred)",
-    "color": ["Brown"]
+    "color": [
+      "Brown"
+    ]
   },
   "Damascus Steel": {
     "class": "red",
     "image": "/img/skins/knives/navaja-damascus.webp",
+    "image-fn": "/img/skins/knives/navaja-damascus-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-damascus-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-damascus-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-damascus-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-damascus-battle-scarred.webp",
     "name": "Navaja Knife | Damascus Steel",
-    "color": ["White"]
+    "color": [
+      "White"
+    ]
   },
   "Urban Masked": {
     "class": "red",
     "image": "/img/skins/knives/navaja-urban-masked.webp",
+    "image-fn": "/img/skins/knives/navaja-urban-masked-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-urban-masked-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-urban-masked-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-urban-masked-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-urban-masked-battle-scarred.webp",
     "name": "Navaja Knife | Urban Masked",
-    "color": ["Gray"]
+    "color": [
+      "Gray"
+    ]
   },
   "Scorched": {
     "class": "red",
     "image": "/img/skins/knives/navaja-scorched.webp",
+    "image-fn": "/img/skins/knives/navaja-scorched-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-scorched-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-scorched-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-scorched-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-scorched-battle-scarred.webp",
     "name": "Navaja Knife | Scorched",
-    "color": ["Black", "Gray"]
+    "color": [
+      "Black",
+      "Gray"
+    ]
   },
   "Night Stripe": {
     "class": "red",
     "image": "/img/skins/knives/navaja-night-stripe.webp",
+    "image-fn": "/img/skins/knives/navaja-night-stripe-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-night-stripe-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-night-stripe-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-night-stripe-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-night-stripe-battle-scarred.webp",
     "name": "Navaja Knife | Night Stripe",
     "color": []
   },
   "Blue Steel": {
     "class": "red",
     "image": "/img/skins/knives/navaja-blue-steel.webp",
+    "image-fn": "/img/skins/knives/navaja-blue-steel-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-blue-steel-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-blue-steel-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-blue-steel-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-blue-steel-battle-scarred.webp",
     "name": "Navaja Knife | Blue Steel",
     "color": []
   },
   "Safari Mesh": {
     "class": "red",
     "image": "/img/skins/knives/navaja-safari-mesh.webp",
+    "image-mw": "/img/skins/knives/navaja-safari-mesh-minimal-wear.webp",
+    "image-ft": "/img/skins/knives/navaja-safari-mesh-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-safari-mesh-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-safari-mesh-battle-scarred.webp",
     "name": "Navaja Knife | Safari Mesh",
     "color": []
   },
   "Boreal Forest": {
     "class": "red",
     "image": "/img/skins/knives/navaja-boreal.webp",
+    "image-fn": "/img/skins/knives/navaja-boreal-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-boreal-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-boreal-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-boreal-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-boreal-battle-scarred.webp",
     "name": "Navaja Knife | Boreal Forest",
-    "color": ["Green"]
+    "color": [
+      "Green"
+    ]
   },
   "Forest DDPAT": {
     "class": "red",
     "image": "/img/skins/knives/navaja-ddpat.webp",
+    "image-fn": "/img/skins/knives/navaja-ddpat-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-ddpat-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-ddpat-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-ddpat-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-ddpat-battle-scarred.webp",
     "name": "Navaja Knife | Forest DDPAT",
-    "color": ["Green"]
+    "color": [
+      "Green"
+    ]
   },
   "Doppler Ruby": {
     "class": "red",
     "image": "/img/skins/knives/navaja-ruby.webp",
     "name": "Navaja Knife | Doppler Ruby",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Doppler Black Pearl": {
     "class": "red",
     "image": "/img/skins/knives/navaja-doppler-black-pearl.webp",
     "name": "Navaja Knife | Doppler Black Pearl",
-    "color": ["Purple"]
+    "color": [
+      "Purple"
+    ]
   },
   "Crimson Web": {
     "class": "red",
     "image": "/img/skins/knives/navaja-knife-crimson-web.webp",
+    "image-fn": "/img/skins/knives/navaja-knife-crimson-web-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-knife-crimson-web-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-knife-crimson-web-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-knife-crimson-web-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-knife-crimson-web-battle-scarred.webp",
     "name": "Navaja Knife | Crimson Web",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Slaughter": {
     "class": "red",
     "image": "/img/skins/knives/navaja-knife-slaughter.webp",
+    "image-fn": "/img/skins/knives/navaja-knife-slaughter-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-knife-slaughter-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-knife-slaughter-field-tested.webp",
     "name": "Navaja Knife | Slaughter",
-    "color": ["Red"]
+    "color": [
+      "Red"
+    ]
   },
   "Fade": {
     "class": "red",
     "image": "/img/skins/knives/navaja-fade.webp",
+    "image-fn": "/img/skins/knives/navaja-fade-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-fade-factory-new.webp",
     "name": "Navaja Knife | Fade",
     "color": []
   },
   "Marble Fade": {
     "class": "red",
     "image": "/img/skins/knives/navaja-marble-fade.webp",
+    "image-fn": "/img/skins/knives/navaja-marble-fade-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-marble-fade-factory-new.webp",
     "name": "Navaja Knife | Marble Fade",
     "color": []
   },
   "Tiger Tooth": {
     "class": "red",
     "image": "/img/skins/knives/navaja-tiger-tooth.webp",
+    "image-fn": "/img/skins/knives/navaja-tiger-tooth-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-tiger-tooth-factory-new.webp",
     "name": "Navaja Knife | Tiger Tooth",
-    "color": ["Orange", "Yellow"]
+    "color": [
+      "Orange",
+      "Yellow"
+    ]
   },
   "Case Hardened": {
     "class": "red",
     "image": "/img/skins/knives/navaja-case-hardened.webp",
+    "image-fn": "/img/skins/knives/navaja-case-hardened-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-case-hardened-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-case-hardened-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-case-hardened-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-case-hardened-battle-scarred.webp",
     "name": "Navaja Knife | Case Hardened",
     "color": []
   },
@@ -123,36 +215,55 @@
     "class": "red",
     "image": "/img/skins/knives/navaja-doppler-phase-3.webp",
     "name": "Navaja Knife | Doppler Phase 3",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Doppler Phase 4": {
     "class": "red",
     "image": "/img/skins/knives/navaja-doppler-phase-4.webp",
     "name": "Navaja Knife | Doppler Phase 4",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Doppler Sapphire": {
     "class": "red",
     "image": "/img/skins/knives/navaja-doppler-sapphire.webp",
     "name": "Navaja Knife | Doppler Sapphire",
-    "color": ["Blue"]
+    "color": [
+      "Blue"
+    ]
   },
   "Doppler Phase 1": {
     "class": "red",
     "image": "/img/skins/knives/navaja-doppler-phase-1.webp",
     "name": "Navaja Knife | Doppler Phase 1",
-    "color": ["Purple"]
+    "color": [
+      "Purple"
+    ]
   },
   "Doppler Phase 2": {
     "class": "red",
     "image": "/img/skins/knives/navaja-doppler-phase-2.webp",
     "name": "Navaja Knife | Doppler Phase 2",
-    "color": ["Pink", "Purple"]
+    "color": [
+      "Pink",
+      "Purple"
+    ]
   },
   "Ultraviolet": {
     "class": "red",
     "image": "/img/skins/knives/navaja-ultraviolet.webp",
+    "image-fn": "/img/skins/knives/navaja-ultraviolet-factory-new.webp",
+    "image-mw": "/img/skins/knives/navaja-ultraviolet-factory-new.webp",
+    "image-ft": "/img/skins/knives/navaja-ultraviolet-field-tested.webp",
+    "image-ww": "/img/skins/knives/navaja-ultraviolet-field-tested.webp",
+    "image-bs": "/img/skins/knives/navaja-ultraviolet-battle-scarred.webp",
     "name": "Navaja Knife | Ultraviolet",
-    "color": ["Black", "Purple"]
+    "color": [
+      "Black",
+      "Purple"
+    ]
   }
 }

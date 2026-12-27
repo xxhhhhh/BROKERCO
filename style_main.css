@@ -1528,6 +1528,10 @@ nav .pages {
     margin-left: 8px;
 }
 
+.skin-color-info:last-child {
+    margin-right: -8px;
+}
+
 .skin-price-info {
     display: flex;
     flex-direction: column;
@@ -2668,7 +2672,8 @@ border-radius: 5px 5px 5px var(--minor-border);
     content: '';
 }
 
-.skin::after {
+.skin::after,
+.item-topic-grandbox.rd-preview::before {
     position: absolute;
     width: 18px;
     height: 9px;
@@ -4068,21 +4073,15 @@ h3 {
 }
 
 .smallreview.criteria h3::before {
-    width: 18px;
-    height: 18px;
-    mask-image: url(/img/icons/gamemodes/map-marker-question.svg);
+    width: 16px;
+    height: 16px;
+    mask-image: url(/img/icons/gamemodes/star-fill.svg);
     mask-repeat: no-repeat;
     background: linear-gradient(to right, rgb(141, 21, 41), var(--main-color));
     mask-size: 100%;
     filter: grayscale(1);
     transition: all .15s ease-in-out;
     top: unset;
-}
-
-.boxreview .smallreview.criteria h3::before {
-    width: 16px;
-    height: 16px;
-    mask-image: url(/img/icons/gamemodes/star-fill.svg);
 }
 
 .smallreview.criteria:hover h3::before {
@@ -4975,7 +4974,8 @@ nav img {
 
 .review.nondef .buttons-container,
 .nondef:has(.topic-craft) .buttons-container,
-.nondef:has(.grenades) .buttons-container {
+.nondef:has(.grenades) .buttons-container,
+.nondef:has(.sitepage.skin) .buttons-container {
     width: 1420px;
     max-width: 1420px;
 }
@@ -20051,3 +20051,57 @@ a[href*="/?aff="][target="_blank"] {
 .radar-smoke-icon.disabling::after {
     transition: unset !important;
 }
+
+.rd-page .rd .wear span::before,
+.rd-page .shop::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    background: var(--darkgray);
+    height: 46px;
+    width: 46px;
+    left: 50%;
+    border-radius: 0 100% 100% 0;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+}
+
+.rd-page .shop::before {
+    left: 0px;
+    transform: translateY(-50%);
+}
+
+.rd-page .wear span {
+    position: relative;
+    z-index: 10;
+    text-align: center !important;
+    margin-right: 12px;
+}
+
+.rd-page .shop img {
+    margin-right: 10px;
+}
+
+.rd-page .shop {
+    position: relative;
+    z-index: 10;
+}
+
+.rd-page .wear.active span {
+    color: var(--white);
+}
+
+/* .sitepage.skin .rd-preview .logobg {
+    z-index: 1;
+    overflow: hidden;
+}
+
+.sitepage.skin .rd-preview .logobg::before {
+    position: absolute;
+    content: "";
+    inset: 0;
+    background: linear-gradient(#fff1 1px, transparent 1px), linear-gradient(90deg, #fff1 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: .34;
+    z-index: -1;
+} */
