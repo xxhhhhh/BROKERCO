@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/898780b2-bf70-4c28-8e0d-b9600be8397e",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-12-23T09:41:39.424Z",
+  "updatedAt": "2026-12-27T09:55:53.115Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 86,
-  "totalItemsGrouped": 64,
+  "totalItemsRaw": 85,
+  "totalItemsGrouped": 63,
   "items": [
     {
       "assetid": "54767458927",
@@ -66,6 +66,34 @@
       "amount": 1,
       "name": "★ Driver Gloves | King Snake",
       "market_hash_name": "★ Driver Gloves | King Snake (Minimal Wear)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54900967211",
+      "classid": "7993038922",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Pandora's Box",
+      "market_hash_name": "★ Sport Gloves | Pandora's Box (Battle-Scarred)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "",
       "tags": [
@@ -411,42 +439,6 @@
       ]
     },
     {
-      "assetid": "54849400394",
-      "classid": "7993039644",
-      "instanceid": "302028390",
-      "amount": 1,
-      "name": "M4A4 | Poseidon",
-      "market_hash_name": "M4A4 | Poseidon (Minimal Wear)",
-      "type": "Classified Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "51055311778",
       "classid": "7993038089",
       "instanceid": "188530139",
@@ -615,98 +607,6 @@
       ]
     },
     {
-      "assetid": "54849444088",
-      "classid": "7993037246",
-      "instanceid": "480085569",
-      "amount": 1,
-      "name": "AK-47 | Vulcan",
-      "market_hash_name": "AK-47 | Vulcan (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        }
-      ]
-    },
-    {
-      "assetid": "54849444089",
-      "classid": "7993039803",
-      "instanceid": "8765613059",
-      "amount": 1,
-      "name": "M4A1-S | Printstream",
-      "market_hash_name": "M4A1-S | Printstream (Factory New)",
-      "type": "Covert Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
-    },
-    {
       "assetid": "47270930819",
       "classid": "7993041146",
       "instanceid": "188530139",
@@ -743,12 +643,12 @@
       ]
     },
     {
-      "assetid": "54598306155",
-      "classid": "8637427134",
-      "instanceid": "9245519309",
+      "assetid": "54904010394",
+      "classid": "7993039273",
+      "instanceid": "8340753780",
       "amount": 1,
-      "name": "AWP | Sovereign Flame",
-      "market_hash_name": "AWP | Sovereign Flame (Minimal Wear)",
+      "name": "AWP | Gungnir",
+      "market_hash_name": "AWP | Gungnir (Factory New)",
       "type": "Covert Sniper Rifle",
       "inspectLink": "",
       "tags": [
@@ -2219,6 +2119,58 @@
         },
         {
           "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54924434660",
+      "classid": "8524472473",
+      "instanceid": "9313516620",
+      "amount": 1,
+      "name": "Souvenir USP-S | Printstream",
+      "market_hash_name": "Souvenir USP-S | Printstream (Field-Tested)",
+      "type": "Souvenir Covert Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "ProPlayer",
           "name": ""
         }
       ]

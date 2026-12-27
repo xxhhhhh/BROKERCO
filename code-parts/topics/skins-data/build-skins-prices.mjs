@@ -55,6 +55,7 @@ async function fetchCatalog(endpoint, key, request = fetch) {
   const url = new URL("https://api.skinstrack.com/v2/paid/" + endpoint);
   url.searchParams.set("providers", PROVIDERS.join(","));
   url.searchParams.set("currency", "USD");
+  if (endpoint === "items") url.searchParams.set("changes", "true");
   const response = await request(url, {
     headers: { "X-API-Key": key.trim() }, redirect: "error", signal: AbortSignal.timeout(180000),
   });
@@ -71,12 +72,26 @@ function itemNames(item) {
   return [name, name.replace("Doppler (", "Doppler " + label + " (")];
 }
 
-function collect(rows, { counts } = {}) {
+function collect(rows, { counts, stats } = {}) {
   if (!Array.isArray(rows)) throw new Error("Invalid SkinsTrack catalog");
   const offers = new Map();
   for (const item of rows) {
     if (!Array.isArray(item?.prices)) continue;
     const names = itemNames(item);
+    if (stats && names.length) {
+      const metrics = {};
+      if (Number.isFinite(item.liquidity) && item.liquidity >= 0 && item.liquidity <= 100) {
+        metrics.liquidity = item.liquidity;
+      }
+      const changes = {};
+      for (const period of ["1d","7d","14d","30d","90d"]) {
+        const value = item.price_changes?.[period];
+        if (Number.isFinite(value)) changes[period] = value;
+      }
+      if (Object.keys(changes).length) metrics.changes = changes;
+      // Do not assign phase-specific statistics to the generic Doppler.
+      if (Object.keys(metrics).length) stats.set(names.at(-1), metrics);
+    }
     for (const q of item.prices) {
       if (!PROVIDERS.includes(q?.provider) || !Number.isInteger(q.count) || q.count < 1) continue;
       if (!Number.isFinite(q.price) || q.price <= 0 || roundUsd(q.price) <= 0) continue;
@@ -161,7 +176,7 @@ async function saveJson(file, data) {
   await fs.rename(file + ".tmp", file);
 }
 
-export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null) {
+export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null, stats = null) {
   const list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list";
   const slugs = new Set((await fs.readdir(list)).filter(f => f.endsWith(".json")).map(f => f.slice(0,-5)));
   const groups = groupWeapons(offers, slugs);
@@ -180,6 +195,7 @@ export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial
     if (daily !== previous) await saveJson(file, daily);
     await saveJson(path.join(current, slug + ".json"), {
       generated_at: generatedAt, currency: "USD", ...(partial ? {partial:true} : {}), prices,
+      ...(stats ? { stats: Object.fromEntries(Object.keys(prices).filter(n => stats.has(n)).map(n => [n, stats.get(n)])) } : {}),
       ...(counts ? { counts: Object.fromEntries(Object.keys(prices).map(name => [name, counts.get(name) || {}])) } : {}),
     });
   }
@@ -195,7 +211,8 @@ async function main(request = fetch) {
   const nowIso = now.toISOString();
 
   const counts = new Map();
-  const offers = collect(items, { counts });
+  const stats = new Map();
+  const offers = collect(items, { counts, stats });
   // Optional one-time export for the offline image importer. No extra API call.
   if (process.env.SKINS_WEAR_CATALOG) {
     const icons = items.filter(row => row?.icon_url)
@@ -260,7 +277,7 @@ async function main(request = fetch) {
     price_model: PRICE_MODEL_VERSION,
   };
 
-  await writeWeapons(offers, nowIso, DATA_DIR, false, counts);
+  await writeWeapons(offers, nowIso, DATA_DIR, false, counts, stats);
   await fs.mkdir(DATA_DIR, { recursive: true });
   await Promise.all([
     fs.writeFile(OUT_FILE, JSON.stringify(merged), "utf8"),

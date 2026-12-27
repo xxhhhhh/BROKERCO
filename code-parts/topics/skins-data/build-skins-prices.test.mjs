@@ -14,6 +14,7 @@ test("Both paid routes request only approved USD markets", async () => {
       assert.equal(url.searchParams.get("providers"), "avanmarket,csdeals,csgo500,csgoempire,csmoney,cstrade,dmarket,lisskins,lootfarm,marketcsgo,rapidskins,shadowpay,skinswap,skinswap_cn,steam,whitemarket");
       assert.equal(url.searchParams.get("currency"), "USD");
       assert.equal(opts.headers["X-API-Key"], "fixture");
+      assert.equal(url.searchParams.get("changes"), endpoint === "items" ? "true" : null);
       assert.equal(opts.redirect, "error");
       return { ok: true, json: () => [] };
     });
@@ -99,4 +100,17 @@ test("Weapon slugs cover knives, gloves, vanilla and souvenir without stickers",
     "Sticker | AK-47"].map(market_hash_name=>({market_hash_name,prices:[ask("steam", 10)]}));
   const groups = groupWeapons(collect(rows), new Set(["butterfly-knife","karambit","sport-gloves","sg-553","sticker"]));
   assert.deepEqual([...groups.keys()],["butterfly-knife","karambit","sport-gloves","sg-553"]);
+});
+
+test("Market stats follow the exact wear and edition, including valid zeroes", () => {
+  const name = "AK-47 | Redline (Minimal Wear)";
+  const stats = new Map();
+  collect([
+    { market_hash_name: name, prices: [ask("steam", 10)], liquidity: 95, price_changes: {"7d":-3,"1d":0,"30d":null} },
+    { market_hash_name: "StatTrak™ " + name, prices: [ask("steam", 11)], liquidity: 0 },
+    { market_hash_name: "Other", prices: [], liquidity: 110 }
+  ], {stats});
+  assert.deepEqual(stats.get(name), {liquidity:95, changes:{"7d":-3,"1d":0}});
+  assert.deepEqual(stats.get("StatTrak™ " + name), {liquidity:0});
+  assert.equal(stats.size, 2);
 });

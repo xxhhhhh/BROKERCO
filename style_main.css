@@ -9810,6 +9810,10 @@ a[data-title]:after,
     width: 28px;
 }
 
+.category-selector .category-box .category-box-content span {
+    text-wrap: nowrap;
+}
+
 .category-selector .category-box .category-box-content span,
 .selected-lang,
 .contact-box span,

@@ -12,13 +12,13 @@
   "faceit": "https://faceitdb.com/profile/faceit/8cb8a9d9-1b0b-4a12-bd3f-1a0eee43ca55",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-12-21T10:52:30.195Z",
+  "updatedAt": "2026-12-27T10:38:39.119Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 49,
-  "totalItemsGrouped": 49,
+  "totalItemsRaw": 51,
+  "totalItemsGrouped": 51,
   "items": [
     {
       "assetid": "54735865506",
@@ -166,6 +166,41 @@
       "phase": "Emerald"
     },
     {
+      "assetid": "54905562680",
+      "classid": "7993045582",
+      "instanceid": "480085569",
+      "amount": 1,
+      "name": "★ M9 Bayonet | Doppler",
+      "market_hash_name": "★ M9 Bayonet | Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%209181295D10545D90896D92B10E92B997A192A93677397D92D16A90F9A2E1958AB5AC57",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.067480377853,
+      "seed": 251,
+      "phase": "Ruby"
+    },
+    {
       "assetid": "48503696249",
       "classid": "7993043728",
       "instanceid": "480085569",
@@ -303,6 +338,34 @@
       "amount": 1,
       "name": "★ Sport Gloves | Pandora's Box",
       "market_hash_name": "★ Sport Gloves | Pandora's Box (Field-Tested)",
+      "type": "★ Extraordinary Gloves",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54905560066",
+      "classid": "8247168486",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ Sport Gloves | Ultra Violent",
+      "market_hash_name": "★ Sport Gloves | Ultra Violent (Minimal Wear)",
       "type": "★ Extraordinary Gloves",
       "inspectLink": "",
       "tags": [
@@ -719,54 +782,6 @@
       "float": 0.062788516283,
       "seed": 949,
       "phase": "Emerald"
-    },
-    {
-      "assetid": "54794826130",
-      "classid": "7993044593",
-      "instanceid": "8523843077",
-      "amount": 1,
-      "name": "AWP | Gungnir",
-      "market_hash_name": "AWP | Gungnir (Field-Tested)",
-      "type": "Covert Sniper Rifle",
-      "inspectLink": "",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Weapon",
-          "name": ""
-        },
-        {
-          "category": "ItemSet",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "Exterior",
-          "name": ""
-        },
-        {
-          "category": "Tournament",
-          "name": ""
-        },
-        {
-          "category": "TournamentTeam",
-          "name": ""
-        },
-        {
-          "category": "ProPlayer",
-          "name": ""
-        }
-      ]
     },
     {
       "assetid": "47575982316",
@@ -1380,6 +1395,62 @@
       ]
     },
     {
+      "assetid": "54905460222",
+      "classid": "7993044408",
+      "instanceid": "9321884084",
+      "amount": 1,
+      "name": "StatTrak™ AK-47 | Case Hardened",
+      "market_hash_name": "StatTrak™ AK-47 | Case Hardened (Field-Tested)",
+      "type": "StatTrak™ Classified Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "53162310792",
       "classid": "7993038769",
       "instanceid": "6358371983",
@@ -1490,7 +1561,7 @@
     {
       "assetid": "44994724279",
       "classid": "7993042201",
-      "instanceid": "9308804337",
+      "instanceid": "9320534843",
       "amount": 1,
       "name": "StatTrak™ USP-S | Kill Confirmed",
       "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Well-Worn)",
@@ -1614,7 +1685,7 @@
     {
       "assetid": "49536136811",
       "classid": "7993040263",
-      "instanceid": "9111527840",
+      "instanceid": "9321884085",
       "amount": 1,
       "name": "StatTrak™ AWP | Asiimov",
       "market_hash_name": "StatTrak™ AWP | Asiimov (Field-Tested)",
@@ -1702,7 +1773,7 @@
     {
       "assetid": "42916680889",
       "classid": "7993044796",
-      "instanceid": "9308951157",
+      "instanceid": "9320662420",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Crimson Web",
       "market_hash_name": "StatTrak™ Desert Eagle | Crimson Web (Factory New)",

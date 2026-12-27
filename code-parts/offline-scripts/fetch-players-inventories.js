@@ -1,68 +1,7 @@
 // ============================================================================
-// File: code-parts/topics/players-data/players-list/fetch-players-data.js
-//
-// UNIFIED VERSION (OFFLINE + WORKFLOW)
-//
-// Этот файл объединяет:
-// - оффлайн запуск с сохранёнными ручными командами
-// - workflow / CI / shard-режим
-//
-// ОФФЛАЙН КОМАНДЫ ЗАПУСКА
-//
-// 1) Полный запуск: обновить Liquipedia-данные игроков, затем заново фетчить
-//    Steam-инвентари, затем пересобрать players.json и teams.json
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --verbose
-//
-// 2) Полный запуск с принудительным рефетчем Liquipedia:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --refetch-liquipedia --verbose
-//
-// 3) Только Liquipedia + команды, БЕЗ фетча инвентарей:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --liquipedia-only --verbose
-//
-// 4) Только Liquipedia + команды c принудительным рефетчем:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --refetch-liquipedia --liquipedia-only --verbose
-//
-// 5) Только пересобрать teams.json из уже имеющихся данных:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --teams-only --verbose
-//
-// 6) Обработать только конкретных игроков:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --only apEX,ropz --verbose
-//
-// 7) Только конкретные игроки + только Liquipedia:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --only apEX,ropz --liquipedia-only --verbose
-//
-// 8) Только конкретные игроки + принудительный рефетч Liquipedia:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --only apEX,ropz --refetch-liquipedia --liquipedia-only --verbose
-//
-// 9) Только игроки с неудачным fetch инвентаря:
-//    node code-parts/topics/players-data/players-list/fetch-players-data.js --only-failed-fetch --verbose
-//
-// 10) Только игроки с неудачным fetch инвентаря + Liquipedia refresh:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --only-failed-fetch --refetch-liquipedia --verbose
-//
-// 11) Запуск с кастомной задержкой между игроками:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --delay 2500 --verbose
-//
-// 12) Запуск с дополнительными ретраями для случаев,
-//     когда inventoryVisible=true, но fetch временно не удался
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --retry-visible-failed 3 --retry-visible-failed-delay 3000 --verbose
-//
-// 13) Указать корневую папку проекта вручную:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --root "C:\path\to\project" --verbose
-//
-// WORKFLOW / CI СЦЕНАРИИ
-//
-// 14) Только Liquipedia + teams:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --refetch-liquipedia --liquipedia-only --verbose
-//
-// 15) Один shard инвентарей:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --skip-liquipedia --shard-index 0 --shard-total 6 --verbose
-//
-// 16) Только проблемные игроки в рамках shard:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --only-failed-fetch --shard-index 1 --shard-total 6 --verbose
-//
-// 17) Если нужно писать финальные players.json / teams.json прямо этим раннером:
-//     node code-parts/topics/players-data/players-list/fetch-players-data.js --write-final-lists --verbose
+// Steam inventory runner. Use --shard-index / --shard-total for CI.
+// Metadata: CRAWLORA_API_KEY=... node code-parts/offline-scripts/fetch-players-inventories.js --crawlora-only [--only apEX,ropz]
+// --with-crawlora updates profiles before a local Steam run. CI syncs once after merge.
 //
 // ВАЖНЫЕ ENV
 //
@@ -97,7 +36,6 @@
 
 const fs = require("fs/promises");
 const path = require("path");
-const puppeteer = require("puppeteer-extra");
 
 const DEFAULT_OFFLINE_PROXY_ENABLED = "1";
 const DEFAULT_OFFLINE_PROXY_SCHEME = "http";
@@ -158,8 +96,6 @@ const LANGUAGE = "english";
 const PAGE_COUNT = 2000;
 
 const REQUEST_TIMEOUT_MS = 20000;
-const LIQUIPEDIA_TIMEOUT_MS = 20000;
-const LIQUIPEDIA_REQUEST_DELAY_MS = 1100;
 const MAX_FETCH_RETRIES = 4;
 
 const CSFLOAT_CHECKER_URL = "https://csfloat.com/checker";
@@ -190,13 +126,11 @@ const TEAMS_LIST_OUTPUT_FILE = "teams.json";
 const PLAYERS_INV_DIR = "code-parts/topics/players-data/players-inventories";
 const WORKFLOW_SHARDS_DIR = "_workflow/shards";
 
-const LIQUIPEDIA_CS_BASE = "https://liquipedia.net/counterstrike";
-
 function isWorkflowMode(args) {
   return (
     args.shardTotal > 1 ||
     args.shardIndex > 0 ||
-    args.skipLiquipedia ||
+    args.shardMode ||
     args.writeFinalLists
   );
 }
@@ -226,11 +160,10 @@ function parseArgs(argv) {
     onlyFailedFetch: argv.includes("--only-failed-fetch"),
     delay: Number(get("--delay") ?? 1800),
     verbose: argv.includes("--verbose"),
-    refetchLiquipedia: argv.includes("--refetch-liquipedia"),
-
-    liquipediaOnly: argv.includes("--liquipedia-only"),
+    crawloraOnly: argv.includes("--crawlora-only") || argv.includes("--liquipedia-only"),
+    withCrawlora: argv.includes("--with-crawlora") || argv.includes("--refetch-liquipedia"),
     teamsOnly: argv.includes("--teams-only"),
-    skipLiquipedia: argv.includes("--skip-liquipedia"),
+    shardMode: argv.includes("--shard-index") || argv.includes("--skip-liquipedia"),
 
     noRetries: argv.includes("--no-retries"),
     writeFinalLists: argv.includes("--write-final-lists"),
@@ -261,10 +194,6 @@ function safeSlug(input) {
       .replace(/[^a-z0-9]+/gi, "-")
       .replace(/^-+|-+$/g, "") || "player"
   );
-}
-
-function encodeWikiTitle(input) {
-  return encodeURIComponent(String(input || "").trim().replace(/ /g, "_"));
 }
 
 function pickShard(players, shardIndex, shardTotal) {
@@ -357,10 +286,6 @@ function normalizePlayer(player) {
     twitch: String(player?.twitch || "").trim(),
     faceit: String(player?.faceit || "").trim(),
   };
-}
-
-function shouldSkipLiquipediaByMarker(player) {
-  return String(player?.liquipedia || "").trim().toLowerCase() === "none";
 }
 
 function normalizeExistingTeamsDoc(doc) {
@@ -700,46 +625,6 @@ async function checkSteamProfilePrivacy(steamid64, { verbose = false } = {}) {
   return result;
 }
 
-async function fetchText(url, extraHeaders = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
-  const { signal, clear } = withTimeoutSignal(timeoutMs);
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (compatible; CS2InventoryFetcherWorkflow/1.0; +https://example.local)",
-        Accept: "text/html, text/plain, */*",
-        "Cache-Control": "no-cache",
-        Pragma: "no-cache",
-        ...extraHeaders,
-      },
-      signal,
-    });
-
-    const text = await res.text();
-
-    return {
-      ok: res.ok,
-      status: res.status,
-      text,
-      networkError: false,
-    };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 0,
-      text: "",
-      networkError: true,
-      errorMessage:
-        err?.name === "AbortError"
-          ? "Request timeout"
-          : String(err?.message || err),
-    };
-  } finally {
-    clear();
-  }
-}
-
 function decodeJsEscapes(input) {
   return String(input || "")
     .replace(/\\u0026/g, "&")
@@ -946,62 +831,6 @@ function extractInspectLinkFromDescription(desc) {
   }
 
   return "";
-}
-
-function extractTeamRegionFromRaw(raw) {
-  const candidates = [
-    extractWikitextField(raw, "region"),
-    extractWikitextField(raw, "region2"),
-    extractWikitextField(raw, "location"),
-    extractWikitextField(raw, "country"),
-  ]
-    .map(cleanWikitextValue)
-    .map(normalizeWhitespace)
-    .filter(Boolean);
-
-  return candidates[0] || "";
-}
-
-async function fetchTeamMeta(teamRef, root, { verbose = false } = {}) {
-  const teamName = String(teamRef?.team || "").trim();
-  const previous = teamRef?.previous || {};
-  const liquipediaMode = String(
-    teamRef?.liquipedia || previous?.liquipedia || ""
-  )
-    .trim()
-    .toLowerCase();
-
-  const slug = safeSlug(teamName || previous.team || "");
-  let region = previous.region || "";
-  const logoPath = `/img/skins/teams/${slug}.webp`;
-
-  if (liquipediaMode === "none") {
-    return {
-      team: teamName || previous.team || "",
-      liquipedia: "none",
-      region,
-      logoPath,
-    };
-  }
-
-  const pageTitle = teamName;
-
-  if (pageTitle) {
-    const rawRes = await fetchLiquipediaRaw(pageTitle, { verbose });
-    if (rawRes.ok && rawRes.text) {
-      const nextRegion = extractTeamRegionFromRaw(rawRes.text || "");
-      if (nextRegion) {
-        region = nextRegion;
-      }
-    }
-  }
-
-  return {
-    team: teamName || previous.team || "",
-    liquipedia: "",
-    region,
-    logoPath,
-  };
 }
 
 function normalizeItem(asset, desc) {
@@ -1517,7 +1346,7 @@ async function getSharedSteamUiBrowser() {
     launchOptions.executablePath = executablePath;
   }
 
-  __steamUiBrowser = await puppeteer.launch(launchOptions);
+  __steamUiBrowser = await require("puppeteer-extra").launch(launchOptions);
   return __steamUiBrowser;
 }
 
@@ -2032,7 +1861,7 @@ async function getSharedCsfloatBrowser() {
     launchOptions.executablePath = executablePath;
   }
 
-  __csfloatBrowser = await puppeteer.launch(launchOptions);
+  __csfloatBrowser = await require("puppeteer-extra").launch(launchOptions);
   return __csfloatBrowser;
 }
 
@@ -2079,140 +1908,6 @@ async function closeSharedCsfloatBrowser() {
   } catch {}
 
   __csfloatBrowser = null;
-}
-
-let __liquipediaBrowser = null;
-
-async function getSharedLiquipediaBrowser() {
-  if (__liquipediaBrowser) return __liquipediaBrowser;
-
-  const launchOptions = {
-    headless: true,
-    args: [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      ...buildChromeProxyArgs(),
-    ],
-    defaultViewport: { width: 1400, height: 1000 },
-  };
-
-  const executablePath = getChromeExecutablePath();
-  if (executablePath) {
-    launchOptions.executablePath = executablePath;
-  }
-
-  __liquipediaBrowser = await puppeteer.launch(launchOptions);
-  return __liquipediaBrowser;
-}
-
-async function closeSharedLiquipediaBrowser() {
-  try {
-    if (__liquipediaBrowser) {
-      await __liquipediaBrowser.close();
-    }
-  } catch {}
-
-  __liquipediaBrowser = null;
-}
-
-async function fetchTextViaBrowser(url, { verbose = false, timeoutMs = REQUEST_TIMEOUT_MS } = {}) {
-  let page = null;
-
-  try {
-    const browser = await getSharedLiquipediaBrowser();
-    page = await browser.newPage();
-
-    await applyProxyAuth(page);
-
-    await page.setViewport({ width: 1400, height: 1000 });
-    await page.setUserAgent(
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-    );
-
-    const response = await page.goto(url, {
-      waitUntil: "domcontentloaded",
-      timeout: timeoutMs,
-    });
-
-    const text = await page.evaluate(() => document.documentElement.outerHTML || document.body?.innerText || "");
-
-    return {
-      ok: Boolean(response?.ok?.()),
-      status: response?.status?.() || 0,
-      text,
-      networkError: false,
-      via: "browser",
-    };
-  } catch (err) {
-    if (verbose) {
-      console.log(`[BROWSER FETCH FAIL] ${url} :: ${err?.message || err}`);
-    }
-
-    return {
-      ok: false,
-      status: 0,
-      text: "",
-      networkError: true,
-      errorMessage: `${err?.name || "Error"}: ${String(err?.message || err)}`,
-      via: "browser",
-    };
-  } finally {
-    if (page) {
-      try {
-        await page.close();
-      } catch {}
-    }
-  }
-}
-
-async function fetchLiquipediaRawViaBrowser(pageTitle, { verbose = false } = {}) {
-  let page = null;
-
-  try {
-    const browser = await getSharedLiquipediaBrowser();
-    page = await browser.newPage();
-
-    await applyProxyAuth(page);
-
-    await page.setViewport({ width: 1400, height: 1000 });
-    await page.setUserAgent(
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36"
-    );
-
-    const url = `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}?action=raw`;
-
-    const response = await page.goto(url, {
-      waitUntil: "domcontentloaded",
-      timeout: LIQUIPEDIA_TIMEOUT_MS,
-    });
-
-    const text = await page.evaluate(() => document.body?.innerText || "");
-
-    return {
-      ok: Boolean(response?.ok?.()),
-      status: response?.status?.() || 0,
-      text,
-      networkError: false,
-      url,
-      via: "browser",
-    };
-  } catch (err) {
-    return {
-      ok: false,
-      status: 0,
-      text: "",
-      networkError: true,
-      errorMessage: `${err?.name || "Error"}: ${String(err?.message || err)}`,
-      url: `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}?action=raw`,
-      via: "browser",
-    };
-  } finally {
-    if (page) {
-      try {
-        await page.close();
-      } catch {}
-    }
-  }
 }
 
 function toNumberOrNull(value) {
@@ -2663,41 +2358,6 @@ function hasSteamId64(player) {
   return /^765\d{14}$/.test(String(player?.steamid64 || "").trim());
 } 
 
-async function savePlayersSource(playersSourceFile, players) {
-  const doc = {
-    updatedAt: new Date().toISOString(),
-    players: (Array.isArray(players) ? players : []).map((p) => {
-      const out = {
-        nickname: String(p?.nickname || "").trim(),
-        steamid64: String(p?.steamid64 || "").trim(),
-        team: String(p?.team || "").trim(),
-        isContentCreator: Boolean(p?.isContentCreator),
-      };
-
-      if (String(p?.real_nickname || "").trim()) {
-        out.real_nickname = String(p.real_nickname).trim();
-      }
-
-      const liquipediaValue = String(p?.liquipedia || "").trim();
-      if (liquipediaValue) {
-        out.liquipedia = liquipediaValue;
-      }
-
-      out.name = String(p?.name || "").trim();
-      out.nationality = String(p?.nationality || "").trim();
-      out.born = String(p?.born || "").trim();
-      out.twitch = String(p?.twitch || "").trim();
-      out.faceit = String(p?.faceit || "").trim();
-
-      return out;
-    }).filter((p) => p.nickname),
-  };
-
-  doc.count = doc.players.length;
-
-  await writeJson(playersSourceFile, doc);
-}
-
 function mergeFailedFetchWithExisting(existingDoc, failedDoc, player) {
   const now = new Date().toISOString();
 
@@ -2842,35 +2502,6 @@ async function loadPlayersSource(playersSourceFile) {
   return validatePlayersSource(sourceDoc);
 }
 
-function buildTouchedTeamsPlayers({
-  fullPlayersSource,
-  selectedPlayers,
-  playersAfterLiquipedia,
-  inventoryPlayers,
-  only,
-  onlyFailedFetch,
-}) {
-  if (only.length || onlyFailedFetch) {
-    const bySlug = new Map();
-
-    for (const p of Array.isArray(selectedPlayers) ? selectedPlayers : []) {
-      bySlug.set(safeSlug(p.nickname), p);
-    }
-
-    for (const p of Array.isArray(playersAfterLiquipedia) ? playersAfterLiquipedia : []) {
-      bySlug.set(safeSlug(p.nickname), p);
-    }
-
-    for (const p of Array.isArray(inventoryPlayers) ? inventoryPlayers : []) {
-      bySlug.set(safeSlug(p.nickname), p);
-    }
-
-    return [...bySlug.values()];
-  }
-
-  return Array.isArray(fullPlayersSource) ? fullPlayersSource : [];
-}
-
 function normalizeTeamForCompare(team) {
   return {
     team: String(team?.team || "").trim(),
@@ -2895,314 +2526,6 @@ function teamsListsAreEqual(a, b) {
 }
 
 // ============================================================================
-// Liquipedia helpers
-// ============================================================================
-
-function formatDateParts(year, month, day) {
-  const y = String(year).padStart(4, "0");
-  const m = String(month).padStart(2, "0");
-  const d = String(day).padStart(2, "0");
-  return `${d}.${m}.${y}`;
-}
-
-function formatHumanDateToDot(input) {
-  const text = normalizeWhitespace(String(input || "").replace(/\(.*?\)/g, "").trim());
-  if (!text) return "";
-
-  const months = {
-    january: "01",
-    february: "02",
-    march: "03",
-    april: "04",
-    may: "05",
-    june: "06",
-    july: "07",
-    august: "08",
-    september: "09",
-    october: "10",
-    november: "11",
-    december: "12",
-  };
-
-  let m = text.match(/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/);
-  if (m) {
-    const month = months[m[1].toLowerCase()];
-    if (month) return `${String(m[2]).padStart(2, "0")}.${month}.${m[3]}`;
-  }
-
-  m = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if (m) {
-    return `${String(m[1]).padStart(2, "0")}.${String(m[2]).padStart(2, "0")}.${m[3]}`;
-  }
-
-  return "";
-}
-
-function formatBornToDdMmYyyy(value) {
-  const text = normalizeWhitespace(cleanWikitextValue(value || ""));
-  if (!text) return "";
-
-  let m = text.match(/\{\{\s*birth date(?: and age)?\s*\|\s*(\d{4})\s*\|\s*(\d{1,2})\s*\|\s*(\d{1,2})/i);
-  if (m) {
-    return formatDateParts(m[1], m[2], m[3]);
-  }
-
-  m = text.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
-  if (m) {
-    return formatDateParts(m[1], m[2], m[3]);
-  }
-
-  m = text.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})$/);
-  if (m) {
-    return formatDateParts(m[1], m[2], m[3]);
-  }
-
-  m = text.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);
-  if (m) {
-    return formatDateParts(m[3], m[2], m[1]);
-  }
-
-  const parsedHuman = formatHumanDateToDot(text);
-  if (parsedHuman) {
-    return parsedHuman;
-  }
-
-  return text;
-}
-
-function htmlDecode(input) {
-  return String(input || "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">");
-}
-
-function parseTwitchValue(value) {
-  const v = String(value || "").trim();
-  if (!v) return "";
-
-  const fromUrl = v.match(/twitch\.tv\/([A-Za-z0-9_]+)/i);
-  if (fromUrl) return fromUrl[1];
-
-  return v.replace(/^@/, "").trim();
-}
-
-function parseFaceit(value) {
-  const v = String(value || "").trim();
-  if (!v) return "";
-
-  if (/faceitdb\.com\/profile\/faceit\/[a-f0-9-]{36}/i.test(v)) {
-    return v;
-  }
-
-  if (/faceit\.com\/(?:[a-z]{2}\/)?players\/[^/?#&]+/i.test(v)) {
-    return v;
-  }
-
-  if (/^[a-zA-Z0-9_-]{3,}$/.test(v)) {
-    return `https://www.faceit.com/en/players/${v}`;
-  }
-
-  return "";
-}
-
-function extractExternalLinksFromRaw(raw) {
-  const text = String(raw || "");
-  const links = [];
-
-  const bracketLinks =
-    text.match(/\[(https?:\/\/[^\s\]]+)(?:\s+[^\]]*)?\]/gi) || [];
-  for (const item of bracketLinks) {
-    const m = item.match(/\[(https?:\/\/[^\s\]]+)/i);
-    if (m) links.push(m[1]);
-  }
-
-  const bareLinks = text.match(/https?:\/\/[^\s|}\]]+/gi) || [];
-  links.push(...bareLinks);
-
-  const uuids =
-    text.match(/\b[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\b/gi) || [];
-
-  for (const id of uuids) {
-    links.push(`https://faceitdb.com/profile/faceit/${id}`);
-  }
-
-  return [...new Set(links)];
-}
-
-function extractExternalLinksFromHtml(html) {
-  const text = String(html || "");
-  const links = [];
-  const hrefRegex = /href=["']([^"']+)["']/gi;
-  let match;
-
-  while ((match = hrefRegex.exec(text)) !== null) {
-    let href = htmlDecode(match[1]).trim();
-    if (!href) continue;
-
-    if (/^https?:\/\//i.test(href)) {
-      links.push(href);
-      continue;
-    }
-
-    if (/^\/\//.test(href)) {
-      links.push(`https:${href}`);
-      continue;
-    }
-
-    if (href.startsWith("/")) {
-      links.push(`https://liquipedia.net${href}`);
-      continue;
-    }
-  }
-
-  const uuids =
-    text.match(/\b[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\b/gi) || [];
-
-  for (const id of uuids) {
-    links.push(`https://faceitdb.com/profile/faceit/${id}`);
-  }
-
-  return [...new Set(links)];
-}
-
-function findFaceitFromLinks(links) {
-  for (const url of links) {
-    const parsed = parseFaceit(url);
-    if (parsed) return parsed;
-
-    const decoded = decodeURIComponent(String(url || ""));
-    const parsedDecoded = parseFaceit(decoded);
-    if (parsedDecoded) return parsedDecoded;
-  }
-
-  return "";
-}
-
-function normalizeWhitespace(text) {
-  return String(text || "")
-    .replace(/\u00a0/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function escapeRegExp(input) {
-  return String(input || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function stripTags(html) {
-  return normalizeWhitespace(String(html || "").replace(/<[^>]*>/g, " "));
-}
-
-function cleanWikitextValue(value) {
-  let text = String(value || "");
-
-  text = text.replace(/<!--[\s\S]*?-->/g, " ");
-  text = text.replace(/<br\s*\/?>/gi, ", ");
-  text = text.replace(/<[^>]+>/g, " ");
-
-  text = text.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, "$2");
-  text = text.replace(/\[\[([^\]]+)\]\]/g, "$1");
-  text = text.replace(/\[https?:\/\/[^\s\]]+\s([^\]]+)\]/gi, "$1");
-  text = text.replace(/\{\{!}}/g, "|");
-
-  text = text.replace(/\{\{flag\|([^}|]+)(?:\|[^}]*)?\}\}/gi, "$1");
-  text = text.replace(/\{\{nowrap\|([^}]*)\}\}/gi, "$1");
-  text = text.replace(/\{\{small\|([^}]*)\}\}/gi, "$1");
-  text = text.replace(/\{\{abbr\|([^|}]*)\|([^}]*)\}\}/gi, "$1");
-  text = text.replace(/\{\{sortname\|([^|}]*)\|([^}]*)\}\}/gi, "$1 $2");
-  text = text.replace(/\{\{team\|([^}|]+)(?:\|[^}]*)?\}\}/gi, "$1");
-
-  return normalizeWhitespace(text);
-}
-
-function extractWikitextField(raw, fieldName) {
-  const re = new RegExp(
-    `^\\s*\\|\\s*${escapeRegExp(fieldName)}\\s*=[ \\t]*([^\\r\\n]*)`,
-    "im"
-  );
-
-  const m = String(raw || "").match(re);
-  return m ? m[1].trim() : "";
-}
-
-function extractTeamFromRaw(raw) {
-  return cleanWikitextValue(
-    extractWikitextField(raw, "team") ||
-    extractWikitextField(raw, "current_team") ||
-    extractWikitextField(raw, "team1")  
-  );
-}
-
-function extractTeamLinkFromHtml(html) {
-  const source = String(html || "");
-  const re =
-    /Team\s*:\s*<\/div>\s*<div[^>]*class=["'][^"']*infobox-cell-2[^"']*["'][^>]*>[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/i;
-
-  const m = source.match(re);
-
-  if (!m) {
-    return "";
-  }
-
-  return stripTags(m[1]).trim();
-}
-
-function extractCurrentTeamFromTeamHistoryRaw(raw) {
-  const text = String(raw || "");
-  if (!text) return "";
-
-  const teamHistoryField = extractWikitextField(text, "team_history");
-  const source = teamHistoryField || text;
-
-  const thRegex = /\{\{TH\|([^}]*)\}\}/gi;
-  const matches = [...source.matchAll(thRegex)];
-
-  if (!matches.length) {
-    return "";
-  }
-
-  const parsed = matches
-    .map((m) => {
-      const full = m[1] || "";
-      const parts = full.split("|").map((s) => String(s || "").trim());
-
-      return {
-        datePart: parts[0] || "",
-        teamPart: parts[1] || "",
-      };
-    })
-    .filter((x) => x.teamPart);
-
-  if (!parsed.length) {
-    return "";
-  }
-
-  const presentRows = parsed.filter((x) => /present/i.test(x.datePart));
-
-  if (!presentRows.length) {
-    return "";
-  }
-
-  const selected = presentRows[presentRows.length - 1];
-  return cleanWikitextValue(selected.teamPart).trim();
-}
-
-function extractStatusFromRaw(raw) {
-  return normalizeWhitespace(
-    cleanWikitextValue(extractWikitextField(raw, "status"))
-  );
-}
-
-function extractYearsActiveFromRaw(raw) {
-  return normalizeWhitespace(
-    cleanWikitextValue(extractWikitextField(raw, "years_active"))
-  );
-}
-
 function isSpecialPlayerTeamLabel(team) {
   const value = String(team || "").trim().toLowerCase();
   return (
@@ -3212,358 +2535,6 @@ function isSpecialPlayerTeamLabel(team) {
   );
 }
 
-function extractTeamLinkFromRaw(raw) {
-  const text = String(raw || "");
-  const teamField =
-    extractWikitextField(text, "team") ||
-    extractWikitextField(text, "current_team") ||
-    extractWikitextField(text, "team1");
-
-  if (!teamField) {
-    return "";
-  }
-
-  const m = teamField.match(/\[\[([^|\]]+)(?:\|([^\]]+))?\]\]/);
-
-  if (!m) {
-    return cleanWikitextValue(teamField).trim();
-  }
-
-  const pageTitle = String(m[1] || "").trim();
-  const label = String(m[2] || m[1] || "").trim();
-
-  return (label || pageTitle || "").trim();
-}
-
-function extractSteamId64FromRaw(raw) {
-  const text = String(raw || "");
-
-  let m = text.match(/\|\s*steam64ID\s*=\s*(765\d{14})\b/i);
-  if (m) {
-    return m[1];
-  }
-
-  m = text.match(/\|\s*steamid64\s*=\s*(765\d{14})\b/i);
-  if (m) {
-    return m[1];
-  }
-
-  return "";
-}
-
-function normalizeLiquipediaPlayerName(fullName) {
-  const raw = normalizeWhitespace(String(fullName || ""));
-  if (!raw) return "";
-
-  const parts = raw
-    .split(/\s+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-
-  if (parts.length <= 2) {
-    return raw;
-  }
-
-  const particles = new Set([
-    "de", "da", "do", "dos", "das",
-    "del", "della", "di", "du",
-    "van", "von", "der", "den",
-    "la", "le",
-  ]);
-
-  const isPatronymic = (word) => {
-    const w = String(word || "").toLowerCase();
-    return (
-      w.endsWith("ovich") ||
-      w.endsWith("evich") ||
-      w.endsWith("ich") ||
-      w.endsWith("ovna") ||
-      w.endsWith("evna") ||
-      w.endsWith("ichna") ||
-      w.endsWith("uly") ||
-      w.endsWith("ogly")
-    );
-  };
-
-  const significant = parts.filter((p, i) => i === 0 || !particles.has(p.toLowerCase()));
-
-  if (significant.length <= 2) {
-    return significant.join(" ");
-  }
-
-  if (significant.length === 3 && isPatronymic(significant[1])) {
-    return `${significant[0]} ${significant[2]}`;
-  }
-
-  const hasParticles = parts.some((p) => particles.has(p.toLowerCase()));
-  if (hasParticles && significant.length >= 3) {
-    return `${significant[0]} ${significant[significant.length - 2]}`;
-  }
-
-  return `${significant[0]} ${significant[significant.length - 1]}`;
-}
-
-function extractNameFromRaw(raw) {
-  const romanized = cleanWikitextValue(extractWikitextField(raw, "romanized_name"));
-  const name = cleanWikitextValue(extractWikitextField(raw, "name"));
-  const realName = cleanWikitextValue(extractWikitextField(raw, "real_name"));
-
-  return normalizeLiquipediaPlayerName(
-    normalizeWhitespace(romanized || name || realName || "")
-  );
-}
-
-function extractNationalityFromRaw(raw) {
-  const value =
-    extractWikitextField(raw, "nationality") ||
-    extractWikitextField(raw, "country");
-  return normalizeWhitespace(cleanWikitextValue(value));
-}
-
-function extractBirthFromRaw(raw) {
-  const value =
-    extractWikitextField(raw, "birth_date") ||
-    extractWikitextField(raw, "born");
-
-  return formatBornToDdMmYyyy(value);
-}
-
-function extractSocialLinkFromRaw(raw, fieldName) {
-  const value = extractWikitextField(raw, fieldName);
-  return normalizeWhitespace(cleanWikitextValue(value));
-}
-
-function resolveLiquipediaPlayerTeamState(raw) {
-  const historyTeam = extractCurrentTeamFromTeamHistoryRaw(raw);
-  const rawTeam = extractTeamLinkFromRaw(raw);
-  const explicitTeam = extractTeamFromRaw(raw);
-
-  const finalTeamName = historyTeam || rawTeam || explicitTeam || "";
-
-  const status = extractStatusFromRaw(raw);
-  const yearsActive = extractYearsActiveFromRaw(raw);
-
-  const statusLower = status.toLowerCase();
-  const hasPresent = /\bpresent\b/i.test(yearsActive);
-
-  if (finalTeamName) {
-    return {
-      team: finalTeamName,
-      isContentCreator: false,
-    };
-  }
-
-  if (/\bretired\b/i.test(statusLower)) {
-    return {
-      team: "Retired",
-      isContentCreator: false,
-    };
-  }
-
-  if (
-    /\bcontent\s*creator\b/i.test(statusLower) ||
-    /\bstreamer\b/i.test(statusLower)
-  ) {
-    return {
-      team: "Content Creator",
-      isContentCreator: true,
-    };
-  }
-
-  return {
-    team: hasPresent ? "Free Agent" : "Free Agent",
-    isContentCreator: false,
-  };
-}
-
-async function fetchLiquipediaRaw(pageTitle, { verbose = false } = {}) {
-  const url = `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}?action=raw`;
-
-  const direct = await fetchText(url, {}, LIQUIPEDIA_TIMEOUT_MS);
-  if (direct.ok && direct.text) {
-    return {
-      ok: true,
-      status: direct.status,
-      text: direct.text,
-      url,
-      via: "direct",
-    };
-  }
-
-  if (verbose) {
-    console.log(`[LIQUIPEDIA RAW FALLBACK] ${pageTitle} :: status=${direct.status || "ERR"}, err=${direct.errorMessage || "-"}`);
-  }
-
-  return fetchLiquipediaRawViaBrowser(pageTitle, { verbose });
-}
-
-async function fetchLiquipediaHtml(pageTitle, { verbose = false } = {}) {
-  const url = `${LIQUIPEDIA_CS_BASE}/${encodeWikiTitle(pageTitle)}`;
-
-  const direct = await fetchText(url, {}, LIQUIPEDIA_TIMEOUT_MS);
-  if (direct.ok && direct.text) {
-    return {
-      ok: true,
-      status: direct.status,
-      text: direct.text,
-      url,
-      via: "direct",
-    };
-  }
-
-  if (verbose) {
-    console.log(`[LIQUIPEDIA HTML FALLBACK] ${pageTitle} :: status=${direct.status || "ERR"}, err=${direct.errorMessage || "-"}`);
-  }
-
-  return fetchTextViaBrowser(url, { verbose, timeoutMs: LIQUIPEDIA_TIMEOUT_MS });
-}
-
-async function fetchLiquipediaPlayerData(player, { verbose = false, refetchLiquipedia = false } = {}) {
-  const current = normalizePlayer(player);
-
-  if (shouldSkipLiquipediaByMarker(current)) {
-    return current;
-  }
-
-  const hasEnoughData =
-    current.name &&
-    current.nationality &&
-    current.born &&
-    current.team &&
-    current.steamid64;
-
-  if (hasEnoughData && !refetchLiquipedia) {
-    return current;
-  }
-
-  const pageTitle = current.liquipedia || current.real_nickname || current.nickname;
-  if (!pageTitle) {
-    return current;
-  }
-
-  const rawRes = await fetchLiquipediaRaw(pageTitle, { verbose });
-  if (verbose) {
-    console.log(
-      `[LIQUIPEDIA RAW] ${current.nickname} :: ok=${rawRes.ok}, status=${rawRes.status || "ERR"}, via=${rawRes.via || "-"}`
-    );
-  }
-
-  let raw = rawRes.ok ? String(rawRes.text || "") : "";
-
-  let htmlTeam = "";
-  let htmlTwitch = "";
-  let htmlFaceit = "";
-
-  if (!raw || !extractTeamFromRaw(raw)) {
-    const htmlRes = await fetchLiquipediaHtml(pageTitle, { verbose });
-    if (htmlRes.ok && htmlRes.text) {
-      htmlTeam = extractTeamLinkFromHtml(htmlRes.text);
-
-      const htmlLinks = extractExternalLinksFromHtml(htmlRes.text);
-
-      const twitchUrl = htmlLinks.find((url) =>
-        /twitch\.tv\/[A-Za-z0-9_]+/i.test(url)
-      );
-      if (twitchUrl) {
-        htmlTwitch = parseTwitchValue(twitchUrl);
-      }
-
-      htmlFaceit = findFaceitFromLinks(htmlLinks);
-    }
-  }
-
-  if (raw) {
-    const teamState = resolveLiquipediaPlayerTeamState(raw);
-
-    current.name = extractNameFromRaw(raw) || current.name;
-    current.nationality = extractNationalityFromRaw(raw) || current.nationality;
-    current.born = extractBirthFromRaw(raw) || current.born;
-
-    const twitchRaw = extractSocialLinkFromRaw(raw, "twitch");
-    const faceitRaw = extractSocialLinkFromRaw(raw, "faceit");
-
-    let parsedTwitch = parseTwitchValue(twitchRaw);
-    let parsedFaceit = parseFaceit(faceitRaw);
-    
-    if (verbose) {
-      console.log(
-        `[LIQUIPEDIA PARSE DONE] ${current.nickname} :: team=${teamState.team || "-"}, name=${current.name || "-"}`
-      );
-    }
-
-    const rawExternalLinks = extractExternalLinksFromRaw(raw);
-
-    if (!parsedTwitch) {
-      const twitchUrl = rawExternalLinks.find((url) =>
-        /twitch\.tv\/[A-Za-z0-9_]+/i.test(url)
-      );
-      if (twitchUrl) {
-        parsedTwitch = parseTwitchValue(twitchUrl);
-      }
-    }
-
-    if (!parsedFaceit) {
-      parsedFaceit = findFaceitFromLinks(rawExternalLinks);
-    }
-
-    current.twitch = parsedTwitch || current.twitch;
-    current.faceit = parsedFaceit || current.faceit;
-
-    const extractedSteamId = extractSteamId64FromRaw(raw);
-    if (extractedSteamId) {
-      current.steamid64 = extractedSteamId;
-    }
-
-    const resolvedTeam = teamState.team || htmlTeam || current.team || "";
-    current.team = resolvedTeam;
-    current.isContentCreator =
-      Boolean(teamState.isContentCreator) ||
-      /^content creator$/i.test(String(resolvedTeam || "").trim()) ||
-      Boolean(current.isContentCreator);
-    } else if (htmlTeam) {
-      current.team = htmlTeam || current.team;
-    }
-
-    if (!current.twitch && htmlTwitch) {
-      current.twitch = htmlTwitch;
-    }
-
-    if (!current.faceit && htmlFaceit) {
-      current.faceit = htmlFaceit;
-    }
-
-  await sleep(LIQUIPEDIA_REQUEST_DELAY_MS);
-  return current;
-}
-
-async function enrichPlayersWithLiquipedia(players, { verbose = false, refetchLiquipedia = false } = {}) {
-  const out = [];
-
-  for (let i = 0; i < players.length; i++) {
-    const player = players[i];
-
-    if (verbose) {
-      console.log(`\n[LIQUIPEDIA] ${player.nickname}`);
-    }
-
-    try {
-      const enriched = await fetchLiquipediaPlayerData(player, {
-        verbose,
-        refetchLiquipedia,
-      });
-      out.push(enriched);
-    } catch (err) {
-      if (verbose) {
-        console.log(`[LIQUIPEDIA FAIL] ${player.nickname} :: ${err?.message || err}`);
-      }
-      out.push(normalizePlayer(player));
-    }
-  }
-
-  return out;
-}
-
-// ============================================================================
 // Teams / workflow outputs
 // ============================================================================
 
@@ -3638,21 +2609,7 @@ async function buildTeamsDocument(
     if (verbose) {
       console.log(`[TEAM META] ${group.team} :: players=${group.players.length}`);
     }
-    const meta = await fetchTeamMeta(
-      {
-        team: group.team,
-        liquipedia: group.liquipedia,
-        previous: group.previous,
-      },
-      root,
-      { verbose }
-    );
-
-    if (verbose) {
-      console.log(
-        `[TEAM META DONE] ${group.team} :: region=${meta.region || "-"}, logoPath=${meta.logoPath || "-"}`
-      );
-    }
+    const meta = group.previous || {};
 
     group.players.sort((a, b) =>
       String(a.nickname || "").localeCompare(String(b.nickname || ""), "en", {
@@ -3661,10 +2618,7 @@ async function buildTeamsDocument(
       })
     );
 
-    const mergedPlayers = mergeTeamPlayers(
-      group.previous?.players || [],
-      group.players
-    );
+    const mergedPlayers = group.players;
 
     const cleanedPlayers = mergedPlayers.map((p) => ({
       nickname: String(p?.nickname || "").trim(),
@@ -3690,7 +2644,7 @@ async function buildTeamsDocument(
 
     updatedTeamsByKey.set(teamKey, teamDoc);
 
-    await sleep(LIQUIPEDIA_REQUEST_DELAY_MS);
+
   }
 
   const teams = [...updatedTeamsByKey.values()];
@@ -3759,10 +2713,10 @@ async function main() {
     onlyFailedFetch,
     delay,
     verbose,
-    refetchLiquipedia,
-    liquipediaOnly,
+    withCrawlora,
+    crawloraOnly,
     teamsOnly,
-    skipLiquipedia,
+    shardMode,
     retryVisibleFailed,
     retryVisibleFailedDelay,
     noRetries,
@@ -3774,7 +2728,7 @@ async function main() {
   const workflowMode = isWorkflowMode({
     shardIndex,
     shardTotal,
-    skipLiquipedia,
+    shardMode,
     writeFinalLists,
   });
 
@@ -3802,175 +2756,28 @@ async function main() {
     await readJsonSafe(teamsListFile)
   );
 
-  let selectedPlayers = only.length
-    ? PLAYERS_SOURCE.filter((p) => {
-        const nickname = String(p.nickname || "");
-        const realNickname = String(p.real_nickname || "");
-        return (
-          only.includes(nickname) ||
-          only.includes(safeSlug(nickname)) ||
-          only.includes(realNickname) ||
-          only.includes(safeSlug(realNickname))
-        );
-      })
-    : PLAYERS_SOURCE;
-
-  if (onlyFailedFetch) {
-    selectedPlayers = await filterPlayersByFailedFetch(selectedPlayers, playersInvDir, {
-      verbose,
-    });
-  }
-
-  let playersAfterLiquipedia = selectedPlayers;
-
-  if (!skipLiquipedia) {
-    playersAfterLiquipedia = await enrichPlayersWithLiquipedia(selectedPlayers, {
-      verbose,
-      refetchLiquipedia,
-    });
-
-    if (!only.length && !onlyFailedFetch) {
-      await savePlayersSource(playersSourceFile, playersAfterLiquipedia);
-    } else {
-      const updatedBySlug = new Map(
-        playersAfterLiquipedia.map((p) => [safeSlug(p.nickname), p])
-      );
-
-      const mergedInOriginalOrder = PLAYERS_SOURCE.map((p) => {
-        const replacement = updatedBySlug.get(safeSlug(p.nickname));
-        return replacement ? replacement : p;
-      });
-
-      await savePlayersSource(playersSourceFile, mergedInOriginalOrder);
+  let FULL_PLAYERS_SOURCE = PLAYERS_SOURCE;
+  if (crawloraOnly || withCrawlora) {
+    if (shardMode || shardTotal > 1 || shardIndex > 0) throw Error("Run Crawlora once outside Steam shards");
+    const { sync } = require("./sync-crawlora.cjs");
+    let selection = only;
+    if (onlyFailedFetch) {
+      const failed = await filterPlayersByFailedFetch(PLAYERS_SOURCE, playersInvDir, {verbose});
+      selection = failed.filter(p => !only.length || only.includes(p.nickname) || only.includes(safeSlug(p.nickname))).map(p => p.nickname);
+      if (!selection.length) return;
     }
-  } else if (verbose) {
-    console.log("[LIQUIPEDIA] skipped by --skip-liquipedia");
+    await sync({root, only: selection, safeSlug});
+    FULL_PLAYERS_SOURCE = await loadPlayersSource(playersSourceFile);
   }
 
-  const FULL_PLAYERS_SOURCE = await loadPlayersSource(playersSourceFile);
-
-  if (teamsOnly) {
-    const teamsPlayersSource = only.length || onlyFailedFetch
-      ? selectedPlayers
-      : FULL_PLAYERS_SOURCE;
-
-    const teamsDoc = await buildTeamsDocument(teamsPlayersSource, root, {
-      verbose,
-      existingTeamsDoc,
-      mergeWithExisting: true,
+  if (teamsOnly || crawloraOnly || withCrawlora) {
+    const teamsDoc = await buildTeamsDocument(FULL_PLAYERS_SOURCE, root, {
+      verbose, existingTeamsDoc, mergeWithExisting: false,
     });
-  if (workflowMode) {
-    await writeWorkflowShardOutputs({
-      workflowShardsDir,
-      shardIndex,
-      shardTotal,
-      playersListDoc: {
-        updatedAt: new Date().toISOString(),
-        count: 0,
-        successCount: 0,
-        failedCount: 0,
-        players: [],
-      },
-      teamsDoc,
-      mode: "teams-only",
-    });
-  }
-
-    if (!workflowMode || writeFinalLists) {
+    if (!teamsListsAreEqual(existingTeamsDoc.teams, teamsDoc.teams)) {
       await writeJson(teamsListFile, teamsDoc);
     }
-
-    console.log(`\nDone. Teams only mode.`);
-    console.log(`Workflow shard outputs written: ${workflowShardsDir}`);
-    if (writeFinalLists) {
-      console.log(`Teams list written: ${teamsListFile}`);
-    }
-    return;
-  }
-
-  if (liquipediaOnly) {
-    const teamsPlayersSource = only.length || onlyFailedFetch
-      ? playersAfterLiquipedia
-      : FULL_PLAYERS_SOURCE;
-
-    const builtTeamsDoc = await buildTeamsDocument(teamsPlayersSource, root, {
-      verbose,
-      existingTeamsDoc,
-      mergeWithExisting: false,
-    });
-
-    let teamsToWrite = builtTeamsDoc?.teams || [];
-
-    if (only.length || onlyFailedFetch) {
-      const existingTeamsMap = new Map();
-
-      for (const team of Array.isArray(existingTeamsDoc?.teams) ? existingTeamsDoc.teams : []) {
-        const slug = String(team?.slug || safeSlug(team?.team || ""));
-        if (!slug) continue;
-        existingTeamsMap.set(slug, { ...team });
-      }
-
-      for (const incomingTeam of Array.isArray(builtTeamsDoc?.teams) ? builtTeamsDoc.teams : []) {
-        const slug = String(incomingTeam?.slug || safeSlug(incomingTeam?.team || ""));
-        if (!slug) continue;
-
-        const existingTeam = existingTeamsMap.get(slug);
-
-        if (!existingTeam) {
-          existingTeamsMap.set(slug, incomingTeam);
-          continue;
-        }
-
-        existingTeamsMap.set(slug, {
-          ...existingTeam,
-          ...incomingTeam,
-          players: mergeTeamPlayers(existingTeam.players || [], incomingTeam.players || []),
-          playerCount: mergeTeamPlayers(existingTeam.players || [], incomingTeam.players || []).length,
-        });
-      }
-
-      teamsToWrite = [...existingTeamsMap.values()].sort((a, b) =>
-        String(a?.team || "").localeCompare(String(b?.team || ""), "en", {
-          sensitivity: "base",
-          numeric: true,
-        })
-      );
-    }
-
-    const teamsDoc = {
-      updatedAt: new Date().toISOString(),
-      count: teamsToWrite.length,
-      teams: teamsToWrite,
-    };
-
-    if (workflowMode) {
-      await writeWorkflowShardOutputs({
-        workflowShardsDir,
-        shardIndex,
-        shardTotal,
-        playersListDoc: {
-          updatedAt: new Date().toISOString(),
-          count: 0,
-          successCount: 0,
-          failedCount: 0,
-          players: [],
-        },
-        teamsDoc,
-        mode: "liquipedia-only",
-      });
-    }
-
-    if (!workflowMode || writeFinalLists) {
-      await writeJson(teamsListFile, teamsDoc);
-    }
-
-    console.log(`\nDone. Liquipedia only mode.`);
-    console.log(`Players source updated: ${playersSourceFile}`);
-    console.log(`Workflow shard outputs written: ${workflowShardsDir}`);
-    if (!workflowMode || writeFinalLists) {
-      console.log(`Teams list written: ${teamsListFile}`);
-    }
-    return;
+    if (teamsOnly || crawloraOnly) return;
   }
 
   let inventoryPlayers = only.length || onlyFailedFetch
@@ -3995,20 +2802,7 @@ async function main() {
     });
   }
 
-  const touchedTeamsPlayers = buildTouchedTeamsPlayers({
-    fullPlayersSource: FULL_PLAYERS_SOURCE,
-    selectedPlayers,
-    playersAfterLiquipedia,
-    inventoryPlayers,
-    only,
-    onlyFailedFetch,
-  });
-
-  if (verbose) {
-    console.log(
-      `[TEAMS SOURCE] players=${touchedTeamsPlayers.length}, mode=${only.length || onlyFailedFetch ? "partial" : "full"}`
-    );
-  }
+  const touchedTeamsPlayers = FULL_PLAYERS_SOURCE;
 
   if (inventoryPlayers.length === 0) {
     const emptyPlayersDoc = {
@@ -4072,7 +2866,7 @@ async function main() {
           fetchOk: false,
           fetchStatus: 0,
           fetchError:
-            "Missing steamid64 (not found in fetch-players.json or Liquipedia)",
+            "Missing steamid64 (not found in fetch-players.json)",
           totalItemsRaw: 0,
           totalItemsGrouped: 0,
           items: [],
@@ -4280,7 +3074,7 @@ async function closeAllSharedBrowsers() {
   await Promise.allSettled([
     closeSharedCsfloatBrowser(),
     closeSharedSteamUiBrowser(),
-    closeSharedLiquipediaBrowser(),
+
   ]);
 }
 
@@ -4288,9 +3082,6 @@ async function run() {
   try {
     await main();
   } finally {
-    // Liquipedia browser создаётся как shared fallback после HTTP 403.
-    // finally гарантирует закрытие Chromium даже при раннем return
-    // в режимах --liquipedia-only и --teams-only.
     await closeAllSharedBrowsers();
   }
 }

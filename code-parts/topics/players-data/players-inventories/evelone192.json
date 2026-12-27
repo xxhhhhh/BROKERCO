@@ -12,13 +12,13 @@
   "faceit": "https://www.faceit.com/players/Evelone",
   "appid": 730,
   "contextid": "2",
-  "updatedAt": "2026-11-28T11:21:58.033Z",
+  "updatedAt": "2026-12-27T09:51:14.657Z",
   "inventoryVisible": true,
   "fetchOk": true,
   "fetchStatus": 200,
   "fetchError": "",
-  "totalItemsRaw": 104,
-  "totalItemsGrouped": 93,
+  "totalItemsRaw": 108,
+  "totalItemsGrouped": 97,
   "items": [
     {
       "assetid": "47632187338",
@@ -299,6 +299,41 @@
       ],
       "float": 0.00756289484,
       "seed": 898,
+      "phase": "Sapphire"
+    },
+    {
+      "assetid": "54914000278",
+      "classid": "7993043148",
+      "instanceid": "188530139",
+      "amount": 1,
+      "name": "★ M9 Bayonet | Doppler",
+      "market_hash_name": "★ M9 Bayonet | Doppler (Factory New)",
+      "type": "★ Covert Knife",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20C6D6500D420F0AC7DE3AC5E666C5EEC0F6C5FE2D550123C58657C5AEF2B6CE13B5942C",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ],
+      "float": 0.021702727303,
+      "seed": 401,
       "phase": "Sapphire"
     },
     {
@@ -777,6 +812,65 @@
           "category": "Exterior",
           "name": ""
         }
+      ]
+    },
+    {
+      "assetid": "55043807668",
+      "classid": "5189384637",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Revolution Case",
+      "market_hash_name": "Revolution Case",
+      "type": "Base Grade Container",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "55043807669",
+      "classid": "1989287857",
+      "instanceid": "302028390",
+      "amount": 1,
+      "name": "Sealed Graffiti | Ninja (Tracer Yellow)",
+      "market_hash_name": "Sealed Graffiti | Ninja (Tracer Yellow)",
+      "type": "Base Grade Graffiti",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%203222322AF63812321A33023650353A32229E3F02345A32422A92CF1B1E",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "SprayColorCategory",
+          "name": ""
+        }
+      ],
+      "assetids": [
+        "55043807669"
       ]
     },
     {
@@ -2176,14 +2270,14 @@
       ]
     },
     {
-      "assetid": "51478961016",
+      "assetid": "51487414440",
       "classid": "380155133",
       "instanceid": "188530139",
       "amount": 2,
       "name": "Sticker | compLexity Gaming (Holo) | Katowice 2014",
       "market_hash_name": "Sticker | compLexity Gaming (Holo) | Katowice 2014",
       "type": "Remarkable Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%204A5A4A52F3436A4A624E7A4E284E424A5A79224A3A424AF3967E",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20EDFDEDF554E4CDEDC5E9DDE98FE9E5EDFDDE85ED9DE5BFEE77D1",
       "tags": [
         {
           "category": "Type",
@@ -2215,8 +2309,8 @@
         }
       ],
       "assetids": [
-        "51478961016",
-        "51487414440"
+        "51487414440",
+        "51478961016"
       ]
     },
     {
@@ -2306,14 +2400,14 @@
       ]
     },
     {
-      "assetid": "51882442193",
+      "assetid": "51479495640",
       "classid": "380154689",
       "instanceid": "188530139",
       "amount": 4,
       "name": "Sticker | mousesports (Holo) | Katowice 2014",
       "market_hash_name": "Sticker | mousesports (Holo) | Katowice 2014",
       "type": "Remarkable Sticker",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20ABBBABB312A28BAB83AF9BAFC9AFA3ABBBE9C3ABDBA3ECB01447",
+      "inspectLink": "steam://run/730//+csgo_econ_action_preview%202F3F2F3796260F2F072B1F2B4D2B272F3F6D472F5F27C97E1EDF",
       "tags": [
         {
           "category": "Type",
@@ -2345,14 +2439,14 @@
         }
       ],
       "assetids": [
-        "51882442193",
-        "51854265487",
         "51479495640",
-        "51479251021"
+        "51479251021",
+        "51882442193",
+        "51854265487"
       ]
     },
     {
-      "assetid": "51478961792",
+      "assetid": "51487413488",
       "classid": "549051578",
       "instanceid": "188530139",
       "amount": 6,
@@ -2391,12 +2485,12 @@
         }
       ],
       "assetids": [
+        "51487413488",
         "51478961792",
         "45697956827",
         "43242241914",
         "51487812197",
-        "51487812196",
-        "51487413488"
+        "51487812196"
       ]
     },
     {
@@ -2986,7 +3080,7 @@
     {
       "assetid": "50109591077",
       "classid": "7993035946",
-      "instanceid": "904221232",
+      "instanceid": "904043802",
       "amount": 1,
       "name": "StatTrak™ MP7 | Smoking Kills",
       "market_hash_name": "StatTrak™ MP7 | Smoking Kills (Factory New)",
@@ -3102,7 +3196,7 @@
     {
       "assetid": "51478508262",
       "classid": "7993040686",
-      "instanceid": "9308173613",
+      "instanceid": "9319575267",
       "amount": 1,
       "name": "StatTrak™ USP-S | Printstream",
       "market_hash_name": "StatTrak™ USP-S | Printstream (Factory New)",
@@ -3234,7 +3328,7 @@
     {
       "assetid": "51679033564",
       "classid": "7993041046",
-      "instanceid": "9191407836",
+      "instanceid": "9311065120",
       "amount": 1,
       "name": "StatTrak™ M4A1-S | Cyrex",
       "market_hash_name": "StatTrak™ M4A1-S | Cyrex (Factory New)",
@@ -3267,6 +3361,58 @@
         },
         {
           "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54914000277",
+      "classid": "7993041046",
+      "instanceid": "9319575266",
+      "amount": 1,
+      "name": "StatTrak™ M4A1-S | Cyrex",
+      "market_hash_name": "StatTrak™ M4A1-S | Cyrex (Factory New)",
+      "type": "StatTrak™ Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        },
+        {
+          "category": "Tournament",
+          "name": ""
+        },
+        {
+          "category": "TournamentTeam",
           "name": ""
         },
         {
@@ -3362,7 +3508,7 @@
     {
       "assetid": "39823077878",
       "classid": "7993043621",
-      "instanceid": "480099647",
+      "instanceid": "480255641",
       "amount": 1,
       "name": "StatTrak™ SSG 08 | Dragonfire",
       "market_hash_name": "StatTrak™ SSG 08 | Dragonfire (Factory New)",
@@ -3398,7 +3544,7 @@
     {
       "assetid": "41004561152",
       "classid": "3235808910",
-      "instanceid": "1310705339",
+      "instanceid": "1311574274",
       "amount": 1,
       "name": "StatTrak™ Music Kit | The Verkkars, EZ4ENCE",
       "market_hash_name": "StatTrak™ Music Kit | The Verkkars, EZ4ENCE",
