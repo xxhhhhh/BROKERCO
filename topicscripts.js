@@ -1,3 +1,34 @@
+// Autograph capsules and tournament cards can omit the market prefix.
+function accessoryPriceName(el, visible) {
+  visible = visible.replace(/ \| Sticker$/, "");
+  if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(visible)) return visible;
+  const image = el?.querySelector("img");
+  const alt = image?.getAttribute("alt")?.trim().replace(/ \| Sticker$/, "") || "";
+  if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(alt)) return alt;
+  const src = image?.getAttribute("src") || "";
+  const weapon = el?.getAttribute("weapon") || "";
+  if (/\/skins\/stickers\//i.test(src) || /sticker|autograph-capsule/i.test(weapon)) return "Sticker | " + visible;
+  if (/\/skins\/charms\//i.test(src) || /charm/i.test(weapon)) return "Charm | " + visible;
+  return "";
+}
+
+// Each entry is the cheapest offer for a single exterior, within one edition.
+function skinWearPriceRange(entries) {
+  const order = ["factory new", "minimal wear", "field-tested", "well-worn", "battle-scarred"];
+  let min = null, best = null, rank = Infinity;
+  for (const { name, min: price } of entries) {
+    if (!Number.isFinite(price) || price <= 0) continue;
+    min = Math.min(min ?? Infinity, price);
+    const exterior = /\(([^()]+)\)$/.exec(name)?.[1]?.toLowerCase();
+    const index = order.indexOf(exterior);
+    if (index >= 0 && (index < rank || (index === rank && price < best))) {
+      rank = index;
+      best = price;
+    }
+  }
+  return { min, best: best ?? min };
+}
+
 $(document).ready(function () {
   const currentPath = window.location.pathname;
   if (
@@ -988,6 +1019,7 @@ async function updateTopicTotalValue(totalValue) {
 
       const exactMap = new Map();
       const partialList = [];
+      const accessories = new Map();
 
       for (const item of data) {
         const rawName = item && item.name ? item.name : "";
@@ -1001,19 +1033,19 @@ async function updateTopicTotalValue(totalValue) {
           isStatTrak: /\bStatTrak\b/i.test(name),
           isStickerSlab: /^Sticker Slab\s*\|/i.test(name),
           min: toNum(item.min_price ?? item.price),
-          max: toNum(item.max_price ?? item.price),
         };
 
-        if (!Number.isFinite(entry.min) && !Number.isFinite(entry.max)) continue;
+        if (!Number.isFinite(entry.min) || entry.min <= 0) continue;
 
         exactMap.set(entry.lookupName, entry);
+        if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(name)) accessories.set(name, entry);
 
         if (name.includes("|")) {
           partialList.push(entry);
         }
       }
 
-      const indexed = { exactMap, partialList };
+      const indexed = { exactMap, partialList, accessories };
       _skinCache.data = indexed;
       _skinCache.ts = now;
       return indexed;
@@ -1042,43 +1074,10 @@ async function updateTopicTotalValue(totalValue) {
       else normal.push(e);
     }
 
-    let normalText = "";
-    let souvenirText = "";
-    let normalMin = null;
-    let souvenirMin = null;
-
-    if (allowNormal && normal.length) {
-      const mins = [];
-      const maxs = [];
-
-      for (const x of normal) {
-        if (Number.isFinite(x.min)) mins.push(x.min);
-        if (Number.isFinite(x.max)) maxs.push(x.max);
-      }
-
-      const min = mins.length ? Math.min(...mins) : null;
-      const max = maxs.length ? Math.max(...maxs) : null;
-
-      normalMin = min;
-      normalText = formatRange(min, max);
-    }
-
-    if (allowSouvenir && souvenir.length) {
-      const mins = [];
-      const maxs = [];
-
-      for (const x of souvenir) {
-        if (Number.isFinite(x.min)) mins.push(x.min);
-        if (Number.isFinite(x.max)) maxs.push(x.max);
-      }
-
-      const min = mins.length ? Math.min(...mins) : null;
-      const max = maxs.length ? Math.max(...maxs) : null;
-
-      souvenirMin = min;
-      souvenirText = formatRange(min, max);
-    }
-
+    const { min: normalMin, best: normalBest } = skinWearPriceRange(allowNormal ? normal : []);
+    const { min: souvenirMin, best: souvenirBest } = skinWearPriceRange(allowSouvenir ? souvenir : []);
+    const normalText = formatRange(normalMin, normalBest);
+    const souvenirText = formatRange(souvenirMin, souvenirBest);
     return { normalText, souvenirText, normalMin, souvenirMin };
   }
     // ---------- Players recs for /players/inventories/ ----------
@@ -1576,6 +1575,12 @@ function findMatches(name, priceData, skinEl = null) {
   const normalizedName = normalizePriceName(name);
   if (!normalizedName) return [];
 
+  const accessory = accessoryPriceName(skinEl, normalizedName);
+  if (accessory) {
+    const exact = priceData.accessories.get(normalizePriceName(accessory));
+    return exact ? [exact] : [];
+  }
+
   if (isPlayersInventoryTopicPath() && skinEl) {
     return findInventoryPriceMatches(skinEl, normalizedName, priceData);
   }
@@ -1680,9 +1685,7 @@ function findMatches(name, priceData, skinEl = null) {
         continue;
       }
 
-      if (nameHasExterior && !nameIsStatTrak) {
-        matched = matched.filter(item => !item.isStatTrak);
-      }
+      matched = matched.filter(item => item.isStatTrak === nameIsStatTrak);
 
       if (!matched.length) {
         skinEl.setAttribute("data-price-value", "");
@@ -4934,13 +4937,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             name,
             key: normalizePriceKey(name),
             min: numberOrNull(row?.min_price ?? row?.price),
-            max: numberOrNull(row?.max_price ?? row?.price),
             isSouvenir: /^Souvenir\b/i.test(name),
             isStatTrak: /\bStatTrak\b/i.test(name),
             isStickerSlab: /^Sticker Slab\s*\|/i.test(name),
           };
 
-          if (!Number.isFinite(entry.min) && !Number.isFinite(entry.max)) continue;
+          if (!Number.isFinite(entry.min) || entry.min <= 0) continue;
           if (!exact.has(entry.key)) exact.set(entry.key, []);
           exact.get(entry.key).push(entry);
           if (name.includes("|")) partial.push(entry);
@@ -4975,6 +4977,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   function findPriceMatchesForSkin(skinEl, index) {
     if (!index) return [];
 
+    const accessory = normalizePriceName(accessoryPriceName(skinEl, getSkinVisibleName(skinEl)));
+    if (accessory) return (index.exact.get(normalizePriceKey(accessory)) || []).filter(row => row.name === accessory);
     const candidates = buildSkinPriceCandidates(skinEl);
     const matches = [];
 
@@ -4994,7 +4998,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const seen = new Set();
     return matches.filter(row => {
-      const key = `${row.key}|${row.min}|${row.max}`;
+      const key = `${row.key}|${row.min}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
@@ -5007,38 +5011,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     const visibleName = getSkinVisibleName(skinEl);
     const isSouvenirCard = /^Souvenir\b/i.test(visibleName);
     const isStatTrakCard = /\bStatTrak\b/i.test(visibleName);
-    const hasExterior = /\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/i.test(visibleName);
-
-    let filtered = matches;
-    if (hasExterior && !isStatTrakCard) {
-      filtered = filtered.filter(row => !row.isStatTrak);
-    }
-    if (isSouvenirCard) {
-      const souvenirOnly = filtered.filter(row => row.isSouvenir);
-      if (souvenirOnly.length) filtered = souvenirOnly;
-    } else {
-      const normalOnly = filtered.filter(row => !row.isSouvenir);
-      if (normalOnly.length) filtered = normalOnly;
-    }
-
+    const edition = matches.filter(row => row.isStatTrak === isStatTrakCard);
+    const preferred = edition.filter(row => row.isSouvenir === isSouvenirCard);
+    const filtered = preferred.length || isSouvenirCard ? preferred : edition;
     if (!filtered.length) return getSkinExistingPrice(skinEl);
 
-    const mins = filtered
-      .map(row => Number.isFinite(row.min) ? row.min : row.max)
-      .filter(Number.isFinite);
-    const maxs = filtered
-      .map(row => Number.isFinite(row.max) ? row.max : row.min)
-      .filter(Number.isFinite);
-
-    const min = mins.length ? Math.min(...mins) : null;
-    const max = maxs.length ? Math.max(...maxs) : min;
+    const { min, best } = skinWearPriceRange(filtered);
     const price = Number.isFinite(min) ? min : getSkinExistingPrice(skinEl);
 
     if (Number.isFinite(price)) {
       skinEl.setAttribute("data-price-value", String(price));
     }
 
-    const priceText = formatTopicHomePrice(min, max);
+    const priceText = formatTopicHomePrice(min, best);
     if (priceText) {
       let priceInfo = skinEl.querySelector(".skin-price-info");
       if (!priceInfo) {

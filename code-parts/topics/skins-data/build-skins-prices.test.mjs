@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { groupWeapons, appendDay, collect, fetchCatalog, parseFallback, quoteCurrent } from "./build-skins-prices.mjs";
+import { fillSteamGaps, steamAsk, fillAccessories, groupWeapons, appendDay, collect, fetchCatalog, parseFallback, quoteCurrent } from "./build-skins-prices.mjs";
 
 const now = Date.parse("2026-12-26T07:15:00Z");
 const iso = (hours = 0) => new Date(now - hours * 3600000).toISOString();
@@ -94,12 +94,12 @@ test("Listing counts follow the winning quote for each market, wear and edition"
   assert.equal(counts.get("StatTrak™ " + name).steam, 2);
 });
 
-test("Weapon slugs cover knives, gloves, vanilla and souvenir without stickers", () => {
+test("Weapon slugs cover knives, gloves, vanilla and souvenir and separate sticker prices", () => {
   const rows = ["★ StatTrak™ Butterfly Knife | Fade (Factory New)", "★ Karambit",
     "★ Sport Gloves | Vice (Field-Tested)", "Souvenir SG 553 | Test (Minimal Wear)",
     "Sticker | AK-47"].map(market_hash_name=>({market_hash_name,prices:[ask("steam", 10)]}));
   const groups = groupWeapons(collect(rows), new Set(["butterfly-knife","karambit","sport-gloves","sg-553","sticker"]));
-  assert.deepEqual([...groups.keys()],["butterfly-knife","karambit","sport-gloves","sg-553"]);
+  assert.deepEqual([...groups.keys()],["butterfly-knife","karambit","sport-gloves","sg-553","stickers"]);
 });
 
 test("Market stats follow the exact wear and edition, including valid zeroes", () => {
@@ -113,4 +113,68 @@ test("Market stats follow the exact wear and edition, including valid zeroes", (
   assert.deepEqual(stats.get(name), {liquidity:95, changes:{"7d":-3,"1d":0}});
   assert.deepEqual(stats.get("StatTrak™ " + name), {liquidity:0});
   assert.equal(stats.size, 2);
+});
+
+test("Accessory gaps use only matching active offers, without leaking the key", async () => {
+  const offers = new Map([["Sticker | Existing", new Map([["steam", 10]])]]);
+  const counts = new Map();
+  const added = await fillAccessories(offers, counts, async (url, opts) => {
+    assert.equal(opts.headers, undefined);
+    return { ok: true, json: async () => url.includes("lis-skins") ? [
+      {name:"Charm | New", count:3, price:4},
+      {name:"Sticker | Existing", count:1, price:1},
+      {name:"Sticker | None", count:0, price:1},
+      {name:"Sticker Slab | New", count:1, price:1},
+      {name:"AK-47 | Test", count:2, price:1},
+    ] : { success:true, currency:"USD", items:[
+      {market_hash_name:"Charm | New", volume:5, price:"3.50"},
+      {market_hash_name:"Sticker | New", volume:1, price:"1.50"},
+    ] } };
+  });
+  assert.equal(added, 2);
+  assert.equal(quoteCurrent(offers.get("Sticker | Existing")).min, 1);
+  assert.equal(quoteCurrent(offers.get("Charm | New")).min, 3.5);
+  assert.equal(counts.get("Charm | New").marketcsgo, 5);
+  const groups = groupWeapons(offers, new Set());
+  assert.deepEqual(groups.get("charms")["Charm | New"], { marketcsgo:3.5, lisskins:4 });
+  assert.deepEqual(groups.get("stickers")["Sticker | New"], { marketcsgo:1.5 });
+});
+
+test("Steam competes on price and works as the only provider", () => {
+  const name = "Sticker | 910 (Gold) | Singapore 2026";
+  for (const [other, expected] of [[30, 12], [8, 8], [0, 12]]) {
+    const offers = collect([{ market_hash_name: name, prices: [ask("steam",12), ask("dmarket",other)] }]);
+    assert.equal(quoteCurrent(offers.get(name)).min, expected);
+  }
+});
+
+test("Public Steam checks are USD only, exact, and never use median or volume", async () => {
+  const name = "Sticker | a+b (Gold) | Singapore 2026";
+  const steam = data => steamAsk(name, async (url, opts) => {
+    assert.equal(url.origin, "https://steamcommunity.com");
+    assert.equal(url.searchParams.get("market_hash_name"), name);
+    assert.equal(url.searchParams.get("currency"), "1");
+    assert.equal(opts.headers, undefined);
+    return {ok:true,json: async()=>data};
+  });
+  assert.equal(await steam({success:true,lowest_price:"$1,200.20"}),1200.2);
+  assert.equal(await steam({success:true,median_price:"$9.00",volume:"20"}),null);
+  assert.equal(await steam({success:true,lowest_price:"$0.00"}),null);
+  assert.equal(await steam({success:false,lowest_price:"$9.00"}),null);
+});
+
+test("Steam fills only gaps, rotates previously checked names and stops on rate limits", async () => {
+  const names = ["A","B","C","D"].map(n=>"Sticker | "+n+" (Gold) | Singapore 2026");
+  const offers = new Map([[names[0],new Map([["dmarket",1]])]]);
+  const calls = [];
+  const result = await fillSteamGaps(offers, names, {[names[1]]: now-1000}, now, async url => {
+    calls.push(url.searchParams.get("market_hash_name"));
+    if (calls.length === 2) return {ok:false,status:429};
+    return {ok:true,json:async()=>({success:true,lowest_price:"$12.09"})};
+  }, async()=>{});
+  assert.deepEqual(calls, names.slice(2));
+  assert.equal(result.found,1);
+  assert.equal(offers.get(names[2]).get("steam"),12.09);
+  assert.equal(result.checks[names[3]],undefined);
+  assert.equal(offers.get(names[0]).get("dmarket"),1);
 });

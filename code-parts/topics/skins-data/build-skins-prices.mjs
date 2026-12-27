@@ -145,15 +145,119 @@ function sorted(items) {
   return items.sort((a, b) => a.name.localeCompare(b.name, "en"));
 }
 
+export function accessoryGroup(name) {
+  if (name.startsWith("Sticker | ")) return "stickers";
+  if (/^(?:Souvenir )?Charm \| /.test(name)) return "charms";
+  return null;
+}
+
+export async function steamAsk(name, request = fetch) {
+  const url = new URL("https://steamcommunity.com/market/priceoverview/");
+  url.search = new URLSearchParams({ appid: "730", currency: "1", market_hash_name: name });
+  const res = await request(url, { signal: AbortSignal.timeout(12000), redirect: "error" });
+  if (!res.ok) throw new Error("Steam HTTP " + res.status);
+  const data = await res.json();
+  if (data?.success !== true || !/^\$?(?:\d+|\d{1,3}(?:,\d{3})+)\.\d{2}$/.test(data.lowest_price)) return null;
+  return price(data.lowest_price);
+}
+
+async function accessoryCatalog() {
+  const list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list";
+  const names = new Set();
+  for (const file of (await fs.readdir(list)).sort()) {
+    if (!file.endsWith(".json")) continue;
+    const rows = await readJson(path.join(list, file));
+    for (const row of Object.values(rows)) {
+      const name = normalizeName(row?.name);
+      if (accessoryGroup(name)) names.add(name);
+    }
+  }
+  return names;
+}
+
+// Rotate checks across builds. Give newer tournaments priority without
+// starving older collections. Only current lowest asks can enter live data.
+export async function fillSteamGaps(offers, catalog, previous, now, request = fetch,
+  pause = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+  const checks = {};
+  const recent = [], older = [];
+  for (const name of catalog) {
+    if (offers.has(name) || !accessoryGroup(name)) continue;
+    const checked = previous?.[name];
+    if (Number.isFinite(checked) && checked <= now && checked > 0) checks[name] = checked;
+    const year = Number(/ (20\d\d)$/.exec(name)?.[1]);
+    const priority = year >= new Date(now).getUTCFullYear() - 1 || accessoryGroup(name) === "charms";
+    (priority ? recent : older).push(name);
+  }
+  const byTime = (a,b) => (checks[a] || 0) - (checks[b] || 0) || a.localeCompare(b,"en");
+  recent.sort(byTime);
+  older.sort(byTime);
+  const queue = [...recent.splice(0,48), ...older.splice(0,16), ...recent, ...older].slice(0,64);
+  let asked = 0, found = 0;
+  if (PROVIDERS.includes("steam")) for (const name of queue) {
+    if (asked) await pause(3200);
+    asked++;
+    try {
+      const value = await steamAsk(name, request);
+      checks[name] = now;
+      if (value !== null) {
+        offers.set(name, new Map([["steam", value]]));
+        found++;
+      }
+    } catch (error) {
+      console.warn("Steam gap checks paused:", error.message);
+      break;
+    }
+  }
+  return { asked, found, checks };
+}
+
+// Compare direct offers too. Public feeds never receive the paid API key.
+export async function fillAccessories(offers, counts, request = fetch) {
+  const sources = {
+    lisskins: "https://lis-skins.com/market_export_json/csgo.json",
+    marketcsgo: "https://market.csgo.com/api/v2/prices/USD.json",
+  };
+  const initialSize = offers.size;
+  await Promise.all(Object.entries(sources).map(async ([provider, url]) => {
+    if (!PROVIDERS.includes(provider)) return;
+    try {
+      const response = await request(url, { signal: AbortSignal.timeout(30000) });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      const lis = provider === "lisskins";
+      const entries = lis ? data : data?.success && data.currency === "USD" && data.items;
+      if (!Array.isArray(entries) || !entries.length) throw new Error("Invalid catalog");
+      for (const row of entries) {
+        const name = normalizeName(lis ? row?.name : row?.market_hash_name);
+        if (!accessoryGroup(name)) continue;
+        const count = Number(lis ? row.count : row.volume);
+        const value = Number(row.price);
+        if (!Number.isInteger(count) || count < 1 || !Number.isFinite(value) || roundUsd(value) <= 0) continue;
+        if (!offers.has(name)) offers.set(name, new Map());
+        const quotes = offers.get(name);
+        if (value >= (quotes.get(provider) ?? Infinity)) continue;
+        quotes.set(provider, value);
+        if (!counts.has(name)) counts.set(name, {});
+        counts.get(name)[provider] = count;
+      }
+    } catch (error) {
+      console.warn("Optional accessory feed unavailable:", provider, error.message);
+    }
+  }));
+  return offers.size - initialSize;
+}
+
 // Prices are grouped by the same slugs as skins-list. No page registry.
 export function groupWeapons(offers, slugs) {
   const groups = new Map();
   for (const [name, markets] of offers) {
     const plain = name.replace(/^(?:★ )?(?:StatTrak™ |Souvenir )?/, "");
     const weapon = plain.split(" | ")[0];
-    if (!name.startsWith("★ ") && !/ \((Battle-Scarred|Well-Worn|Field-Tested|Minimal Wear|Factory New)\)$/.test(name)) continue;
-    const slug = weapon.toLowerCase().replaceAll(" ", "-");
-    if (!slugs.has(slug) || !markets.size) continue;
+    const accessory = accessoryGroup(name);
+    if (!accessory && !name.startsWith("★ ") && !/ \((Battle-Scarred|Well-Worn|Field-Tested|Minimal Wear|Factory New)\)$/.test(name)) continue;
+    const slug = accessory || weapon.toLowerCase().replaceAll(" ", "-");
+    if ((!accessory && !slugs.has(slug)) || !markets.size) continue;
     if (!groups.has(slug)) groups.set(slug, {});
     groups.get(slug)[name] = Object.fromEntries([...markets]
       .sort(([a,x],[b,y]) => x-y || a.localeCompare(b))
@@ -219,7 +323,7 @@ async function main(request = fetch) {
       .map(({ market_hash_name, slug, icon_url }) => ({ market_hash_name, slug, icon_url }));
     await fs.writeFile(process.env.SKINS_WEAR_CATALOG, JSON.stringify(icons));
   }
-  const stickerOffers = collect(stickers);
+  const stickerOffers = collect(stickers, { counts, stats });
   if (offers.size < 10000 || stickerOffers.size < 5000) {
     throw new Error("Insufficient active SkinsTrack prices; keeping previous files");
   }
@@ -228,6 +332,9 @@ async function main(request = fetch) {
     const target = offers.get(name);
     for (const [market, value] of quotes) target.set(market, Math.min(target.get(market) ?? Infinity, value));
   }
+  const supplemental = await fillAccessories(offers, counts, request);
+  const priorMeta = await readJson(META_FILE, true);
+  const steam = await fillSteamGaps(offers, await accessoryCatalog(), priorMeta.steam?.checks, now.getTime(), request);
   const active = Object.fromEntries(PROVIDERS.map(p => [p, 0]));
   for (const markets of offers.values()) for (const p of markets.keys()) active[p]++;
   const fallbackMap = parseFallback(fallbackRaw, now.getTime());
@@ -270,6 +377,8 @@ async function main(request = fetch) {
     currency: "USD",
     pricing_method: "minimum active offer / representative current upper bound",
     source: "SkinsTrack v2",
+    supplemental_accessories: supplemental + steam.found,
+    steam,
     raw_items: { items: items.length, stickers: stickers.length },
     unique_active: active,
     published: { total: merged.length, live, last_seen: recent },

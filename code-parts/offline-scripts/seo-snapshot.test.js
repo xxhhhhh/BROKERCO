@@ -19,6 +19,7 @@ const page = '<html><head>\n<title>Player</title>\n<link rel="stylesheet" href="
 test("inventory snapshot, missing quotes and check-only updates", () => {
   const prices = new Map([["knife", { min_price: 10, max_price: 12 }]]);
   const priced = renderInventory(page, prices);
+  assert.doesNotMatch(priced, /12\.00\$/);
   assert.match(priced, /20\.00\$/);
   assert.match(priced, /23\.12\.2026/);
   assert.equal(renderInventory(priced, prices), priced);

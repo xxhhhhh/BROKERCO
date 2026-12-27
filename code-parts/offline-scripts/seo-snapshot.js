@@ -48,9 +48,9 @@ function renderInventory(html, prices) {
       missing++;
       return prefix + '<div class="skin-price-info loading"></div>';
     }
-    const { min_price: min, max_price: max } = quote;
+    const { min_price: min } = quote;
     total += min * Number(count || 1);
-    const text = min.toFixed(2) + "$" + (Number.isFinite(max) && max > min ? " - " + max.toFixed(2) + "$" : "");
+    const text = min.toFixed(2) + "$";
     const variant = name.startsWith("souvenir ") ? "souvenir" : "default";
     return prefix + '<div class="skin-price-info"><div class="' + variant + '-price-info">' + text + '</div></div>';
   });

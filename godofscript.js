@@ -1631,6 +1631,37 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!boxContainer) return;
 
     const pages = document.querySelector(".pages");
+    const desktopMenu = window.matchMedia("(min-width: 1281px)");
+
+    function fitCategoryMenu() {
+      if (!desktopMenu.matches) return;
+      const menu = boxContainer.querySelector(":scope > .category:hover > .submenu");
+      if (!menu) {
+        boxContainer.style.removeProperty("--menu-height");
+        return;
+      }
+
+      // scrollHeight includes the open, absolutely positioned second level.
+      const top = menu.getBoundingClientRect().top - boxContainer.getBoundingClientRect().top;
+      boxContainer.style.setProperty("--menu-height", Math.ceil(top + menu.scrollHeight + 6) + "px");
+    }
+
+    boxContainer.addEventListener("mouseover", fitCategoryMenu);
+    boxContainer.addEventListener("mouseleave", fitCategoryMenu);
+    window.addEventListener("resize", fitCategoryMenu);
+    desktopMenu.addEventListener("change", () => {
+      boxContainer.style.removeProperty("--menu-height");
+      if (!desktopMenu.matches) return;
+      boxContainer.classList.remove("current");
+      pages?.classList.remove("hardplaced");
+      boxContainer.querySelectorAll(".current, .big-category.active").forEach(item => {
+        item.classList.remove("current");
+        if (item.matches(".big-category")) item.classList.remove("active");
+      });
+      boxContainer.querySelectorAll(".submenu").forEach(menu => menu.style.removeProperty("left"));
+      fitCategoryMenu();
+    });
+
     const spaceboxContainer = document.querySelector(".spaceblock");
 
     const buttonsContainer = document.createElement("div");
@@ -1734,6 +1765,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     boxContainer.addEventListener("click", (e) => {
+      if (desktopMenu.matches) return;
       const targetBox = e.target.closest(".category-box");
       const bigCategoryLink = e.target.closest(".big-category a");
       const submenu2 = e.target.closest(".submenu2");
@@ -1746,7 +1778,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const isTargetBoxNewest = targetBox.classList.contains("newest");
 
-        if (!isTargetBoxNewest && window.innerWidth <= 1365) {
+        if (!isTargetBoxNewest) {
           e.preventDefault();
         }
 
@@ -1776,7 +1808,7 @@ document.addEventListener("DOMContentLoaded", function () {
           if (pages) pages.classList.remove("hardplaced");
         }
 
-        if (submenu && window.innerWidth <= 1365) {
+        if (submenu) {
           submenu.classList.toggle("current");
           centerSubmenu(submenu);
         }
@@ -1788,7 +1820,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const hasSubmenu2 = bigCategory.querySelector(".submenu2");
 
-        if (hasSubmenu2 && window.innerWidth <= 1365) {
+        if (hasSubmenu2) {
           e.preventDefault();
         }
 
