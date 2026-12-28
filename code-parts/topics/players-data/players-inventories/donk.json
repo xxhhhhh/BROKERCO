@@ -7,16 +7,18 @@
   "name": "Danil Kryshkovets",
   "nationality": "Russia",
   "born": "25.01.2007",
+  "isContentCreator": false,
   "twitch": "donk1437",
   "faceit": "https://faceitdb.com/profile/faceit/e5e8e2a6-d716-4493-b949-e16965f41654",
-  "isContentCreator": false,
-  "updatedAt": "2026-12-23T09:33:18.835Z",
-  "fetchOk": false,
-  "fetchStatus": 403,
-  "fetchError": "Steam profile is private (private)",
-  "inventoryVisible": false,
-  "totalItemsRaw": 90,
-  "totalItemsGrouped": 90,
+  "appid": 730,
+  "contextid": "2",
+  "updatedAt": "2026-12-28T10:49:33.263Z",
+  "inventoryVisible": true,
+  "fetchOk": true,
+  "fetchStatus": 200,
+  "fetchError": "",
+  "totalItemsRaw": 91,
+  "totalItemsGrouped": 91,
   "items": [
     {
       "assetid": "54646249434",
@@ -1402,6 +1404,42 @@
       ]
     },
     {
+      "assetid": "54936893474",
+      "classid": "7993042471",
+      "instanceid": "6306113436",
+      "amount": 1,
+      "name": "AK-47 | Wild Lotus",
+      "market_hash_name": "AK-47 | Wild Lotus (Field-Tested)",
+      "type": "Covert Rifle",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
+          "name": ""
+        }
+      ]
+    },
+    {
       "assetid": "46915593508",
       "classid": "7993043394",
       "instanceid": "6280219852",
@@ -1615,41 +1653,6 @@
           "category": "Exterior",
           "name": ""
         }
-      ]
-    },
-    {
-      "assetid": "49442313207",
-      "classid": "7729369258",
-      "instanceid": "0",
-      "amount": 1,
-      "name": "Sticker Slab | Vox Eminor (Holo) | Katowice 2014",
-      "market_hash_name": "Sticker Slab | Vox Eminor (Holo) | Katowice 2014",
-      "type": "Customized Remarkable Charm",
-      "inspectLink": "steam://run/730//+csgo_econ_action_preview%20899989914283A989A18DB981E189F9892B888F818999ACE9D9876D52DD",
-      "tags": [
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Type",
-          "name": ""
-        },
-        {
-          "category": "Quality",
-          "name": ""
-        },
-        {
-          "category": "Rarity",
-          "name": ""
-        },
-        {
-          "category": "KeychainCapsule",
-          "name": ""
-        }
-      ],
-      "assetids": [
-        "49442313207"
       ]
     },
     {
@@ -2696,7 +2699,7 @@
     {
       "assetid": "53012889002",
       "classid": "7993043193",
-      "instanceid": "905306986",
+      "instanceid": "904332590",
       "amount": 1,
       "name": "StatTrak™ Desert Eagle | Cobalt Disruption",
       "market_hash_name": "StatTrak™ Desert Eagle | Cobalt Disruption (Factory New)",
@@ -2860,7 +2863,7 @@
     {
       "assetid": "53020027539",
       "classid": "7993045027",
-      "instanceid": "9309732736",
+      "instanceid": "9324256519",
       "amount": 1,
       "name": "StatTrak™ USP-S | Kill Confirmed",
       "market_hash_name": "StatTrak™ USP-S | Kill Confirmed (Factory New)",
@@ -3277,6 +3280,42 @@
         },
         {
           "category": "ProPlayer",
+          "name": ""
+        }
+      ]
+    },
+    {
+      "assetid": "54937049844",
+      "classid": "7993039768",
+      "instanceid": "188531501",
+      "amount": 1,
+      "name": "StatTrak™ Glock-18 | Dragon Tattoo",
+      "market_hash_name": "StatTrak™ Glock-18 | Dragon Tattoo (Factory New)",
+      "type": "StatTrak™ Restricted Pistol",
+      "inspectLink": "",
+      "tags": [
+        {
+          "category": "Type",
+          "name": ""
+        },
+        {
+          "category": "Weapon",
+          "name": ""
+        },
+        {
+          "category": "ItemSet",
+          "name": ""
+        },
+        {
+          "category": "Quality",
+          "name": ""
+        },
+        {
+          "category": "Rarity",
+          "name": ""
+        },
+        {
+          "category": "Exterior",
           "name": ""
         }
       ]
