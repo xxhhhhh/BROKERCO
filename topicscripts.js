@@ -2254,6 +2254,7 @@ function findMatches(name, priceData, skinEl = null) {
       });
 
       previewContent.html(element.innerHTML);
+      previewContent.children('.skin-page-link, .skin-inspect').remove();
 
       let previewExtras = $("#preview-showcase .preview-extras");
       if (previewExtras.length === 0) {
@@ -2618,6 +2619,67 @@ function findMatches(name, priceData, skinEl = null) {
       switchLock = false;
     }
 
+    // One shared lookup for static cards, inventory switches and lazy lists.
+    const cardSelector = '.skin[weapon][skin-id]';
+    const excluded = '.extra-list, .expander, [data-no-preview="1"]';
+    const ruCards = currentPath.startsWith('/ru/');
+    function attachSkinPages(routes) {
+      function update(card) {
+        const weapon = card.getAttribute('weapon');
+        const id = card.getAttribute('skin-id');
+        const slug = routes[weapon]?.[id];
+        const link = card.querySelector(':scope > .skin-page-link');
+        const inspect = card.querySelector(':scope > .skin-inspect');
+        if (typeof slug !== 'string' || card.matches(excluded) ||
+            card.closest('.topic-grandbox, #preview-window')) {
+          link?.remove();
+          inspect?.remove();
+          return;
+        }
+        const target = (ruCards ? '/ru' : '') + '/topic/skin/' + slug;
+        if (link && inspect && link.pathname.replace(/\.html$/, '') === target) return;
+        const anchor = link || document.createElement('a');
+        anchor.className = 'skin-page-link';
+        anchor.href = target;
+        const name = card.querySelector('.skin-desc-name')?.textContent.trim() || id;
+        anchor.setAttribute('aria-label', name);
+        const button = inspect || document.createElement('button');
+        button.type = 'button';
+        button.className = 'skin-inspect';
+        button.setAttribute('aria-label', (ruCards ? 'Осмотреть ' : 'Inspect ') + name);
+        if (card.getAttribute('role') === 'button') {
+          card.removeAttribute('role');
+          card.removeAttribute('tabindex');
+        }
+        if (!link) card.append(anchor);
+        if (!inspect) card.append(button);
+      }
+      function scan(node) {
+        if (node.nodeType !== 1) return;
+        if (node.matches(cardSelector)) update(node);
+        if (node.childElementCount) node.querySelectorAll(cardSelector).forEach(update);
+      }
+      scan(document.body);
+      new MutationObserver(records => {
+        for (const record of records) {
+          if (record.type === 'attributes') {
+            if (record.target.matches('.skin')) update(record.target);
+          } else {
+            record.addedNodes.forEach(scan);
+          }
+        }
+      }).observe(document.body, {
+        subtree: true, childList: true, attributeFilter: ['weapon', 'skin-id', 'data-no-preview']
+      });
+    }
+    fetch('/code-parts/topics/skin-page-index.json')
+      .then(response => {
+        if (!response.ok) throw Error(response.status);
+        return response.json();
+      })
+      .then(attachSkinPages)
+      .catch(error => console.warn('Skin links unavailable, using previews', error));
+
     $(document).on("click", ".skin", function (e) {
       if (
         $(this).hasClass("extra-list") ||
@@ -2627,6 +2689,13 @@ function findMatches(name, priceData, skinEl = null) {
         return;
       }
 
+      if (!this.closest('.topic-grandbox') && !e.target.closest('.skin-inspect')) {
+        const link = this.querySelector(':scope > .skin-page-link');
+        if (link) {
+          if (!e.target.closest('.skin-page-link')) link.click();
+          return;
+        }
+      }
       showPreviewWindow(this);
     });
 
@@ -2827,6 +2896,7 @@ function findMatches(name, priceData, skinEl = null) {
     }
     // ---------- Навигация внутри items/stickers/cases/charms/skins/collections ----------
     else if (
+      document.getElementById("rd-similar") ||
       currentPath.includes("/items/") ||
       currentPath.includes("/stickers/") ||
       currentPath.includes("/tournament-stickers/") ||
@@ -2836,7 +2906,8 @@ function findMatches(name, priceData, skinEl = null) {
       currentPath.includes("/skins/") ||
       currentPath.includes("/collections/")
     ) {
-      const $skinBox = $(".box-skins-list");
+      const similarGrid = document.querySelector("#rd-similar .box-skins-list");
+      const $skinBox = similarGrid ? $(similarGrid) : $(".box-skins-list");
       const $priceToggle = $("#Price-Toggle");
       const $rarityToggle = $("#Rarity-Toggle");
       const $qualityFilter = $("#Quality-Filter");
@@ -2921,7 +2992,11 @@ function findMatches(name, priceData, skinEl = null) {
               : "original";
 
         sortCallback(sortState);
-        updateNavigationReset();
+        if (similarGrid) {
+          setLocalStorageState("SimilarSkinsSort", { filter: $current.attr("id"), order: sortState });
+        } else {
+          updateNavigationReset();
+        }
       }
 
       function ensureTopicOriginalOrder($list) {
@@ -2949,7 +3024,7 @@ function findMatches(name, priceData, skinEl = null) {
       }
 
       function sortTopicItemsByPrice(sortState) {
-        const $list = $(".box-skins-list");
+        const $list = $skinBox;
         if (!$list.length) return;
 
         ensureTopicOriginalOrder($list);
@@ -2999,7 +3074,7 @@ function findMatches(name, priceData, skinEl = null) {
       }
 
       function sortTopicItemsByQuality(sortState) {
-        const $list = $(".box-skins-list");
+        const $list = $skinBox;
         if (!$list.length) return;
 
         ensureTopicOriginalOrder($list);
@@ -3039,6 +3114,19 @@ function findMatches(name, priceData, skinEl = null) {
         $list.each(function () {
           window.keepStaticTopicExpanderLast?.(this);
         });
+      }
+
+      if (similarGrid) {
+        function restoreSimilarSort() {
+          const { filter, order } = getLocalStorageState("SimilarSkinsSort", {});
+          if (!["desc", "asc"].includes(order)) return;
+          const byPrice = filter === "Price-Filter";
+          if (!byPrice && filter !== "Quality-Filter") return;
+          (byPrice ? $priceFilter : $qualityFilter).addClass("enabled").toggleClass("reversed", order === "asc");
+          (byPrice ? sortTopicItemsByPrice : sortTopicItemsByQuality)(order);
+        }
+        similarGrid.addEventListener("similar:updated", restoreSimilarSort);
+        restoreSimilarSort();
       }
 
       function applyDefaultTopicPriceFilterIfNeeded() {
@@ -5621,4 +5709,464 @@ document.addEventListener('DOMContentLoaded', async () => {
     showCraft(0);
     startCraftTimer();
   }
+})();
+
+
+// Individual skin pages. The static catalog and navigation are already in the HTML.
+(function initSkinDetail() {
+  const root = document.querySelector('main.rd[data-market-name]');
+  if (!root) return;
+  const { weapon, marketName } = root.dataset;
+  const ru = document.documentElement.lang === 'ru';
+  const locale = ru ? 'ru-RU' : 'en-US';
+  const prefix = ru ? '/ru' : '';
+  const wearButtons = [...root.querySelectorAll('#wears .wear')];
+  const $ = (q) => document.querySelector(q),
+    all = (q) => [...document.querySelectorAll(q)],
+    money = (v) => '$' + v.toFixed(2);
+  const variants = wearButtons.map((b) => [
+    b.firstElementChild.textContent,
+    b.dataset.image,
+    b.dataset.name,
+    +b.dataset.from,
+    +b.dataset.to,
+  ]);
+  let historyData = [];
+  const markets = {
+    avanmarket: ['AvanMarket'],
+    csdeals: ['CS.DEALS'],
+    csgo500: ['CSGO500'],
+    csgoempire: ['CSGOEmpire'],
+    csmoney: ['CS.MONEY'],
+    cstrade: ['CS.TRADE'],
+    dmarket: ['DMarket'],
+    lisskins: ['LIS-SKINS', 'lis-skins'],
+    lootfarm: ['LOOT.FARM'],
+    marketcsgo: ['Market.CSGO', 'csgo-market'],
+    rapidskins: ['RapidSkins'],
+    shadowpay: ['ShadowPay', 'shadowpay', 'png'],
+    skinswap: ['SkinSwap Trade'],
+    skinswap_cn: ['SkinSwap', 'skinswap'],
+    steam: ['Steam'],
+    whitemarket: ['White.Market'],
+  };
+  const labels = ['', 'StatTrak™ ', 'Souvenir '];
+  const knife = marketName.startsWith('★ ');
+  const names = labels.flatMap((p) => variants.map((v) =>
+    (knife ? '★ ' + p + marketName.slice(2) : p + marketName) + (v[2] ? ' (' + v[2] + ')' : '')
+  ));
+  let wear = 0,
+    st = 0,
+    days = 7,
+    fullName,
+    quotes = [];
+  const shortDate = (d) => (ru ? d.slice(8) + '.' + d.slice(5, 7) : d.slice(5, 7) + '/' + d.slice(8));
+  const longDate = (d) => shortDate(d) + (ru ? '.' : '/') + d.slice(0, 4);
+  function applyDetail(data) {
+    if (data.currency !== 'USD' || !data.history?.length || !data.names.every((v, i) => v === names[i]))
+      throw Error('Invalid skin data');
+    historyData = data.history;
+    showUpdateTime(data.generated_at);
+    quotes = names.map((name) => {
+      const list = Object.entries(data.prices[name] || {})
+        .filter(
+          ([id, p]) =>
+            Object.hasOwn(markets, id) && Number.isFinite(p) && p > 0 && (data.counts?.[name]?.[id] ?? 1) > 0,
+        )
+        .sort(([a, x], [b, y]) => x - y || a.localeCompare(b));
+      if (!list.length) return null;
+      return {
+        provider: list[0][0],
+        min_price: list[0][1],
+        prices: Object.fromEntries(list),
+        counts: data.counts?.[name] || {},
+        stats: data.stats?.[name],
+      };
+    });
+    render();
+  }
+  function shopUrl(id) {
+    const q = encodeURIComponent(fullName);
+    const search = {
+      lisskins: 'https://lis-skins.ru/market/csgo/?query=' + q + '&rf=83346597',
+      avanmarket: 'https://avan.market/' + (ru ? 'ru' : 'en') + '/market/cs?name=' + q + '&r=broker',
+      csmoney:
+        'https://cs.money/market/buy/?search=' +
+        q +
+        '&sort=price&order=asc&utm_source=mediabuy&utm_medium=csgobroker&utm_campaign=market&utm_content=link',
+      skinswap: 'https://skinswap.com/trade?search=' + q + '&r=csgobroker&appid=730',
+      cstrade: 'https://cs.trade/store?market_name=' + q + '&ref=BROKER',
+      skinswap_cn: 'https://skinswap.com/buy?search=' + q + '&r=csgobroker&appid=730',
+      steam: 'https://steamcommunity.com/market/listings/730/' + encodeURIComponent(
+        knife ? fullName.replace(/(Doppler) (?:Phase [1-4]|Black Pearl|Emerald|Ruby|Sapphire)(?= \()/, '$1') : fullName
+      ),
+    };
+    return search[id] || '/go/' + (markets[id][1] || id);
+  }
+  const siteScores = {
+    avanmarket: 4.25,
+    csdeals: 3.625,
+    csgo500: 4.875,
+    csgoempire: 4.375,
+    csmoney: 4.5,
+    cstrade: 3.625,
+    dmarket: 4.625,
+    'lis-skins': 4.375,
+    lootfarm: 3.5,
+    'csgo-market': 3.875,
+    rapidskins: 3.25,
+    shadowpay: 3.5,
+    skinswap: 4.5,
+    whitemarket: 3.5,
+  };
+  function scoreLabel(site) {
+    const score = siteScores[site];
+    return Number.isFinite(score) ? score.toFixed(2) : '';
+  }
+  let updateTimer;
+  function showUpdateTime(timestamp) {
+    clearTimeout(updateTimer);
+    const label = $('#sourceDate'),
+      published = new Date(timestamp);
+    if (!Number.isFinite(published.getTime())) {
+      label.hidden = true;
+      return;
+    }
+    label.hidden = false;
+    label.dateTime = timestamp;
+    label.title = published.toLocaleString(locale);
+    const minutes = Math.floor((Date.now() - published.getTime()) / 60000);
+    if (minutes >= 1440 || minutes < 0) {
+      label.textContent = (ru ? 'Обновлено ' : 'Updated ') + published.toLocaleDateString(locale);
+      return;
+    }
+    label.textContent = !ru
+      ? minutes === 0
+        ? 'Updated just now'
+        : 'Updated ' + (minutes < 60 ? minutes + 'm' : Math.floor(minutes / 60) + 'h') + ' ago'
+      : minutes === 0
+        ? 'Обновлено только что'
+        : 'Обновлено ' + (minutes < 60 ? minutes + ' мин' : Math.floor(minutes / 60) + 'ч') + ' назад';
+    updateTimer = setTimeout(() => showUpdateTime(timestamp), 60000);
+  }
+  const miniLogos = {
+    csmoney: 'csmoney-logo-mini.webp',
+    avanmarket: 'avanmarket-logo-mini.png',
+    csdeals: 'csdeals-logo-mini.webp',
+    csgoempire: 'csgoempire-logo-mini.webp',
+    cstrade: 'cstrade-logo-mini.webp',
+    dmarket: 'dmarket-logo-mini.webp',
+    rapidskins: 'rapidskins-logo-mini.webp',
+    shadowpay: 'shadowpay-logo-mini.webp',
+    skinswap: 'skinswap-logo-mini.png',
+    whitemarket: 'whitemarket-logo-mini.webp',
+  };
+  const scoreRequests = new Set();
+  function refreshScore(site) {
+    if (!Object.hasOwn(siteScores, site) || scoreRequests.has(site)) return;
+    scoreRequests.add(site);
+    fetch('/code-parts/site-infos/' + site + '.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const values = Object.values(data?.ratings || {}).filter(Number.isFinite);
+        if (!values.length) return;
+        siteScores[site] = values.reduce((sum, n) => sum + n, 0) / values.length;
+        for (const el of all('#offers [data-score="' + site + '"]')) el.textContent = scoreLabel(site);
+      })
+      .catch(() => {}); // Keep the fallback rating when a site file is unavailable.
+  }
+  function showOffers(quote) {
+    const prices = quote?.prices || {};
+    const ids = Object.keys(prices);
+    $('#offers').innerHTML = ids
+      .map((id) => {
+        const [name, logo = id, ext = 'webp'] = markets[id],
+          best = id === quote?.provider;
+        refreshScore(logo);
+        const logoFile = miniLogos[logo] || logo + '-logo.' + ext;
+        const count = quote?.counts[id];
+        const countLabel = Number.isSafeInteger(count) && count >= 0 ? count.toLocaleString(locale) : '—';
+        return (
+          '<a class="shop' +
+          (best ? ' best' : '') +
+          '" data-market="' +
+          id +
+          '" target="_blank" rel="noopener sponsored" href="' +
+          shopUrl(id) +
+          '"><b><img src="/img/' +
+          logoFile +
+          '" alt="">' +
+          name +
+          '</b><span class="rd-count" title="' +
+          (ru ? 'Количество предложений' : 'Offers') +
+          '" aria-label="' +
+          (ru ? 'Количество предложений' : 'Offers') +
+          ' ' +
+          countLabel +
+          '">' +
+          countLabel +
+          '</span><span class="rd-score" data-score="' +
+          logo +
+          '" title="' +
+          (ru ? 'Рейтинг CSGOBROKER из 5' : 'CSGOBROKER rating out of 5') +
+          '">' +
+          scoreLabel(logo) +
+          '</span><strong>' +
+          money(prices[id]) +
+          '</strong></a>'
+        );
+      })
+      .join('');
+    $('#offers').scrollTop = 0;
+  }
+  function chart() {
+    if (!historyData.length) return;
+    const col = wear + st * variants.length + 1,
+      cutoff = days ? Date.parse(historyData.at(-1)[0]) - days * 86400000 : 0;
+    const points = historyData.filter((row) => row[col] != null && Date.parse(row[0]) >= cutoff);
+    const svg = $('.chart'),
+      n = points.length,
+      w = svg.clientWidth;
+    svg.onpointermove = svg.onpointerleave = null;
+    $('.growth').hidden = n < 2;
+    if (!n) {
+      svg.replaceChildren();
+      $('.money').textContent = ru ? 'Нет данных' : 'No data';
+      $('#date').textContent = '';
+      return;
+    }
+    const values = points.map((a) => a[col]),
+      lo = Math.min(...values),
+      hi = Math.max(...values);
+    const times = points.map((p) => Date.parse(p[0])),
+      x = (i) => (n === 1 ? w / 2 : 6 + ((w - 12) * (times[i] - times[0])) / (times.at(-1) - times[0]));
+    const y = (v) => (hi === lo ? 76 : 135 - ((v - lo) * 119) / (hi - lo));
+    const line = values.map((v, i) => x(i) + ',' + y(v)).join(' ');
+    const growth = $('.growth');
+    const hover = (i) => {
+      const change = Number(((values[i] / values[0] - 1) * 100).toFixed(1));
+      growth.textContent = change === 0 ? '0%' : (change > 0 ? '+' : '') + change.toFixed(1) + '%';
+      growth.classList.toggle('negative', change < 0);
+      growth.classList.toggle('flat', change === 0);
+      $('.money').textContent = money(values[i]);
+      $('#date').textContent = longDate(points[i][0]);
+      const dot = svg.querySelector('.cursor-dot');
+      if (dot) {
+        dot.setAttribute('cx', x(i));
+        dot.setAttribute('cy', y(values[i]));
+      }
+    };
+    const ticks = [0];
+    for (let i = 1; i < n - 1; i++)
+      if (x(i) - x(ticks.at(-1)) >= Math.max(76, (w - 12) / 8) && x(n - 1) - x(i) >= 76) ticks.push(i);
+    if (n > 1) ticks.push(n - 1);
+    svg.innerHTML = `<defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--main-color)" stop-opacity=".32"/><stop offset="1" stop-color="var(--main-color)" stop-opacity=".01"/></linearGradient></defs>
+ ${[16, 56, 96, 136].map((h) => `<path d="M6 ${h}H${w - 6}" stroke="#ffffff16" stroke-dasharray="4 4"/>`).join('')}
+ <circle class="cursor-dot" r="4.5" fill="var(--main-color)"/>
+ <polygon points="6,146 ${line} ${w - 6},146" fill="url(#shade)"/>
+ <polyline points="${line}" stroke="var(--main-color)" stroke-linejoin="round" fill="none" stroke-width="2.5"/>
+ ${points.map((a, i) => (n > 35 ? '' : `<circle cx="${x(i)}" cy="${y(values[i])}" r="${i === n - 1 ? 5 : 2.5}" fill="var(--main-color)"/>`)).join('')}
+ ${[...ticks]
+   .map(
+     (i) => `<g text-anchor="${n === 1 ? 'middle' : i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle'}">
+ <text class="rd-point-date" x="${x(i)}" y="163">${shortDate(points[i][0])}</text>
+ <text class="rd-point-price" x="${x(i)}" y="181">${money(values[i])}</text></g>`,
+   )
+   .join('')}`;
+    hover(n - 1);
+    svg.onpointermove = (e) => {
+      const px = e.clientX - svg.getBoundingClientRect().left;
+      hover(points.reduce((best, _, i) => (Math.abs(x(i) - px) < Math.abs(x(best) - px) ? i : best), 0));
+    };
+    svg.onpointerleave = () => hover(n - 1);
+  }
+  const previewGun = $('.rd-preview .gun');
+  const defaultGun = previewGun.getAttribute('src');
+  previewGun.addEventListener('error', () => {
+    if (previewGun.getAttribute('src') !== defaultGun) previewGun.src = defaultGun;
+  });
+  function showWearImage(variant) {
+    const src = variant[1] || defaultGun;
+    if (previewGun.getAttribute('src') !== src) previewGun.src = src;
+    previewGun.alt = marketName + (variant[2] ? ' (' + variant[2] + ')' : '');
+  }
+  function render() {
+    const order = variants.map((_, i) => i);
+    if (!quotes[st * variants.length + wear]) {
+      wear = order.find((i) => quotes[st * variants.length + i]) ?? order[0];
+    }
+    const idx = wear + variants.length * st,
+      v = variants[wear],
+      quote = quotes[idx];
+    fullName = names[idx];
+    $('#copy').setAttribute('code', fullName);
+    showWearImage(v);
+    wearButtons.forEach((button, i) => {
+      const price = quotes[st * variants.length + i]?.min_price;
+      button.disabled = !price;
+      button.classList.toggle('active', i === wear);
+      button.setAttribute('aria-pressed', String(i === wear));
+      button.querySelector('strong').textContent = price ? money(price) : '—';
+    });
+    if (v[2]) {
+      $('#float').textContent = (v[3] / 100).toFixed(2) + ' — ' + (v[4] / 100).toFixed(2);
+      const caret = $('.rd-float-bar .rd-caret');
+      caret.style.left = (v[3] + v[4]) / 2 + '%';
+      caret.style.setProperty('--marker', 'var(--' + v[0] + ')');
+    }
+    const liquidity = quote?.stats?.liquidity;
+    const hasLiquidity = Number.isFinite(liquidity) && liquidity >= 0 && liquidity <= 100;
+    $('#liquidityScore').textContent = hasLiquidity ? liquidity + '/100' : '—';
+    $('#liquidityBar').hidden = !hasLiquidity;
+    $('#liquidityBar').value = hasLiquidity ? liquidity : 0;
+    showOffers(quote);
+    chart();
+  }
+  function group(q, cb) {
+    all(q).forEach(
+      (el, i) =>
+        (el.onclick = () => {
+          all(q).forEach((e) => e.classList.toggle('active', e === el));
+          cb(i);
+        }),
+    );
+  }
+  group('.rd-versions button', (i) => {
+    st = i;
+    render();
+  });
+  group('.period button', (i) => {
+    days = [7, 14, 30, 90, 0][i];
+    chart();
+  });
+  function showOwners() {
+    const section = $('.rd-owners');
+    const players = JSON.parse(section.querySelector('[data-skin-owners]').textContent);
+    for (let i = players.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [players[i], players[j]] = [players[j], players[i]];
+    }
+    players.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    for (const { slug, nickname } of players.slice(0, 8)) {
+      const link = document.createElement('a');
+      link.className = 'player';
+      link.href = prefix + '/topic/players/inventories/' + encodeURIComponent(slug);
+      link.title = nickname;
+      link.innerHTML = '<div class="player-photo"><img alt=""></div><span></span>';
+      link.querySelector('img').src = '/img/skins/players/crop/' + encodeURIComponent(slug) + '.webp';
+      link.querySelector('span').textContent = nickname;
+      section.querySelector('.players-box').append(link);
+    }
+    section.hidden = !players.length;
+  }
+  showOwners();
+  const profile = $('.rd-profile'),
+    side = $('.siteleftpannel .siteblock'),
+    layout = matchMedia('(max-width:1280px)');
+  function placeProfile() {
+    (layout.matches ? $('.rd') : side).prepend(profile);
+  }
+  layout.addEventListener('change', placeProfile);
+  placeProfile();
+  const wearList = $('#wears');
+  wearList.addEventListener('pointerover', (event) => {
+    if (event.pointerType === 'touch') return;
+    const button = event.target.closest('button[data-wear]');
+    if (button) showWearImage(variants[Number(button.dataset.wear)]);
+  });
+  wearList.addEventListener('pointerout', (event) => {
+    const button = event.target.closest('button[data-wear]');
+    if (button && !button.contains(event.relatedTarget)) showWearImage(variants[wear]);
+  });
+  wearList.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-wear]');
+    if (!button || button.disabled) return;
+    wear = Number(button.dataset.wear);
+    render();
+    $('#wears .active').focus({ preventScroll: true });
+  });
+  new ResizeObserver(chart).observe($('.chart'));
+
+  const similar = root.querySelector('#rd-similar .box-skins-list');
+  similar.addEventListener('keydown', (event) => {
+    if (event.target.matches('.skin') && ['Enter', ' '].includes(event.key)) {
+      event.preventDefault();
+      event.target.click();
+    }
+  });
+  function updateSimilar(prices) {
+    const byName = new Map();
+    for (const [name, offers] of Object.entries(prices)) {
+      const key = name.replace(/ \([^(]+\)$/, '');
+      if (!byName.has(key)) byName.set(key, []);
+      const min = Math.min(...Object.values(offers).filter((v) => Number.isFinite(v) && v > 0));
+      byName.get(key).push({ name, min });
+    }
+    for (const card of similar.querySelectorAll('.skin')) {
+      const name = card.querySelector('.skin-desc-name').textContent;
+      const info = card.querySelector('.skin-price-info');
+      info.replaceChildren();
+      delete card.dataset.priceValue;
+      for (const edition of ['', 'Souvenir ']) {
+        const { min, best } = skinWearPriceRange(byName.get((knife ? '★ ' : '') + edition + name) || []);
+        if (min === null) continue;
+        const line = document.createElement('div');
+        line.className = edition ? 'souvenir-price-info' : 'default-price-info';
+        line.textContent = min.toFixed(2) + '$' + (best > min ? ' - ' + best.toFixed(2) + '$' : '');
+        line.title = edition + name;
+        if (!card.hasAttribute('data-price-value')) card.dataset.priceValue = String(min);
+        info.append(line);
+      }
+    }
+    similar.dispatchEvent(new Event('similar:updated'));
+  }
+
+  async function load(file) {
+    const r = await fetch('/code-parts/topics/skins-data/' + file + '.json', { cache: 'no-cache' });
+    if (!r.ok) throw Error('HTTP ' + r.status);
+    return r.json();
+  }
+  if (root.querySelector('[data-craft]')) {
+    load('craft-totals')
+      .then((totals) => {
+        for (const card of root.querySelectorAll('[data-craft]')) {
+          const amount = totals[card.dataset.craft],
+            label = card.querySelector('.fourth strong');
+          label.hidden = !Number.isFinite(amount);
+          label.textContent = label.hidden ? '' : money(amount);
+        }
+      })
+      .catch(() => {}); // Keep the generated totals when offline.
+  }
+  const versions = all('.rd-versions button');
+  function loadQuotes(data, archive) {
+    const day = data.generated_at.slice(0, 10);
+    const columns = names.map((name) => archive?.names.indexOf(name) ?? -1);
+    const series = (archive?.rows || [])
+      .filter((row) => row[0] < day)
+      .map((row) => [row[0], ...columns.map((i) => (i < 0 ? null : (row[i + 1] ?? null)))]);
+    const values = names.map((name) => {
+      const offers = Object.entries(data.prices[name] || {}).filter(
+        ([id, p]) => Number.isFinite(p) && p > 0 && (data.counts?.[name]?.[id] ?? 1) > 0,
+      );
+      return offers.length ? Math.min(...offers.map(([, p]) => p)) : null;
+    });
+    series.push([day, ...values]);
+    applyDetail({ ...data, names, history: series });
+    versions.forEach((button, i) => {
+      button.hidden = i !== 0 && !quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean);
+    });
+  }
+  const archive = load('history/' + weapon).catch(() => null);
+  load('prices/' + weapon)
+    .then(async (data) => {
+      loadQuotes(data, null);
+      updateSimilar(data.prices);
+      const history = await archive;
+      if (history) loadQuotes(data, history);
+    })
+    .catch((error) => {
+      $('#sourceDate').textContent = ru ? 'Не удалось загрузить цены' : 'Could not load prices';
+      console.warn('Skin prices unavailable', error);
+    });
 })();

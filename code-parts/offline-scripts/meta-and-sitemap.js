@@ -789,6 +789,16 @@ function main() {
   );
 }
 
+// Reuse the site's URL and indexing policy without walking the repository.
+function prepareTopicPage(html, urlPath, languages) {
+  const lang = detectLangFromUrl(urlPath);
+  const normalized = ensureHtmlLang(seo.lazyMenu(seo.normalizeRobots(html)), lang);
+  const head = upsertCoreSeoHeadTags(normalized, absoluteUrlNormalized(urlPath), lang);
+  return insertAlternatesUnderLastStylesheet(head, stripLocale(urlPath), new Set(languages));
+}
+
+module.exports = { prepareTopicPage, BASE_ORIGIN };
+
 if (require.main === module) {
   main();
 }

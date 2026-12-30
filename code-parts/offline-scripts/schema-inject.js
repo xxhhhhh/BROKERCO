@@ -380,6 +380,11 @@ function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
 
     const fullPath = isDefaultLang ? labelParts : [langCode, ...labelParts];
     const skipMissing = ['csgo', 'tf2', 'steam', 'mirrors', 'reviews', 'stickers', 'cases', 'charms', 'collections'];
+    // A generated skin may not exist on disk until after schema rendering.
+    if (parts[0] === 'topic' && parts[1] === 'skin' && key === parts.join('/')) {
+      items.push({ "@type": "ListItem", position: breadcrumbPos++, name: alt, item: pageUrl });
+      return;
+    }
     const targetFile = fileExistsForPath(fullPath);
     if (!targetFile) {
       if (skipMissing.includes(labelParts[labelParts.length - 1])) return;
@@ -397,27 +402,8 @@ function generateBreadcrumbList(pageUrl, alt, urlParts, langCode) {
 }
 
 // ---------------- MAIN schema injector ----------------
-function injectMainSchema(pAbs) {
+function mainGraph(pAbs, html, generated = false) {
   const rel = toRel(pAbs);
-
-  // skip guides (handled separately)
-  if (/(^|\/)topic\/guides\//.test(rel)) return;
-
-  const { atime, mtime } = getFileTimes(pAbs);
-  let html = readHtmlCached(pAbs);
-
-  // быстрый early-skip (профилактика): если yoast есть и content-hash совпадает, и мы не фиксим published
-  const { matchHtml, jsonObj, contentHash } = parseYoastBlock(html);
-  const meaningfulHash = computeMeaningfulHashMain(html);
-
-  if (matchHtml && jsonObj && contentHash && contentHash === meaningfulHash && !FIX_PUBLISHED) {
-    // значит “значимое” не менялось, и published не трогаем -> пропускаем вообще тяжёлую часть
-    return;
-  }
-
-  const eol = detectHeadEol(html);
-  const gitISO = getGitLastCommitISO(pAbs);
-
   const description =
     (extractMeta(html, 'description') ||
      extractMeta(html, 'og:description') ||
@@ -434,7 +420,7 @@ function injectMainSchema(pAbs) {
   const langCode = langFull.split('-')[0];
 
   const existingPublished = fastExtractDatePublishedFromYoast(html);
-  const datePublished = getPublishedDate(pAbs, existingPublished);
+  const datePublished = generated ? existingPublished || undefined : getPublishedDate(pAbs, existingPublished);
 
   // canonical page url
   const parsed = path.parse(rel);
@@ -525,6 +511,32 @@ function injectMainSchema(pAbs) {
     ]
   };
 
+  return baseJsonLd;
+}
+
+function injectMainSchema(pAbs) {
+  const rel = toRel(pAbs);
+
+  // skip guides (handled separately)
+  if (/(^|\/)topic\/guides\//.test(rel)) return;
+
+  const { atime, mtime } = getFileTimes(pAbs);
+  let html = readHtmlCached(pAbs);
+
+  // быстрый early-skip (профилактика): если yoast есть и content-hash совпадает, и мы не фиксим published
+  const { matchHtml, jsonObj, contentHash } = parseYoastBlock(html);
+  const meaningfulHash = computeMeaningfulHashMain(html);
+
+  if (matchHtml && jsonObj && contentHash && contentHash === meaningfulHash && !FIX_PUBLISHED) {
+    // значит “значимое” не менялось, и published не трогаем -> пропускаем вообще тяжёлую часть
+    return;
+  }
+
+  const eol = detectHeadEol(html);
+  const gitISO = getGitLastCommitISO(pAbs);
+
+  const baseJsonLd = mainGraph(pAbs, html);
+  if (!baseJsonLd) return;
   const baseNoDM = removeDM(baseJsonLd);
 
   // if no existing yoast
@@ -1019,4 +1031,19 @@ function main() {
   }
 }
 
-main();
+// In-memory renderer for new detail pages. Preserve real dates on rebuilds.
+function renderSkinSchema(file, html, previous = '') {
+  const graph = mainGraph(path.resolve(file), html, true);
+  const hash = computeMeaningfulHashMain(html);
+  const old = parseYoastBlock(previous);
+  const prior = old.jsonObj?.['@graph']?.[0];
+  const page = graph['@graph'][0];
+  if (prior?.datePublished) page.datePublished = prior.datePublished;
+  if (prior?.dateModified && old.contentHash === hash) page.dateModified = prior.dateModified;
+  const data = JSON.stringify(graph, null, 2).replace(/</g, '\\u003c');
+  const tag = '<script type="application/ld+json" class="yoast-schema-graph" data-content-hash="' + hash + '">';
+  return html.replace('</head>', () => tag + '\n' + data + '\n</script>\n</head>');
+}
+
+module.exports = { renderSkinSchema };
+if (require.main === module) main();

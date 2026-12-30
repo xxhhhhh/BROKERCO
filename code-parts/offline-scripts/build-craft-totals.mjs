@@ -24,12 +24,15 @@ function totalFor(card) {
   return total ? (total / 100).toFixed(2) + "$" : null;
 }
 
+const totals = {};
 for (const file of pages) {
   const html = fs.readFileSync(file, "utf8");
   let priced = 0, cards = 0;
   const output = html.replace(/<a class="topic-grandbox sticker"[^>]*>[\s\S]*?<\/a>/g, card => {
     cards++;
     const total = totalFor(card);
+    const id = card.match(/href="(?:\/ru)?\/topic\/sticker-crafts\/([^"/?#]+)"/)?.[1]?.replace(/\.html$/, "");
+    if (id && total) totals[id] = Number.parseFloat(total);
     if (total) priced++;
     // Use the box as the anchor so a missing badge returns when all prices are available.
     return card.replace(/(<div class="topic-box">)(\r?\n[ \t]*)(?:<div class="best (?:craft-sticker-total|cheap|mid|exp)">[^<]*<\/div>\s*)?/,
@@ -41,3 +44,8 @@ for (const file of pages) {
   if (output !== html) fs.writeFileSync(file, output);
   console.log(file, priced + "/" + cards, "crafts priced");
 }
+
+// Small lookup for individual skin pages. No per-skin rebuild on price changes.
+const lookup = "code-parts/topics/skins-data/craft-totals.json";
+const payload = JSON.stringify(totals) + "\n";
+if (!fs.existsSync(lookup) || fs.readFileSync(lookup, "utf8") !== payload) fs.writeFileSync(lookup, payload);

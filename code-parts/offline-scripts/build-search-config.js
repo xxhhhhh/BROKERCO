@@ -168,6 +168,16 @@ function h1From(html) {
   const m = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
   return m ? m[1].replace(/<[^>]+>/g, '').trim() : null;
 }
+function isSkinPage(key) {
+  return /^\/topic\/skin\/[^/]+$/.test(key);
+}
+function skinSearchName(html, loc) {
+  const name = html.match(/<div\b[^>]*class=["'][^"']*\brd-name\b[^"']*["'][^>]*>\s*<h2\b[^>]*>([^<]+)<\/h2>/i)?.[1]
+    || h1From(html)?.replace(/\s+(?:in|в) CS2$/i, '')
+    || html.match(/\bdata-market-name="([^"]+)"/i)?.[1] || '';
+  const label = name.trim().replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+  return loc === 'ru' ? label.replace(/(^|\s)[а-яё]/gu, c => c.toUpperCase()) : label;
+}
 function keywordsFrom(html) {
   const head = section(html, 'head') || html;
   const kw = metaContent(head, 'keywords', 'name') || metaContent(head, 'keywords', 'property');
@@ -327,7 +337,10 @@ function localizeHref(list, locale) { if (!Array.isArray(list) || locale !== 'ru
 
 // ---------- Build: CONFIG + TRANSLATIONS ----------
 function buildSearchConfigAndTranslations() {
-  const files = collectHtmlFiles(ROOT_DIR);
+  const skinsOnly = process.argv.includes('--skins-only');
+  const files = skinsOnly
+    ? ['topic/skin','ru/topic/skin'].flatMap(dir => collectHtmlFiles(path.join(ROOT_DIR,dir)))
+    : collectHtmlFiles(ROOT_DIR);
 
   const keyState = new Map();   // key -> { anyIndexed, anyNoindex }
   const drafts = new Map();     // key -> partial translation (keywords, en/ru labels, og только вручную)
@@ -380,8 +393,9 @@ function buildSearchConfigAndTranslations() {
 
     // обычные страницы
     const rec = drafts.get(key) || {};
-    const label = cleanLabel(titleFrom(html) || h1From(html) || '');
-    const kw = cleanKeywords(keywordsFrom(html));
+    const skin = isSkinPage(key);
+    const label = skin ? skinSearchName(html, loc) : cleanLabel(titleFrom(html) || h1From(html) || '');
+    const kw = skin ? [label.split('|').pop().trim()] : cleanKeywords(keywordsFrom(html));
     if (loc === 'ru') { if (label && !rec.ru) rec.ru = label; }
     else { if (label && !rec.en) rec.en = label; }
     rec.keywords = cleanKeywords([...(rec.keywords || []), ...kw]);
@@ -404,18 +418,27 @@ function buildSearchConfigAndTranslations() {
   const existingTransl = readJsonSafe(TRANSL_PATH, {});
 
   const mergedSites = Array.from(new Set([...(existingConfig.sites || []), ...aliveKeys]))
-    .filter(s => aliveKeys.has(s))
+    .filter(s => aliveKeys.has(s) || (skinsOnly && !keyState.has(s)))
     .sort((a, b) => a.localeCompare(b, 'en'));
 
   const allKeys = Array.from(new Set([...Object.keys(existingTransl), ...aliveKeys]))
-    .filter(k => aliveKeys.has(k))
+    .filter(k => aliveKeys.has(k) || (skinsOnly && !keyState.has(k)))
     .sort((a, b) => a.localeCompare(b, 'en'));
 
   const mergedTranslations = {};
   for (const k of allKeys) {
     const base = existingTransl[k];
+    if (skinsOnly && !keyState.has(k)) {
+      mergedTranslations[k] = base;
+      continue;
+    }
     const add = drafts.get(k) || {};
     let merged = mergeTranslations(base, add);
+    // Replace old SEO titles even if the page was already indexed.
+    if (isSkinPage(k) && (add.en || add.ru)) {
+      merged.en = add.en || add.ru;
+      merged.ru = add.ru || add.en;
+    }
 
     // Спец-обработка /reviews/*
     const m = k.match(/^\/reviews\/([^/]+)$/);
@@ -769,7 +792,7 @@ function buildMenu() {
 // ---------- Main ----------
 function build() {
   buildSearchConfigAndTranslations();
-  buildMenu();
+  if (!process.argv.includes('--skins-only')) buildMenu();
 }
 
 if (require.main === module) build();

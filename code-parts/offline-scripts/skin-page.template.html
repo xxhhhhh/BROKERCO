@@ -1,0 +1,67 @@
+  <div class="rd-profile">
+    <div class="item-topic-grandbox rd-preview">
+      <div class="logobg"><img class="gun" src="{{IMAGE}}" alt="{{MARKET}}" draggable="false">
+    </div>
+    </div>
+    <div class="rd-line rd-name"><h2>{{NAME}}</h2><button type="button" id="copy" class="copy site-promo-copy defbutton" title="Скопировать название" aria-label="Скопировать название"></button></div>
+    <div class="rd-box rd-facts">
+      {{CASE}}
+      <div class="rd-line"><small>Редкость</small><span class="rd-rarity">{{RARITY}}</span></div>
+      {{COLORS}}
+      <div class="rd-line"><small>Диапазон Float</small><span>{{FLOAT}}</span></div>
+      <div class="rd-liquidity">
+        <div class="rd-line"><small>Ликвидность</small><span id="liquidityScore">—</span></div>
+        <meter id="liquidityBar" min="0" max="100" aria-label="Ликвидность" hidden></meter>
+      </div>
+    </div>
+    <section class="rd-box rd-owners" hidden>
+      <div class="players-box"><h2>Владельцы</h2></div>
+      {{OWNERS}}
+    </section>
+  </div>
+<!-- MAIN -->
+        <main class="rd" data-weapon="{{WEAPON}}" data-market-name="{{MARKET}}">
+<section class="rd-box" id="history">
+ <div class="rd-line"><div class="rd-history-heading"><h2>История цен</h2><time id="sourceDate"></time></div><div class="period"><button class="active">7 дней</button><button>14 дней</button><button>30 дней</button><button>90 дней</button><button>Всё время</button></div></div>
+ <div class="rd-line rd-values"><b class="money"></b><span class="growth" title="Изменение минимальной цены относительно первой точки графика"></span><small id="date"></small></div>
+ <svg class="chart" role="img" aria-label="История минимальных цен в USD"></svg>
+</section>
+<div class="rd-overview">
+
+<section class="rd-box rd-prices" aria-label="Цены по износу">
+ <div class="rd-versions"><button class="active">Обычная</button><button>StatTrak™</button><button>Сувенирная</button></div>
+ <div id="wears">{{WEARS}}</div>
+ <div class="rd-float">
+ <div class="rd-line"><small>Float выбранного состояния</small><strong id="float"></strong></div>
+ <div class="rd-float-bar" style="--wear-stops:{{GRADIENT}}"><span class="rd-caret" aria-hidden="true"></span></div><div class="rd-line"><small>0.00</small><small>1.00</small></div>
+ </div>
+</section>
+<section class="rd-box" id="markets" aria-label="Где купить">
+ <div id="offers"></div>
+
+</section>
+</div>
+<section class="rd-box"><h2>Описание</h2><p>{{DESCRIPTION}}</p></section>
+{{CRAFTS}}
+<section class="rd-box box-skins solo" id="rd-similar" aria-labelledby="rd-similar-title">
+ <div class="rd-similar-heading">
+  <h2 id="rd-similar-title">Похожие скины</h2>
+  <div class="rd-similar-tools" role="group" aria-label="Сортировка и отображение">
+   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Редкости" id="Quality-Filter">
+                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Редкости</span>
+              </button>
+   <button type="button" class="navigation-weapon-sort" aria-label="Показать Редкость" id="Rarity-Toggle">
+                <i class="officon diamond"></i><span class="rd-sort-label">Показать Редкость</span>
+              </button>
+   <button type="button" class="navigation-weapon-sort" aria-label="Показать Цены" id="Price-Toggle">
+                <i class="officon price"></i><span class="rd-sort-label">Показать Цены</span>
+              </button>
+   <button type="button" class="navigation-weapon-sort" aria-label="Сорт по Цене" id="Price-Filter">
+                <i class="officon sort"></i><span class="rd-sort-label">Сорт по Цене</span>
+              </button>
+  </div>
+  <a class="rd-all" href="/topic/items/{{WEAPON}}">Все скины {{GUN}} ↗</a>
+ </div>
+ <div class="box-skins-list showprice showrarity" data-box-id="skin-similar">{{SIMILAR}}</div>
+</section>
+</main>
