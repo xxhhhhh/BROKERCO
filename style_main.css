@@ -213,7 +213,7 @@ header {
 .review header,
 .nondef:has(.topic-craft) header,
 .nondef:has(.grenades) header,
-.nondef:has(.sitepage.skin) header {
+.nondef:has(.sitepage.skins) header {
     width: calc(1022px + 8px + 300px );
 }
 
@@ -1400,9 +1400,14 @@ nav .pages {
     justify-content: flex-start;
     flex-direction: column;
     overflow: hidden;
-    transition: all .15s ease-in-out;
+    transition: opacity .15s ease-in-out, transform .15s ease-in-out;
     transform: unset;
     opacity: 1;
+}
+
+/* Hide the craft before the regular preview layout takes over. */
+#preview-window.hidden #preview-showcase:has(#preview-content > img[src*="/preview_"]) {
+    display: none;
 }
 
 #preview-window.hidden #preview-showcase {
@@ -1529,7 +1534,7 @@ nav .pages {
 }
 
 .skin-color-info:last-child {
-    margin-right: -8px;
+    margin-right: -6px;
 }
 
 .skin-price-info {
@@ -4918,7 +4923,7 @@ nav img {
 
 .review .category-selector,
 .nondef:has(.topic-craft) .category-selector,
-.nondef:has(.sitepage.skin) .category-selector,
+.nondef:has(.sitepage.skins) .category-selector,
 .nondef:has(.grenades) .category-selector {
     --visible-cards: 5;
     max-width: 1340px;
@@ -4996,7 +5001,7 @@ nav img {
 .review.nondef .buttons-container,
 .nondef:has(.topic-craft) .buttons-container,
 .nondef:has(.grenades) .buttons-container,
-.nondef:has(.sitepage.skin) .buttons-container {
+.nondef:has(.sitepage.skins) .buttons-container {
     width: 1420px;
     max-width: 1420px;
 }
@@ -5163,6 +5168,12 @@ nav img {
 .topic-boxes-holder:has(.player-box) {
     min-height: 657px;
     max-height: 657px;
+}
+
+@media (scripting: enabled) {
+    .topic-boxes-holder.sticker-crafts > .topic-grandbox.sticker:not(.fade-in, .visible, .visible_sort) {
+        display: none;
+    }
 }
 
 .topic-boxes-holder.sticker-crafts {
@@ -5501,16 +5512,24 @@ nav img {
 }
 
 .players-box {
+    --players-padding: 4px;
+    --sign-width: 34px;
     border-radius: var(--main-border);
     width: 300px;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+    max-width: 100%;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-columns: var(--sign-width);
     background: var(--darkgray);
-    padding: 4px;
+    padding: var(--players-padding);
     gap: 4px;
     position: relative;
     z-index: 10;
+}
+
+.rd-box .players-box {
+    --players-padding: 8px;
 }
 
 .players-box:hover {
@@ -5521,37 +5540,69 @@ nav img {
     opacity: 0;
 }
 
-.players-box:has(:nth-child(9)) {
-    justify-content: flex-end;
+.players-box > .player {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    align-self: start;
 }
 
-.players-sign,
-.rd-page .rd-box.rd-owners h2 {
+.players-box > .player > .player-photo {
+    position: absolute;
+    inset: 0;
+}
+
+.players-box > .player > .player-photo img {
+    width: 100%;
+    object-fit: contain;
+}
+
+.players-sign {
     font-size: 12px;
     text-transform: uppercase;
     font-weight: 500;
     display: flex;
     align-items: center;
-    height: calc(100% - 8px);
-    max-height: 60px;
-    width: 33px;
+    /* The optional sign creates a track before the four player columns. */
+    grid-column: -6 / -5;
+    grid-row: 1;
+    min-height: 0;
+    margin: 0;
     justify-content: center;
     transition: .2s all ease-in-out;
-    margin-left: 4px;
-    position: absolute;
+    position: relative;
     z-index: 1;
-    left: 0;
 }
 
-.recs .players-sign,
-.rd-page .rd-box.rd-owners h2 {
-    max-height: unset;
+.players-box > .players-sign[hidden] {
+    display: none;
+}
+
+/* Start every row in the first player column, even with a leading sign. */
+.players-box > .player:nth-child(4n + 1 of .player) {
+    grid-column: 1;
+}
+
+/* The label spans the box independently of the number of grid rows. */
+.players-box > .players-sign {
+    position: static;
+}
+
+.players-box > .players-sign::before,
+.players-box > .players-sign::after {
+    position: absolute;
+    inset: var(--players-padding) auto var(--players-padding) var(--players-padding);
+    width: var(--sign-width);
 }
 
 .players-sign::after {
     content: "TEAM";
     color: var(--text-darkgray);
-    transform: rotate(90deg);
+    display: grid;
+    place-items: center;
+    writing-mode: vertical-rl;
     pointer-events: none;
     user-select: none;
 }
@@ -5561,12 +5612,7 @@ nav img {
     text-wrap: nowrap;
 }
 
-.players-box .player:nth-child(2) {
-    margin-left: 40px;
-}
-
-.players-sign::before,
-.rd-page .rd-box.rd-owners h2::before {
+.players-sign::before {
     content: '';
     background: linear-gradient(180deg, rgb(26 26 26) 0%, rgb(18 18 18) 100%);
     position: absolute;
@@ -5585,8 +5631,6 @@ nav img {
 }
 
 .player {
-    height: 60px;
-    width: 60px;
     background: rgba(0, 0, 0, .1);
     border-radius: var(--main-border);
     position: relative;
@@ -6468,7 +6512,8 @@ nav img {
     height: 150px;
 }
 
-.topic-box .logobg {
+.topic-box .logobg,
+.rd-craft .rd-craft-guide {
     transition: all .2s ease-in-out;
     top: 0;
     /* mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0));
@@ -7174,6 +7219,10 @@ nav img:active,
     top: 4px;
     right: 4px;
     border-radius: 2px var(--main-border) 2px var(--main-border);
+}
+
+.topic-box .best.craft-sticker-total {
+    font-size: 13px;
 }
 
 .box.crypto-choice .logobg:after {
@@ -8534,32 +8583,26 @@ header .singlemod-box .singlemod-select img {
 .player[data-title]::after,
 .rd-owners .player span {
     right: 50%;
-    bottom: -6px;
-    transform: translateY(70%) translateX(50%);
+    top: calc(100% + 6px);
+    bottom: auto;
+    transform: translate(50%, -3px);
     filter: unset;
     padding: unset;
     background: unset;
+    height: 10px;
+    z-index: 100;
 }
 
-.recs .player[data-title]:nth-child(2):after,
-.recs .player[data-title]:nth-child(3):after,
-.recs .player[data-title]:nth-child(4):after,
-.recs .player[data-title]:nth-child(5):after,
-.rd-owners .player:nth-child(2) span,
-.rd-owners .player:nth-child(3) span,
-.rd-owners .player:nth-child(4) span,
-.rd-owners .player:nth-child(5) span {
-    bottom: unset;
-    top: -24px;
-}
-
-.topic-line .recs .player[data-title]:nth-child(1):after  {
-    top: 7px;
+.players-box > .player[data-title]:nth-child(-n + 4 of .player)::after,
+.rd-owners .player:nth-child(-n + 4 of .player) span {
+    top: auto;
+    bottom: calc(100% + 6px);
+    transform: translate(50%, 3px);
 }
 
 .player[data-title]:hover::after,
-.rd-owners .player:hover span  {
-    transform: translateY(100%) translateX(50%) !important;
+.rd-owners .player:hover span {
+    transform: translateX(50%) !important;
 }
 
 .mods-box.skins-box .singlemod-box[data-title]:after {
@@ -12047,6 +12090,7 @@ div#results {
 }
 
 .topic-line .players-box {
+    display: flex;
     flex-direction: column;
     flex-wrap: nowrap;
     width: 50px;
@@ -12085,9 +12129,7 @@ div#results {
     display: none;
 }
 
-.topic-line .players-box .player:nth-child(2) {
-    margin: unset;
-}
+
 
 .topic-line .topic-box .content {
     display: none;
@@ -19759,7 +19801,7 @@ a[href*="/?aff="][target="_blank"] {
 }
 
 .sitepage.grenades .topicpage,
-.sitepage.skin .topicpage {
+.sitepage.skins .topicpage {
     width: 1022px;
     padding-bottom: 9px;
 }
@@ -20127,12 +20169,12 @@ a[href*="/?aff="][target="_blank"] {
     color: var(--white);
 }
 
-.sitepage.skin .rd-preview .logobg {
+.sitepage.skins .rd-preview .logobg {
     z-index: 1;
     overflow: hidden;
 }
 
-/* .sitepage.skin .rd-preview .logobg::before {
+/* .sitepage.skins .rd-preview .logobg::before {
     position: absolute;
     content: "";
     inset: 0;
@@ -20142,7 +20184,7 @@ a[href*="/?aff="][target="_blank"] {
     z-index: -1;
 } */
 
-/* .sitepage.skin .logobg .rd-name {
+/* .sitepage.skins .logobg .rd-name {
     padding: 12px 16px;
     border-radius: 0 var(--minor-border) 0 0;
     background: var(--darkygray);
@@ -20150,4 +20192,76 @@ a[href*="/?aff="][target="_blank"] {
     position: absolute;
     left: 0;
     bottom: 0;
+} */
+
+.rd-page .rd-box.rd-owners h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 8px 18px;
+    border-radius: var(--main-border);
+    background: var(--darkgray);
+    user-select: none;
+    color: var(--gray);
+    font-size: 16px;
+    font-weight: 500;
+    position: absolute;
+    z-index: 100;
+    bottom: -16px;
+    right: 16px;
+    font-size: 15px;
+    font-weight: 600;
+
+    /* border-radius: 0 0 var(--main-border) var(--main-border);
+    bottom: -31px; */
+}
+
+/* .rd-box .players-box {
+    --players-padding: 12px;
+    background: none;
+    padding-top: unset;
+} */
+
+
+/* #rd-crafts-title {
+    display: none;
+} */
+
+.rd-page .rd-box.rd-crafts {
+    padding: unset;
+    background: unset;
+}
+
+.rd-page .rd .rd-craft-photos button {
+    background: var(--darkgray) !important;
+}
+
+/* #rd-similar h2 {
+    border-radius: var(--main-border);
+    padding: 12px 21px 12px 21px;
+    background: var(--darkygray);
+    margin-bottom: 8px;
+    width: fit-content;
+    position: absolute;
+    bottom: -21px;
+    z-index: 1000;
+    left: 37%;
+    transform: translateX(-50%);
+    color: var(--gray);
+    font-size: 16px;
+
+    margin: unset !important;
+} */
+
+/* #rd-similar h2 {
+    border-radius: var(--main-border);
+    padding: 12px 21px 12px 21px;
+    background: var(--darkgray);
+    margin-bottom: 8px;
+    width: fit-content;
+    bottom: -21px;
+    z-index: 1000;
+
+    margin: unset !important;
 } */

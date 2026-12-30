@@ -33,18 +33,10 @@ const OUTPUT_DIR_RU = "/ru/topic/players/inventories";
 const OUTPUT_DIR_EN = "/topic/players/inventories";
 
 const WEAPON_JSON_DIR = "/code-parts/topics/skins-list";
-const STICKER_CAPSULES_FILE = "/code-parts/topics/sticker-capsules.json";
 const CHARMS_TOPICS_FILE = "/code-parts/topics/charms.json";
 
 const PLAYERS_INDEX_FILE_RU = "/ru/topic/players/inventories.html";
 const PLAYERS_INDEX_FILE_EN = "/topic/players/inventories.html";
-
-async function loadStickerCapsulesTopics(root){
-  const data = await safeJsonCached(abs(root, STICKER_CAPSULES_FILE));
-  if (Array.isArray(data)) return data;
-  if (Array.isArray(data?.items)) return data.items;
-  return [];
-}
 
 function parseCharmMarketName(rawName = ""){
   const cleaned = stripSouvenirPrefix(
@@ -441,37 +433,6 @@ async function resolveAgentByGroup(root, item){
   return null;
 }
 
-function parseStickerMarketName(rawName = ""){
-  const cleaned = stripSouvenirPrefix(
-    stripStatTrakPrefix(
-      stripStarPrefix(String(rawName).trim())
-    )
-  );
-
-  if (!cleaned.startsWith("Sticker | ")) return null;
-
-  const rest = cleaned.slice("Sticker | ".length).trim();
-  const parts = rest.split(" | ").map(s => s.trim()).filter(Boolean);
-
-  if (parts.length >= 2) {
-    return {
-      kind: "tournament",
-      skinId: parts[0],
-      eventName: parts.slice(1).join(" | "),
-      displayName: rest,
-      fullStickerName: cleaned,
-    };
-  }
-
-  return {
-    kind: "regular",
-    skinId: rest,
-    eventName: "",
-    displayName: cleaned,
-    fullStickerName: cleaned,
-  };
-}
-
 function parseCapsuleMarketName(rawName = ""){
   const cleaned = stripSouvenirPrefix(
     stripStatTrakPrefix(
@@ -563,69 +524,47 @@ async function resolveCapsuleByFiles(root, item){
   return null;
 }
 
-async function resolveStickerByEventPrefix(root, item){
-  const rawName = String(item?.market_hash_name || item?.name || "").trim();
-  const parsed = parseStickerMarketName(rawName);
-  if (!parsed) return null;
+const stickerIndexes = new Map();
 
-  const files = await listWeaponJsonFiles(root);
+function stickerKey(name) {
+  // Retain the finish, event and case (e.g. NiKo and niko).
+  return String(name || "").trim().replace(/\s*\|\s*Sticker$/i, "").replace(/^Sticker\s*\|\s*/i, "")
+    .replace(/\s*\|\s*/g, " | ").replace(/\s+/g, " ");
+}
 
-  // 1) tournament stickers: try event prefix first
-  if (parsed.kind === "tournament" && parsed.eventName) {
-    const eventSlugPrefix = toSlug(parsed.eventName);
-
-    const candidateFiles = files.filter(fp => {
-      const base = path.basename(fp, ".json").toLowerCase();
-      return base.startsWith(eventSlugPrefix + "-") || base === eventSlugPrefix;
-    });
-
-    for (const fp of candidateFiles){
-      const weapon = path.basename(fp, ".json");
-      const weaponMap = await safeJsonCached(fp);
-      if (!weaponMap || typeof weaponMap !== "object") continue;
-
-      if (weaponMap[parsed.skinId]){
-        const matched = weaponMap[parsed.skinId];
-
-        return {
-          weapon,
-          skinId: parsed.skinId,
-          skinData: {
-            name: parsed.displayName,
-            image: matched?.image || "",
-            class: matched?.class || detectItemClass(item),
-          }
-        };
+async function stickerIndex(root) {
+  if (stickerIndexes.has(root)) return stickerIndexes.get(root);
+  const index = new Map();
+  for (const file of await listWeaponJsonFiles(root)) {
+    const weapon = path.basename(file, ".json");
+    const rows = await safeJsonCached(file);
+    for (const [skinId, row] of Object.entries(rows || {})) {
+      if (!row?.image || !(/^Sticker\s*\|/i.test(row.name) || row.image.includes("/skins/stickers/"))) continue;
+      const key = stickerKey(row.name || skinId);
+      if (!key) continue;
+      // The same sticker can appear in both a capsule and a tournament.
+      if (!index.has(key) || (index.get(key).weapon.includes("capsule") && !weapon.includes("capsule"))) {
+        index.set(key, { weapon, skinId, row });
       }
     }
   }
+  stickerIndexes.set(root, index);
+  return index;
+}
 
-  // 2) regular + fallback: scan known sticker capsule ids from sticker-capsules.json
-  const stickerTopics = await loadStickerCapsulesTopics(root);
-
-  for (const topic of stickerTopics){
-    const weapon = String(topic?.id || "").trim();
-    if (!weapon) continue;
-
-    const weaponMap = await loadWeaponJson(root, weapon);
-    if (!weaponMap || typeof weaponMap !== "object") continue;
-
-    if (weaponMap[parsed.skinId]){
-      const matched = weaponMap[parsed.skinId];
-
-      return {
-        weapon,
-        skinId: parsed.skinId,
-        skinData: {
-          name: parsed.displayName,
-          image: matched?.image || "",
-          class: matched?.class || detectItemClass(item),
-        }
-      };
-    }
-  }
-
-  return null;
+async function resolveSticker(root, item) {
+  const name = stickerKey(item?.market_hash_name || item?.name);
+  const match = (await stickerIndex(root)).get(name);
+  if (!match) return null;
+  const { weapon, skinId, row } = match;
+  return {
+    weapon, skinId,
+    skinData: {
+      name: "Sticker | " + name,
+      image: row.image,
+      class: row.class || detectItemClass(item),
+    },
+  };
 }
 
 function abs(root, p){
@@ -1450,7 +1389,7 @@ function isRenderableSkinLikeItem(item){
   const rawName = String(item?.market_hash_name || item?.name || "").trim();
   const normalized = normalizeInventoryMarketName(rawName);
 
-  return normalized.includes(" | ") || isPlainVanillaKnife(item);
+  return normalized.includes(" | ") || /\bsticker$/i.test(item?.type || "") || isPlainVanillaKnife(item);
 }
 
 function renderSkinBlock({
@@ -1501,7 +1440,7 @@ function isStickerOrCapsuleRenderData(renderData){
 
 function buildRenderItemKey(renderData){
   const weapon = String(renderData?.weapon || "").trim().toLowerCase();
-  const skinId = String(renderData?.skinId || "").trim().toLowerCase();
+  const skinId = String(renderData?.skinId || "").trim();
   return `${weapon}:::${skinId}`;
 }
 
@@ -1561,8 +1500,8 @@ async function buildPlayerSkinRenderData(root, item){
   const type = String(item?.type || "").toLowerCase();
 
   // 1) stickers
-  if (rawMarketName.startsWith("Sticker | ")){
-    const stickerResolved = await resolveStickerByEventPrefix(root, item);
+  if (/^Sticker\s*\|/i.test(rawMarketName) || /\bsticker$/i.test(type) || !type){
+    const stickerResolved = await resolveSticker(root, item);
     if (stickerResolved){
       return stickerResolved;
     }
