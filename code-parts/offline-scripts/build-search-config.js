@@ -45,7 +45,12 @@ const FLAGS = {
 function ensureDir(dir) { if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true }); }
 function readFileSafe(fp) { try { return fs.readFileSync(fp, 'utf-8'); } catch { return null; } }
 function readJsonSafe(fp, fb) { try { return JSON.parse(fs.readFileSync(fp, 'utf-8')); } catch { return fb; } }
-function writeJsonPretty(fp, obj) { fs.writeFileSync(fp, JSON.stringify(obj, null, 2) + '\n'); }
+function writeJsonPretty(fp, obj) {
+  const text = JSON.stringify(obj, null, 2) + '\n';
+  if (readFileSafe(fp) === text) return 'Unchanged';
+  fs.writeFileSync(fp, text);
+  return 'Wrote';
+}
 
 // ---------- Args ----------
 function getArgNum(name, envName, def) {
@@ -172,10 +177,12 @@ function isSkinPage(key) {
   return /^\/topic\/skin\/[^/]+$/.test(key);
 }
 function skinSearchName(html, loc) {
-  const name = html.match(/<div\b[^>]*class=["'][^"']*\brd-name\b[^"']*["'][^>]*>\s*<h2\b[^>]*>([^<]+)<\/h2>/i)?.[1]
+  const name = html.match(/<div\b[^>]*class="[^"]*\brd-name\b[^"]*"[^>]*>\s*<h2\b[^>]*aria-label="([^"]+)"/i)?.[1]
+    || html.match(/<div\b[^>]*class=["'][^"']*\brd-name\b[^"']*["'][^>]*>\s*<h2\b[^>]*>([^<]+)<\/h2>/i)?.[1]
     || h1From(html)?.replace(/\s+(?:in|в) CS2$/i, '')
     || html.match(/\bdata-market-name="([^"]+)"/i)?.[1] || '';
-  const label = name.trim().replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
+  // Detach regex substrings so V8 can release each full HTML document.
+  const label = Buffer.from(name.trim()).toString().replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&amp;/g, '&');
   return loc === 'ru' ? label.replace(/(^|\s)[а-яё]/gu, c => c.toUpperCase()) : label;
 }
 function keywordsFrom(html) {
@@ -241,7 +248,7 @@ function collectHtmlFiles(dir) {
       const full = path.join(cur, e.name);
       if (e.isDirectory()) {
         const top = path.relative(ROOT_DIR, full).split(path.sep)[0];
-        if (IGNORE_DIRS.has(e.name) || IGNORE_DIRS.has(top)) continue;
+        if (top === 'img' || top === 'go' || IGNORE_DIRS.has(e.name) || IGNORE_DIRS.has(top)) continue;
         stack.push(full);
       } else if (e.isFile() && e.name.endsWith('.html')) {
         res.push(full);
@@ -350,12 +357,11 @@ function buildSearchConfigAndTranslations() {
     const urlPath = filePathToUrlPath(fp);
     if (!urlPath) continue;
 
-    const html = readFileSafe(fp);
-    if (!html) continue;
-
     const loc = getLocale(urlPath);
     if (loc && loc !== 'ru') continue; // только '' и 'ru'
 
+    const html = readFileSafe(fp);
+    if (!html) continue;
     const isReview = isReviewsUrl(urlPath);
     const key = isReview ? keyFromSlug(reviewsSlug(urlPath)) : normalizeKeyNoLocale(urlPath);
 
@@ -366,9 +372,8 @@ function buildSearchConfigAndTranslations() {
 
     if (ni) continue; // не учитываем noindex-страницы
 
-    const head = section(html, 'head') || html;
-
     if (isReview) {
+      const head = section(html, 'head') || html;
       const slug = reviewsSlug(urlPath);
       if (!slug) continue;
 
@@ -487,11 +492,11 @@ function buildSearchConfigAndTranslations() {
   }
 
   ensureDir(OUT_DIR);
-  writeJsonPretty(CONFIG_PATH, { sites: mergedSites });
-  writeJsonPretty(TRANSL_PATH, mergedTranslations);
+  const configStatus = writeJsonPretty(CONFIG_PATH, { sites: mergedSites });
+  const translationStatus = writeJsonPretty(TRANSL_PATH, mergedTranslations);
 
-  console.log(`✅ Wrote ${path.relative(ROOT_DIR, CONFIG_PATH)} (${mergedSites.length} sites)  [forceReviews=${FLAGS.forceReviews}]`);
-  console.log(`✅ Wrote ${path.relative(ROOT_DIR, TRANSL_PATH)} (${Object.keys(mergedTranslations).length} keys)`);
+  console.log(`✅ ${configStatus} ${path.relative(ROOT_DIR, CONFIG_PATH)} (${mergedSites.length} sites)  [forceReviews=${FLAGS.forceReviews}]`);
+  console.log(`✅ ${translationStatus} ${path.relative(ROOT_DIR, TRANSL_PATH)} (${Object.keys(mergedTranslations).length} keys)`);
 }
 
 // ---------- SOLID из категорий ----------
@@ -774,9 +779,9 @@ function buildMenu() {
 
   // Save
   ensureDir(OUT_DIR);
-  writeJsonPretty(MENU_OUT_PATH, menu);
+  const menuStatus = writeJsonPretty(MENU_OUT_PATH, menu);
 
-  console.log(`✅ Wrote ${path.relative(ROOT_DIR, MENU_OUT_PATH)}`
+  console.log(`✅ ${menuStatus} ${path.relative(ROOT_DIR, MENU_OUT_PATH)}`
     + ` [popular.G=${enGambling.length}/${LIMITS.popular.gambling||'∞'};`
     + ` popular.T=${enTrading.length}/${LIMITS.popular.trading||'∞'};`
     + ` cs2.G=${cs2EnGambling.length}/${LIMITS.cs2Sites.gambling||'∞'};`

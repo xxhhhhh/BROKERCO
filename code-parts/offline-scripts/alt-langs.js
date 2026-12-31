@@ -1353,17 +1353,20 @@ function translateReviewButtonsSpans(inner, lang){
 
   console.log(`Found ${targets.length} localized HTML files`);
   let updated=0, skipped=0;
+  // Reuse parsed English content across localized targets after canonical guide sync.
+  const protoHolders = new Map();
 
   for (const rel of targets){
     const lang = langFromRel(rel);
     const protoRel = protoFromLocalized(rel);
     const [protoFull, targetFull] = [abs(root, protoRel), abs(root, rel)];
-    if (!(await exists(protoFull))){ if (verbose) console.log(`[MISS PROTO] ${protoRel}`); skipped++; continue; }
-
-    const [protoHtml, targetHtml] = await Promise.all([readUtf8(protoFull), readUtf8(targetFull).catch(()=>"" )]);
-    if (!targetHtml){ if (verbose) console.log(`[MISS TARGET] ${rel}`); skipped++; continue; }
-
-    const protoH = extractHolder(protoHtml);
+    if (!protoHolders.has(protoFull)){
+      if (!(await exists(protoFull))){ if (verbose) console.log("[MISS PROTO] " + protoRel); skipped++; continue; }
+      protoHolders.set(protoFull, extractHolder(await readUtf8(protoFull)));
+    }
+    const protoH = protoHolders.get(protoFull);
+    const targetHtml = await readUtf8(targetFull).catch(() => "");
+    if (!targetHtml){ if (verbose) console.log("[MISS TARGET] " + rel); skipped++; continue; }
     const targetH = extractHolder(targetHtml);
     if (!protoH || !targetH){ if (verbose) console.log(`[NO HOLDER] ${!protoH?protoRel:rel}`); skipped++; continue; }
 

@@ -20,7 +20,9 @@ function key(name) {
 function loadPrices(root) {
   const file = path.join(root, "code-parts/topics/skins-data/skins-prices.json");
   if (!fs.existsSync(file)) return new Map();
-  return new Map(JSON.parse(fs.readFileSync(file, "utf8"))
+  const text = fs.readFileSync(file, "utf8");
+  if (/^<<<<<<< /m.test(text)) throw new Error("Unresolved Git conflict in " + file + ". Merge both price snapshots before rebuilding SEO.");
+  return new Map(JSON.parse(text)
     .filter(p => p.name && Number.isFinite(p.min_price) && p.min_price > 0)
     .map(p => [key(p.name), p]));
 }
@@ -43,7 +45,8 @@ function renderInventory(html, prices) {
   html = html.replace(card, (_, prefix, weapon, count, label) => {
     const name = key(label);
     const type = /sticker/i.test(weapon) ? "sticker" : /charm/i.test(weapon) ? "charm" : "";
-    const quote = prices.get(name) || (type && prices.get(type + " | " + name));
+    const baseSticker = name.startsWith("sticker slab | ") && prices.get(name.replace(/^sticker slab /, "sticker "));
+    const quote = name === "sticker slab" ? {min_price: 0.49} : baseSticker ? {min_price: (Math.round(baseSticker.min_price * 100) + 49) / 100} : prices.get(name) || (type && prices.get(type + " | " + name));
     if (!quote) {
       missing++;
       return prefix + '<div class="skin-price-info loading"></div>';

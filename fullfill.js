@@ -1,16 +1,16 @@
-// File: scripts/run-offline-scripts.js
+// File: fullfill.js
 
 /**
  * Простая обертка для последовательного запуска скриптов Node.
  * Использование:
- *   node scripts/run-offline-scripts.js [--dir <path>] [--start <name.js>] [--only <a.js,b.js>]
+ *   node fullfill.js [--dir <path>] [--start <name.js>] [--only <a.js,b.js>]
  *                                       [--continue-on-error] [--timeout <ms>] [--help]
  *
  * Примеры:
- *   node scripts/run-offline-scripts.js
- *   node scripts/run-offline-scripts.js --start schema_main.js
- *   node fullfill.js --only schema-inject.js,freebies-fill.js,generate-go-redirects.js,static-pages-fill.js,alt-langs.js,build-search-config.js,meta-and-sitemap.js --continue-on-error
- *   node scripts/run-offline-scripts.js --dir ./code-parts/offline-scripts --timeout 600000
+ *   node fullfill.js
+ *   node fullfill.js --start schema-inject.js
+ *   node fullfill.js --only build-search-config.js,meta-and-sitemap.js,schema-inject.js --continue-on-error
+ *   node fullfill.js --dir ./code-parts/offline-scripts --timeout 600000
  *
  * Почему spawn(node, file): единый способ исполнения .js с текущей версией Node, без зависимости от execute-битов.
  */
@@ -20,15 +20,15 @@ const path = require("path");
 const { spawn } = require("child_process");
 
 const ORDER = [
+  "static-players-fill.js", // /topic reads these inventories
   "static-topics-fill.js",
-  "static-players-fill.js",
-  "schema-inject.js",
   "freebies-fill.js",
   "generate-go-redirects.js",
   "static-pages-fill.js",
   "alt-langs.js",
   "build-search-config.js",
-  "meta-and-sitemap.js"
+  "meta-and-sitemap.js",
+  "schema-inject.js" // hash the final inventory prices and read the updated page revisions
 ];
 
 const HELP_TEXT = `
@@ -67,7 +67,7 @@ function parseArgs(argv) {
 function resolveDir(cliDir) {
   if (cliDir) return path.resolve(process.cwd(), cliDir);
   // Важно: не использовать абсолютный "/code-parts/..." чтобы не зависеть от корня FS.
-  return path.resolve(process.cwd(), "code-parts", "offline-scripts");
+  return path.resolve(__dirname, "code-parts", "offline-scripts");
 }
 
 function filterOrder(order, { onlyList, startFrom }) {
@@ -110,6 +110,7 @@ function runNodeScript(absPath, timeoutMs) {
   return new Promise((resolve) => {
     const started = Date.now();
     const child = spawn(process.execPath, [absPath], {
+      cwd: __dirname,
       stdio: "inherit",
       env: process.env,
     });
@@ -138,6 +139,7 @@ function runNodeScript(absPath, timeoutMs) {
 }
 
 async function main() {
+  const started = Date.now();
   const args = parseArgs(process.argv.slice(2));
 
   if (args.has("--help")) {
@@ -145,15 +147,20 @@ async function main() {
     process.exit(0);
   }
 
-  const dir = resolveDir(args.get("--dir"));
   const continueOnError = args.has("--continue-on-error");
-  const timeoutMs = Number(args.get("--timeout") ?? 0) || 0;
+  for (const key of ["--dir", "--only", "--start", "--timeout"]) {
+    if (args.has(key) && (args.get(key) === true || !args.get(key).trim())) throw Error("Missing value: " + key);
+  }
+  const timeoutMs = Number(args.get("--timeout") ?? 0);
+  if (!Number.isInteger(timeoutMs) || timeoutMs < 0 || timeoutMs > 2147483647) throw Error("Invalid --timeout");
 
   const onlyList = (args.get("--only") || "")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
 
+  const dir = resolveDir(args.get("--dir"));
+  if (args.has("--only") && !onlyList.length) throw Error("Empty --only");
   const startFrom = args.get("--start");
 
   const runList = filterOrder(ORDER, { onlyList, startFrom });
@@ -168,6 +175,10 @@ async function main() {
   }
   console.log("");
 
+  if (!continueOnError) {
+    const missing = runList.filter(name => !exists(path.join(dir, name)));
+    if (missing.length) throw Error("Missing scripts: " + missing.join(", "));
+  }
   let finalExitCode = 0;
   const summary = [];
 
@@ -222,7 +233,8 @@ async function main() {
     console.log(`${mark} ${row.name}  [${row.status}]  ${ms}`);
   }
 
-  process.exit(finalExitCode);
+  console.log("Total: " + ((Date.now() - started) / 1000).toFixed(1) + " s");
+  process.exitCode = finalExitCode;
 }
 
 main().catch((e) => {

@@ -7,6 +7,7 @@
 // ============================================================================
 
 const fs = require("fs/promises");
+const { refreshSkinNav } = require("../topics/skins-data/pages/skin-navigation.cjs");
 const path = require("path");
 
 /* --------- CONFIG --------- */
@@ -118,11 +119,10 @@ function withLangForReview(href, lang){
     const hasBoxesHolder = findAllDivByClass(masked, "boxes-holder").length > 0;
     const isReviewPage   = /\/(reviews|mirrors)\//.test(urlPath);
 
-    const hasCategories = findAllDivByClass(masked, "category").length > 0;
-    const hasCategorySelector = findAllDivByClass(masked, "category-selector").length > 0;
     const isTopicPage = catIsTopicPage(urlPath);
 
-    if (!hasBoxesHolder && !isReviewPage && !hasCategories && !hasCategorySelector && !isTopicPage) {
+    if (!hasBoxesHolder && !isReviewPage && !isTopicPage &&
+        !findFirstByClass(masked, "category") && !findFirstByClass(masked, "category-selector")) {
       skipped++;
       continue;
     }
@@ -183,6 +183,7 @@ function withLangForReview(href, lang){
       if (catNew !== html) { html = catNew; changed = true; }
     }
 
+    if (!dry) await refreshSkinNav(root, urlPath, html);
     if (changed) {
       if (!dry) await fs.writeFile(file, html, "utf8");
       console.log(`${dry ? "[DRY]" : "[OK] "} ${rel}`);
@@ -200,7 +201,13 @@ function parseArgs(argv){ const get=f=>{const i=argv.indexOf(f); return i>=0? ar
   return { root, dry: argv.includes("--dry-run"), ratingsPath: get("--ratings"), verbose: argv.includes("--verbose") };
 }
 async function listHtmlFiles(root){ const out=[]; async function walk(d){ for (const e of await fs.readdir(d,{withFileTypes:true})) {
-  const p=path.join(d,e.name); if (e.isDirectory()) await walk(p);
+  const p=path.join(d,e.name);
+  if (e.isDirectory()) {
+    // The item generator owns these pages. Their shared menu is built from /topic/items/ak-47.
+    if (d === root && [".git", "node_modules", "img"].includes(e.name)) continue;
+    if (e.name === "skin" && /^(?:ru\/)?topic\/skin$/.test(path.relative(root,p).split(path.sep).join("/"))) continue;
+    await walk(p);
+  }
   else if (e.isFile() && e.name.toLowerCase().endsWith(".html")) out.push(p);
 }} await walk(root); return out;}
 function abs(root, p){ return p && p.startsWith("/") ? path.join(root,"."+p) : path.join(root,p); }
@@ -222,7 +229,14 @@ async function loadPresets(root){
   };
 }
 
-async function safeJson(p){ try { return JSON.parse(await fs.readFile(p,"utf8")); } catch { return null; } }
+const jsonByPath = new Map();
+async function safeJson(p){
+  if (!jsonByPath.has(p)) {
+    try { jsonByPath.set(p, JSON.parse(await fs.readFile(p, "utf8"))); }
+    catch { jsonByPath.set(p, null); }
+  }
+  return jsonByPath.get(p);
+}
 
 /* --------- URL/LANG --------- */
 function fileToUrlPath(root, file){
@@ -267,6 +281,7 @@ function findMatchingClose(masked, from, tag){
   } return -1;
 }
 function findAllDivByClass(masked, clsName, from=0, to=masked.length){
+  if (!masked.includes(clsName)) return [];
   const out=[]; let idx=from;
   while(true){
     const pos=masked.indexOf("<div", idx); if (pos===-1 || pos>=to) break;
@@ -1722,7 +1737,15 @@ function catBuildSubmenuHtml(items, lang, translationsForLang, indent, nl){
   return lines.join(nl);
 }
 
+// Every topic page highlights only the Wiki category. The remaining markup is locale-specific.
+const topicMenus = new Map();
 function catBuildCategorySelectorHtml(builder, contents, lang, translationsForLang, urlPath, indent, nl){
+  if (!catIsTopicPage(urlPath)) return renderCategoryMenu(builder, contents, lang, translationsForLang, urlPath, indent, nl);
+  const key = JSON.stringify([lang,indent,nl]);
+  if (!topicMenus.has(key)) topicMenus.set(key, renderCategoryMenu(builder, contents, lang, translationsForLang, urlPath, indent, nl));
+  return topicMenus.get(key);
+}
+function renderCategoryMenu(builder, contents, lang, translationsForLang, urlPath, indent, nl){
   const cats = catGetBuilderCategoriesForPage(builder, urlPath);
   if (!cats.length) return "";
 
@@ -1750,7 +1773,7 @@ function catBuildCategorySelectorHtml(builder, contents, lang, translationsForLa
     const items = key ? contents?.categories?.[key]?.items : null;
 
     const isTopicCategory = catIsTopicCategoryHref(hrefRaw);
-    const isActiveBySubmenu = !!currentNorm && catCategoryHasActiveItem(items, currentNorm);
+    const isActiveBySubmenu = !isTopicPage && !!currentNorm && catCategoryHasActiveItem(items, currentNorm);
     const isForcedTopicActive = isTopicPage && isTopicCategory;
 
     const clsSet = new Set(["category-box", ...classes]);

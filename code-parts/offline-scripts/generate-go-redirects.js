@@ -160,7 +160,7 @@ async function ensureDir(p) {
   await fs.mkdir(p, { recursive: true });
 }
 
-async function writeIfChanged(filePath, content) {
+async function writeIfChanged(filePath, content, dry) {
   try {
     const existing = await fs.readFile(filePath, "utf8");
     if (existing === content) {
@@ -170,7 +170,7 @@ async function writeIfChanged(filePath, content) {
     // файла нет → создадим
   }
 
-  await fs.writeFile(filePath, content, "utf8");
+  if (!dry) await fs.writeFile(filePath, content, "utf8");
   return true; // создан/обновлён
 }
 
@@ -180,7 +180,7 @@ async function writeIfChanged(filePath, content) {
   const srcDir = abs(root, SITE_INFOS_DIR);
   const outDir = abs(root, GO_OUT_DIR);
 
-  await ensureDir(outDir);
+  if (!dry) await ensureDir(outDir);
 
   const jsonFiles = await listJsonFiles(srcDir);
 
@@ -209,19 +209,13 @@ async function writeIfChanged(filePath, content) {
       const outFile = path.join(outDir, `${goKey}.html`);
       const html = redirectHtml(target);
 
-        let changed = true;
-
-        if (!dry) {
-        changed = await writeIfChanged(outFile, html);
-        }
-
-        if (changed) {
+      if (await writeIfChanged(outFile, html, dry)) {
         created++;
-        if (verbose) console.log(`[OK]  /go/${goKey}.html -> ${target}`);
-        } else {
+        if (verbose) console.log((dry ? "[DRY]" : "[OK]") + " /go/" + goKey + ".html -> " + target);
+      } else {
         skipped++;
-        if (verbose) console.log(`[SKIP] /go/${goKey}.html unchanged`);
-        }
+        if (verbose) console.log("[SKIP] /go/" + goKey + ".html unchanged");
+      }
     }
   }
 

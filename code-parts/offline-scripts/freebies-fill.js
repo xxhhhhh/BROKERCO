@@ -137,12 +137,16 @@ function detectTargetBonus(relPath) {
   }
   return null;
 }
+const boxData = new Map();
 async function readBoxJSON(root, boxHtml) {
   const slug = getBoxHrefKey(boxHtml);
   if (!slug) return null;
   const p = abs(root, `/code-parts/site-infos/${slug}.json`);
-  if (!(await exists(p))) return null;
-  try { return JSON.parse(await readUtf8(p)); } catch { return null; }
+  if (!boxData.has(p)) {
+    try { boxData.set(p, JSON.parse(await readUtf8(p))); }
+    catch { boxData.set(p, null); }
+  }
+  return boxData.get(p);
 }
 
 /* --------------- featureLabels + review-settings --------------- */
@@ -355,6 +359,7 @@ function ensureBestInBox(boxHtml, bestText, nl) {
   ];
 
   const featureOrder = await readFeatureOrder(root);
+  const boxesByLanguage = new Map();
 
   let updated = 0, skipped = 0;
 
@@ -366,20 +371,22 @@ function ensureBestInBox(boxHtml, bestText, nl) {
     const holder = findFirstByClass(masked, "boxes-holder");
     if (!holder) { if (verbose) console.log(`[SKIP] no .boxes-holder in ${t.rel}`); skipped++; continue; }
 
-    const prefix = lang === "ru" ? "/ru" : "";
-    const pages = SOURCE_PAGES.map(p => (prefix + p).replace(/\/{2,}/g,"/"));
-
-    let collected = [];
-    for (const p of pages) {
-      const full = abs(root, p);
-      const src = await readUtf8(full).catch(() => null);
-      if (!src) { if (verbose) console.warn(`[MISS] ${p}`); continue; }
-      const boxes = extractBoxesFromHolder(src);
-      if (!boxes.length && verbose) console.warn(`[WARN] no boxes in ${p}`);
-      collected.push(...boxes);
+    // Every bonus filter for a language uses the same source pages, in order.
+    if (!boxesByLanguage.has(lang)) {
+      const prefix = lang === "ru" ? "/ru" : "";
+      const collected = [];
+      for (const page of SOURCE_PAGES) {
+        const p = prefix + page;
+        const src = await readUtf8(abs(root, p)).catch(() => null);
+        if (!src) { if (verbose) console.warn("[MISS] " + p); continue; }
+        const boxes = extractBoxesFromHolder(src);
+        if (!boxes.length && verbose) console.warn("[WARN] no boxes in " + p);
+        collected.push(...boxes);
+      }
+      boxesByLanguage.set(lang, dedupeBoxes(collected));
     }
-    if (!collected.length) { if (verbose) console.log(`[SKIP] nothing to copy for ${t.rel}`); skipped++; continue; }
-    let unique = dedupeBoxes(collected);
+    const unique = boxesByLanguage.get(lang);
+    if (!unique.length) { if (verbose) console.log("[SKIP] nothing to copy for " + t.rel); continue; }
 
     const targetBonus = detectTargetBonus(t.rel);
     const prepared = [];

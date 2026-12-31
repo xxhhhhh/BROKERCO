@@ -55,3 +55,14 @@ test("six locales, noindex exclusion, schema and idempotent output", t => {
   }
   assert.match(run(), /HTML changed: 0, sitemaps changed: 0/);
 });
+
+test("Inventory prices a slab by exact sticker plus $0.49, including an empty slab", () => {
+  const prices = new Map([
+    ["sticker | ex6tenz (foil) | mlg columbus 2016", { min_price: 17.52 }],
+    ["sticker slab | ex6tenz (foil) | mlg columbus 2016", { min_price: 35 }],
+  ]);
+  const render = name => renderInventory('<div class="skin pink" data-slab="1" skin-id="x" weapon="mlg-columbus-2016"><img src="x"><div class="skin-desc-name">' + name + '</div><div class="skin-price-info loading"></div></div>', prices);
+  assert.ok(render("Sticker Slab | Ex6TenZ (Foil) | MLG Columbus 2016").includes("18.01$"));
+  assert.ok(render("Sticker Slab").includes("0.49$"));
+  assert.ok(!render("Sticker Slab | Ex6TenZ | MLG Columbus 2016").includes("18.01$"));
+});

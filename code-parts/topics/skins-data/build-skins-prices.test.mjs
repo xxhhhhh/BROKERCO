@@ -131,13 +131,14 @@ test("Accessory gaps use only matching active offers, without leaking the key", 
       {market_hash_name:"Sticker | New", volume:1, price:"1.50"},
     ] } };
   });
-  assert.equal(added, 2);
+  assert.equal(added, 3);
   assert.equal(quoteCurrent(offers.get("Sticker | Existing")).min, 1);
   assert.equal(quoteCurrent(offers.get("Charm | New")).min, 3.5);
   assert.equal(counts.get("Charm | New").marketcsgo, 5);
   const groups = groupWeapons(offers, new Set());
   assert.deepEqual(groups.get("charms")["Charm | New"], { marketcsgo:3.5, lisskins:4 });
   assert.deepEqual(groups.get("stickers")["Sticker | New"], { marketcsgo:1.5 });
+  assert.deepEqual(groups.get("sticker-slabs")["Sticker Slab | New"], { lisskins:1 });
 });
 
 test("Steam competes on price and works as the only provider", () => {
@@ -177,4 +178,73 @@ test("Steam fills only gaps, rotates previously checked names and stops on rate 
   assert.equal(offers.get(names[2]).get("steam"),12.09);
   assert.equal(result.checks[names[3]],undefined);
   assert.equal(offers.get(names[0]).get("dmarket"),1);
+});
+
+test("Keep imported Steam series separate from daily market minimums", () => {
+  const name = "Sticker Slab | Example";
+  const old = {steam:{[name]:[["2026-03-19",9]]},names:[name],rows:[]};
+  const day = appendDay(old,{[name]:{steam:8, lisskins:6}},"2026-03-20");
+  assert.deepEqual(day.rows,[["2026-03-20",6]]);
+  assert.deepEqual(day.steam[name],[["2026-03-19",9],["2026-03-20",8]]);
+  assert.equal(appendDay(day,{},"2026-03-20"),day);
+  assert.equal(old.steam[name].length,1);
+});
+
+test("Agent pages keep all providers and counts from a full catalog", async () => {
+  const name = "Michael Syfers | FBI Sniper";
+  const agents = new Set([name]);
+  const counts = new Map(), stats = new Map();
+  const offers = collect([
+    { market_hash_name: "Michael Syfers  | FBI Sniper", liquidity: 47,
+      prices: [ask("rapidskins", 13, 4), ask("dmarket", 15, 6), ask("skinswap_cn", 17, 0)] },
+    { market_hash_name: name, prices: [ask("csmoney", 14, 2)] },
+  ], { counts, stats });
+  await fillAccessories(offers, counts, async url => ({
+    ok: true, json: async () => url.includes("lis-skins")
+      ? [{name,price:16,count:7}]
+      : {success:true,currency:"USD",items:[{market_hash_name:name,price:17,volume:9}]}
+  }), agents);
+  const result = groupWeapons(offers, new Set(), agents).get("agents");
+  assert.deepEqual(result[name], {rapidskins:13,csmoney:14,dmarket:15,lisskins:16,marketcsgo:17});
+  assert.deepEqual(counts.get(name), {rapidskins:4,csmoney:2,dmarket:6,lisskins:7,marketcsgo:9});
+  assert.equal(stats.get(name).liquidity,47);
+});
+
+test("Liquidity survives missing offers and remains separate for slabs", async t => {
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { writeWeapons } = await import("./build-skins-prices.mjs");
+  const dir = await fs.mkdtemp(path.join(tmpdir(), "skin-stat-"));
+  t.after(() => fs.rm(dir, {recursive:true, force:true}));
+  const stats = new Map();
+  const offers = collect([
+    { market_hash_name:"Sticker | Test", liquidity:"0" },
+    { market_hash_name:"Sticker | Test", price_changes:{"1d":2}, prices:[] },
+    { market_hash_name:"Sticker Slab | Test", liquidity:35 },
+    { market_hash_name:"Charm | Test", liquidity:75 },
+    { market_hash_name:"Charm | Missing", liquidity:" " },
+    { market_hash_name:"Charm | Invalid", liquidity:101 }
+  ], {stats});
+  await writeWeapons(offers, "2026-12-31T00:00:00Z", dir, false, null, stats);
+  const get = async slug => JSON.parse(await fs.readFile(path.join(dir,"prices",slug+".json"),"utf8"));
+  assert.equal((await get("stickers")).stats["Sticker | Test"].liquidity,0);
+  assert.equal((await get("sticker-slabs")).stats["Sticker Slab | Test"].liquidity,35);
+  assert.deepEqual((await get("charms")).stats, {"Charm | Test":{liquidity:75}});
+  assert.deepEqual((await get("charms")).prices,{});
+  const next = new Map([["Charm | Test", {changes:{"1d":-3}}]]);
+  await writeWeapons(new Map(), "2027-01-01T00:00:00Z", dir, false, null, next);
+  const charm = (await get("charms")).stats["Charm | Test"];
+  assert.equal(charm.liquidity,75);
+  assert.equal(charm.liquidity_at,"2026-12-31T00:00:00Z");
+  assert.deepEqual(charm.changes,{"1d":-3});
+  assert.equal((await get("stickers")).stats["Sticker | Test"].liquidity,0);
+  assert.equal((await get("sticker-slabs")).stats["Sticker Slab | Test"].liquidity,35);
+  await writeWeapons(new Map(), "2027-01-02T00:00:00Z", dir, false, null, new Map());
+  const missing = (await get("charms")).stats["Charm | Test"];
+  assert.equal(missing.liquidity_at,charm.liquidity_at);
+  assert.equal(missing.changes,undefined);
+  next.set("Charm | Test",{liquidity:0});
+  await writeWeapons(new Map(), "2027-01-03T00:00:00Z", dir, false, null, next);
+  assert.deepEqual((await get("charms")).stats["Charm | Test"],{liquidity:0});
 });

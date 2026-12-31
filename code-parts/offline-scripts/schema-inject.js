@@ -12,7 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const HTML_BASE_DIR = path.resolve('.');
 const SITE_INFO_DIR = path.join(HTML_BASE_DIR, 'code-parts', 'site-infos');
@@ -67,30 +67,29 @@ function detectHeadEol(html) {
   return html.includes('\r\n') ? '\r\n' : '\n';
 }
 
-// robust meta extractor
+// The hash and graph query several tags from the same document. Keep only the
+// most recent document, including the first non-empty value for duplicate keys.
+let metaHtml, metaValues;
 function extractMeta(html, key) {
-  const k = String(key).toLowerCase();
-  const metas = html.match(/<meta\b[^>]*>/ig) || [];
-  let fallback = null;
+  if (metaHtml !== html) {
+    metaHtml = html;
+    metaValues = new Map();
+    for (const tag of html.match(/<meta\b[^>]*>/ig) || []) {
+      const attrs = {};
+      tag.replace(
+        /([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g,
+        (_, n, v1, v2, v3) => {
+          attrs[n.toLowerCase()] = (v1 ?? v2 ?? v3 ?? '');
+          return '';
+        }
+      );
 
-  for (const tag of metas) {
-    const attrs = {};
-    tag.replace(
-      /([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))/g,
-      (_, n, v1, v2, v3) => {
-        attrs[n.toLowerCase()] = (v1 ?? v2 ?? v3 ?? '');
-        return '';
-      }
-    );
-
-    const id = (attrs.name || attrs.property || attrs.itemprop || '').toLowerCase();
-    if (id !== k) continue;
-
-    const content = (attrs.content ?? '').toString();
-    if (content.trim()) return content;
-    fallback = content;
+      const id = (attrs.name || attrs.property || attrs.itemprop || '').toLowerCase();
+      const content = (attrs.content ?? "").toString();
+      if (!metaValues.get(id)?.trim()) metaValues.set(id, content);
+    }
   }
-  return fallback;
+  return metaValues.get(String(key).toLowerCase()) ?? null;
 }
 
 function extractTitle(html) {
@@ -149,6 +148,11 @@ function stripTagsToText(html) {
 }
 
 function computeMeaningfulHashMain(html) {
+  // Legacy detail pages also contain a static copy replaced by the shared menu.
+  // Exclude only that redundant markup from the item content hash.
+  if (html.includes('data-part="categories"')) {
+    html = html.replace(/<div class="category-selector">[\s\S]*?(?=<script src="\/code-parts\/topics\/skin-nav-(?:en|ru)\.js" data-part="categories">)/, "");
+  }
   const title = extractTitle(html);
   const ogTitle = extractMeta(html, 'og:title') || '';
   const twTitle = extractMeta(html, 'twitter:title') || '';
@@ -187,10 +191,12 @@ function computeMeaningfulHashGuide(html) {
 
 // ---------------- git optimization ----------------
 // preload last commit timestamps for ALL html with one command (fast enough even on big repo)
+let historyLoaded = false;
 function preloadLastCommitMap() {
+  historyLoaded = true;
   try {
     // format lines are ISO timestamps, then filenames
-    const out = execSync(`git log --name-only --format=%cI --no-renames`, {
+    const out = execFileSync('git', ['log', '--name-only', '--format=%cI', '--no-renames'], {
       stdio: ['ignore', 'pipe', 'ignore'],
       maxBuffer: 1024 * 1024 * 50
     }).toString();
@@ -224,6 +230,7 @@ function getGitLastCommitISO(pAbs) {
     const saved = pageRevisions["/" + rel.slice(0, -5)];
     if (saved?.date) return saved.date;
   }
+  if (!historyLoaded) preloadLastCommitMap();
   const fromMap = lastCommitMap.get(rel);
   if (fromMap) return fromMap;
   // fallback (rare)
@@ -245,7 +252,7 @@ function getGitFirstSeenInBranchISO(pAbs) {
 
   const gitPath = toGitPath(pAbs);
   try {
-    const out = execSync(`git log --format=%cI -- "${gitPath}"`, { stdio: ['ignore', 'pipe', 'ignore'] })
+    const out = execFileSync('git', ['log', '--format=%cI', '--', gitPath], { stdio: ['ignore', 'pipe', 'ignore'] })
       .toString()
       .trim();
     if (!out) { firstSeenBranchCache.set(pAbs, null); return null; }
@@ -520,8 +527,7 @@ function injectMainSchema(pAbs) {
   // skip guides (handled separately)
   if (/(^|\/)topic\/guides\//.test(rel)) return;
 
-  const { atime, mtime } = getFileTimes(pAbs);
-  let html = readHtmlCached(pAbs);
+  const html = readHtmlCached(pAbs);
 
   // быстрый early-skip (профилактика): если yoast есть и content-hash совпадает, и мы не фиксим published
   const { matchHtml, jsonObj, contentHash } = parseYoastBlock(html);
@@ -532,6 +538,7 @@ function injectMainSchema(pAbs) {
     return;
   }
 
+  const { atime, mtime } = getFileTimes(pAbs);
   const eol = detectHeadEol(html);
   const gitISO = getGitLastCommitISO(pAbs);
 
@@ -953,43 +960,26 @@ function injectGuideSchema(pAbs) {
 }
 
 // ---------------- file selection ----------------
+// The skin paths alone exceed the default 1 MiB child-process buffer.
+// Keep spaces and Unicode intact, and surface Git errors instead of reporting no changes.
+function gitHtmlFiles(args) {
+  return execFileSync('git', [...args, '-z', '--', '*.html'], {
+    encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
+  }).split('\0').filter(Boolean);
+}
+
 function listTrackedHtmlFiles() {
-  try {
-    const out = execSync(`git ls-files "*.html"`, { stdio: ['ignore', 'pipe', 'ignore'] })
-      .toString()
-      .trim();
-    return out ? out.split(/\r?\n/).filter(Boolean) : [];
-  } catch {
-    return [];
-  }
+  return gitHtmlFiles(['ls-files']);
 }
 
 function listDirtyHtmlFiles() {
-  try {
-    const out = execSync(`git status --porcelain`, { stdio: ['ignore', 'pipe', 'ignore'] })
-      .toString()
-      .trim();
-    if (!out) return [];
-    const files = out
-      .split(/\r?\n/)
-      .map(l => l.slice(3).trim())
-      .filter(f => f.endsWith('.html'));
-    return [...new Set(files)];
-  } catch {
-    return [];
-  }
+  const rows = gitHtmlFiles(['status', '--porcelain=v1', '--no-renames', '--untracked-files=all']);
+  return [...new Set(rows.map(row => row.slice(3)))];
 }
 
 function listChangedHtmlSince(ref) {
-  try {
-    const out = execSync(`git diff --name-only ${ref}..HEAD`, { stdio: ['ignore', 'pipe', 'ignore'] })
-      .toString()
-      .trim();
-    if (!out) return [];
-    return out.split(/\r?\n/).filter(f => f.endsWith('.html'));
-  } catch {
-    return [];
-  }
+  if (ref.startsWith('-')) throw new Error('Invalid --since ref');
+  return gitHtmlFiles(['diff', '--name-only', ref + '..HEAD']);
 }
 
 function chooseFilesToProcess() {
@@ -1010,9 +1000,6 @@ function main() {
     return;
   }
 
-  // preload last commit map only if we actually process something
-  preloadLastCommitMap();
-
   for (const relPath of relFiles) {
     // hard exclude
     if (relPath === 'code-parts' || relPath.startsWith('code-parts/') || relPath.startsWith('go/')) continue;
@@ -1023,11 +1010,12 @@ function main() {
 
     if (/(^|\/)topic\/guides\/[^\/]+\.html$/i.test(relPath)) {
       injectGuideSchema(absPath);
-      continue;
+    } else {
+      injectMainSchema(absPath);
+      injectReviewSchema(absPath);
     }
-
-    injectMainSchema(absPath);
-    injectReviewSchema(absPath);
+    // Share the current page between passes, but do not retain all detail pages.
+    htmlCache.delete(absPath);
   }
 }
 

@@ -886,9 +886,14 @@ window.onload = function () {
       } catch (e) { console.warn('Cache parse error:', e); }
     }
 
+    async function readSearchFile(name) {
+      const response = await fetch('/code-parts/search-config/' + name + '.json');
+      if (!response.ok) throw Error('Search ' + name + ': HTTP ' + response.status);
+      return response.json();
+    }
     return Promise.all([
-      fetch('/code-parts/search-config/config.json').then(r => r.json()),
-      fetch('/code-parts/search-config/translations.json').then(r => r.json())
+      readSearchFile('config'),
+      readSearchFile('translations')
     ]).then(([configData, translationData]) => {
       Storage.set(CACHE_KEY, JSON.stringify({ configData, translationData, expiry: Date.now() + CACHE_DURATION_MS }));
       return { configData, translationData };
@@ -1148,7 +1153,28 @@ window.onload = function () {
       showSiteList(true);
     }
 
+    // The menu works without the catalog. Only parse it and build Fuse on demand.
+    let preparingSearch = false;
+    async function ensureSearch() {
+      if (fuse || preparingSearch) return;
+      preparingSearch = true;
+      try {
+        const { configData, translationData } = await loadCombinedSearchData();
+        sites = configData?.sites || [];
+        siteTranslations = translationData || {};
+        prepareFuseData();
+      } catch (error) {
+        console.warn('Search data unavailable', error);
+        return;
+      } finally {
+        preparingSearch = false;
+      }
+      // The query may have changed, or the menu may have closed during the request.
+      if (menuHolder.classList.contains('active')) renderResults(searchInput.value.trim());
+    }
+
     function openSearch() {
+      ensureSearch();
       menuHolder.classList.add('active');
       setPagesSearchHidden(true);
       searchInput.focus();
@@ -1185,34 +1211,24 @@ window.onload = function () {
       searchInput.focus();
     });
 
-    searchInput.addEventListener('input', () => { syncGhost(); renderResults(searchInput.value.trim()); });
-    searchInput.addEventListener('focus', () => { syncGhost(); showSiteList(!!searchInput.value.trim()); });
+    searchInput.addEventListener('input', () => { ensureSearch(); syncGhost(); renderResults(searchInput.value.trim()); });
+    searchInput.addEventListener('focus', () => { ensureSearch(); syncGhost(); showSiteList(!!searchInput.value.trim()); });
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeSearch();
     });
 
-    Promise.all([
-      loadCombinedSearchData(),
-      fetch('/code-parts/search-config/menu-build.json').then(r => r.json()).catch(() => ({ nav: [] }))
-    ]).then(([{ configData, translationData }, menuData]) => {
-      sites = configData?.sites || [];
-      siteTranslations = translationData || {};
-      prepareFuseData();
+    fetch('/code-parts/search-config/menu-build.json')
+      .then(r => r.json())
+      .catch(() => ({ nav: [] }))
+      .then(menuData => buildNavAndParts(menuData || { nav: [] }, menuMainSection));
 
-      buildNavAndParts(menuData || { nav: [] }, menuMainSection);
-
-      const q = new URLSearchParams(window.location.search).get('s');
-      if (q) {
-        openSearch();
-        searchInput.value = q;
-        syncGhost();
-        renderResults(q.trim());
-        searchInput.focus();
-        try { searchInput.setSelectionRange(q.length, q.length); } catch {}
-      } else {
-        syncGhost();
-      }
-    });
+    const q = new URLSearchParams(window.location.search).get('s');
+    if (q) {
+      searchInput.value = q;
+      openSearch();
+    } else {
+      syncGhost();
+    }
   });
 })();
 

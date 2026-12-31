@@ -106,7 +106,7 @@ function collectHtmlFiles(dir) {
       if (e.isDirectory()) {
         const top = path.relative(ROOT_DIR, full).split(path.sep)[0];
 
-        if (IGNORE_DIRS.has(e.name) || IGNORE_DIRS.has(top)) {
+        if (top === "img" || IGNORE_DIRS.has(e.name) || IGNORE_DIRS.has(top)) {
           continue;
         }
 
@@ -615,6 +615,7 @@ function buildAlternatesByKeyForOrigin(presentLangsByKey, origin) {
 // ---------- main ----------
 
 function main() {
+  const skinsOnly = process.argv.includes("--skins-only");
   const files = collectHtmlFiles(ROOT_DIR).sort();
 
   /**
@@ -638,86 +639,76 @@ function main() {
   const initialBuild = !Object.keys(previous).length;
   const now = new Date().toISOString();
   const oldDates = new Map();
-  for (const file of fs.readdirSync(ROOT_DIR).filter(f => /^sitemap_\w+\.xml$/.test(f))) {
+  if (initialBuild) for (const file of fs.readdirSync(ROOT_DIR).filter(f => /^sitemap_\w+\.xml$/.test(f))) {
     for (const [, loc, date] of readFile(path.join(ROOT_DIR, file)).matchAll(
       /<loc>([^<]+)<\/loc>(?:(?!<\/url>)[^])*?<lastmod>([^<]+)<\/lastmod>/g)) {
       if (Number.isFinite(Date.parse(date))) oldDates.set(loc, date);
     }
   }
 
+  // Read each document once. Only siblings sharing a canonical key need to
+  // stay in memory together while we determine the indexable languages.
+  const groups = new Map();
   for (const fp of files) {
     const urlPath = filePathToUrlPath(fp);
-
     if (!urlPath) continue;
-
-    const lang = detectLangFromUrl(urlPath);
     const key = stripLocale(urlPath);
-    const abs = absoluteUrlNormalized(urlPath);
-    const html = seo.normalizeRobots(readFile(fp));
-    const ni = hasNoindex(html);
-
-    const schemaDate = html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1];
-    const fallback = !initialBuild ? null : oldDates.get(abs) || (Number.isFinite(Date.parse(schemaDate)) && schemaDate);
-    const rev = seo.revision(html, previous[urlPath], fallback, now);
-    revisions[urlPath] = rev;
-    const lastmod = rev.date;
-
-    pages.push({
-      filePath: fp,
-      urlPath,
-      lang,
-      key,
-      abs,
-      lastmod,
-      noindex: ni,
-    });
-
-    if (!ni) {
-      const langs = indexableLangsByKey.get(key) || new Set();
-      langs.add(lang);
-      indexableLangsByKey.set(key, langs);
-    }
+    const page = { filePath: fp, urlPath, key, lang: detectLangFromUrl(urlPath), abs: absoluteUrlNormalized(urlPath) };
+    pages.push(page);
+    revisions[urlPath] = null; // preserve the sorted file order in page-revisions.json
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(page);
   }
 
-  const alternatesByKey = buildAlternatesByKeyForOrigin(indexableLangsByKey, BASE_ORIGIN);
-  const prices = seo.loadPrices(ROOT_DIR);
-
-  // Step 1: обновляем head всех страниц.
+  const prices = skinsOnly ? null : seo.loadPrices(ROOT_DIR);
   let changedHtmlCount = 0;
+  for (const [key, group] of groups) {
+    const present = new Set();
+    const documents = group.map(p => {
+      const before = readFile(p.filePath);
+      const html = seo.normalizeRobots(before);
+      p.noindex = hasNoindex(html);
+      if (!p.noindex) present.add(p.lang);
+      let fallback = null;
+      if (initialBuild) {
+        const schemaDate = html.match(/"dateModified"\s*:\s*"([^"]+)"/)?.[1];
+        fallback = oldDates.get(p.abs) || (Number.isFinite(Date.parse(schemaDate)) && schemaDate);
+      }
+      const rev = seo.revision(html, previous[p.urlPath], fallback, now);
+      revisions[p.urlPath] = rev;
+      p.lastmod = rev.date;
+      return { p, before, html };
+    });
+    if (present.size) indexableLangsByKey.set(key, present);
+    if (skinsOnly && !key.startsWith("/topic/skin/")) continue;
+    for (let { p, before, html } of documents) {
+      const canonicalHref = p.abs;
+      if (isTopicPath(p.urlPath)) html = seo.lazyMenu(html);
+      if (/^\/topic\/players\/inventories\/[^/]+$/.test(p.key)) {
+        html = seo.renderInventory(html, prices);
+        html = html.replace(/("dateModified"\s*:\s*")[^"]+"/, (_, start) => start + p.lastmod + '"');
+      }
 
-  for (const p of pages) {
-    const present =
-      indexableLangsByKey.get(p.key) ||
-      (p.noindex ? new Set() : new Set([p.lang]));
+      html = ensureHtmlLang(html, p.lang);
 
-    const canonicalHref = absoluteUrlNormalized(p.urlPath);
+      html = upsertCoreSeoHeadTags(html, canonicalHref, p.lang);
 
-    const before = readFile(p.filePath);
-    let html = seo.normalizeRobots(before);
-    if (isTopicPath(p.urlPath)) html = seo.lazyMenu(html);
-    if (/^\/topic\/players\/inventories\/[^/]+$/.test(p.key)) {
-      html = seo.renderInventory(html, prices);
-      html = html.replace(/("dateModified"\s*:\s*")[^"]+"/, (_, start) => start + p.lastmod + '"');
-    }
+      html = insertAlternatesUnderLastStylesheet(html, p.key, present);
 
-    html = ensureHtmlLang(html, p.lang);
+      if (html !== before) {
+        const st = fs.statSync(p.filePath);
 
-    html = upsertCoreSeoHeadTags(html, canonicalHref, p.lang);
+        fs.writeFileSync(p.filePath, html);
 
-    html = insertAlternatesUnderLastStylesheet(html, p.key, present);
+        // Технические правки head не должны
+        // освежать mtime, иначе lastmod начнёт шуметь.
+        fs.utimesSync(p.filePath, st.atime, st.mtime);
 
-    if (html !== before) {
-      const st = fs.statSync(p.filePath);
-
-      fs.writeFileSync(p.filePath, html);
-
-      // Технические правки head не должны
-      // освежать mtime, иначе lastmod начнёт шуметь.
-      fs.utimesSync(p.filePath, st.atime, st.mtime);
-
-      changedHtmlCount++;
+        changedHtmlCount++;
+      }
     }
   }
+  const alternatesByKey = buildAlternatesByKeyForOrigin(indexableLangsByKey, BASE_ORIGIN);
 
   // Step 2: buckets - только индексируемые.
   const buckets = {};
@@ -743,6 +734,7 @@ function main() {
     let changed = 0;
 
     for (const [bucket, name] of Object.entries(rootNames)) {
+      if (skinsOnly && !["topics","topics_ru"].includes(bucket)) continue;
       const includeAlternates = true;
 
       const sourceEntries = buckets[bucket] || [];
@@ -781,8 +773,9 @@ function main() {
       '  <sitemap><loc>' + BASE_ORIGIN + '/' + name + '</loc></sitemap>'),
     '</sitemapindex>', '',
   ].join("\n");
-  writeFileIfChanged(path.join(ROOT_DIR, "sitemap.xml"), index);
-  writeFileIfChanged(stateFile, JSON.stringify(revisions, null, 2) + "\n");
+  if (!skinsOnly) writeFileIfChanged(path.join(ROOT_DIR, "sitemap.xml"), index);
+  const state = skinsOnly ? { ...previous, ...Object.fromEntries(Object.entries(revisions).filter(([url]) => /^\/(ru\/)?topic\/skin\//.test(url))) } : revisions;
+  writeFileIfChanged(stateFile, JSON.stringify(state, null, 2) + "\n");
 
   console.log(
     `🏁 Done. HTML changed: ${changedHtmlCount}, sitemaps changed: ${changedSitemaps}.`,

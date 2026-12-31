@@ -64,7 +64,7 @@ async function fetchCatalog(endpoint, key, request = fetch) {
 }
 
 function itemNames(item) {
-  const name = normalizeName(item?.market_hash_name);
+  const name = normalizeName(item?.market_hash_name).replace(/\s+/g," ");
   if (!name) return [];
   const phase = /-(phase-[1-4]|black-pearl|ruby|sapphire|emerald)$/.exec(item.slug || "");
   if (!phase || !/Doppler \([^)]+\)$/.test(name)) return [name];
@@ -76,12 +76,13 @@ function collect(rows, { counts, stats } = {}) {
   if (!Array.isArray(rows)) throw new Error("Invalid SkinsTrack catalog");
   const offers = new Map();
   for (const item of rows) {
-    if (!Array.isArray(item?.prices)) continue;
+    if (!item) continue;
     const names = itemNames(item);
     if (stats && names.length) {
       const metrics = {};
-      if (Number.isFinite(item.liquidity) && item.liquidity >= 0 && item.liquidity <= 100) {
-        metrics.liquidity = item.liquidity;
+      const score = typeof item.liquidity === "string" && item.liquidity.trim() ? Number(item.liquidity) : item.liquidity;
+      if (Number.isFinite(score) && score >= 0 && score <= 100) {
+        metrics.liquidity = score;
       }
       const changes = {};
       for (const period of ["1d","7d","14d","30d","90d"]) {
@@ -90,8 +91,9 @@ function collect(rows, { counts, stats } = {}) {
       }
       if (Object.keys(changes).length) metrics.changes = changes;
       // Do not assign phase-specific statistics to the generic Doppler.
-      if (Object.keys(metrics).length) stats.set(names.at(-1), metrics);
+      if (Object.keys(metrics).length) stats.set(names.at(-1), { ...stats.get(names.at(-1)), ...metrics });
     }
+    if (!Array.isArray(item.prices)) continue;
     for (const q of item.prices) {
       if (!PROVIDERS.includes(q?.provider) || !Number.isInteger(q.count) || q.count < 1) continue;
       if (!Number.isFinite(q.price) || q.price <= 0 || roundUsd(q.price) <= 0) continue;
@@ -146,6 +148,7 @@ function sorted(items) {
 }
 
 export function accessoryGroup(name) {
+  if (name === "Sticker Slab" || name.startsWith("Sticker Slab | ")) return "sticker-slabs";
   if (name.startsWith("Sticker | ")) return "stickers";
   if (/^(?:Souvenir )?Charm \| /.test(name)) return "charms";
   return null;
@@ -172,6 +175,8 @@ async function accessoryCatalog() {
       if (accessoryGroup(name)) names.add(name);
     }
   }
+  const slabs = await readJson(path.join(DATA_DIR,"sticker-slabs.json"),true);
+  for (const name of Object.keys(slabs)) names.add(name);
   return names;
 }
 
@@ -192,7 +197,8 @@ export async function fillSteamGaps(offers, catalog, previous, now, request = fe
   const byTime = (a,b) => (checks[a] || 0) - (checks[b] || 0) || a.localeCompare(b,"en");
   recent.sort(byTime);
   older.sort(byTime);
-  const queue = [...recent.splice(0,48), ...older.splice(0,16), ...recent, ...older].slice(0,64);
+  const pilots = [...catalog].filter(n => n === "Sticker Slab | Partyboy (Lenticular)" && !offers.has(n));
+  const queue = [...new Set([...pilots, ...recent.splice(0,48), ...older.splice(0,16), ...recent, ...older])].slice(0,64);
   let asked = 0, found = 0;
   if (PROVIDERS.includes("steam")) for (const name of queue) {
     if (asked) await pause(3200);
@@ -213,7 +219,7 @@ export async function fillSteamGaps(offers, catalog, previous, now, request = fe
 }
 
 // Compare direct offers too. Public feeds never receive the paid API key.
-export async function fillAccessories(offers, counts, request = fetch) {
+export async function fillAccessories(offers, counts, request = fetch, agents = new Set()) {
   const sources = {
     lisskins: "https://lis-skins.com/market_export_json/csgo.json",
     marketcsgo: "https://market.csgo.com/api/v2/prices/USD.json",
@@ -229,8 +235,8 @@ export async function fillAccessories(offers, counts, request = fetch) {
       const entries = lis ? data : data?.success && data.currency === "USD" && data.items;
       if (!Array.isArray(entries) || !entries.length) throw new Error("Invalid catalog");
       for (const row of entries) {
-        const name = normalizeName(lis ? row?.name : row?.market_hash_name);
-        if (!accessoryGroup(name)) continue;
+        const name = normalizeName(lis ? row?.name : row?.market_hash_name).replace(/\s+/g," ");
+        if (!accessoryGroup(name) && !agents.has(name)) continue;
         const count = Number(lis ? row.count : row.volume);
         const value = Number(row.price);
         if (!Number.isInteger(count) || count < 1 || !Number.isFinite(value) || roundUsd(value) <= 0) continue;
@@ -249,17 +255,18 @@ export async function fillAccessories(offers, counts, request = fetch) {
 }
 
 // Prices are grouped by the same slugs as skins-list. No page registry.
-export function groupWeapons(offers, slugs) {
+export function groupWeapons(offers, slugs, agents = new Set()) {
   const groups = new Map();
   for (const [name, markets] of offers) {
     const plain = name.replace(/^(?:★ )?(?:StatTrak™ |Souvenir )?/, "");
     const weapon = plain.split(" | ")[0];
-    const accessory = accessoryGroup(name);
+    const canonical = name.replace(/\s+/g," ");
+    const accessory = agents.has(canonical) ? "agents" : accessoryGroup(name);
     if (!accessory && !name.startsWith("★ ") && !/ \((Battle-Scarred|Well-Worn|Field-Tested|Minimal Wear|Factory New)\)$/.test(name)) continue;
     const slug = accessory || weapon.toLowerCase().replaceAll(" ", "-");
     if ((!accessory && !slugs.has(slug)) || !markets.size) continue;
     if (!groups.has(slug)) groups.set(slug, {});
-    groups.get(slug)[name] = Object.fromEntries([...markets]
+    groups.get(slug)[slug === "agents" ? canonical : name] = Object.fromEntries([...markets]
       .sort(([a,x],[b,y]) => x-y || a.localeCompare(b))
       .map(([id,value]) => [id, roundUsd(value)]));
   }
@@ -272,7 +279,16 @@ export function appendDay(previous, prices, day) {
   if (rows.length && rows.at(-1)[0] >= day) return previous;
   const columns = [...new Set([...names, ...Object.keys(prices).sort()])];
   const values = columns.map(name => prices[name] ? Math.min(...Object.values(prices[name])) : null);
-  return { currency: "USD", names: columns, rows: [...rows, [day, ...values]] };
+  const next = { ...previous, currency: "USD", names: columns, rows: [...rows, [day, ...values]] };
+  if (previous.steam) {
+    next.steam = { ...previous.steam };
+    for (const [name, points] of Object.entries(previous.steam)) {
+      const ask = prices[name]?.steam;
+      if (Number.isFinite(ask) && ask > 0 && (!points.length || points.at(-1)[0] < day))
+        next.steam[name] = [...points, [day, ask]];
+    }
+  }
+  return next;
 }
 
 async function saveJson(file, data) {
@@ -280,15 +296,34 @@ async function saveJson(file, data) {
   await fs.rename(file + ".tmp", file);
 }
 
+export async function agentNames(list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list") {
+  const slugs = (await fs.readdir(list)).filter(f => f.endsWith(".json")).map(f=>f.slice(0,-5));
+  const agents = new Set();
+  for (const slug of slugs) if (slug.startsWith("agents-")) {
+    for (const row of Object.values(await readJson(path.join(list, slug + ".json")))) agents.add(row.name);
+  }
+  return agents;
+}
+
 export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial = false, counts = null, stats = null) {
   const list = process.env.SKINS_LIST_DIR || "code-parts/topics/skins-list";
   const slugs = new Set((await fs.readdir(list)).filter(f => f.endsWith(".json")).map(f => f.slice(0,-5)));
-  const groups = groupWeapons(offers, slugs);
+  const agents = await agentNames(list);
+  const groups = groupWeapons(offers, slugs, agents);
   const current = path.join(root, "prices"), archive = path.join(root, "history");
   await fs.mkdir(current, {recursive:true});
   await fs.mkdir(archive, {recursive:true});
   for (const file of await fs.readdir(current)) {
-    if (file.endsWith(".json") && !groups.has(file.slice(0,-5))) groups.set(file.slice(0,-5), {});
+    if (file.endsWith(".json") && !file.startsWith("group-") && file !== "partyboy-lenticular.json" && !groups.has(file.slice(0,-5))) groups.set(file.slice(0,-5), {});
+  }
+  // Accessories and agents can have liquidity even without a supported offer.
+  const activity = new Map();
+  if (stats) for (const [name, metrics] of stats) {
+    const group = agents.has(name) ? "agents" : accessoryGroup(name);
+    if (!group) continue;
+    if (!groups.has(group)) groups.set(group, {});
+    if (!activity.has(group)) activity.set(group, {});
+    activity.get(group)[name] = metrics;
   }
   for (const [slug, prices] of groups) {
     const file = path.join(archive, slug + ".json");
@@ -297,9 +332,26 @@ export async function writeWeapons(offers, generatedAt, root = DATA_DIR, partial
     catch (err) { if (err.code !== "ENOENT") throw err; }
     const daily = appendDay(previous, prices, generatedAt.slice(0,10));
     if (daily !== previous) await saveJson(file, daily);
-    await saveJson(path.join(current, slug + ".json"), {
+    const target = path.join(current, slug + ".json");
+    const metrics = activity.get(slug) ?? Object.fromEntries(
+      Object.keys(prices).filter(n => stats?.has(n)).map(n => [n, stats.get(n)])
+    );
+    // Carry only the last valid score for this exact market name, never old offers or changes.
+    const prior = await readJson(target, true);
+    for (const [name, last] of Object.entries(prior.stats || {})) {
+      const score = last?.liquidity;
+      if (!Number.isFinite(score) || score < 0 || score > 100) continue;
+      const fresh = metrics[name] ?? stats?.get(name);
+      if (Number.isFinite(fresh?.liquidity) && fresh.liquidity >= 0 && fresh.liquidity <= 100) {
+        metrics[name] = fresh;
+        continue;
+      }
+      metrics[name] = { ...fresh, liquidity: score, liquidity_at: last.liquidity_at || prior.generated_at,
+        ...(last.liquidity_source ? { liquidity_source: last.liquidity_source } : {}) };
+    }
+    await saveJson(target, {
       generated_at: generatedAt, currency: "USD", ...(partial ? {partial:true} : {}), prices,
-      ...(stats ? { stats: Object.fromEntries(Object.keys(prices).filter(n => stats.has(n)).map(n => [n, stats.get(n)])) } : {}),
+      ...(stats || Object.keys(metrics).length ? { stats: metrics } : {}),
       ...(counts ? { counts: Object.fromEntries(Object.keys(prices).map(name => [name, counts.get(name) || {}])) } : {}),
     });
   }
@@ -332,7 +384,7 @@ async function main(request = fetch) {
     const target = offers.get(name);
     for (const [market, value] of quotes) target.set(market, Math.min(target.get(market) ?? Infinity, value));
   }
-  const supplemental = await fillAccessories(offers, counts, request);
+  const supplemental = await fillAccessories(offers, counts, request, await agentNames());
   const priorMeta = await readJson(META_FILE, true);
   const steam = await fillSteamGaps(offers, await accessoryCatalog(), priorMeta.steam?.checks, now.getTime(), request);
   const active = Object.fromEntries(PROVIDERS.map(p => [p, 0]));

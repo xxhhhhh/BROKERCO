@@ -15,8 +15,9 @@
 
 const fs = require("fs/promises");
 const path = require("path");
+const { playerStatus } = require("../topics/players-data/team-logos.cjs");
 const seo = require("./seo-snapshot");
-const { inventoryImage } = require("./skin-wear.cjs");
+const { inventoryImage } = require("../topics/skins-data/pages/skin-wear.cjs");
 
 // ---------------- PATHS ----------------
 const PLAYERS_LIST_DIR = "/code-parts/topics/players-data/players-list";
@@ -215,7 +216,6 @@ function parseArgs(argv){
 // ---------------- CACHES ----------------
 const weaponCache = new Map();
 const jsonCache = new Map();
-const textCache = new Map();
 const listWeaponJsonFilesCache = new Map();
 
 async function listWeaponJsonFiles(root){
@@ -571,14 +571,14 @@ function abs(root, p){
   return p && p.startsWith("/") ? path.join(root, "." + p) : path.join(root, p);
 }
 
-async function readTextCached(file){
-  if (textCache.has(file)) return textCache.get(file);
-  const txt = await fs.readFile(file, "utf8");
-  textCache.set(file, txt);
-  return txt;
-}
+function readText(file){ return fs.readFile(file, "utf8"); }
 
+const imageExists = new Map();
 async function fileExists(file){
+  if (/\.(?:webp|png|jpe?g|svg)$/i.test(file)) {
+    if (!imageExists.has(file)) imageExists.set(file, fs.access(file).then(() => true, () => false));
+    return imageExists.get(file);
+  }
   try {
     await fs.access(file);
     return true;
@@ -587,10 +587,9 @@ async function fileExists(file){
   }
 }
 
-async function writeTextCached(file, content){
+async function writeText(file, content){
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, content, "utf8");
-  textCache.set(file, content);
 }
 
 async function loadWeaponJson(root, weapon){
@@ -604,7 +603,7 @@ async function loadWeaponJson(root, weapon){
 async function safeJsonCached(file){
   if (jsonCache.has(file)) return jsonCache.get(file);
   try {
-    const parsed = JSON.parse(await readTextCached(file));
+    const parsed = JSON.parse(await readText(file));
     jsonCache.set(file, parsed);
     return parsed;
   } catch {
@@ -681,21 +680,16 @@ function findMatchingClose(masked, from, tag){
 
 function findAllTagsByClass(masked, clsName, tags = ["div"], from = 0, to = masked.length){
   const out = [];
+  if (!tags.length || !masked.includes(clsName)) return out;
+  // One forward scan. Do not lowercase the whole document for every candidate tag.
+  const startTag = new RegExp("<(" + tags.join("|") + ")", "ig");
   let idx = from;
-
-  while (true){
-    let nextPos = -1;
-    let nextTag = null;
-
-    for (const t of tags){
-      const pos = masked.toLowerCase().indexOf(`<${t}`, idx);
-      if (pos !== -1 && (nextPos === -1 || pos < nextPos)) {
-        nextPos = pos;
-        nextTag = t;
-      }
-    }
-
-    if (nextPos === -1 || nextPos >= to) break;
+  while (idx < to){
+    startTag.lastIndex = idx;
+    const hit = startTag.exec(masked);
+    if (!hit || hit.index >= to) break;
+    const nextPos = hit.index;
+    const nextTag = hit[1].toLowerCase();
 
     const { end, attrs } = readTag(masked, nextPos);
     const cls = parseClassAttr(attrs);
@@ -782,10 +776,6 @@ function shouldSkipPlayerInventoryItem(item){
     type === "extraordinary collectible" ||
     type === "base grade pass" ||
     type === "base grade graffiti" ||
-
-    // ❌ sticker slab
-    rawName === "sticker slab" ||
-    rawName.startsWith("sticker slab |") ||
 
     // ❌ music kit (нетрейдабельный)
     rawName === "music kit | valve, cs:go" ||
@@ -1389,7 +1379,7 @@ function isRenderableSkinLikeItem(item){
   const rawName = String(item?.market_hash_name || item?.name || "").trim();
   const normalized = normalizeInventoryMarketName(rawName);
 
-  return normalized.includes(" | ") || /\bsticker$/i.test(item?.type || "") || isPlainVanillaKnife(item);
+  return rawName === "Sticker Slab" || normalized.includes(" | ") || /\bsticker$/i.test(item?.type || "") || isPlainVanillaKnife(item);
 }
 
 function renderSkinBlock({
@@ -1410,7 +1400,7 @@ function renderSkinBlock({
   const name = skinData.name || (skinId === "Vanilla" ? "Vanilla" : "");
 
   const lines = [];
-  lines.push(`${indent}<${tag} class="${classAttr}" skin-id="${escapeAttrDblNoApos(skinId)}" weapon="${escapeAttrDblNoApos(weapon)}">`);
+  lines.push(`${indent}<${tag} class="${classAttr}"${skinData.slab ? ' data-slab="1"' : ""} skin-id="${escapeAttrDblNoApos(skinId)}" weapon="${escapeAttrDblNoApos(weapon)}">`);
   lines.push(`${innerIndent}<img src="${escapeAttrDblNoApos(img)}" draggable="false" alt="${escapeAttrDblNoApos(name)}">`);
 
   if (Number(amount || 1) > 1) {
@@ -1441,10 +1431,14 @@ function isStickerOrCapsuleRenderData(renderData){
 function buildRenderItemKey(renderData){
   const weapon = String(renderData?.weapon || "").trim().toLowerCase();
   const skinId = String(renderData?.skinId || "").trim();
-  return `${weapon}:::${skinId}`;
+  return `${weapon}:::${skinId}${renderData.skinData?.slab ? "::slab" : ""}`;
 }
 
+// The two locales and inventory totals share the same source array.
+const resolvedInventories = new WeakMap();
+const inventoryOrder = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
 async function buildResolvedInventoryEntries(root, items){
+  if (resolvedInventories.has(items)) return resolvedInventories.get(items);
   const aggregatedMap = new Map();
   const regularEntries = [];
 
@@ -1489,15 +1483,29 @@ async function buildResolvedInventoryEntries(root, items){
     regularEntries.push(entry);
   }
 
-  return [
-    ...regularEntries,
-    ...aggregatedMap.values(),
-  ];
+  const entries = [...regularEntries, ...aggregatedMap.values()];
+  resolvedInventories.set(items, entries);
+  return entries;
 }
 
 async function buildPlayerSkinRenderData(root, item){
   const rawMarketName = String(item?.market_hash_name || item?.name || "").trim();
   const type = String(item?.type || "").toLowerCase();
+
+  if (/^Sticker Slab(?: \||$)/.test(rawMarketName)) {
+    const images = await safeJsonCached(path.join(root, 'code-parts/topics/skins-data/sticker-slabs.json'));
+    const key = rawMarketName.replace(/^Sticker Slab \| /, '');
+    const match = (await stickerIndex(root)).get(key);
+    return {
+      weapon: match?.weapon || 'sticker-slabs',
+      skinId: match?.skinId || key,
+      skinData: {
+        name: rawMarketName, slab: true,
+        image: match?.row['image-slab'] || images?.[rawMarketName] || images?.['Sticker Slab'] || '',
+        class: match?.row.class || detectItemClass(item),
+      },
+    };
+  }
 
   // 1) stickers
   if (/^Sticker\s*\|/i.test(rawMarketName) || /\bsticker$/i.test(type) || !type){
@@ -1675,7 +1683,7 @@ async function buildPlayerSkinsHtml(root, items, nl, baseIndent){
   const indent = baseIndent + "  ";
   const resolved = await buildResolvedInventoryEntries(root, items);
 
-  resolved.sort((a, b) => {
+  const sorted = resolved.slice().sort((a, b) => {
     if (a.rarityRank !== b.rarityRank) {
       return b.rarityRank - a.rarityRank;
     }
@@ -1686,10 +1694,10 @@ async function buildPlayerSkinsHtml(root, items, nl, baseIndent){
 
     const na = String(a.renderData?.skinData?.name || "");
     const nb = String(b.renderData?.skinData?.name || "");
-    return na.localeCompare(nb, "en", { numeric: true, sensitivity: "base" });
+    return inventoryOrder.compare(na, nb);
   });
 
-  return resolved.map(({ renderData, amount }) =>
+  return sorted.map(({ renderData, amount }) =>
     renderSkinBlock({
       tag: "div",
       indent,
@@ -2137,7 +2145,7 @@ async function updatePlayersIndexPage({
     return { updated: 0, skipped: 1 };
   }
 
-  let html = await readTextCached(fullPath);
+  let html = await readText(fullPath);
   const prevHtml = html;
 
   const currentUpdatedAt = String(playersUpdatedAt || "").trim();
@@ -2157,7 +2165,7 @@ async function updatePlayersIndexPage({
   }
 
   if (!dry) {
-    await writeTextCached(fullPath, html);
+    await writeText(fullPath, html);
   }
 
   if (verbose) {
@@ -2280,42 +2288,13 @@ function resolvePlayerTeam(player){
   return "";
 }
 
-async function resolvePlayerStatusMeta(root, player){
-  const isContentCreator = player?.isContentCreator === true;
-  const team = String(player?.team || "").trim();
-
-  if (!team && isContentCreator) {
-    const src = "/img/skins/teams/content-creator.webp";
-
-    return {
-      wrapperClassName: "player-status",
-      className: "content-creator",
-      src,
-      alt: "Content Creator",
-    };
-  }
-
-  if (!team) return null;
-
-  const teamSlug = toSlug(team);
-  const src = `/img/skins/teams/${teamSlug}.webp`;
-  const exists = await fileExists(abs(root, src));
-
-  return {
-    wrapperClassName: exists ? "player-status" : "player-status unknown",
-    className: exists ? teamSlug : `${teamSlug} unknown`,
-    src,
-    alt: team,
-  };
-}
-
 async function resolvePlayerStatus(root, player, indent, nl){
-  const meta = await resolvePlayerStatusMeta(root, player);
+  const meta = await playerStatus(root, resolvePlayerTeam(player));
   if (!meta) return "";
 
   return [
     `${indent}<div class="${escapeAttrDblNoApos(meta.wrapperClassName)}">`,
-    `${indent}  <img class="${escapeAttrDblNoApos(meta.className)}" src="${escapeAttrDblNoApos(meta.src)}" alt="${escapeAttrDblNoApos(meta.alt)}">`,
+    `${indent}  <img${meta.className ? ` class="${meta.className}"` : ""} src="${escapeAttrDblNoApos(meta.src)}" alt="${escapeAttrDblNoApos(meta.alt)}">`,
     `${indent}</div>`
   ].join(nl);
 }
@@ -2469,6 +2448,7 @@ function buildTopicExtraInfoHtml({ totalItems, updatedAt, lang = "ru" }){
   ].join("\n");
 }
 
+let sharedPrices;
 async function generatePlayerPagesForVersion({
   root,
   dry,
@@ -2482,11 +2462,11 @@ async function generatePlayerPagesForVersion({
   outputDirPath,
   lang,
 }) {
-  const prices = seo.loadPrices(root);
+  const prices = (sharedPrices ??= seo.loadPrices(root));
   const templateFile = abs(root, templatePath);
   const outputDir = abs(root, outputDirPath);
 
-  const templateHtml = await readTextCached(templateFile);
+  const templateHtml = await readText(templateFile);
 
   const templateBaseName = path.basename(templateFile, ".html");
   const templateNicknameMatch = templateHtml.match(/ZywOo/);
@@ -2510,26 +2490,32 @@ async function generatePlayerPagesForVersion({
     const inventory = Array.isArray(inventoryDoc?.items) ? inventoryDoc.items : null;
     const inventoryUpdatedAt = String(inventoryDoc?.updatedAt || "").trim();
 
-    if (!inventory || !inventory.length){
-      if (verbose) console.warn(`[WARN] inventory missing/empty for ${slug}`);
-      skipped++;
-      continue;
-    }
-
-    if (!hasRenderableInventoryItems(inventory)){
-      if (verbose) console.warn(`[WARN] no renderable items for ${slug}, html skipped`);
-      skipped++;
-      continue;
-    }
-
     const outFile = path.join(outputDir, `${slug}.html`);
     const existsAlready = await fileExists(outFile);
+
+    if (!hasRenderableInventoryItems(inventory)){
+      // A private or empty inventory should not freeze an existing player's bio.
+      // Keep every inventory item and the last Steam timestamp intact.
+      if (existsAlready) {
+        const previous = await readText(outFile);
+        const bio = await updateLogobgBlock(root, previous, player);
+        if (bio.changed) {
+          if (!dry) await writeText(outFile, bio.html);
+          if (verbose) console.log(`[OK] ${slug} :: bio only`);
+          created++;
+          continue;
+        }
+      }
+      if (verbose) console.warn(`[WARN] no renderable items for ${slug}, inventory skipped`);
+      skipped++;
+      continue;
+    }
 
     let prevHtml = null;
     let existingUpdatedAt = "";
 
     if (existsAlready) {
-      prevHtml = await readTextCached(outFile);
+      prevHtml = await readText(outFile);
       existingUpdatedAt = extractInventoryUpdatedMarker(prevHtml);
     }
 
@@ -2619,7 +2605,7 @@ async function generatePlayerPagesForVersion({
     }
 
     html = seo.renderInventory(html, prices);
-    const finalPrevHtml = normalizeComparableHtml(prevHtml || "");
+    const finalPrevHtml = existsAlready ? normalizedPrevHtml : "";
     const finalHtml = normalizeComparableHtml(html);
 
     if (existsAlready && finalPrevHtml === finalHtml) {
@@ -2635,7 +2621,7 @@ async function generatePlayerPagesForVersion({
     }
 
     if (!dry) {
-      await writeTextCached(outFile, html);
+      await writeText(outFile, html);
     }
 
     created++;

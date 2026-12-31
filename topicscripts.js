@@ -1,15 +1,40 @@
 // Autograph capsules and tournament cards can omit the market prefix.
 function accessoryPriceName(el, visible) {
+  if (visible === 'Sticker Slab') return visible;
   visible = visible.replace(/ \| Sticker$/, "");
-  if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(visible)) return visible;
+  if (/^(?:Sticker(?: Slab)?|(?:Souvenir )?Charm) \| /.test(visible)) return visible;
   const image = el?.querySelector("img");
   const alt = image?.getAttribute("alt")?.trim().replace(/ \| Sticker$/, "") || "";
-  if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(alt)) return alt;
+  if (/^(?:Sticker(?: Slab)?|(?:Souvenir )?Charm) \| /.test(alt)) return alt;
   const src = image?.getAttribute("src") || "";
   const weapon = el?.getAttribute("weapon") || "";
   if (/\/skins\/stickers\//i.test(src) || /sticker|autograph-capsule/i.test(weapon)) return "Sticker | " + visible;
   if (/\/skins\/charms\//i.test(src) || /charm/i.test(weapon)) return "Charm | " + visible;
   return "";
+}
+
+// For a substring containing "xx |", every match must contain that same fragment.
+// Keep every separator (e.g. tournament stickers) and preserve the original row order.
+function createSkinPriceCandidates(entries, keyOf) {
+  let buckets;
+  return function candidates(key) {
+    const pipe = key.indexOf('|');
+    if (pipe < 3) return entries;
+    if (!buckets) {
+      buckets = new Map();
+      for (const entry of entries) {
+        const name = keyOf(entry);
+        for (let i = name.indexOf('|'); i >= 0; i = name.indexOf('|', i + 1)) {
+          if (i < 3) continue;
+          const token = name.slice(i - 3, i + 1);
+          if (!buckets.has(token)) buckets.set(token, []);
+          const group = buckets.get(token);
+          if (group[group.length - 1] !== entry) group.push(entry);
+        }
+      }
+    }
+    return buckets.get(key.slice(pipe - 3, pipe + 1)) || [];
+  };
 }
 
 // Each entry is the cheapest offer for a single exterior, within one edition.
@@ -159,6 +184,21 @@ $(document).ready(function () {
       }
     }
     addMoreCraftsLink();
+
+// An inventory may predate the team logo. Use the actual image once it loads.
+function watchPlayerLogo(img) {
+  const update = () => {
+    const status = img.parentElement;
+    if (status?.classList.contains("player-status")) {
+      status.classList.toggle("unknown", !img.naturalWidth);
+    }
+  };
+  if (img.complete) update();
+  else {
+    img.addEventListener("load", update, { once: true });
+    img.addEventListener("error", update, { once: true });
+  }
+}
 
 const REC_JSON_PATH = "/code-parts/topics/topics-recs.json";
 const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba only
@@ -467,6 +507,14 @@ const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba 
   }
 
   runAfterDomReady(insertRandomRecBox);
+  runAfterDomReady(() => {
+    if (!/\/topic\/players\/inventories(?:\/|\.|$)/i.test(location.pathname)) return;
+    for (const img of document.querySelectorAll(".player-status > img")) {
+      // Old inventory pages stored the team slug and "unknown" on the image.
+      if (img.className && !img.matches(".content-creator, .free-agent, .retired")) img.removeAttribute("class");
+      watchPlayerLogo(img);
+    }
+  });
 })();
 
 (() => {
@@ -536,7 +584,7 @@ function findInventoryPriceMatches(skinEl, visibleName, priceData) {
     }
 
     // Потом old-script partial, но только по ПОЛНОМУ имени карточки
-    for (const item of priceData.partialList) {
+    for (const item of priceData.partialFor(candidateKey)) {
       if (item.isStickerSlab) continue;
       if (item.lookupName.includes(candidateKey)) {
         out.push(item);
@@ -1038,14 +1086,14 @@ async function updateTopicTotalValue(totalValue) {
         if (!Number.isFinite(entry.min) || entry.min <= 0) continue;
 
         exactMap.set(entry.lookupName, entry);
-        if (/^(?:Sticker|(?:Souvenir )?Charm) \| /.test(name)) accessories.set(name, entry);
+        if (name === 'Sticker Slab' || /^(?:Sticker(?: Slab)?|(?:Souvenir )?Charm) \| /.test(name)) accessories.set(name, entry);
 
         if (name.includes("|")) {
           partialList.push(entry);
         }
       }
 
-      const indexed = { exactMap, partialList, accessories };
+      const indexed = { exactMap, partialFor: createSkinPriceCandidates(partialList, row => row.lookupName), accessories };
       _skinCache.data = indexed;
       _skinCache.ts = now;
       return indexed;
@@ -1577,6 +1625,11 @@ function findMatches(name, priceData, skinEl = null) {
 
   const accessory = accessoryPriceName(skinEl, normalizedName);
   if (accessory) {
+    if (isPlayersInventoryTopicPath() && accessory === "Sticker Slab") return [{name: accessory, min: 0.49}];
+    if (isPlayersInventoryTopicPath() && accessory.startsWith("Sticker Slab | ")) {
+      const base = priceData.accessories.get(normalizePriceName(accessory.replace(/^Sticker Slab /, "Sticker ")));
+      if (base) return [{ ...base, name: accessory, min: (Math.round(base.min * 100) + 49) / 100, isStickerSlab: true }];
+    }
     const exact = priceData.accessories.get(normalizePriceName(accessory));
     return exact ? [exact] : [];
   }
@@ -1616,7 +1669,7 @@ function findMatches(name, priceData, skinEl = null) {
       }
     }
 
-    for (const item of priceData.partialList) {
+    for (const item of priceData.partialFor(candidateKey)) {
       if (item.isStickerSlab) continue;
       if (item.lookupName.includes(candidateKey)) {
         out.push(item);
@@ -2392,7 +2445,11 @@ function findMatches(name, priceData, skinEl = null) {
 
       if (skinData) {
         const imgElement = previewContent.find("img");
-        if (skinData.imageOG && imgElement.length) {
+        if (element.dataset.slab || /^Sticker Slab(?: \||$)/.test(itemName)) {
+          // Keep the slab from the inventory card when the collection only has a sticker.
+          const slabImage = skinData["image-slab"] || element.querySelector("img")?.getAttribute("src");
+          if (slabImage) imgElement.attr("src", slabImage);
+        } else if (skinData.imageOG && imgElement.length) {
           imgElement.stop(true, true).fadeOut(150, function () {
             imgElement.attr("src", skinData.image).fadeIn(150);
           });
@@ -2640,7 +2697,7 @@ function findMatches(name, priceData, skinEl = null) {
         if (link && inspect && link.pathname.replace(/\.html$/, '') === target) return;
         const anchor = link || document.createElement('a');
         anchor.className = 'skin-page-link';
-        anchor.href = target;
+        anchor.href = target + (card.dataset.slab ? '#slab' : '');
         const name = card.querySelector('.skin-desc-name')?.textContent.trim() || id;
         anchor.setAttribute('aria-label', name);
         const button = inspect || document.createElement('button');
@@ -3183,59 +3240,105 @@ function findMatches(name, priceData, skinEl = null) {
   }
 });
 
-// ------------------- topics-nav и пр. (без изменений функционала) -------------------
+// One set of item links, moved into a modal accordion on small screens.
+(function initTopicNav() {
+  const panel = document.querySelector('.sitetoppannel');
+  const menu = panel?.querySelector('.topic-nav-menu');
+  if (!menu) return;
 
-(function initTopicNavClickOnly() {
-  if (document.__topicNavBound) return;
-  document.__topicNavBound = true;
+  const mobile = window.matchMedia('(max-width: 1280px)');
+  const ru = document.documentElement.lang === 'ru' || location.pathname.startsWith('/ru/');
+  const previous = document.querySelector('.topic-nav-box');
+  const trigger = previous instanceof HTMLButtonElement ? previous : document.createElement('button');
+  trigger.classList.add('topic-nav-box');
+  trigger.type = 'button';
+  trigger.textContent = ru ? 'Другие Предметы' : 'Change item';
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-expanded', 'false');
+  if (!previous) panel.before(trigger);
+  else if (previous !== trigger) previous.replaceWith(trigger);
 
-  const mq = window.matchMedia("(max-width: 1364px)");
+  const dialog = document.createElement('dialog');
+  dialog.className = 'topic-nav-dialog';
+  dialog.setAttribute('aria-labelledby', 'topic-nav-title');
+  dialog.innerHTML = '<div class="topic-nav-heading"><span id="topic-nav-title"></span>' +
+    '<button type="button" class="topic-nav-close"></button></div>';
+  dialog.querySelector('#topic-nav-title').textContent = ru ? 'Предметы' : 'Items';
+  const close = dialog.querySelector('.topic-nav-close');
+  close.textContent = ru ? 'Закрыть' : 'Close';
+  document.body.append(dialog);
 
-  document.addEventListener("click", (e) => {
-    if (!mq.matches) return;
+  let expanded = null;
+  function expand(button) {
+    if (expanded === button) return;
+    expanded?.setAttribute('aria-expanded', 'false');
+    expanded = button;
+    expanded?.setAttribute('aria-expanded', 'true');
+    // Collapsing a long section above the next one can move its toggle offscreen.
+    if (expanded && dialog.open) expanded.scrollIntoView({ block: 'start' });
+  }
 
-    const currentBtn = e.target.closest(".weapon-current");
-    if (currentBtn) {
-      const container = currentBtn.closest(".weapon-container");
-      if (!container) return;
-
-      const isActive = container.classList.contains("active");
-      document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-
-      if (!isActive) container.classList.add("active");
-      return;
-    }
-
-    if (e.target.closest(".topic-nav-close")) {
-      document.querySelector(".topic-nav-selector")?.classList.remove("active");
-      document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-      document.querySelector(".topic-nav-box")?.classList.remove("active");
-      document.querySelector(".pages")?.classList.remove("hardhidden");
-      return;
-    }
-
-    const navBox = e.target.closest(".topic-nav-box");
-    if (navBox) {
-      const navSelector = document.querySelector(".topic-nav-selector");
-      const nowActive = !navBox.classList.contains("active");
-
-      navBox.classList.toggle("active", nowActive);
-      navSelector?.classList.toggle("active", nowActive);
-      document.querySelector(".pages")?.classList.toggle("hardhidden", nowActive);
-
-      if (!nowActive) {
-        document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-      }
-    }
+  menu.querySelectorAll('.weapon-current').forEach((button, index) => {
+    const group = button.parentElement;
+    const list = group.querySelector('.weapon-selection');
+    if (!list) return;
+    if (!list.id) list.id = 'topic-weapons-' + index;
+    button.setAttribute('aria-controls', list.id);
+    button.addEventListener('click', event => {
+      // A mouse click can follow pointerenter on an already-open desktop menu.
+      if (!mobile.matches && event.pointerType === 'mouse') expand(button);
+      else expand(expanded === button ? null : button);
+    });
+    group.addEventListener('pointerenter', event => {
+      if (!mobile.matches && event.pointerType === 'mouse') expand(button);
+    });
+    group.addEventListener('pointerleave', () => {
+      if (!mobile.matches && expanded === button && !list.contains(document.activeElement)) expand(null);
+    });
+    group.addEventListener('focusout', event => {
+      if (!mobile.matches && expanded === button && !group.contains(event.relatedTarget)) expand(null);
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      expand(button);
+      list.querySelector(event.key === 'ArrowDown' ? 'a' : 'li:last-child a')?.focus();
+    });
+  });
+  document.addEventListener('pointerdown', event => {
+    if (expanded && !mobile.matches && !menu.contains(event.target)) expand(null);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !expanded || mobile.matches) return;
+    if (menu.contains(document.activeElement)) expanded.focus();
+    expand(null);
   });
 
-  window.addEventListener("resize", () => {
-    if (window.innerWidth >= 1365) {
-      document.querySelector(".topic-nav-selector")?.classList.remove("active");
-      document.querySelector(".topic-nav-box")?.classList.remove("active");
-      document.querySelector(".pages")?.classList.remove("hardhidden");
-      document.querySelectorAll(".weapon-container.active").forEach((c) => c.classList.remove("active"));
-    }
+  trigger.addEventListener('click', () => {
+    if (!mobile.matches || dialog.open) return;
+    expand(null);
+    dialog.append(menu);
+    dialog.showModal();
+    menu.scrollTop = 0;
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+  close.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    expand(null);
+    panel.append(menu);
+    trigger.setAttribute('aria-expanded', 'false');
+    if (mobile.matches) trigger.focus({ preventScroll: true });
+  });
+  mobile.addEventListener('change', () => {
+    expand(null);
+    if (dialog.open) dialog.close();
   });
 })();
 
@@ -5036,7 +5139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (name.includes("|")) partial.push(entry);
         }
 
-        return { exact, partial };
+        return { exact, partialFor: createSkinPriceCandidates(partial, row => row.key) };
       } catch {
         return null;
       }
@@ -5078,7 +5181,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         continue;
       }
 
-      for (const row of index.partial) {
+      for (const row of index.partialFor(key)) {
         if (row.isStickerSlab) continue;
         if (row.key.includes(key)) matches.push(row);
       }
@@ -5298,9 +5401,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       image = `/img/skins/teams/${labelSlug}.webp`;
     }
 
-    const className =
-      button.getAttribute("data-player-status-class") ||
-      labelSlug;
+    const className = ["content-creator", "free-agent", "retired"].includes(labelSlug) ? labelSlug : "";
 
     const wrapperClassName =
       button.getAttribute("data-player-status-wrapper") ||
@@ -5355,22 +5456,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (statusMeta.label && statusMeta.image) {
         const img = document.createElement("img");
 
-        img.src = statusMeta.image;
         img.alt = statusMeta.label;
-        img.className = statusMeta.className || normalizePlayerStatusSlug(statusMeta.label);
-
-        // Как на inventory-страницах: если файл статуса/команды отсутствует,
-        // помечаем и wrapper, и img классом unknown.
-        img.addEventListener(
-          "error",
-          () => {
-            statusEl.classList.add("unknown");
-            img.classList.add("unknown");
-          },
-          { once: true }
-        );
-
+        if (statusMeta.className) img.className = statusMeta.className;
+        img.src = statusMeta.image;
         statusEl.appendChild(img);
+        watchPlayerLogo(img);
       }
     }
 
@@ -5752,13 +5842,33 @@ document.addEventListener('DOMContentLoaded', async () => {
   };
   const labels = ['', 'StatTrak™ ', 'Souvenir '];
   const knife = marketName.startsWith('★ ');
-  const names = labels.flatMap((p) => variants.map((v) =>
+  const sticker = root.dataset.sticker;
+  // The initial caption is already rendered. Swap nodes only when switching variants.
+  const title = $('.rd-name h2');
+  const originalName = title.getAttribute('aria-label') || title.textContent;
+  const alternateCaption = $('.rd-name [data-slab-caption]');
+  let slabCaptionActive = false;
+  function showCaption(slab) {
+    if (slab === slabCaptionActive) return;
+    const label = slab ? root.dataset.slabTitle : originalName;
+    if (alternateCaption) {
+      const current = [...title.childNodes];
+      title.replaceChildren(alternateCaption.content);
+      alternateCaption.content.append(...current);
+    } else title.textContent = label;
+    title.title = label;
+    title.setAttribute('aria-label', label);
+    slabCaptionActive = slab;
+  }
+  let timestamps = [], currentSlabImage = "";
+  const names = sticker ? [marketName, sticker] : labels.flatMap((p) => variants.map((v) =>
     (knife ? '★ ' + p + marketName.slice(2) : p + marketName) + (v[2] ? ' (' + v[2] + ')' : '')
   ));
   let wear = 0,
-    st = 0,
+    st = sticker && location.hash === '#slab' ? 1 : 0,
     days = 7,
     fullName,
+    itemStats = {},
     quotes = [];
   const shortDate = (d) => (ru ? d.slice(8) + '.' + d.slice(5, 7) : d.slice(5, 7) + '/' + d.slice(8));
   const longDate = (d) => shortDate(d) + (ru ? '.' : '/') + d.slice(0, 4);
@@ -5766,6 +5876,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (data.currency !== 'USD' || !data.history?.length || !data.names.every((v, i) => v === names[i]))
       throw Error('Invalid skin data');
     historyData = data.history;
+    itemStats = data.stats || {};
     showUpdateTime(data.generated_at);
     quotes = names.map((name) => {
       const list = Object.entries(data.prices[name] || {})
@@ -5783,6 +5894,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         stats: data.stats?.[name],
       };
     });
+    if (!sticker && !st && !quotes.slice(0,variants.length).some(Boolean)) {
+      const first = quotes.findIndex(Boolean);
+      if (first >= 0) {
+        st = Math.floor(first / variants.length);
+        all('.rd-versions button').forEach((el,i) => el.classList.toggle('active', i===st));
+      }
+    }
     render();
   }
   function shopUrl(id) {
@@ -5878,6 +5996,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function showOffers(quote) {
     const prices = quote?.prices || {};
     const ids = Object.keys(prices);
+    if (!ids.length) { $('#offers').textContent = ru ? 'Нет активных предложений' : 'No active offers'; return; }
     $('#offers').innerHTML = ids
       .map((id) => {
         const [name, logo = id, ext = 'webp'] = markets[id],
@@ -5917,13 +6036,32 @@ document.addEventListener('DOMContentLoaded', async () => {
         );
       })
       .join('');
+    if (sticker) for (const el of all('#offers .rd-count')) {
+      if (el.textContent === '—') el.style.visibility = 'hidden';
+    }
     $('#offers').scrollTop = 0;
   }
+  let steamHistory = {};
+  const historySource = document.createElement('select');
+  historySource.className = 'rd-history-source';
+  historySource.setAttribute('aria-label', ru ? 'Источник истории цен' : 'Price history source');
+  historySource.add(new Option(ru ? 'Минимум площадок' : 'Market minimum', 'minimum'));
+  historySource.add(new Option('Steam', 'steam'));
+  historySource.hidden = true;
+  $('.rd-values').append(historySource);
+  historySource.onchange = chart;
   function chart() {
     if (!historyData.length) return;
-    const col = wear + st * variants.length + 1,
-      cutoff = days ? Date.parse(historyData.at(-1)[0]) - days * 86400000 : 0;
-    const points = historyData.filter((row) => row[col] != null && Date.parse(row[0]) >= cutoff);
+    const col = wear + st * variants.length + 1;
+    const steam = steamHistory[names[col-1]];
+    historySource.hidden = !steam?.length;
+    if (historySource.hidden) historySource.value = 'minimum';
+    const source = historySource.value === 'steam' ? steam : historyData;
+    $('.chart').setAttribute('aria-label', source === steam ? (ru ? 'История цен Steam в USD' : 'Steam price history in USD') : (ru ? 'История минимальных цен в USD' : 'Lowest prices in USD'));
+    const column = source === steam ? 1 : col;
+    const day = sticker && st ? timestamps[1] : timestamps[0];
+    const cutoff = days ? Date.parse(day.slice(0,10)) - days * 86400000 : 0;
+    const points = source.filter(row => Number.isFinite(row[column]) && Date.parse(row[0]) >= cutoff);
     const svg = $('.chart'),
       n = points.length,
       w = svg.clientWidth;
@@ -5935,7 +6073,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       $('#date').textContent = '';
       return;
     }
-    const values = points.map((a) => a[col]),
+    const values = points.map((a) => a[column]),
       lo = Math.min(...values),
       hi = Math.max(...values);
     const times = points.map((p) => Date.parse(p[0])),
@@ -5983,6 +6121,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const previewGun = $('.rd-preview .gun');
   const defaultGun = previewGun.getAttribute('src');
   previewGun.addEventListener('error', () => {
+    if (sticker && st) { previewGun.style.display = 'none'; return; }
     if (previewGun.getAttribute('src') !== defaultGun) previewGun.src = defaultGun;
   });
   function showWearImage(variant) {
@@ -6000,7 +6139,29 @@ document.addEventListener('DOMContentLoaded', async () => {
       quote = quotes[idx];
     fullName = names[idx];
     $('#copy').setAttribute('code', fullName);
-    showWearImage(v);
+    if (sticker) {
+      const src = st ? (root.dataset.slabImage || currentSlabImage) : defaultGun;
+      previewGun.hidden = !src;
+      previewGun.style.display = src ? "" : "none";
+      if (src) previewGun.src = src;
+      let missing = previewGun.parentElement.querySelector("[data-no-slab]");
+      if (!src && !missing) {
+        missing = document.createElement("small");
+        missing.dataset.noSlab = "1";
+        missing.textContent = ru ? "Изображение слэба пока недоступно" : "Slab image unavailable";
+        previewGun.after(missing);
+      }
+      if (missing) missing.hidden = !!src;
+      previewGun.alt = fullName;
+      showCaption(Boolean(st));
+      all('.rd-sticker-description span').forEach((el,i) => el.hidden = i !== st);
+      all('.rd-versions button').forEach((el,i) => {
+        el.classList.toggle('active', i === st);
+        el.setAttribute('aria-pressed', String(i === st));
+      });
+      if (timestamps[st]) showUpdateTime(timestamps[st]);
+      showOwners();
+    } else showWearImage(v);
     wearButtons.forEach((button, i) => {
       const price = quotes[st * variants.length + i]?.min_price;
       button.disabled = !price;
@@ -6014,7 +6175,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       caret.style.left = (v[3] + v[4]) / 2 + '%';
       caret.style.setProperty('--marker', 'var(--' + v[0] + ')');
     }
-    const liquidity = quote?.stats?.liquidity;
+    const liquidity = itemStats[fullName]?.liquidity;
     const hasLiquidity = Number.isFinite(liquidity) && liquidity >= 0 && liquidity <= 100;
     $('#liquidityScore').textContent = hasLiquidity ? liquidity + '/100' : '—';
     $('#liquidityBar').hidden = !hasLiquidity;
@@ -6033,6 +6194,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   group('.rd-versions button', (i) => {
     st = i;
+    if (sticker) history.replaceState(null, '', location.pathname + location.search + (i ? '#slab' : ''));
     render();
   });
   group('.period button', (i) => {
@@ -6041,7 +6203,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   function showOwners() {
     const section = $('.rd-owners');
-    const players = JSON.parse(section.querySelector('[data-skin-owners]').textContent);
+    section.querySelectorAll('.player').forEach(el => el.remove());
+    const players = JSON.parse(section.querySelectorAll('[data-skin-owners]')[st] ?.textContent || '[]');
     for (let i = players.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [players[i], players[j]] = [players[j], players[i]];
@@ -6097,13 +6260,14 @@ document.addEventListener('DOMContentLoaded', async () => {
   function updateSimilar(prices) {
     const byName = new Map();
     for (const [name, offers] of Object.entries(prices)) {
-      const key = name.replace(/ \([^(]+\)$/, '');
+      const key = sticker || root.dataset.charm || root.dataset.agent ? name : name.replace(/ \([^(]+\)$/, '');
       if (!byName.has(key)) byName.set(key, []);
       const min = Math.min(...Object.values(offers).filter((v) => Number.isFinite(v) && v > 0));
       byName.get(key).push({ name, min });
     }
     for (const card of similar.querySelectorAll('.skin')) {
-      const name = card.querySelector('.skin-desc-name').textContent;
+      const text = card.querySelector(".skin-desc-name").textContent;
+      const name = sticker ? "Sticker | " + text.replace(/^Sticker \| /,"").replace(/ \| Sticker$/,"") : text;
       const info = card.querySelector('.skin-price-info');
       info.replaceChildren();
       delete card.dataset.priceValue;
@@ -6140,6 +6304,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   const versions = all('.rd-versions button');
   function loadQuotes(data, archive) {
+    currentSlabImage = data.images?.[sticker] || "";
+    timestamps = [data.generated_at, data.slab_at || data.generated_at];
+    steamHistory = archive?.steam || {};
     const day = data.generated_at.slice(0, 10);
     const columns = names.map((name) => archive?.names.indexOf(name) ?? -1);
     const series = (archive?.rows || [])
@@ -6151,10 +6318,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       );
       return offers.length ? Math.min(...offers.map(([, p]) => p)) : null;
     });
-    series.push([day, ...values]);
+    const slabDay = timestamps[1].slice(0,10);
+    if (sticker && slabDay > day) {
+      series.push([day,values[0],columns[1]<0 ? null : archive?.rows.find(r=>r[0]===day)?.[columns[1]+1] ?? null]);
+      series.push([slabDay,null,values[1]]);
+    } else series.push([day, ...values]);
     applyDetail({ ...data, names, history: series });
     versions.forEach((button, i) => {
-      button.hidden = i !== 0 && !quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean);
+      button.hidden = !sticker && (i !== 0 || quotes.some(Boolean)) && !quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean);
     });
   }
   const archive = load('history/' + weapon).catch(() => null);

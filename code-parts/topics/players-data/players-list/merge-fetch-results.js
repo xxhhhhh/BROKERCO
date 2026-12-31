@@ -1,383 +1,136 @@
-// ============================================================================
-// File: code-parts/topics/players-data/players-list/merge-fetch-results.js
-//
-// Назначение:
-// - собрать результаты всех shard job после download-artifact
-// - скопировать per-player inventory json в рабочую папку репозитория
-// - объединить shard manifests из _workflow/shards
-// - записать финальные:
-//   - code-parts/topics/players-data/players-list/players.json
-//   - code-parts/topics/players-data/players-list/teams.json
-//
-// Ожидаемый вход:
-//   _downloaded/
-//     shard-0/
-//     shard-1/
-//     ...
-//
-// Каждый shard artifact может содержать:
-//   code-parts/topics/players-data/players-inventories/*.json
-//   _workflow/shards/players-shard-X-of-Y.json
-//   _workflow/shards/teams-shard-X-of-Y.json
-//
-// Liquipedia artifact можно тоже скачать в _downloaded, но этот merge-скрипт
-// финальные lists строит именно из shard manifests.
-// ============================================================================
+// Run from the repository root after actions/download-artifact.
+// Each worker exports one manifest and only its own Steam inventory files.
+// Resolve profiles and rosters from the checkout used for publishing, because
+// a transfer or a corrected Steam account can land while Steam is being read.
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const {
+  safeSlug, loadPlayersSource, buildTeamsDocument, teamsListsAreEqual,
+} = require("../fetch-players-inventories.js");
 
-const fs = require("fs/promises");
-const path = require("path");
+const root = process.cwd();
+const downloads = path.join(root, "_downloaded");
+const data = "code-parts/topics/players-data";
+const inventories = data + "/players-inventories";
+const indexFile = data + "/players-list/players.json";
+const teamsFile = data + "/players-list/teams.json";
 
-const ROOT = process.cwd();
-
-const DOWNLOADED_DIR = path.join(ROOT, "_downloaded");
-
-const PLAYERS_LIST_DIR = path.join(
-  ROOT,
-  "code-parts",
-  "topics",
-  "players-data",
-  "players-list"
-);
-
-const PLAYERS_INV_DIR = path.join(
-  ROOT,
-  "code-parts",
-  "topics",
-  "players-data",
-  "players-inventories"
-);
-
-const PLAYERS_LIST_FILE = path.join(PLAYERS_LIST_DIR, "players.json");
-const TEAMS_LIST_FILE = path.join(PLAYERS_LIST_DIR, "teams.json");
-
-function safeSlug(input) {
-  return (
-    String(input || "")
-      .trim()
-      .toLowerCase()
-      .replace(/['"`]/g, "")
-      .replace(/[^a-z0-9]+/gi, "-")
-      .replace(/^-+|-+$/g, "") || "player"
-  );
-}
-
-async function ensureDir(dir) {
-  await fs.mkdir(dir, { recursive: true });
-}
-
-async function readJsonSafe(file) {
+async function readJson(file, fallback) {
   try {
-    const txt = await fs.readFile(file, "utf8");
-    return JSON.parse(txt);
-  } catch {
-    return null;
+    return JSON.parse(await fs.readFile(file, "utf8"));
+  } catch (err) {
+    if (err.code === "ENOENT" && fallback !== undefined) return fallback;
+    throw err;
   }
 }
-
-async function writeJson(file, data) {
-  await fs.writeFile(file, JSON.stringify(data, null, 2), "utf8");
+async function writeJson(file, doc) {
+  await fs.writeFile(file, JSON.stringify(doc, null, 2), "utf8");
 }
 
-async function pathExists(file) {
-  try {
-    await fs.access(file);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-async function walkFiles(dir) {
-  const out = [];
-
-  async function walk(current) {
-    const entries = await fs.readdir(current, { withFileTypes: true });
-
-    for (const entry of entries) {
-      const full = path.join(current, entry.name);
-
-      if (entry.isDirectory()) {
-        await walk(full);
-        continue;
+async function collectShards(existing) {
+  const dirs = (await fs.readdir(downloads)).filter(name => /^shard-\d+$/.test(name));
+  if (!dirs.length) dirs.push(""); // A single artifact downloaded by name.
+  const indexes = new Set();
+  const updates = new Map();
+  for (const dir of dirs) {
+    const folder = path.join(downloads, dir);
+    const manifests = path.join(folder, "_workflow/shards");
+    const files = (await fs.readdir(manifests)).filter(f => /^players-shard-\d+-of-\d+\.json$/.test(f));
+    if (files.length !== 1) throw Error("Expected one player manifest in " + folder);
+    const doc = await readJson(path.join(manifests, files[0]));
+    const { shardIndex, shardTotal, players } = doc;
+    if (!Array.isArray(players) || shardTotal !== dirs.length || indexes.has(shardIndex)
+        || !Number.isInteger(shardIndex) || shardIndex < 0 || shardIndex >= shardTotal
+        || files[0] !== `players-shard-${shardIndex}-of-${shardTotal}.json`) {
+      throw Error("Incomplete or inconsistent inventory shards");
+    }
+    indexes.add(shardIndex);
+    // Previous runs exported an entire index for every shard. Only a single
+    // old shard can be safely replayed, and only for files actually present.
+    const legacy = doc.format === undefined && shardTotal === 1 && doc.mode === "inventory";
+    if (!legacy && doc.format !== 2) throw Error("Unsupported inventory manifest");
+    const base = legacy ? doc.updatedAt : doc.baseUpdatedAt;
+    if (existing.updatedAt && !(Date.parse(base) >= Date.parse(existing.updatedAt))) {
+      throw Error("Player index is newer than the inventory shard baseline");
+    }
+    const source = path.join(folder, "_artifact", inventories);
+    const available = legacy ? new Set(await fs.readdir(source)) : null;
+    for (const row of players) {
+      const slug = row.slug;
+      if (!slug || slug !== safeSlug(row.nickname) || updates.has(slug)) {
+        throw Error("Invalid or duplicate inventory row: " + slug);
       }
-
-      if (entry.isFile()) {
-        out.push(full);
-      }
+      if (legacy && !available.has(slug + ".json")) continue;
+      updates.set(slug, { row, file: path.join(source, slug + ".json") });
     }
   }
-
-  if (!(await pathExists(dir))) {
-    return out;
-  }
-
-  await walk(dir);
-  return out;
-}
-
-function normalizeExistingPlayersListDoc(doc) {
-  if (!doc || typeof doc !== "object") {
-    return {
-      updatedAt: "",
-      count: 0,
-      successCount: 0,
-      failedCount: 0,
-      players: [],
-    };
-  }
-
-  return {
-    updatedAt: String(doc.updatedAt || ""),
-    count: Number(doc.count || 0),
-    successCount: Number(doc.successCount || 0),
-    failedCount: Number(doc.failedCount || 0),
-    players: Array.isArray(doc.players) ? doc.players : [],
-  };
-}
-
-function normalizeExistingTeamsDoc(doc) {
-  if (!doc || typeof doc !== "object" || !Array.isArray(doc.teams)) {
-    return {
-      updatedAt: "",
-      count: 0,
-      teams: [],
-    };
-  }
-
-  return {
-    updatedAt: String(doc.updatedAt || ""),
-    count: Number(doc.count || 0),
-    teams: Array.isArray(doc.teams) ? doc.teams : [],
-  };
-}
-
-function mergePlayersList(existingPlayers, updatedPlayers) {
-  const bySlug = new Map();
-
-  for (const p of Array.isArray(existingPlayers) ? existingPlayers : []) {
-    const slug = String(p?.slug || safeSlug(p?.nickname || ""));
-    if (!slug) continue;
-    bySlug.set(slug, p);
-  }
-
-  for (const p of Array.isArray(updatedPlayers) ? updatedPlayers : []) {
-    const slug = String(p?.slug || safeSlug(p?.nickname || ""));
-    if (!slug) continue;
-    bySlug.set(slug, p);
-  }
-
-  const merged = [...bySlug.values()];
-
-  merged.sort((a, b) => {
-    const na = String(a?.nickname || "");
-    const nb = String(b?.nickname || "");
-    return na.localeCompare(nb, "en", {
-      sensitivity: "base",
-      numeric: true,
-    });
-  });
-
-  return merged;
-}
-
-function mergeTeamPlayers(existingPlayers, updatedPlayers) {
-  const bySlug = new Map();
-
-  for (const p of Array.isArray(existingPlayers) ? existingPlayers : []) {
-    const slug = String(p?.slug || safeSlug(p?.nickname || ""));
-    if (!slug) continue;
-    bySlug.set(slug, p);
-  }
-
-  for (const p of Array.isArray(updatedPlayers) ? updatedPlayers : []) {
-    const slug = String(p?.slug || safeSlug(p?.nickname || ""));
-    if (!slug) continue;
-    bySlug.set(slug, p);
-  }
-
-  const merged = [...bySlug.values()];
-
-  merged.sort((a, b) =>
-    String(a?.nickname || "").localeCompare(String(b?.nickname || ""), "en", {
-      sensitivity: "base",
-      numeric: true,
-    })
-  );
-
-  return merged;
-}
-
-function mergeTeamsList(existingTeams, updatedTeams) {
-  const bySlug = new Map();
-
-  for (const t of Array.isArray(existingTeams) ? existingTeams : []) {
-    const slug = String(t?.slug || safeSlug(t?.team || ""));
-    if (!slug) continue;
-    bySlug.set(slug, t);
-  }
-
-  for (const t of Array.isArray(updatedTeams) ? updatedTeams : []) {
-    const slug = String(t?.slug || safeSlug(t?.team || ""));
-    if (!slug) continue;
-
-    const prev = bySlug.get(slug);
-    if (!prev) {
-      bySlug.set(slug, t);
-      continue;
-    }
-
-    bySlug.set(slug, {
-      ...prev,
-      ...t,
-      players: mergeTeamPlayers(prev.players || [], t.players || []),
-    });
-  }
-
-  const merged = [...bySlug.values()];
-
-  merged.sort((a, b) =>
-    String(a?.team || "").localeCompare(String(b?.team || ""), "en", {
-      sensitivity: "base",
-      numeric: true,
-    })
-  );
-
-  return merged;
-}
-
-function isPlayersShardFile(file) {
-  const base = path.basename(file);
-  return /^players-shard-\d+-of-\d+\.json$/i.test(base);
-}
-
-function isTeamsShardFile(file) {
-  const base = path.basename(file);
-  return /^teams-shard-\d+-of-\d+\.json$/i.test(base);
-}
-
-function isInventoryJsonFile(file) {
-  return (
-    file.endsWith(".json") &&
-    file.includes(
-      path.join(
-        "code-parts",
-        "topics",
-        "players-data",
-        "players-inventories"
-      )
-    )
-  );
-}
-
-async function copyInventoriesFromArtifacts() {
-  await ensureDir(PLAYERS_INV_DIR);
-
-  const files = await walkFiles(DOWNLOADED_DIR);
-  const inventoryFiles = files.filter(isInventoryJsonFile);
-
-  let copied = 0;
-
-  for (const sourceFile of inventoryFiles) {
-    const fileName = path.basename(sourceFile);
-    const targetFile = path.join(PLAYERS_INV_DIR, fileName);
-
-    await fs.copyFile(sourceFile, targetFile);
-    copied++;
-  }
-
-  return copied;
-}
-
-async function collectShardDocs() {
-  const files = await walkFiles(DOWNLOADED_DIR);
-
-  const playersShardFiles = files.filter(isPlayersShardFile);
-  const teamsShardFiles = files.filter(isTeamsShardFile);
-
-  const playersDocs = [];
-  const teamsDocs = [];
-
-  for (const file of playersShardFiles) {
-    const doc = await readJsonSafe(file);
-    if (doc && Array.isArray(doc.players)) {
-      playersDocs.push({ file, doc });
-    }
-  }
-
-  for (const file of teamsShardFiles) {
-    const doc = await readJsonSafe(file);
-    if (doc && Array.isArray(doc.teams)) {
-      teamsDocs.push({ file, doc });
-    }
-  }
-
-  playersDocs.sort((a, b) => a.file.localeCompare(b.file, "en"));
-  teamsDocs.sort((a, b) => a.file.localeCompare(b.file, "en"));
-
-  return { playersDocs, teamsDocs };
+  return updates;
 }
 
 async function main() {
-  if (!(await pathExists(DOWNLOADED_DIR))) {
-    throw new Error(`Downloaded artifacts directory not found: ${DOWNLOADED_DIR}`);
+  const existing = await readJson(indexFile, { players: [] });
+  const updates = await collectShards(existing);
+  if (!updates.size) {
+    console.log("[MERGE] No matching inventory files");
+    return;
+  }
+  const profiles = await loadPlayersSource(data + "/players-list/fetch-players.json");
+  const bySlug = new Map(profiles.map(p => [safeSlug(p.nickname), p]));
+  if (bySlug.size !== profiles.length) throw Error("Duplicate nickname slug in player source");
+  const index = new Map(existing.players.map(p => [p.slug, p]));
+  const writes = new Map();
+  for (const [slug, { row, file }] of updates) {
+    const profile = bySlug.get(slug);
+    if (!profile || profile.steamid64 !== row.steamid64) {
+      console.warn("[MERGE] Player removed or Steam account changed, skipping", slug);
+      continue;
+    }
+    const inv = await readJson(file);
+    if (inv.slug !== slug || !Array.isArray(inv.items) ||
+        (row.steamid64 && inv.steamid64 !== row.steamid64)) {
+      throw Error("Inventory and manifest disagree for " + slug);
+    }
+    const target = path.join(inventories, slug + ".json");
+    const current = await readJson(target, null);
+    if (current?.updatedAt && !(Date.parse(inv.updatedAt) >= Date.parse(current.updatedAt))) {
+      console.warn("[MERGE] Preserving newer inventory for", slug);
+      continue;
+    }
+    const identity = {
+      nickname: profile.nickname,
+      real_nickname: profile.real_nickname || profile.nickname,
+      team: profile.team,
+      isContentCreator: profile.isContentCreator,
+    };
+    Object.assign(inv, identity);
+    for (const field of ["name", "nationality", "born", "twitch", "faceit"]) {
+      inv[field] = profile[field] || current?.[field] || inv[field] || "";
+    }
+    if (JSON.stringify(inv) !== JSON.stringify(current)) writes.set(target, inv);
+    index.set(slug, { ...index.get(slug), ...row, ...identity, updatedAt: inv.updatedAt });
   }
 
-  await ensureDir(PLAYERS_LIST_DIR);
-  await ensureDir(PLAYERS_INV_DIR);
-
-  const existingPlayersListDoc = normalizeExistingPlayersListDoc(
-    await readJsonSafe(PLAYERS_LIST_FILE)
-  );
-
-  const existingTeamsDoc = normalizeExistingTeamsDoc(
-    await readJsonSafe(TEAMS_LIST_FILE)
-  );
-
-  const copiedInventoryCount = await copyInventoriesFromArtifacts();
-  const { playersDocs, teamsDocs } = await collectShardDocs();
-
-  if (!playersDocs.length) {
-    throw new Error("No players shard manifests found in downloaded artifacts");
-  }
-
-  let mergedPlayers = existingPlayersListDoc.players || [];
-  for (const { doc } of playersDocs) {
-    mergedPlayers = mergePlayersList(mergedPlayers, doc.players || []);
-  }
-
-  let mergedTeams = existingTeamsDoc.teams || [];
-  for (const { doc } of teamsDocs) {
-    mergedTeams = mergeTeamsList(mergedTeams, doc.teams || []);
-  }
-
-  const finalPlayersListDoc = {
+  const players = [...index.values()].sort((a, b) =>
+    a.nickname.localeCompare(b.nickname, "en", { sensitivity: "base", numeric: true }));
+  const successCount = players.filter(p => p.fetchOk).length;
+  const previous = await readJson(teamsFile, { teams: [] });
+  const teams = await buildTeamsDocument(profiles, root, {
+    existingTeamsDoc: previous, mergeWithExisting: false,
+  });
+  await fs.mkdir(inventories, { recursive: true });
+  for (const [file, doc] of writes) await writeJson(file, doc);
+  if (!teamsListsAreEqual(previous.teams, teams.teams)) await writeJson(teamsFile, teams);
+  await writeJson(indexFile, {
     updatedAt: new Date().toISOString(),
-    count: mergedPlayers.length,
-    successCount: mergedPlayers.filter((p) => p?.fetchOk).length,
-    failedCount: mergedPlayers.filter((p) => !p?.fetchOk).length,
-    players: mergedPlayers,
-  };
-
-  const finalTeamsListDoc = {
-    updatedAt: new Date().toISOString(),
-    count: mergedTeams.length,
-    teams: mergedTeams,
-  };
-
-  await writeJson(PLAYERS_LIST_FILE, finalPlayersListDoc);
-  await writeJson(TEAMS_LIST_FILE, finalTeamsListDoc);
-
-  console.log(`[MERGE] copied inventory files: ${copiedInventoryCount}`);
-  console.log(`[MERGE] players shard docs: ${playersDocs.length}`);
-  console.log(`[MERGE] teams shard docs: ${teamsDocs.length}`);
-  console.log(
-    `[MERGE DONE] players=${finalPlayersListDoc.count}, success=${finalPlayersListDoc.successCount}, failed=${finalPlayersListDoc.failedCount}, teams=${finalTeamsListDoc.count}`
-  );
-  console.log(`[MERGE OUT] ${PLAYERS_LIST_FILE}`);
-  console.log(`[MERGE OUT] ${TEAMS_LIST_FILE}`);
+    count: players.length,
+    successCount,
+    failedCount: players.length - successCount,
+    players,
+  });
+  console.log(`[MERGE] updated files=${writes.size}, players=${players.length}, success=${successCount}, failed=${players.length - successCount}`);
 }
 
-main().catch((err) => {
+main().catch(err => {
   console.error("[MERGE FATAL]", err);
-  process.exit(1);
+  process.exitCode = 1;
 });
