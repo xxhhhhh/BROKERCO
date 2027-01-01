@@ -11963,14 +11963,15 @@ div#results {
 }
 
 .topic-switcher {
-    background: var(--darkygray);
+    border: 0;
+    padding: 0;
+    font-family: inherit;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     background: var(--icongradient);
-    color: #ce203d;
+    color: var(--text-darkgray);
     position: relative;
     width: 24px;
     height: 24px;
@@ -11978,18 +11979,14 @@ div#results {
     user-select: none;
     font-weight: 600;
     font-size: 15px;
-    /* border: 1px solid #4c0c16; */
-    transition: all .15s ease-in-out;
-
+    transition: color .15s ease, transform .15s ease;
     cursor: pointer;
-
-    filter: grayscale(1);
 }
 
 .topic-switcher:hover,
 .topic-switcher.active {
     transform: scale(1.05);
-    filter: grayscale(0);
+    color: #fff;
 }
 
 .topic-line-icon {
@@ -12025,17 +12022,13 @@ div#results {
 
 .topic-inventory-showcase {
     display: grid;
-    width: 734px;
-    width: 643px;
+    align-items: center;
+    min-width: 0;
+    flex: 1 1 643px;
     background: var(--darkgray);
     border-radius: var(--main-border);
     transition: all .15s ease-in-out;
     position: relative;
-}
-
-.topic-inventory-showcase .box-skins {
-    transition: all .15s ease-in-out;
-    opacity: 0;
 }
 
 .topic-inventory-showcase:hover {
@@ -12096,7 +12089,8 @@ div#results {
 
 .topic-line .topic-box.player-box {
     height: auto;
-    flex: unset;
+    flex: none;
+    min-width: 238px;
     display: flex;
     flex-direction: row;
     width: auto;
@@ -12136,7 +12130,6 @@ div#results {
     left: 50%;
 }
 
-.topic-line .player-nickname,
 .topic-line .player-name,
 .topic-line .player-team {
     display: none;
@@ -12177,10 +12170,11 @@ div#results {
 }
 
 .topic-line .players-box .player .player-photo {
-    opacity: .3;
+    opacity: .55;
     filter: grayscale(1);
     display: flex;
     justify-content: center;
+    transition: filter .2s, opacity .2s;
 }
 
 
@@ -12202,49 +12196,140 @@ div#results {
     display: none;
 }
 
-[data-home-inventory-showcase].topic-home-loading,
-[data-home-inventory-showcase].topic-home-initializing {
-  pointer-events: none;
+/* The first player and craft are fully rendered even before the scripts run. */
+[data-home-crafts-block] .topic-home-craft-slide[hidden] {
+    display: none;
 }
 
-[data-home-inventory-showcase].topic-home-ready .box-skins {
-  opacity: 1;
+[data-home-crafts-block] .topic-home-craft-slide .topic-box {
+    opacity: 1 !important;
 }
 
-[data-home-player-box].topic-home-switching .logobg,
-/* [data-home-player-box].topic-home-reveal .logobg, */
-[data-home-crafts-block].topic-home-switching .topic-grandbox,
-/* [data-home-crafts-block].topic-home-reveal .topic-grandbox, */
-.topic-home-craft-slide.topic-home-switching,
-.topic-home-craft-slide.topic-home-reveal {
-  animation: topic-home-show .4s ease;
+/* Clip the portrait edge even at fractional hover scales. */
+[data-home-player-link] {
+    mask-image: linear-gradient(black calc(100% - 12px), transparent calc(100% - 2px));
 }
 
-[data-home-inventory-showcase].topic-home-reveal,
-[data-home-inventory-showcase].topic-home-switching {
-  animation: topic-home-show-inv .4s ease;
+/* Keep the shading pinned to the portrait while the nickname slides in. */
+[data-home-player-link]::before {
+    content: "";
+    position: absolute;
+    inset: auto -1px -1px;
+    height: 65px;
+    background: linear-gradient(transparent, var(--darkgray) 98%);
+    z-index: 11;
+    pointer-events: none;
 }
 
-@keyframes topic-home-show {
-  from {
-    transform: scale(1.06);
-  }
-
-  to {
-    transform: translateY(0);
-  }
+[data-home-player-link] .player-nickname {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: absolute;
+    left: 13px;
+    bottom: 10px;
+    z-index: 12;
+    color: #fff;
+    font-weight: 600;
+    font-size: 16px;
 }
 
-@keyframes topic-home-show-inv {
-  from {
-    transform: scale(1.03);
-  }
-
-  to {
-    transform: translateY(0);
-  }
+[data-home-player-link] .player-nickname::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    opacity: .65;
 }
 
+.topic-line .players-box .player.active .player-photo {
+    filter: none;
+    opacity: 1;
+}
+
+[data-home-crafts-block] .topic-switcher.active {
+    background: var(--buttonbg);
+}
+
+[data-topic-home-line="showcase"] :is(button, a):focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -2px;
+}
+
+@media screen and (max-width: 1280px) {
+    .topic-line[data-topic-home-line="showcase"] {
+        display: grid;
+        width: min(100%, 643px);
+        grid-template-columns: minmax(238px, 1fr) minmax(0, 1.25fr);
+        gap: 10px;
+    }
+
+    [data-topic-home-line="showcase"] .topic-line-icon {
+        top: 4px;
+        left: 4px;
+        width: 36px;
+        height: 36px;
+    }
+
+    [data-home-player-box] [data-home-player-link] {
+        flex: 1;
+    }
+
+    [data-home-player-link] [data-home-player-main-image] {
+        left: calc(50% - 90px);
+    }
+
+    [data-home-inventory-showcase] {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+    }
+
+    [data-home-inventory-showcase] .box-skins {
+        width: 100%;
+        margin: 0 !important;
+    }
+
+    [data-home-crafts-block] .topic-home-craft-slide.sticker .topic-box {
+        width: 100%;
+    }
+
+    [data-home-crafts-block] .topic-sticker-crafts-switch {
+        height: 100%;
+        width: 46px;
+        gap: 4px;
+    }
+
+    [data-home-crafts-block] .topic-switcher {
+        width: 38px;
+        height: 40px;
+    }
+
+    .topic-line[data-topic-home-line="showcase"] > :hover {
+        transform: none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .topic-line[data-topic-home-line="showcase"] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .topic-inventory-showcase .box-skins.solo .box-skins-list {
+        gap: 3px;
+        margin: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-topic-home-line="showcase"] * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
 
 .topic-box.maestro {
     /* width: 30.3%;

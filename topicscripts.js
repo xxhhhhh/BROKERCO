@@ -54,6 +54,21 @@ function skinWearPriceRange(entries) {
   return { min, best: best ?? min };
 }
 
+// An inventory may predate the team logo. Use the actual image once it loads.
+function watchPlayerLogo(img) {
+  const update = () => {
+    const status = img.parentElement;
+    if (status?.classList.contains("player-status")) {
+      status.classList.toggle("unknown", !img.naturalWidth);
+    }
+  };
+  if (img.complete) update();
+  else {
+    img.addEventListener("load", update, { once: true });
+    img.addEventListener("error", update, { once: true });
+  }
+}
+
 $(document).ready(function () {
   const currentPath = window.location.pathname;
   if (
@@ -184,21 +199,6 @@ $(document).ready(function () {
       }
     }
     addMoreCraftsLink();
-
-// An inventory may predate the team logo. Use the actual image once it loads.
-function watchPlayerLogo(img) {
-  const update = () => {
-    const status = img.parentElement;
-    if (status?.classList.contains("player-status")) {
-      status.classList.toggle("unknown", !img.naturalWidth);
-    }
-  };
-  if (img.complete) update();
-  else {
-    img.addEventListener("load", update, { once: true });
-    img.addEventListener("error", update, { once: true });
-  }
-}
 
 const REC_JSON_PATH = "/code-parts/topics/topics-recs.json";
 const REC_BOX_MODE = 2; // 0 = off, 1 = classic, 2 = classic + gamba, 3 = gamba only
@@ -4952,852 +4952,149 @@ document.addEventListener('DOMContentLoaded', async () => {
     1000,
     Number(showcaseLine.getAttribute("data-craft-interval")) || 13000
   );
-  const INVENTORY_LIMIT = Math.max(
-    1,
-    Number(showcaseLine.getAttribute("data-inventory-limit")) || 14
-  );
-
-  const inventoryHtmlCache = new Map();
-  const inventoryPromiseCache = new Map();
-  const transientClassTimers = new WeakMap();
-
-  const LOCAL_STATIC_HOSTS = new Set([
-    "localhost",
-    "127.0.0.1",
-    "0.0.0.0",
-    "::1"
-  ]);
-  let priceIndexPromise = null;
-  let playerTimer = null;
-  let craftTimer = null;
-  let playerRequestToken = 0;
-  let inventoryHasRendered = false;
-  let craftHasRendered = false;
-
-  function pulseTopicHomeClass(el, className, duration = 700) {
-    if (!el || !className) return;
-
-    let timers = transientClassTimers.get(el);
-
-    if (!timers) {
-      timers = new Map();
-      transientClassTimers.set(el, timers);
-    }
-
-    const previousTimer = timers.get(className);
-
-    if (previousTimer) {
-      clearTimeout(previousTimer);
-    }
-
-    // Снимаем класс, чтобы CSS-анимация могла запускаться повторно
-    el.classList.remove(className);
-
-    // force reflow
-    void el.offsetWidth;
-
-    el.classList.add(className);
-
-    const timer = setTimeout(() => {
-      el.classList.remove(className);
-      timers.delete(className);
-    }, duration);
-
-    timers.set(className, timer);
-  }
-
-
-  function setInventoryLoading(isLoading, { initial = false } = {}) {
-    if (!inventoryShowcase) return;
-
-    inventoryShowcase.classList.toggle(
-      "topic-home-loading",
-      isLoading
-    );
-
-    inventoryShowcase.classList.toggle(
-      "topic-home-initializing",
-      isLoading && initial
-    );
-
-    if (isLoading) {
-      inventoryShowcase.classList.remove("topic-home-ready");
+  // The generator already picks the most valuable items for each player. Keep
+  // the first grid intact and switch portrait + inventory in the same frame.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const templates = new Map();
+  for (const template of showcaseLine.querySelectorAll("template.topic-home-player-inventory")) {
+    if (template.content.querySelector(".skin")) {
+      templates.set(template.dataset.playerSlug, template.content);
     }
   }
 
-
-  function revealInventory({ initial = false } = {}) {
-    if (!inventoryShowcase) return;
-
-    inventoryShowcase.classList.remove(
-      "topic-home-loading",
-      "topic-home-initializing"
-    );
-
-    inventoryShowcase.classList.add("topic-home-ready");
-
-    pulseTopicHomeClass(
-      inventoryShowcase,
-      "topic-home-reveal"
-    );
-
-    if (!initial) {
-      pulseTopicHomeClass(
-        inventoryShowcase,
-        "topic-home-switching"
-      );
+  function enter(element, from, delay = 0, duration = 320) {
+    if (reducedMotion.matches || !element?.animate) return;
+    // Individual transforms preserve the portrait crop and weapon rotation.
+    for (const animation of element.getAnimations()) {
+      if (animation.id === "wiki-enter") animation.cancel();
     }
-  }
-
-  function normalizePriceName(value) {
-    return String(value || "")
-      .replace(/^★\s*/, "")
-      .replace(/StatTrak™/gi, "StatTrak")
-      .replace(/[™®]/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function normalizePriceKey(value) {
-    return normalizePriceName(value).toLowerCase();
-  }
-
-  function numberOrNull(value) {
-    const n = Number(value);
-    return Number.isFinite(n) ? n : null;
-  }
-
-  function getSkinVisibleName(skinEl) {
-    return normalizePriceName(
-      skinEl.querySelector(".skin-desc-name")?.textContent ||
-      skinEl.querySelector("img")?.getAttribute("alt") ||
-      ""
-    );
-  }
-
-  function getSkinExistingPrice(skinEl) {
-    const direct = Number(skinEl.getAttribute("data-price-value"));
-    if (Number.isFinite(direct) && direct > 0) return direct;
-
-    const text = String(
-      skinEl.querySelector(".default-price-info")?.textContent ||
-      skinEl.querySelector(".skin-price-info")?.textContent ||
-      ""
-    ).replace(",", ".");
-
-    const m = text.match(/\d+(?:\.\d+)?/);
-    if (!m) return null;
-
-    const parsed = Number(m[0]);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-
-  function formatTopicHomePrice(min, max) {
-    const hasMin = Number.isFinite(min);
-    const hasMax = Number.isFinite(max);
-    if (!hasMin && !hasMax) return "";
-    if (hasMin && hasMax) {
-      return min === max
-        ? `${min.toFixed(2)}$`
-        : `${min.toFixed(2)}$ - ${max.toFixed(2)}$`;
-    }
-    return `${(hasMin ? min : max).toFixed(2)}$`;
-  }
-
-  async function getPriceIndex() {
-    if (priceIndexPromise) return priceIndexPromise;
-
-    priceIndexPromise = (async () => {
-      try {
-        const res = await fetch("/code-parts/topics/skins-data/skins-prices.json", {
-          cache: "force-cache",
-          headers: { Accept: "application/json" },
-        });
-        if (!res.ok) return null;
-
-        const json = await res.json();
-        const rows = Array.isArray(json) ? json : [];
-        const exact = new Map();
-        const partial = [];
-
-        for (const row of rows) {
-          const name = normalizePriceName(row?.name || "");
-          if (!name) continue;
-
-          const entry = {
-            name,
-            key: normalizePriceKey(name),
-            min: numberOrNull(row?.min_price ?? row?.price),
-            isSouvenir: /^Souvenir\b/i.test(name),
-            isStatTrak: /\bStatTrak\b/i.test(name),
-            isStickerSlab: /^Sticker Slab\s*\|/i.test(name),
-          };
-
-          if (!Number.isFinite(entry.min) || entry.min <= 0) continue;
-          if (!exact.has(entry.key)) exact.set(entry.key, []);
-          exact.get(entry.key).push(entry);
-          if (name.includes("|")) partial.push(entry);
-        }
-
-        return { exact, partialFor: createSkinPriceCandidates(partial, row => row.key) };
-      } catch {
-        return null;
-      }
-    })();
-
-    return priceIndexPromise;
-  }
-
-  function buildSkinPriceCandidates(skinEl) {
-    const name = getSkinVisibleName(skinEl);
-    if (!name) return [];
-
-    const weapon = String(skinEl.getAttribute("weapon") || "").toLowerCase();
-    const candidates = [name];
-
-    if (weapon.includes("sticker") && !/^Sticker\s*\|/i.test(name)) {
-      candidates.push(`Sticker | ${name}`);
-    }
-    if (weapon.includes("charm") && !/^Charm\s*\|/i.test(name)) {
-      candidates.push(`Charm | ${name}`);
-    }
-
-    return [...new Set(candidates.map(normalizePriceName).filter(Boolean))];
-  }
-
-  function findPriceMatchesForSkin(skinEl, index) {
-    if (!index) return [];
-
-    const accessory = normalizePriceName(accessoryPriceName(skinEl, getSkinVisibleName(skinEl)));
-    if (accessory) return (index.exact.get(normalizePriceKey(accessory)) || []).filter(row => row.name === accessory);
-    const candidates = buildSkinPriceCandidates(skinEl);
-    const matches = [];
-
-    for (const candidate of candidates) {
-      const key = normalizePriceKey(candidate);
-      const exact = index.exact.get(key);
-      if (exact?.length) {
-        matches.push(...exact.filter(row => !row.isStickerSlab));
-        continue;
-      }
-
-      for (const row of index.partialFor(key)) {
-        if (row.isStickerSlab) continue;
-        if (row.key.includes(key)) matches.push(row);
-      }
-    }
-
-    const seen = new Set();
-    return matches.filter(row => {
-      const key = `${row.key}|${row.min}`;
-      if (seen.has(key)) return false;
-      seen.add(key);
-      return true;
+    element.animate([from, { opacity: 1, translate: "0 0", scale: 1 }], {
+      id: "wiki-enter", duration, delay, fill: "backwards", easing: "cubic-bezier(.2,.8,.2,1)"
     });
   }
 
-  function applyResolvedPriceToSkin(skinEl, matches) {
-    if (!matches.length) return getSkinExistingPrice(skinEl);
-
-    const visibleName = getSkinVisibleName(skinEl);
-    const isSouvenirCard = /^Souvenir\b/i.test(visibleName);
-    const isStatTrakCard = /\bStatTrak\b/i.test(visibleName);
-    const edition = matches.filter(row => row.isStatTrak === isStatTrakCard);
-    const preferred = edition.filter(row => row.isSouvenir === isSouvenirCard);
-    const filtered = preferred.length || isSouvenirCard ? preferred : edition;
-    if (!filtered.length) return getSkinExistingPrice(skinEl);
-
-    const { min, best } = skinWearPriceRange(filtered);
-    const price = Number.isFinite(min) ? min : getSkinExistingPrice(skinEl);
-
-    if (Number.isFinite(price)) {
-      skinEl.setAttribute("data-price-value", String(price));
-    }
-
-    const priceText = formatTopicHomePrice(min, best);
-    if (priceText) {
-      let priceInfo = skinEl.querySelector(".skin-price-info");
-      if (!priceInfo) {
-        priceInfo = document.createElement("div");
-        priceInfo.className = "skin-price-info";
-        skinEl.appendChild(priceInfo);
-      }
-
-      let defaultPrice = priceInfo.querySelector(".default-price-info");
-      if (!defaultPrice) {
-        defaultPrice = document.createElement("div");
-        defaultPrice.className = "default-price-info";
-        priceInfo.prepend(defaultPrice);
-      }
-      defaultPrice.textContent = priceText;
-      priceInfo.classList.remove("loading");
-    }
-
-    return Number.isFinite(price) ? price : null;
-  }
-
-  async function rankInventorySkins(skinElements) {
-    const index = await getPriceIndex();
-
-    const ranked = skinElements.map((skinEl, order) => {
-      const matches = findPriceMatchesForSkin(skinEl, index);
-      const resolved = applyResolvedPriceToSkin(skinEl, matches);
-      const fallback = getSkinExistingPrice(skinEl);
-      const price = Number.isFinite(resolved) ? resolved : fallback;
-      return { skinEl, price, order };
+  function enterItems(list) {
+    list.querySelectorAll(".skin").forEach((item, index) => {
+      enter(item, { opacity: .25, translate: "0 7px", scale: .94 }, index * 14, 260);
     });
-
-    ranked.sort((a, b) => {
-      const ap = Number.isFinite(a.price) ? a.price : -Infinity;
-      const bp = Number.isFinite(b.price) ? b.price : -Infinity;
-      if (ap !== bp) return bp - ap;
-      return a.order - b.order;
-    });
-
-    return ranked.slice(0, INVENTORY_LIMIT).map(x => x.skinEl);
   }
 
-  function getTemplateSkins(slug) {
-    const templates = Array.from(
-      showcaseLine.querySelectorAll("template.topic-home-player-inventory[data-player-slug]")
-    );
-    const tpl = templates.find(
-      node => String(node.getAttribute("data-player-slug") || "").toLowerCase() === slug
-    );
-    if (!tpl) return [];
+  function showPlayer(button) {
+    const data = button.dataset;
+    const slug = data.playerSlug;
+    const items = templates.get(slug);
+    if (!items || !inventoryList || !playerBox || playerBox.dataset.playerSlug === slug) return;
 
-    return Array.from(tpl.content.querySelectorAll(".skin:not(.expander):not(.extra-list)"))
-      .map(node => node.cloneNode(true));
-  }
+    inventoryList.replaceChildren(items.cloneNode(true));
+    inventoryShowcase.dataset.playerSlug = playerBox.dataset.playerSlug = slug;
+    const portrait = playerBox.querySelector("[data-home-player-main-image]");
+    const link = playerBox.querySelector("[data-home-player-link]");
+    const nickname = playerBox.querySelector(".player-nickname");
+    const status = playerBox.querySelector(".player-status");
 
-  function addHtmlExtension(url) {
-    const raw = String(url || "").trim();
-
-    if (
-      !raw ||
-      /\.html?(?:[?#]|$)/i.test(raw)
-    ) {
-      return raw;
+    if (link) link.href = button.href;
+    if (portrait) {
+      portrait.src = data.playerImage;
+      portrait.alt = link ? "" : data.playerNickname;
     }
-
-    return raw.replace(/([?#].*)?$/, ".html$1");
-  }
-
-
-  function fetchCandidates(url) {
-    const raw = String(url || "").trim();
-
-    if (!raw) return [];
-
-    const htmlUrl = addHtmlExtension(raw);
-
-    // На localhost у нас физические *.html файлы.
-    // Поэтому сразу обращаемся к ним и не создаём лишний 404.
-    if (LOCAL_STATIC_HOSTS.has(window.location.hostname)) {
-      return [htmlUrl];
-    }
-
-    // На реальном сайте сначала clean URL.
-    // .html оставляем fallback на всякий случай.
-    return [...new Set([
-      raw,
-      htmlUrl
-    ])];
-  }
-
-  async function fetchInventoryPageHtml(url) {
-    for (const candidate of fetchCandidates(url)) {
-      try {
-        const res = await fetch(candidate, { cache: "force-cache" });
-        if (res.ok) return await res.text();
-      } catch {
-        // пробуем следующий вариант URL
-      }
-    }
-    return "";
-  }
-
-  async function buildInventoryHtmlForPlayer(button) {
-    const slug = String(button?.getAttribute("data-player-slug") || "")
-      .trim()
-      .toLowerCase();
-    if (!slug) return "";
-
-    if (inventoryHtmlCache.has(slug)) {
-      return inventoryHtmlCache.get(slug);
-    }
-    if (inventoryPromiseCache.has(slug)) {
-      return inventoryPromiseCache.get(slug);
-    }
-
-    const promise = (async () => {
-      let skins = [];
-      const href = button.getAttribute("data-player-href") || button.getAttribute("href") || "";
-      const html = await fetchInventoryPageHtml(href);
-
-      if (html) {
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        const sourceList = doc.querySelector(".box-skins-list");
-        if (sourceList) {
-          skins = Array.from(
-            sourceList.querySelectorAll(".skin:not(.expander):not(.extra-list)")
-          ).map(node => node.cloneNode(true));
-        }
-      }
-
-      if (!skins.length) {
-        skins = getTemplateSkins(slug);
-      }
-
-      if (!skins.length) return "";
-
-      const top = await rankInventorySkins(skins);
-      const htmlResult = top.map(node => node.outerHTML).join("");
-      inventoryHtmlCache.set(slug, htmlResult);
-      return htmlResult;
-    })().finally(() => {
-      inventoryPromiseCache.delete(slug);
-    });
-
-    inventoryPromiseCache.set(slug, promise);
-    return promise;
-  }
-
-  function normalizePlayerStatusSlug(value = "") {
-    return String(value || "")
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  }
-
-  function getPlayerStatusMeta(button, team, teamImage) {
-    const isContentCreator =
-      button.getAttribute("data-player-is-content-creator") === "true" ||
-      button.getAttribute("data-player-content-creator") === "true";
-
-    // Поддерживаем оба формата data-атрибутов.
-    let label =
-      button.getAttribute("data-player-status-alt") ||
-      button.getAttribute("data-player-status-label") ||
-      team ||
-      "";
-
-    if (!label && isContentCreator) {
-      label = "Content Creator";
-    }
-
-    const normalizedLabel = String(label || "").trim();
-    const labelSlug = normalizePlayerStatusSlug(normalizedLabel);
-
-    let image =
-      button.getAttribute("data-player-status-src") ||
-      button.getAttribute("data-player-status-image") ||
-      teamImage ||
-      "";
-
-    // Если src не записан в HTML, строим его для любой команды/статуса.
-    if (!image && labelSlug) {
-      image = `/img/skins/teams/${labelSlug}.webp`;
-    }
-
-    const className = ["content-creator", "free-agent", "retired"].includes(labelSlug) ? labelSlug : "";
-
-    const wrapperClassName =
-      button.getAttribute("data-player-status-wrapper") ||
-      button.getAttribute("data-player-status-wrapper-class") ||
-      "player-status";
-
-    return {
-      label: normalizedLabel,
-      image,
-      className,
-      wrapperClassName
-    };
-  }
-
-  function updatePlayerMeta(button) {
-    if (!playerBox || !button) return;
-
-    const slug = String(button.getAttribute("data-player-slug") || "").trim();
-    const nickname = button.getAttribute("data-player-nickname") || button.getAttribute("data-title") || slug;
-    const realName = button.getAttribute("data-player-name") || "";
-    const rawTeam = button.getAttribute("data-player-team") || "";
-    const image = button.getAttribute("data-player-image") || "";
-    const teamImage = button.getAttribute("data-player-team-image") || "";
-
-    const statusMeta = getPlayerStatusMeta(button, rawTeam, teamImage);
-    const team = rawTeam || statusMeta.label || "";
-
-    playerBox.setAttribute("data-player-slug", slug);
-
-    // playerBox остаётся div: при переключении игрока href обратно не добавляем.
-    playerBox.removeAttribute("href");
-
-    const mainImage = playerBox.querySelector("[data-home-player-main-image]");
-    if (mainImage && image) {
-      mainImage.src = image;
-      mainImage.alt = `${nickname} Photo`;
-    }
-
-    const nicknameEl = playerBox.querySelector(".player-nickname");
-    const nameEl = playerBox.querySelector(".player-name");
-    const teamEl = playerBox.querySelector(".player-team");
-    const statusEl = playerBox.querySelector(".player-status");
-
-    if (nicknameEl) nicknameEl.textContent = nickname;
-    if (nameEl) nameEl.textContent = realName;
-    if (teamEl) teamEl.textContent = team;
-
-    if (statusEl) {
-      statusEl.className = statusMeta.wrapperClassName || "player-status";
-      statusEl.replaceChildren();
-
-      if (statusMeta.label && statusMeta.image) {
-        const img = document.createElement("img");
-
-        img.alt = statusMeta.label;
-        if (statusMeta.className) img.className = statusMeta.className;
-        img.src = statusMeta.image;
-        statusEl.appendChild(img);
+    if (nickname) nickname.textContent = data.playerNickname;
+    playerBox.querySelector(".player-name").textContent = data.playerName;
+    playerBox.querySelector(".player-team").textContent = data.playerTeam;
+    if (status) {
+      status.className = data.playerStatusWrapper || "player-status";
+      status.replaceChildren();
+      if (data.playerStatusSrc) {
+        const img = new Image();
+        img.alt = data.playerStatusAlt || data.playerTeam;
+        if (data.playerStatusClass) img.className = data.playerStatusClass;
+        img.src = data.playerStatusSrc;
+        status.append(img);
         watchPlayerLogo(img);
       }
     }
 
-    playerButtons.forEach(other => {
-      const active = other === button;
-      other.classList.toggle("active", active);
-      const photo = other.querySelector(".player-photo");
-      if (photo) {
-        if (active) {
-          photo.style.filter = "grayscale(0)";
-          photo.style.opacity = "1";
-        } else {
-          photo.style.removeProperty("filter");
-          photo.style.removeProperty("opacity");
-        }
-      }
-    });
-  }
-
-  async function showPlayerByButton(
-    button,
-    { initial = false } = {}
-  ) {
-    if (!button) return;
-
-    const slug = String(
-      button.getAttribute("data-player-slug") || ""
-    )
-      .trim()
-      .toLowerCase();
-
-    if (!slug) return;
-
-    const token = ++playerRequestToken;
-
-    const isInitialRender =
-      initial ||
-      !inventoryHasRendered;
-
-    // Сразу обновляем информацию об игроке
-    updatePlayerMeta(button);
-
-    // Класс для анимации player-box
-    pulseTopicHomeClass(
-      playerBox,
-      isInitialRender
-        ? "topic-home-reveal"
-        : "topic-home-switching"
-    );
-
-    // Старый / временный инвентарь скрываем,
-    // пока не будет полностью готов правильный top-14
-    setInventoryLoading(
-      true,
-      {
-        initial: isInitialRender
-      }
-    );
-
-    const html = await buildInventoryHtmlForPlayer(button);
-
-    // Пока шёл fetch пользователь мог уже выбрать
-    // другого игрока. Старый запрос тогда игнорируем.
-    if (token !== playerRequestToken) {
-      return;
+    for (const other of playerButtons) {
+      other.classList.toggle("active", other === button);
+      other.setAttribute("aria-current", String(other === button));
     }
-
-    if (
-      !html ||
-      !inventoryList
-    ) {
-      setInventoryLoading(false);
-
-      if (inventoryShowcase) {
-        inventoryShowcase.classList.add(
-          "topic-home-ready"
-        );
-      }
-
-      return;
-    }
-
-    // Только теперь вставляем полностью готовый
-    // и отсортированный инвентарь
-    inventoryList.innerHTML = html;
-
-    inventoryList
-      .querySelectorAll("img")
-      .forEach(img => {
-        if (img.complete) {
-          img.classList.add("imported");
-        } else {
-          img.addEventListener(
-            "load",
-            () => {
-              img.classList.add("imported");
-            },
-            {
-              once: true
-            }
-          );
-        }
-      });
-
-    inventoryHasRendered = true;
-
-    revealInventory({
-      initial: isInitialRender
-    });
-  }
-
-  function currentPlayerIndex() {
-    const slug = String(playerBox?.getAttribute("data-player-slug") || "").toLowerCase();
-    const idx = playerButtons.findIndex(
-      button => String(button.getAttribute("data-player-slug") || "").toLowerCase() === slug
-    );
-    return idx >= 0 ? idx : 0;
-  }
-
-  function stopPlayerTimer() {
-    if (playerTimer) {
-      clearInterval(playerTimer);
-    }
-
-    playerTimer = null;
-  }
-
-
-  function isPlayerAutoSwitchPaused() {
-    return Boolean(
-      playerBox?.matches(":hover") ||
-      inventoryShowcase?.matches(":hover")
-    );
-  }
-
-
-  function startPlayerTimer() {
-    stopPlayerTimer();
-
-    if (
-      playerButtons.length < 2 ||
-      isPlayerAutoSwitchPaused()
-    ) {
-      return;
-    }
-
-    playerTimer = setInterval(() => {
-      // Дополнительная проверка на случай,
-      // если hover появился уже после старта interval
-      if (isPlayerAutoSwitchPaused()) {
-        stopPlayerTimer();
-        return;
-      }
-
-      const next =
-        (currentPlayerIndex() + 1) %
-        playerButtons.length;
-
-      showPlayerByButton(
-        playerButtons[next]
-      );
-    }, PLAYER_INTERVAL);
-  }
-
-
-  function pausePlayerAutoSwitch() {
-    stopPlayerTimer();
-  }
-
-
-  function resumePlayerAutoSwitch() {
-    // mouseleave player-box может одновременно
-    // означать mouseenter inventory showcase,
-    // поэтому проверяем hover уже на следующем кадре
-    requestAnimationFrame(() => {
-      if (!isPlayerAutoSwitchPaused()) {
-        startPlayerTimer();
-      }
-    });
-  }
-
-  if (playerBox && playerButtons.length) {
-    playerButtons.forEach(button => {
-      button.addEventListener("mouseenter", () => {
-        showPlayerByButton(button);
-      });
-
-      // На главной topic hover переключает витрину, поэтому переход по клику оставляем обычным.
-      button.addEventListener("focus", () => {
-        showPlayerByButton(button);
-      });
-    });
-
-  [
-    playerBox,
-    inventoryShowcase
-  ]
-    .filter(Boolean)
-    .forEach(area => {
-      area.addEventListener(
-        "mouseenter",
-        pausePlayerAutoSwitch
-      );
-
-      area.addEventListener(
-        "mouseleave",
-        resumePlayerAutoSwitch
-      );
-    });
-
-
-  const initial =
-    playerButtons[currentPlayerIndex()] ||
-    playerButtons[0];
-
-  if (initial) {
-    showPlayerByButton(
-      initial,
-      {
-        initial: true
-      }
-    );
-  }
-
-  startPlayerTimer();
+    enter(portrait, { opacity: .35, translate: "-12px 0", scale: .97 });
+    enter(nickname, { opacity: .2, translate: "0 5px" }, 45);
+    enterItems(inventoryList);
   }
 
   function showCraft(index) {
-    if (!craftSlides.length) return;
-
-    const normalized =
-      (
-        (Number(index) || 0) %
-        craftSlides.length +
-        craftSlides.length
-      ) %
-      craftSlides.length;
-
-    const isInitialRender =
-      !craftHasRendered;
-
-    craftSlides.forEach((slide, i) => {
-      const active =
-        i === normalized;
-
-      slide.hidden =
-        !active;
-
-      slide.classList.toggle(
-        "visible",
-        active
-      );
-
-      slide.classList.toggle(
-        "active",
-        active
-      );
+    const current = craftSlides[index];
+    if (!current || !current.hidden) return;
+    craftSlides.forEach(slide => {
+      slide.hidden = slide !== current;
+      slide.classList.toggle("visible", slide === current);
     });
-
-    craftSwitchers.forEach((switcher, i) => {
-      switcher.classList.toggle(
-        "active",
-        i === normalized
-      );
-
-      switcher.classList.toggle(
-        "disabled",
-        i >= craftSlides.length
-      );
-
-      switcher.setAttribute(
-        "aria-disabled",
-        i >= craftSlides.length
-          ? "true"
-          : "false"
-      );
+    craftSwitchers.forEach((button, i) => {
+      button.classList.toggle("active", i === index);
+      button.setAttribute("aria-pressed", String(i === index));
     });
-
-
-    const activeSlide =
-      craftSlides[normalized];
-
-    const transitionClass =
-      isInitialRender
-        ? "topic-home-reveal"
-        : "topic-home-switching";
-
-
-    // Класс на весь craft-блок
-    pulseTopicHomeClass(
-      craftBlock,
-      transitionClass
-    );
-
-    // И одновременно на конкретный появившийся craft
-    pulseTopicHomeClass(
-      activeSlide,
-      transitionClass
-    );
-
-    craftHasRendered = true;
+    enter(current.querySelector(".logobg img"), { opacity: .25, translate: "18px 0", scale: .92 }, 0, 380);
+    enter(current.querySelector(".section.first"), { opacity: .25, translate: "0 6px" }, 40);
+    enterItems(current);
   }
 
-  function currentCraftIndex() {
-    const idx = craftSlides.findIndex(slide => !slide.hidden && slide.classList.contains("visible"));
-    return idx >= 0 ? idx : 0;
+  // Keep the two rotations independent. Never move a focused link or interrupt
+  // someone inspecting the grid. Resume with a full interval after interaction.
+  function rotate(areas, interval, next) {
+    let timer;
+    function schedule() {
+      clearInterval(timer);
+      if (document.hidden || reducedMotion.matches || !showcaseLine.getClientRects().length) return;
+      if (areas.some(area => area.matches(":hover") || area.querySelector(":focus-visible"))) return;
+      timer = setInterval(next, interval);
+    }
+    for (const area of areas) {
+      area.addEventListener("mouseenter", schedule);
+      area.addEventListener("mouseleave", schedule);
+      area.addEventListener("focusin", schedule);
+      area.addEventListener("focusout", () => requestAnimationFrame(schedule));
+    }
+    document.addEventListener("visibilitychange", schedule);
+    reducedMotion.addEventListener("change", schedule);
+    schedule();
   }
 
-  function stopCraftTimer() {
-    if (craftTimer) clearInterval(craftTimer);
-    craftTimer = null;
-  }
-
-  function startCraftTimer() {
-    stopCraftTimer();
-    if (craftSlides.length < 2) return;
-
-    craftTimer = setInterval(() => {
-      showCraft((currentCraftIndex() + 1) % craftSlides.length);
-    }, CRAFT_INTERVAL);
-  }
-
-  if (craftBlock && craftSlides.length) {
-    craftSwitchers.forEach((switcher, index) => {
-      switcher.addEventListener("click", event => {
-        event.preventDefault();
-        event.stopPropagation();
-        if (index >= craftSlides.length) return;
-        showCraft(index);
+  if (playerBox && inventoryList) {
+    const initialLogo = playerBox.querySelector(".player-status img");
+    if (initialLogo) watchPlayerLogo(initialLogo);
+    const available = playerButtons.filter(button => templates.has(button.dataset.playerSlug));
+    for (const button of available) {
+      button.addEventListener("pointerenter", event => {
+        if (event.pointerType === "mouse") showPlayer(button);
       });
+      button.addEventListener("focus", () => {
+        if (button.matches(":focus-visible")) showPlayer(button);
+      });
+      // On touch, select first. Tap again or open the large portrait to navigate.
+      button.addEventListener("click", event => {
+        if (button.classList.contains("active") || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        if (event.pointerType === "touch" || window.matchMedia("(hover: none)").matches) {
+          event.preventDefault();
+          showPlayer(button);
+        }
+      });
+    }
+    if (available.length > 1) {
+      rotate([playerBox, inventoryShowcase], PLAYER_INTERVAL, () => {
+        const index = available.findIndex(button => button.classList.contains("active"));
+        showPlayer(available[(index + 1) % available.length]);
+      });
+    }
+  }
+
+  if (craftBlock && craftSlides.length > 1) {
+    craftSwitchers.forEach((button, index) => {
+      button.addEventListener("click", () => showCraft(index));
     });
-
-    craftBlock.addEventListener("mouseenter", stopCraftTimer);
-    craftBlock.addEventListener("mouseleave", startCraftTimer);
-
-    showCraft(0);
-    startCraftTimer();
+    rotate([craftBlock], CRAFT_INTERVAL, () => {
+      const index = craftSlides.findIndex(slide => !slide.hidden);
+      showCraft((index + 1) % craftSlides.length);
+    });
   }
 })();
 

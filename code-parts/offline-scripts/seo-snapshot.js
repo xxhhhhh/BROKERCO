@@ -40,7 +40,19 @@ function renderInventory(html, prices) {
     html = html.replace(/(class="topic-inventory-update">[^<]*<span>)[^<]*/, "$1" + day);
   }
   if (!prices.size) return html;
-  let total = 0, missing = 0;
+  const snapshot = priceInventory(html, prices);
+  html = snapshot.html;
+  // Never label a partial subtotal as the total.
+  const complete = snapshot.pricedCents > 0 && !snapshot.missing && !html.includes('class="skin-price-info loading"');
+  return html.replace(/(class="topic-inventory-summary">[^<]*<span>[^<]*<\/span>[^<]*<span>)[^<]*/,
+    (_, prefix) => prefix + (complete ? (snapshot.pricedCents / 100).toFixed(2) + "$" : ""))
+    .replace(/class="topic-extra-info(?: show)?"(?=>\s*<div class="topic-inventory-summary")/,
+      complete ? 'class="topic-extra-info show"' : 'class="topic-extra-info"');
+}
+
+// Wiki ranking and inventory summaries must price exactly the same items.
+function priceInventory(html, prices) {
+  let pricedCents = 0, missing = 0;
   const card = /(<(?:div|a) class="skin\b[^"]*"[^>]*weapon="([^"]*)"[^>]*>\s*<img[^>]*>\s*(?:<div class="skin-amount">(\d+)<\/div>\s*)?<div class="skin-desc-name">([^<]+)<\/div>\s*)<div class="skin-price-info(?: loading)?">(?:<div class="(?:default|souvenir)-price-info">[^<]*<\/div>)?<\/div>/g;
   html = html.replace(card, (_, prefix, weapon, count, label) => {
     const name = key(label);
@@ -52,17 +64,12 @@ function renderInventory(html, prices) {
       return prefix + '<div class="skin-price-info loading"></div>';
     }
     const { min_price: min } = quote;
-    total += min * Number(count || 1);
+    pricedCents += Math.round(min * 100) * Number(count || 1);
     const text = min.toFixed(2) + "$";
     const variant = name.startsWith("souvenir ") ? "souvenir" : "default";
     return prefix + '<div class="skin-price-info"><div class="' + variant + '-price-info">' + text + '</div></div>';
   });
-  // Never label a partial subtotal as the total.
-  const complete = total > 0 && !missing && !html.includes('class="skin-price-info loading"');
-  return html.replace(/(class="topic-inventory-summary">[^<]*<span>[^<]*<\/span>[^<]*<span>)[^<]*/,
-    (_, prefix) => prefix + (complete ? total.toFixed(2) + "$" : ""))
-    .replace(/class="topic-extra-info(?: show)?"(?=>\s*<div class="topic-inventory-summary")/,
-      complete ? 'class="topic-extra-info show"' : 'class="topic-extra-info"');
+  return { html, pricedCents, missing };
 }
 
 // Compare visible content, ignoring checks, price refreshes and generated markup.
@@ -82,4 +89,4 @@ function revision(html, previous, fallback, now) {
   return { hash, date };
 }
 
-module.exports = { normalizeRobots, lazyMenu, renderInventory, loadPrices, revision };
+module.exports = { normalizeRobots, lazyMenu, renderInventory, priceInventory, loadPrices, revision };

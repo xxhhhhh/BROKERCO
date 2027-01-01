@@ -35,6 +35,7 @@ const fs = require("fs/promises");
 const { refreshSkinNav } = require("../topics/skins-data/pages/skin-navigation.cjs");
 const path = require("path");
 const { playerStatus } = require("../topics/players-data/team-logos.cjs");
+const seo = require("./seo-snapshot.js");
 
 const TOPIC_NAV_ITEMS_FILE = "/code-parts/topics/topics-nav-items.json";
 const ITEMS_NAV_FILE = "/code-parts/topics/items-nav.json";
@@ -50,8 +51,7 @@ const TOPIC_NAV_FILE  = "/code-parts/topics/topics-nav.json";
 // Менять состав витрины главной topic-страницы удобнее здесь.
 // stickerCrafts принимает slug из URL (/topic/sticker-crafts/<slug>) либо текст/название крафта.
 const TOPIC_HOME_CONFIG = {
-  players: ["s1mple", "donk", "strogo", "evelone192"],
-  defaultPlayer: "donk",
+  playerLimit: 4,
   inventoryLimit: 14,
   playerIntervalMs: 8_000,
   craftIntervalMs: 9_000,
@@ -3682,7 +3682,7 @@ function extractSkinBlocksFromInventoryHtml(html){
     let price = Number.isFinite(direct) && direct > 0 ? direct : null;
     if (price === null){
       const priceMatch = block.match(
-        /class\s*=\s*(?:"[^"]*\bdefault-price-info\b[^"]*"|'[^']*\bdefault-price-info\b[^']*')[^>]*>\s*([0-9]+(?:\.[0-9]+)?)/i
+        /class\s*=\s*(?:"[^"]*\b(?:default|souvenir)-price-info\b[^"]*"|'[^']*\b(?:default|souvenir)-price-info\b[^']*')[^>]*>\s*([0-9]+(?:\.[0-9]+)?)/i
       );
       if (priceMatch){
         const n = Number(priceMatch[1]);
@@ -3718,7 +3718,34 @@ function resolveTopicHomePlayerTeam(data){
   return "";
 }
 
-async function loadTopicHomePlayer(root, urlToFile, slug, isRu){
+// Read each full inventory once, before the 14-card preview is made. Private
+// profiles can still have old HTML, so the latest player index is authoritative.
+async function rankTopicHomePlayers(root, prices){
+  const index = abs(root, "/code-parts/topics/players-data/players-list/players.json");
+  const { players } = JSON.parse(await fs.readFile(index, "utf8"));
+  const dir = abs(root, "/topic/players/inventories");
+  const [en, ru] = await Promise.all([fs.readdir(dir), fs.readdir(abs(root, "/ru/topic/players/inventories"))]);
+  const enPages = new Set(en);
+  const ruPages = new Set(ru);
+  const slugs = new Set();
+  for (const { slug, fetchOk, inventoryVisible, totalItemsGrouped } of players){
+    if (!fetchOk || !inventoryVisible || !totalItemsGrouped || !slug) continue;
+    if (enPages.has(slug + ".html") && ruPages.has(slug + ".html")) slugs.add(slug);
+  }
+
+  // Bypass textCache for the hundreds of pages that won't be shown.
+  const ranked = await mapLimit([...slugs], 8, async slug => {
+    const html = await fs.readFile(path.join(dir, slug + ".html"), "utf8");
+    const { pricedCents } = seo.priceInventory(html, prices);
+    return { slug, pricedCents };
+  });
+  return ranked.filter(p => p.pricedCents > 0)
+    .sort((a, b) => b.pricedCents - a.pricedCents || a.slug.localeCompare(b.slug, "en"));
+}
+
+// Both renderers await the same ranking, even when RU and EN run concurrently.
+let homePrices, homeRanking;
+async function loadTopicHomePlayer(root, urlToFile, slug, isRu, prices){
   const cleanSlug = topicHomeSlugify(slug);
   const invJsonFile = abs(root, `${TOPIC_HOME_PLAYERS_INV_DIR}/${cleanSlug}.json`);
   const data = await safeJsonCached(invJsonFile) || {};
@@ -3743,11 +3770,13 @@ async function loadTopicHomePlayer(root, urlToFile, slug, isRu){
     );
   }
 
-  const inventory = extractSkinBlocksFromInventoryHtml(inventoryHtml)
+  const inventory = extractSkinBlocksFromInventoryHtml(seo.renderInventory(inventoryHtml, prices))
     .slice(0, Math.max(1, Number(TOPIC_HOME_CONFIG.inventoryLimit) || 14))
     .map(x => x.html);
 
   const statusMeta = await playerStatus(root, team);
+  const image = `/img/skins/players/${cleanSlug}.webp`;
+  const cropImage = `/img/skins/players/crop/${cleanSlug}.webp`;
 
   return {
     slug: cleanSlug,
@@ -3755,20 +3784,19 @@ async function loadTopicHomePlayer(root, urlToFile, slug, isRu){
     realName,
     team,
     href,
-    image: `/img/skins/players/${cleanSlug}.webp`,
-    cropImage: `/img/skins/players/crop/${cleanSlug}.webp`,
+    image: await existsPath(abs(root, image)) ? image : "/img/skins/players/unknown.webp",
+    cropImage: await existsPath(abs(root, cropImage)) ? cropImage : "/img/skins/players/crop/unknown.webp",
     statusMeta,
     inventory,
   };
 }
 
 function renderTopicHomePlayerThumbnail(player, active, indent, nl){
-  const activeStyle = active ? ' style="filter: grayscale(0); opacity: 1;"' : "";
   const status = player.statusMeta || {};
 
   return [
-    `${indent}<a class="player${active ? " active" : ""}" href="${escapeAttrDblNoApos(player.href)}" data-title="${escapeAttrDblNoApos(player.nickname)}" data-player-slug="${escapeAttrDblNoApos(player.slug)}" data-player-nickname="${escapeAttrDblNoApos(player.nickname)}" data-player-name="${escapeAttrDblNoApos(player.realName)}" data-player-team="${escapeAttrDblNoApos(player.team)}" data-player-image="${escapeAttrDblNoApos(player.image)}" data-player-status-wrapper="${escapeAttrDblNoApos(status.wrapperClassName || "player-status")}"${status.className ? ` data-player-status-class="${status.className}"` : ""} data-player-status-src="${escapeAttrDblNoApos(status.src || "")}" data-player-status-alt="${escapeAttrDblNoApos(status.alt || "")}" data-player-href="${escapeAttrDblNoApos(player.href)}">`,
-    `${indent}  <div class="player-photo"${activeStyle}><img src="${escapeAttrDblNoApos(player.cropImage)}" alt="${escapeAttrDblNoApos(player.nickname)} Photo"></div>`,
+    `${indent}<a class="player${active ? " active" : ""}" href="${escapeAttrDblNoApos(player.href)}" aria-label="${escapeAttrDblNoApos(player.nickname)}" aria-current="${active}" data-title="${escapeAttrDblNoApos(player.nickname)}" data-player-slug="${escapeAttrDblNoApos(player.slug)}" data-player-nickname="${escapeAttrDblNoApos(player.nickname)}" data-player-name="${escapeAttrDblNoApos(player.realName)}" data-player-team="${escapeAttrDblNoApos(player.team)}" data-player-image="${escapeAttrDblNoApos(player.image)}" data-player-status-wrapper="${escapeAttrDblNoApos(status.wrapperClassName || "player-status")}"${status.className ? ` data-player-status-class="${status.className}"` : ""} data-player-status-src="${escapeAttrDblNoApos(status.src || "")}" data-player-status-alt="${escapeAttrDblNoApos(status.alt || "")}" data-player-href="${escapeAttrDblNoApos(player.href)}">`,
+    `${indent}  <div class="player-photo"><img src="${escapeAttrDblNoApos(player.cropImage)}" alt="${escapeAttrDblNoApos(player.nickname)} Photo"></div>`,
     `${indent}</a>`,
   ].join(nl);
 }
@@ -4034,33 +4062,22 @@ async function renderTopicHomeThirdLine({ root, urlToFile, isRu, indent, nl }){
   ].filter(Boolean).join(nl);
 }
 
-async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl }){
-  const configuredPlayers = Array.isArray(TOPIC_HOME_CONFIG.players)
-    ? TOPIC_HOME_CONFIG.players.map(topicHomeSlugify).filter(Boolean)
-    : [];
-
-  if (!configuredPlayers.length) return "";
-
-  const players = [];
-  for (const slug of configuredPlayers){
-    players.push(await loadTopicHomePlayer(root, urlToFile, slug, isRu));
-  }
-
-  const wantedDefault = topicHomeSlugify(TOPIC_HOME_CONFIG.defaultPlayer);
-  const defaultPlayer = players.find(p => p.slug === wantedDefault) || players[0];
+async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl, leaders, prices }){
+  const players = await Promise.all(leaders.map(({ slug }) => loadTopicHomePlayer(root, urlToFile, slug, isRu, prices)));
+  const defaultPlayer = players[0];
   const prefix = isRu ? "/ru" : "";
   const crafts = await collectTopicHomeCrafts(root, urlToFile, isRu);
 
   const lines = [
     `${indent}<div class="topic-line" data-topic-home-line="showcase" data-player-interval="${Number(TOPIC_HOME_CONFIG.playerIntervalMs) || 8000}" data-craft-interval="${Number(TOPIC_HOME_CONFIG.craftIntervalMs) || 9000}" data-inventory-limit="${Number(TOPIC_HOME_CONFIG.inventoryLimit) || 14}">`,
-    `${indent}  <a href="${prefix}/topic/players/inventories" class="topic-line-icon inventories">`,
+    `${indent}  <a href="${prefix}/topic/players/inventories" class="topic-line-icon inventories" aria-label="${isRu ? "Инвентари игроков" : "Player inventories"}">`,
     `${indent}    <img src="/img/icons/gamemodes/backpack.webp" alt="">`,
     `${indent}  </a>`,
     `${indent}  <div class="topic-box player-box" data-home-player-box data-player-slug="${escapeAttrDblNoApos(defaultPlayer.slug)}">`,
-    `${indent}    <div class="logobg">`,
-    `${indent}      <img alt="${escapeAttrDblNoApos(defaultPlayer.nickname)} Photo" draggable="false" src="${escapeAttrDblNoApos(defaultPlayer.image)}" data-home-player-main-image>`,
-    `${indent}      <div class="player-bio">`,
-    `${indent}        <span class="player-nickname">${escapeHtml(defaultPlayer.nickname)}</span>`,
+    `${indent}    <a class="logobg" href="${escapeAttrDblNoApos(defaultPlayer.href)}" data-home-player-link>`,
+    `${indent}      <img alt="" draggable="false" src="${escapeAttrDblNoApos(defaultPlayer.image)}" data-home-player-main-image>`,
+    `${indent}      <span class="player-nickname">${escapeHtml(defaultPlayer.nickname)}</span>`,
+    `${indent}      <div class="player-bio" aria-hidden="true">`,
     `${indent}        <span class="player-name">${escapeHtml(defaultPlayer.realName)}</span>`,
     `${indent}        <span class="player-team">${escapeHtml(defaultPlayer.team)}</span>`,
     `${indent}        <div class="${escapeAttrDblNoApos(defaultPlayer.statusMeta?.wrapperClassName || "player-status")}">`,
@@ -4075,7 +4092,7 @@ async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl }){
   lines.push(
     `${indent}        </div>`,
     `${indent}      </div>`,
-    `${indent}    </div>`,
+    `${indent}    </a>`,
     `${indent}    <div class="players-box recs">`
   );
 
@@ -4086,7 +4103,7 @@ async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl }){
   lines.push(
     `${indent}    </div>`,
     `${indent}  </div>`,
-    `${indent}  <div class="topic-inventory-showcase" data-home-inventory-showcase>`,
+    `${indent}  <div class="topic-inventory-showcase" data-home-inventory-showcase data-player-slug="${escapeAttrDblNoApos(defaultPlayer.slug)}">`,
     `${indent}    <div class="box-skins solo">`,
     `${indent}      <div class="box-skins-list">`
   );
@@ -4107,7 +4124,7 @@ async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl }){
   lines.push(
     `${indent}  </div>`,
     `${indent}  <div class="topic-sticker-crafts-block" data-home-crafts-block>`,
-    `${indent}    <a href="${prefix}/topic/sticker-crafts" class="topic-line-icon stickers">`,
+    `${indent}    <a href="${prefix}/topic/sticker-crafts" class="topic-line-icon stickers" aria-label="${isRu ? "Крафты со стикерами" : "Sticker crafts"}">`,
     `${indent}      <img src="/img/icons/gamemodes/stickers-category.png" alt="">`,
     `${indent}    </a>`
   );
@@ -4118,9 +4135,9 @@ async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl }){
   });
 
   lines.push(`${indent}    <div class="topic-sticker-crafts-switch">`);
-  const switchCount = Math.max(4, crafts.length);
-  for (let i = 0; i < switchCount; i++){
-    lines.push(`${indent}      <div class="topic-switcher${i === 0 ? " active" : ""}" data-home-craft-switch="${i}">${i + 1}</div>`);
+  for (let i = 0; i < crafts.length; i++){
+    const label = isRu ? "Крафт" : "Craft";
+    lines.push(`${indent}      <button type="button" class="topic-switcher${i === 0 ? " active" : ""}" data-home-craft-switch="${i}" aria-label="${label} ${i + 1}" aria-pressed="${i === 0}">${i + 1}</button>`);
   }
   lines.push(
     `${indent}    </div>`,
@@ -4155,7 +4172,8 @@ async function processTopicLandingBoxesCtx(ctx){
   let filterHtml = "";
   if (filters.length){
     const f = filters[0];
-    filterHtml = reindentBlock(html.slice(f.openStart, f.closeEnd), innerIndent, ctx.nl);
+    // The slice starts at '<'. Its child lines already include their indentation.
+    filterHtml = innerIndent + html.slice(f.openStart, f.closeEnd);
   } else {
     const nav = await loadTopicNav(ctx.root);
     if (nav.length){
@@ -4169,7 +4187,13 @@ async function processTopicLandingBoxesCtx(ctx){
     }
   }
 
+  homePrices ??= seo.loadPrices(ctx.root);
+  homeRanking ??= rankTopicHomePlayers(ctx.root, homePrices);
+  const leaders = (await homeRanking).slice(0, TOPIC_HOME_CONFIG.playerLimit);
+  if (!leaders.length) throw new Error("Cannot rank wiki players: no priced public inventories");
   const firstLine = await renderTopicHomeFirstLine({
+    leaders,
+    prices: homePrices,
     root: ctx.root,
     urlToFile: ctx.urlToFile,
     isRu,
@@ -4206,7 +4230,7 @@ async function processTopicLandingBoxesCtx(ctx){
   if (changed && ctx.verbose){
     console.log(
       `[OK] ${path.relative(ctx.root, ctx.file)} :: topic landing lines rebuilt ` +
-      `(players=${TOPIC_HOME_CONFIG.players.length}, inventory=${TOPIC_HOME_CONFIG.inventoryLimit})`
+      `(players=${leaders.map(p => p.slug).join(", ")}, inventory=${TOPIC_HOME_CONFIG.inventoryLimit})`
     );
   }
 

@@ -76,3 +76,97 @@ test('fullfill runs producers before their consumers and propagates errors', t =
   assert.doesNotMatch(failed.stdout, /ran static-topics-fill/);
   assert.notEqual(run('--only').status, 0);
 });
+
+test('wiki homepages refresh top 14 from localized inventories, including souvenirs', t => {
+  const root = temp(t);
+  const write = (name, value) => {
+    const file = path.join(root, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, value);
+  };
+  const page = '<div class="topic-boxes-holder no-pagination">\n  <div class="topic-filter">\n    <input>\n  </div>\n</div>';
+  const items = Array.from({length: 14}, (_, i) => ({ name: 'AK-47 | Item ' + i, min_price: i + 1 }));
+  const rare = { name: 'Souvenir AK-47 | Gold (Factory New)', min_price: 500 };
+  const inventory = (list, locale) => '<div class="box-skins-list">' + list.map(({name}) =>
+    '<div class="skin red" weapon="ak-47"><img src="/' + locale + '.webp">' +
+    '<div class="skin-desc-name">' + name + '</div><div class="skin-price-info loading"></div></div>'
+  ).join('') + '</div>';
+  const run = () => execFileSync(process.execPath, [path.join(__dirname, 'static-topics-fill.js'),
+    '--root', root, '--paths', '/topic.html,/ru/topic.html'], {encoding: 'utf8'});
+  const read = prefix => fs.readFileSync(path.join(root, prefix + 'topic.html'), 'utf8');
+  const prefixes = ['', 'ru/'];
+  write('code-parts/topics/skins-data/skins-prices.json', JSON.stringify([...items, rare]));
+  write('code-parts/topics/players-data/players-list/players.json', JSON.stringify({players: [
+    {slug:'donk', fetchOk:true, inventoryVisible:true, totalItemsGrouped:items.length}
+  ]}));
+  for (const prefix of prefixes) {
+    write(prefix + 'topic.html', page);
+    write(prefix + 'topic/players/inventories/donk.html', inventory(items, prefix ? 'ru' : 'en'));
+  }
+  run();
+  for (const prefix of prefixes) {
+    assert.ok(!read(prefix).includes(rare.name));
+    write(prefix + 'topic/players/inventories/donk.html', inventory([...items, rare], prefix ? 'ru' : 'en'));
+  }
+  run();
+  const updated = prefixes.map(read);
+  for (const [index, html] of updated.entries()) {
+    const grid = html.split('data-home-inventory-showcase')[1].split('<template')[0];
+    const template = html.match(/<template [^>]*data-player-slug="donk">([^]*?)<\/template>/)[1];
+    for (const block of [grid, template]) {
+      const labels = Array.from(block.matchAll(/class="skin-desc-name">([^<]+)/g), m => m[1]);
+      assert.deepEqual(labels, [rare, ...items.slice(1).reverse()].map(item => item.name));
+      assert.ok(block.includes('class="souvenir-price-info">500.00$'));
+      assert.ok(block.includes(index ? '/ru.webp' : '/en.webp'));
+    }
+  }
+  run();
+  assert.deepEqual(prefixes.map(read), updated);
+});
+
+test('wiki ranks full public inventories by quoted value, with counts and a stable tie break', t => {
+  const root = temp(t);
+  const write = (file, text) => {
+    fs.mkdirSync(path.dirname(path.join(root, file)), {recursive:true});
+    fs.writeFileSync(path.join(root, file), text);
+  };
+  const inventories = {
+    hidden: [['Gold', 100]], failed: [['Gold', 100]], empty: [],
+    // The 15th position puts stack ahead of solo. Its missing quote is skipped.
+    stack: [['Small', 100], ...Array(14).fill(['Medium', 1]), ['Unknown', 1]],
+    solo: [['Gold', 1]], bravo: [['Medium', 5]], alpha: [['Medium', 5]],
+    fifth: [['Small', 2]], noquote: [['Unknown', 10000]]
+  };
+  const players = Object.entries(inventories).map(([slug, items]) => ({
+    slug, fetchOk: slug !== 'failed', inventoryVisible: slug !== 'hidden', totalItemsGrouped: items.length
+  }));
+  write('code-parts/topics/players-data/players-list/players.json', JSON.stringify({players}));
+  const prices = small => write('code-parts/topics/skins-data/skins-prices.json', JSON.stringify([
+    {name:'Gold', min_price:90}, {name:'Medium', min_price:5}, {name:'Small', min_price:small}
+  ]));
+  for (const prefix of ['', 'ru/']) {
+    write(prefix + 'topic.html', '<div class="topic-boxes-holder no-pagination"></div>');
+    for (const [slug, items] of Object.entries(inventories)) {
+      const cards = items.map(([name, count]) => '<div class="skin red" weapon="ak-47"><img src="/a.webp">' +
+        '<div class="skin-amount">' + count + '</div><div class="skin-desc-name">' + name +
+        '</div><div class="skin-price-info loading"></div></div>').join('');
+      write(prefix + 'topic/players/inventories/' + slug + '.html', '<div class="box-skins-list">' + cards + '</div>');
+    }
+  }
+  function check(expected) {
+    execFileSync(process.execPath, [path.join(__dirname, 'static-topics-fill.js'),
+      '--root', root, '--paths', '/topic.html,/ru/topic.html']);
+    for (const prefix of ['', 'ru/']) {
+      const html = fs.readFileSync(path.join(root, prefix + 'topic.html'), 'utf8');
+      assert.deepEqual([...html.matchAll(/data-player-nickname="([^"]+)"/g)].map(m => m[1]), expected);
+      assert.ok(html.includes('data-home-player-box data-player-slug="' + expected[0] + '"'));
+      assert.ok(html.includes('href="/' + prefix + 'topic/players/inventories/' + expected[0] + '" data-home-player-link'));
+      assert.ok(html.includes('data-player-image="/img/skins/players/unknown.webp"'));
+      assert.ok(html.includes('/img/skins/players/crop/unknown.webp'));
+    }
+  }
+  prices(0.25);
+  check(['stack', 'solo', 'alpha', 'bravo']);
+  prices(0.10);
+  check(['solo', 'stack', 'alpha', 'bravo']);
+});
