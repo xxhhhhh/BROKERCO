@@ -20493,28 +20493,6 @@ a[href*="/?aff="][target="_blank"] {
 .rd-page .rd-history-source[hidden] { display: none; }
 
 /* Sticker detail */
-.rd-page .rd:is([data-sticker], [data-agent], [data-charm]) #wears .wear {
-    cursor: default;
-    justify-content: space-between;
-    padding: 0 14px;
-    background: #141414;
-    border-radius: var(--main-border);
-    display: flex;
-    align-items: center;
-    min-height: 46px;
-}
-.rd-page .rd:is([data-sticker], [data-agent], [data-charm]) #wears .wear span {
-    width: auto;
-    font-size: 14px;
-    color: #bcbcbc;
-}
-.rd-page .rd:is([data-sticker], [data-agent], [data-charm]) #wears .wear span::before {
-    display: none;
-}
-/* .rd-page .rd[data-sticker] #wears strong {
-    color: #81ca99;
-    font-size: 18px;
-} */
 .rd-page .rd-sticker-description {
     font-size: 14px;
     line-height: 1.55;
@@ -20980,26 +20958,8 @@ a[href*="/?aff="][target="_blank"] {
   min-width: 0;
   align-items: stretch;
 }
-.sitepage.skins .rd-name {
-  background: var(--darkgray);
-  border-radius: var(--main-border);
-  padding: 9px 12px 9px 16px;
-  flex-wrap: nowrap;
-  box-shadow: 0 0 6px #0001;
-  order: -1;
-}
-.sitepage.skins .rd-name h2 {
-  text-transform: none;
-}
-@media (min-width: 651px) and (max-width: 1280px) {
-  .sitepage.skins .rd-profile .rd-facts {
-    grid-column: 2;
-    grid-row: 1/3;
-  }
-  .sitepage.skins .rd .rd-profile {
-    grid-template-rows: auto minmax(185px, 1fr);
-  }
-}
+.rd-page .rd-overview #markets:only-child { grid-column: 1 / -1 }
+.rd-page .rd-prices > #wears:first-child { margin-top: 14px }
 .rd-page .rd-overview .rd-box {
   position: relative;
 }
@@ -21032,39 +20992,49 @@ a[href*="/?aff="][target="_blank"] {
 .rd-page .chart {
   touch-action: pan-y;
 }
-.sitepage.skins .rd-name h2 {
-  font:
-    600 15px TTNormsPro,
-    sans-serif;
-  color: var(--white);
-}
-.rd-page .rd:is([data-agent], [data-charm]) .rd-prices {
-  padding-top: 14px;
-}
-.rd-page .rd:is([data-agent], [data-charm]) #wears,
-.rd-page .rd:is([data-agent], [data-charm]) #wears .wear {
-  margin-bottom: 0;
+.rd-page [data-case] #rd-similar :is(#Quality-Filter, #Rarity-Toggle),
+.rd-page [data-case] #rd-similar .skin::after {
+  display: none;
 }
 .sitepage.skins .rd-name {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
   min-width: 0;
-  align-items: center;
+  padding: 10px 16px 16px;
 }
 .sitepage.skins .rd-name h2 {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;
-  line-height: 1.18;
+  color: var(--white);
+  font: 600 16px/1.15 TTNormsPro, sans-serif;
+  letter-spacing: -.25px;
+  text-transform: none;
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
 .sitepage.skins .rd-name h2 .rd-name-detail {
   display: block;
   margin-top: 3px;
-  color: #aaa;
-  font: 500 12px/1.2 TTNormsPro, sans-serif;
+  color: var(--gray);
+  font: 500 12px/17.5px TTNormsPro, sans-serif;
+  letter-spacing: normal;
   text-wrap: pretty;
 }
+.rd-card .rd-from {
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rd-card .rd-from span { color: #7acb96 }
+.rd-card .rd-from small { font-size: 12px; font-weight: 500; color: var(--gray) }
 .sitepage.skins .rd-name #copy {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
   width: 32px;
   height: 32px;
   padding: 0;
@@ -21082,13 +21052,17 @@ a[href*="/?aff="][target="_blank"] {
   display: none !important;
 }
 .sitepage.skins .rd-preview .logobg {
-  height: clamp(182px, 25vh, 230px);
+  flex: none;
+  height: 184px;
+  margin-bottom: 0;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
   padding: 0;
 }
 .sitepage.skins .rd-preview .logobg .gun {
-  width: 88%;
-  max-width: 512px;
-  height: 100%;
+  width: 90%;
+  height: 90%;
+  filter: drop-shadow(0 7px 7px rgb(0 0 0 / 32%));
   object-fit: contain;
   transform: none;
   margin: 0;
@@ -21151,10 +21125,6 @@ a[href*="/?aff="][target="_blank"] {
   .sitepage.skins .rd .rd-profile {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .sitepage.skins .rd .rd-preview .logobg {
-    flex: 1;
-    max-height: 300px;
-  }
 }
 @media (max-width: 650px) {
   .sitepage.skins .rd {
@@ -21165,10 +21135,6 @@ a[href*="/?aff="][target="_blank"] {
   .sitepage.skins .rd .rd-profile {
     grid-template-columns: 100%;
     gap: 6px;
-  }
-  .sitepage.skins .rd .rd-preview .logobg {
-    flex: auto;
-    height: 200px;
   }
   .rd-box .players-box {
     width: 100%;

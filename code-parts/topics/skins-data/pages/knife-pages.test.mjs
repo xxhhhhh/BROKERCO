@@ -47,11 +47,14 @@ for (const page of pages) test(page.slug, () => {
     const wears = [...main.matchAll(/data-image="([^"]+)" data-from="([\d.]+)" data-to="([\d.]+)"/g)];
     assert.ok(html.includes('data-market-name="' + page.en.name + '"'));
     assert.ok(html.includes('/topic/items/' + page.weapon + '"'));
+    assert.match(html, /class="item-topic-grandbox rd-preview rd-card"/);
+    assert.ok(html.includes('class="rd-from"'));
+    assert.match(main, /class="rd-versions">.*?data-version="1"[^>]*>StatTrak™<\/button>/);
     if (page.id === 'Vanilla') {
       assert.equal(page.float, null);
-      assert.ok(main.includes('<span>OG</span>'));
-      assert.equal(wears.length, 1);
-      assert.ok(main.includes('data-name=""'));
+      assert.equal(wears.length, 0);
+      assert.doesNotMatch(main, /id="wears"|rd-prices/);
+      assert.ok(html.includes('class="gun" src="' + item.image + '"'));
       assert.ok(!main.includes('rd-float-bar'));
       continue;
     }

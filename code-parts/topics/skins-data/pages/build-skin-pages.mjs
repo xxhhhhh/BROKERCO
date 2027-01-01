@@ -1,4 +1,6 @@
 import {sources} from './sticker-sources.mjs';
+import { caseCatalog, caseDescription } from './case-pages.mjs';
+import topics from '../../../offline-scripts/static-topics-fill.js';
 // Run from the repository root: node code-parts/topics/skins-data/pages/build-skin-pages.mjs [slug or weapon]
 import fs from 'node:fs';
 import navigation from './skin-navigation.cjs';
@@ -18,9 +20,13 @@ const base = 'code-parts/topics/';
 const template = read(here + 'skin-page.template.html');
 const manifest = here + 'skin-pages.json';
 const seed=json(manifest), imported=json(here+'catalog-pages.json');
+const knifeModels = new Set(json(base + 'topics-nav-items.json').find(group => group.name === 'Knives')
+  .items.map(item => item.link.split('/').pop()));
 const charmSets=new Map(json(base+'charms.json').items.map(x=>[x.id,x]));
 const pilot=seed.find(p=>p.kind==='sticker');
-const allPages=[...seed,...imported.pages];
+const originals = [...seed, ...imported.pages];
+const cases = caseCatalog(json(base + 'cases.json').items, originals);
+const allPages = [...originals, ...cases.pages];
 for(const p of imported.pages) if(p.kind==='sticker')
  for(const lang of ['en','ru']) Object.assign(p[lang],{description:pilot[lang].description,slabDescription:pilot[lang].slabDescription});
 const slug = process.argv.slice(2).find(arg => !arg.startsWith('--'));
@@ -36,6 +42,28 @@ if (['ak-47', 'bayonet', 'bowie-knife', 'butterfly-knife'].includes(slug)) {
 const refresh = process.argv.includes('--refresh-steam');
 if (refresh && pages.some(p=>p.kind==='sticker')) throw Error('Refresh both sticker descriptions together');
 if (refresh && (!slug || pages.length !== 1)) throw Error('Specify one slug to refresh Steam descriptions');
+const casePages = pages.filter(p => p.kind === 'case');
+if (casePages.length) {
+  const skins = new Map(originals.map(p => [p.weapon + '/' + p.id, p]));
+  for (const page of casePages) {
+    for (const prefix of ['', 'ru/']) {
+      const file = prefix + 'topic/skin/' + page.slug + '.html';
+      if (fs.existsSync(file) && !read(file).includes('data-weapon="cases" data-case="1"'))
+        throw Error('Case route already in use: ' + file);
+      if (!fs.existsSync(prefix + 'topic/cases/' + page.slug + '.html'))
+        throw Error('Missing case contents: ' + page.slug);
+    }
+    const contents = await topics.collectSkinsForTopic(process.cwd(), {
+      mode: 2, section: 'cases', topicId: page.slug,
+    });
+    page.examples = contents.map(({weapon, skinId}) => skins.get(weapon + '/' + skinId))
+      .filter(s => s && fs.existsSync('topic/skin/' + s.slug + '.html') && fs.existsSync('ru/topic/skin/' + s.slug + '.html'))
+      .slice(0, 2);
+  }
+  const file = base + 'skins-list/cases.json';
+  const data = JSON.stringify(cases.items, null, 2) + '\n';
+  if (!fs.existsSync(file) || read(file) !== data) fs.writeFileSync(file, data);
+}
 const before = JSON.stringify(allPages);
 let requests = 0;
 for (const page of pages) {
@@ -97,8 +125,6 @@ const translations = {
   'Изменение минимальной цены относительно первой точки графика':
     'Change from the first price in this period',
   'История минимальных цен в USD': 'Lowest prices in USD',
-  Обычная: 'Normal',
-  Сувенирная: 'Souvenir',
   'Float выбранного состояния': 'Float range for selected wear',
   Описание: 'Description',
   'Похожие скины': 'Similar skins',
@@ -295,9 +321,9 @@ function build(page, lang, catalog, shell) {
   const name = esc(loc.name),
     market = esc(page.en.name);
   const sticker = page.kind === 'sticker';
-  const vanilla = page.float === null;
+  const noWear = page.float === null;
   const heading = name + (ru ? ' в CS2' : ' in CS2');
-  const title = vanilla ? heading + (ru ? ' - Цены' : ' - Prices') + ' - CSGOBROKER' :
+  const title = noWear ? heading + (ru ? ' - Цены' : ' - Prices') + ' - CSGOBROKER' :
     heading +
     ': ' +
     (ru
@@ -309,7 +335,11 @@ function build(page, lang, catalog, shell) {
         : 'Prices by Wear') +
     ' - CSGOBROKER';
   const charm=page.kind==='charm';
-  const desc = charm ? (ru ? 'Сравните цены на '+name+' в CS2. История цен, предложения площадок и другие брелоки коллекции '+charmSets.get(page.weapon).title+'.' : 'Compare prices for '+name+' in CS2. View price history, marketplace offers and other charms from '+charmSets.get(page.weapon).title+'.') : page.kind==='agent' ? (ru ? 'Сравните цены на агента '+name+' в CS2. История цен, предложения площадок и другие агенты.' : 'Compare CS2 agent prices for '+name+'. View price history, marketplace offers and related agents.') : sticker ? (ru ? 'Сравните цены на '+name+' и Sticker Slab в CS2. История цен, предложения площадок и похожие наклейки.' : 'Compare '+name+' and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.') : vanilla
+  const isCase = page.kind === 'case';
+  const desc = isCase ? (ru
+    ? 'Сравните цены на ' + name + ' в CS2. Посмотрите историю цен, предложения торговых площадок и скины из этого кейса.'
+    : 'Compare ' + name + ' prices across CS2 marketplaces, check price history and explore the skins in this case.')
+    : charm ? (ru ? 'Сравните цены на '+name+' в CS2. История цен, предложения площадок и другие брелоки коллекции '+charmSets.get(page.weapon).title+'.' : 'Compare prices for '+name+' in CS2. View price history, marketplace offers and other charms from '+charmSets.get(page.weapon).title+'.') : page.kind==='agent' ? (ru ? 'Сравните цены на агента '+name+' в CS2. История цен, предложения площадок и другие агенты.' : 'Compare CS2 agent prices for '+name+'. View price history, marketplace offers and related agents.') : sticker ? (ru ? 'Сравните цены на '+name+' и Sticker Slab в CS2. История цен, предложения площадок и похожие наклейки.' : 'Compare '+name+' and Sticker Slab prices in CS2. Explore price history, marketplace offers and related stickers.') : noWear
     ? (ru ? `Сравните цены на ${name} в CS2 на разных площадках. Посмотрите историю цен, предложения StatTrak™ и похожие ножи.`
           : `Compare ${name} prices across CS2 marketplaces. Explore price history, StatTrak™ offers and similar knives.`)
     : ru
@@ -318,11 +348,17 @@ function build(page, lang, catalog, shell) {
   const head = skinHead(lang,title,desc,heading,item.image);
   const [low, high] = (page.float ?? [0,1]).map((n) => Number((n * 100).toFixed(4)));
   if (!(low >= 0 && low < high && high <= 100)) throw Error('Invalid wear range: ' + page.slug);
-  const available = vanilla ? [['OG', 'Без окраски', '', 0, 100]] : wears.filter((v) => v[3] < high && v[4] > low);
+  const available = noWear ? [] : wears.filter((v) => v[3] < high && v[4] > low);
+  // Knives and stickers have fixed editions even if a market has no offers today.
+  const editions = sticker ? ['Sticker', 'Sticker Slab']
+    : knifeModels.has(page.weapon) ? [ru ? 'Обычная' : 'Normal', 'StatTrak™'] : [];
+  const versions = editions.length ? '<div class="rd-versions">' + editions.map((label, i) =>
+    `<button type="button" data-version="${i}"${i ? '' : ' class="active"'} aria-pressed="${!i}">${label}</button>`
+  ).join('') + '</div>' : '';
 
   const agent=page.kind==='agent';
   const fallback=sticker?'items-type/sticker-capsules':agent?'items/agents':'items';
-  const section=charm?['charms/'+page.weapon]:sticker?['stickers/'+page.weapon,'tournament-stickers/'+page.weapon]:agent?['items/agents']:['items/'+page.weapon];
+  const section=isCase?['cases/'+page.slug]:charm?['charms/'+page.weapon]:sticker?['stickers/'+page.weapon,'tournament-stickers/'+page.weapon]:agent?['items/agents']:['items/'+page.weapon];
   const target=prefix+'/topic/'+(section.find(x=>exists(prefix+'/topic/'+x+'.html'))||fallback);
   const similar = similarSkins(catalog, page.id)
     .map(
@@ -345,13 +381,16 @@ function build(page, lang, catalog, shell) {
       '#151515 ' + high + '% 100%',
     ].join(', '),
     NAME: name,
+    FROM: ru ? 'от' : 'from',
+    MIN_LABEL: ru ? 'Минимальная цена' : 'Lowest price',
+    VERSIONS: versions,
     CAPTION: itemCaption(loc.name,page.kind),
     SLAB_CAPTION: sticker ? '<template data-slab-caption>'+itemCaption(loc.slabName,'sticker')+'</template>' : '',
     MARKET: market,
     GUN: gun,
     WEAPON: page.weapon,
     DESCRIPTION: esc(loc.description) + (loc.flavor ? '<br><i>' + esc(loc.flavor) + '</i>' : ''),
-    IMAGE: item['image-' + available[0][0].toLowerCase()] || item.image,
+    IMAGE: noWear ? item.image : item['image-' + available[0][0].toLowerCase()] || item.image,
     FLOAT: page.float?.map(v => v === +v.toFixed(2) ? v.toFixed(2) : String(v)).join(' – '),
     RARITY: rarity[item.class][ru ? 0 : 1],
     CASE: originCard(item, loc, ru),
@@ -366,17 +405,36 @@ function build(page, lang, catalog, shell) {
     WEARS: available
       .map(
         ([code, russian, english, min, max], i) =>
-          `<button class="wear" data-wear="${i}" data-name="${english}" data-image="${item['image-' + code.toLowerCase()] || item.image}" data-from="${Math.max(low, min)}" data-to="${Math.min(high, max)}" disabled><span>${code}</span>${vanilla && !ru ? 'Vanilla' : ru ? russian : english}<strong>—</strong></button>`,
+          `<button class="wear" data-wear="${i}" data-name="${english}" data-image="${item['image-' + code.toLowerCase()] || item.image}" data-from="${Math.max(low, min)}" data-to="${Math.min(high, max)}" disabled><span>${code}</span>${ru ? russian : english}<strong>—</strong></button>`,
       )
       .join('\n'),
     CRAFTS: craftSection(list, ru, loc.name, gun),
     SIMILAR: similar,
   };
   let markup = template.replace('href="/topic/items/', `href="${prefix}/topic/items/`);
-  if (vanilla) {
+  if (noWear) {
+    // Stickers keep the description next to the Slab selector. A vanilla knife
+    // needs just the edition controls above the offers, without an empty column.
+    const stickerPanel = '<section class="rd-box rd-prices">{{VERSIONS}}' +
+      '<p class="rd-sticker-description">{{DESCRIPTION}}</p></section>';
     markup = markup.replace(/ *<div class="rd-line"><small>Диапазон Float[^\n]+\n/, '')
-      .replace(/ *<div class="rd-float">[\s\S]*?(?=<\/section>)/, '')
-      .replace('Цены по износу', ru ? 'Цена' : 'Price');
+      .replace(/<section class="rd-box rd-prices"[\s\S]*?<\/section>/, sticker ? stickerPanel : '');
+    if (!sticker && versions) markup = markup.replace('<div id="offers">', '{{VERSIONS}}<div id="offers">');
+  }
+  if (isCase) {
+    const release = new Date(page.released).toLocaleDateString(ru ? 'ru-RU' : 'en-US', {
+      timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
+    });
+    fields.CAPTION = name + '<span class="rd-name-detail">' + (ru ? 'Оружейный кейс' : 'Weapon case') + '</span>';
+    fields.CASE = '<a class="rd-link" href="' + target + '"><img src="' + item.image + '" alt=""><span>' +
+      (ru ? 'Содержимое кейса' : 'Case contents') + '</span></a>';
+    fields.DESCRIPTION = caseDescription(page, ru, esc);
+    fields.RARITY = '<time datetime="' + page.released + '">' + release + '</time>';
+    markup = markup.replace('data-weapon="{{WEAPON}}"', 'data-weapon="cases" data-case="1"')
+      .replace('<small>Редкость</small><span class="rd-rarity">', '<small>' + (ru ? 'Дата выхода' : 'Release date') + '</small><span>')
+      .replace('Похожие скины', ru ? 'Другие кейсы' : 'Other cases')
+      .replace('Все скины {{GUN}}', ru ? 'Все кейсы' : 'All cases')
+      .replace(prefix + '/topic/items/{{WEAPON}}', prefix + '/topic/items-type/cases');
   }
   if(agent || charm){
     fields.CASE = '<a class="rd-link" href="'+target+'.html"><img src="/img/icons/gamemodes/agents.webp" alt=""><span>'+(ru?"Все Агенты":"All Agents")+'</span></a>';
@@ -386,9 +444,7 @@ function build(page, lang, catalog, shell) {
       fields.CASE='<a class="rd-link" href="'+target+'.html"><img src="'+set.img+'" alt=""><span>'+esc(set.title)+'<small>'+(ru?'Коллекция брелоков':'Charm Collection')+'</small></span></a>';
       fields.RARITY=({blue:['Высшего класса','High Grade'],purple:['Примечательный','Remarkable'],pink:['Экзотический','Exotic'],red:['Экстраординарный','Extraordinary']})[item.class][ru?0:1];
     }
-    fields.WEARS='<div class="wear" data-name="" data-image="'+item.image+'" data-from="0" data-to="0"><span>'+(ru?'От':'From')+'</span><strong>—</strong></div>';
     markup=markup.replace('data-weapon="{{WEAPON}}"',charm?'data-weapon="charms" data-charm="1"':'data-weapon="agents" data-agent="1"')
-      .replace(/<div class="rd-versions">.*?<\/div>/,'')
       .replace('Похожие скины',charm?(ru?'Другие брелоки':'Other charms'):(ru?'Другие агенты':'Other agents'))
       .replace('Все скины {{GUN}}',charm?(ru?'Вся коллекция':'Full collection'):(ru?'Все агенты':'All agents'));
   }
@@ -410,12 +466,9 @@ function build(page, lang, catalog, shell) {
 
     fields.OWNERS = [page.en.name,page.en.slabName].map(n =>
       `<script type="application/json" data-skin-owners="${esc(n)}">${JSON.stringify(owners.get(n)||[]).replace(/</g,'\\u003c')}</script>`).join('\n');
-    fields.WEARS = `<div class="wear" data-name="" data-image="${item.image}" data-from="0" data-to="0"><span>${ru?'От':'From'}</span><strong>—</strong></div>`;
     fields.DESCRIPTION = `<span>${esc(loc.description)}</span><span hidden>${esc(loc.slabDescription)}</span>`;
     markup = markup.replace('data-weapon="{{WEAPON}}"', `data-weapon="${page.catalog?'group-'+page.weapon:page.slug.slice(8)}" data-sticker="${slab}" data-slab-image="${item['image-slab']||''}" data-slab-title="${esc(loc.slabName)}"`)
-      .replace(/<div class="rd-versions">.*?<\/div>/, '<div class="rd-versions"><button type="button" class="active">Sticker</button><button type="button">Sticker Slab</button></div>')
       .replace(/<section class="rd-box"><h2>Описание<\/h2><p>{{DESCRIPTION}}<\/p><\/section>/, '')
-      .replace('{{WEARS}}</div>', '{{WEARS}}</div><p class="rd-sticker-description">{{DESCRIPTION}}</p>')
       .replace('Похожие скины',ru?'Похожие наклейки':'Similar stickers')
       .replace('Все скины {{GUN}}',ru?'Все наклейки':'All stickers')
       .replace(prefix+'/topic/items/{{WEAPON}}',capsule);

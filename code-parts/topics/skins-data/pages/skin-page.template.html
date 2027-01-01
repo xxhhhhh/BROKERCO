@@ -1,9 +1,12 @@
   <div class="rd-profile">
-    <div class="item-topic-grandbox rd-preview">
-      <div class="logobg"><img class="gun" src="{{IMAGE}}" alt="{{MARKET}}" draggable="false">
+    <div class="item-topic-grandbox rd-preview rd-card">
+      <div class="logobg"><img class="gun" src="{{IMAGE}}" alt="{{MARKET}}" draggable="false"></div>
+      <div class="rd-name">
+        <h2 title="{{NAME}}" aria-label="{{NAME}}">{{CAPTION}}</h2>{{SLAB_CAPTION}}
+        <span class="rd-from" title="{{MIN_LABEL}}" hidden><small>{{FROM}}</small> <span></span></span>
+        <button type="button" id="copy" class="copy site-promo-copy defbutton" title="Скопировать название" aria-label="Скопировать название"></button>
+      </div>
     </div>
-    </div>
-    <div class="rd-line rd-name"><h2 title="{{NAME}}" aria-label="{{NAME}}">{{CAPTION}}</h2>{{SLAB_CAPTION}}<button type="button" id="copy" class="copy site-promo-copy defbutton" title="Скопировать название" aria-label="Скопировать название"></button></div>
     <div class="rd-box rd-facts">
       {{CASE}}
       <div class="rd-line"><small>Редкость</small><span class="rd-rarity">{{RARITY}}</span></div>
@@ -29,7 +32,7 @@
 <div class="rd-overview">
 
 <section class="rd-box rd-prices" aria-label="Цены по износу">
- <div class="rd-versions"><button class="active">Обычная</button><button>StatTrak™</button><button>Сувенирная</button></div>
+{{VERSIONS}}
  <div id="wears">{{WEARS}}</div>
  <div class="rd-float">
  <div class="rd-line"><small>Float выбранного состояния</small><strong id="float"></strong></div>

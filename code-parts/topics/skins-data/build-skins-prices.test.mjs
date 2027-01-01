@@ -248,3 +248,65 @@ test("Liquidity survives missing offers and remains separate for slabs", async t
   await writeWeapons(new Map(), "2027-01-03T00:00:00Z", dir, false, null, next);
   assert.deepEqual((await get("charms")).stats["Charm | Test"],{liquidity:0});
 });
+
+test("Case pages use exact names, live offers, daily lows and last known liquidity", async t => {
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const { writeWeapons } = await import("./build-skins-prices.mjs");
+  const dir = await fs.mkdtemp(path.join(tmpdir(), "skin-cases-"));
+  const oldList = process.env.SKINS_LIST_DIR;
+  t.after(async () => {
+    if (oldList === undefined) delete process.env.SKINS_LIST_DIR;
+    else process.env.SKINS_LIST_DIR = oldList;
+    await fs.rm(dir, {recursive:true, force:true});
+  });
+  const name = "Fever Case";
+  const list = path.join(dir, "skins-list");
+  await fs.mkdir(list);
+  await fs.writeFile(path.join(list, "cases.json"), JSON.stringify({[name]: {name}}));
+  process.env.SKINS_LIST_DIR = list;
+  const counts = new Map(), stats = new Map();
+  const offers = collect([
+    { market_hash_name:name, liquidity:42, price_changes:{"7d":3}, prices:[
+      ask("steam", 0.83, 7), ask("dmarket", 0.61, 3), ask("skinswap", 0.47, 0)
+    ] },
+    { market_hash_name:"Other Case", prices:[ask("steam", 0.1)] },
+    { market_hash_name:name + " Key", prices:[ask("dmarket", 0.1)] },
+  ], { counts, stats });
+  await fillAccessories(offers, counts, async url => ({
+    ok:true, json:async () => url.includes("lis-skins")
+      ? [{name,price:0.64,count:8}]
+      : {success:true,currency:"USD",items:[{market_hash_name:name,price:0.59,volume:9}]}
+  }), new Set(), new Set([name]));
+  const get = async sub => JSON.parse(await fs.readFile(path.join(dir, sub, "cases.json"), "utf8"));
+  await writeWeapons(offers, iso(), dir, false, counts, stats);
+  const current = await get("prices");
+  assert.deepEqual(current.prices, {[name]: {marketcsgo:0.59,dmarket:0.61,lisskins:0.64,steam:0.83}});
+  assert.deepEqual(current.counts[name], {steam:7,dmarket:3,lisskins:8,marketcsgo:9});
+  assert.deepEqual(current.stats[name], {liquidity:42,changes:{"7d":3}});
+  assert.deepEqual((await get("history")).rows, [["2026-12-26",0.59]]);
+  await writeWeapons(new Map(), iso(-24), dir, false, null, new Map());
+  const missing = await get("prices");
+  assert.deepEqual(missing.prices, {});
+  assert.deepEqual(missing.stats[name], {liquidity:42,liquidity_at:iso()});
+  assert.deepEqual((await get("history")).rows.at(-1), ["2026-12-27",null]);
+});
+
+test("Same UTC day fills late quotes and new names, keeping the first observation per item", () => {
+  const d = "2027-01-01";
+  const prev = {currency:"USD", names:["Fever Case","Chroma Case"],
+    rows:[["2026-12-31",0.6], [d,0.53,null]], steam:{"Fever Case":[[d,0.9]],"Chroma Case":[]}};
+  const before = structuredClone(prev);
+  const quotes = {"Fever Case":{steam:0.99,dmarket:0.5}, "Chroma Case":{steam:4,dmarket:3.5},
+    "Gallery Case":{dmarket:0.57}, "Empty Case":{}};
+  const next = appendDay(prev, quotes, d);
+  assert.deepEqual(prev, before);
+  assert.deepEqual(next.names, ["Fever Case","Chroma Case","Gallery Case"]);
+  assert.deepEqual(next.rows, [["2026-12-31",0.6], [d,0.53,3.5,0.57]]);
+  assert.deepEqual(next.steam, {"Fever Case":[[d,0.9]],"Chroma Case":[[d,4]]});
+  assert.equal(appendDay(next, quotes, d), next);
+  assert.equal(appendDay(next, quotes, "2026-12-31"), next);
+  assert.deepEqual(appendDay(next, {"Gallery Case":{steam:0.77}}, "2027-01-02").rows.at(-1),
+    ["2027-01-02",null,null,0.77]);
+});

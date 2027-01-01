@@ -51,7 +51,8 @@ const TOPIC_NAV_FILE  = "/code-parts/topics/topics-nav.json";
 // Менять состав витрины главной topic-страницы удобнее здесь.
 // stickerCrafts принимает slug из URL (/topic/sticker-crafts/<slug>) либо текст/название крафта.
 const TOPIC_HOME_CONFIG = {
-  playerLimit: 4,
+  playerLimit: 6,
+  craftLimit: 6,
   inventoryLimit: 14,
   playerIntervalMs: 8_000,
   craftIntervalMs: 9_000,
@@ -1847,10 +1848,11 @@ async function loadTopicNavItems(root){
   return result;
 }
 
-function renderTopicFilterHtml({ nav, indent, nl, urlPath, isRu }){
+function renderTopicFilterHtml({ nav, indent, nl, urlPath, isRu, searchControl }){
   const lines = [];
   lines.push(`${indent}<div class="topic-filter">`);
-  lines.push(`${indent}  <input class="singlemod-box topic-filter-tab" type="text" placeholder="" aria-label="Filter Topic" autocomplete="off">`);
+  const control = searchControl || '<input class="singlemod-box topic-filter-tab" type="text" placeholder="" aria-label="Filter Topic" autocomplete="off">';
+  lines.push(`${indent}  ${control}`);
 
   const activeIdx = pickActiveIndex(nav, urlPath, isRu);
   nav.forEach((btn, i) => {
@@ -3510,7 +3512,7 @@ async function processTopicFiltersCtx(ctx){
 
     // items-type страницы, которые полностью перестраиваются через
     // processItemsTypeTopicBoxesPages, уже получают свежий topic-filter там.
-    // Остальные items-type страницы, например /topic/items-type/knives,
+    // Остальные items-type страницы, например /topic/items-type/rifles,
     // должны обновлять topic-filter здесь из TOPIC_NAV_FILE.
     if (
       classes.has("items-type") &&
@@ -3651,15 +3653,6 @@ async function readTopicHomeSourceHtml(root, urlToFile, urlPath){
   }
 }
 
-function extractFirstBlockByClass(html, className, tags = ["div", "section", "a"]){
-  if (!html) return "";
-  const masked = maskSegments(html);
-  const found = findAllTagsByClass(masked, className, tags);
-  if (!found.length) return "";
-  const block = found[0];
-  return html.slice(block.openStart, block.closeEnd);
-}
-
 function extractSkinBlocksFromInventoryHtml(html){
   if (!html) return [];
 
@@ -3718,6 +3711,72 @@ function resolveTopicHomePlayerTeam(data){
   return "";
 }
 
+// Catalogs use DD.MM.YY. Keep undated entries as a last resort.
+function catalogReleaseDate(value) {
+  const parts = /^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/.exec(value);
+  if (!parts) return 0;
+  const day = Number(parts[1]), month = Number(parts[2]);
+  const year = Number(parts[3]) + (parts[3].length === 2 ? 2000 : 0);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return 0;
+  return date.getTime();
+}
+
+// Same-day releases keep their catalog order. If a new image has not been
+// added yet, use the next available one or leave the navigation icon intact.
+async function loadTopicHomeCovers(root){
+  const covers = {};
+  await Promise.all(Object.keys(ITEMS_TYPE_TOPICS_FILES).map(async type => {
+    const items = await loadItemsTypeTopics(root, type);
+    const candidates = items.filter(Boolean).map(item => ({
+      src: normalizeItemsTypeCard(item, type, false).img,
+      date: catalogReleaseDate(item.date),
+    })).sort((a, b) => b.date - a.date);
+    for (const {src} of candidates){
+      if (!src.startsWith("/img/") || src.includes("..") || src.includes("\\")) continue;
+      const info = await statSafe(abs(root, src));
+      if (!info?.isFile() || !info.size) continue;
+      covers[type] = src;
+      break;
+    }
+  }));
+  return covers;
+}
+
+// Index live standard offers across wears. Keep the Doppler phase and distinguish
+// vanilla knives (no separator or exterior). Special editions only count as owners.
+const exterior = / \((?:Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)$/;
+const special = /^(?:StatTrak™?|Souvenir)\s+/;
+function weaponOffers(prices, index, modelKeys){
+  const offers = new Map();
+  for (const {name, min_price, price_status} of prices.values()){
+    if (price_status !== "live") continue;
+    const standard = name.trim().replace(/^★\s*/, "");
+    if (special.test(standard)) continue;
+    const base = standard.replace(exterior, "");
+    const [weapon, id = "Vanilla"] = base.split(" | ");
+    const key = weapon.toLowerCase().replace(/ +/g, "-");
+    const knife = Boolean(index?.[key]?.Vanilla);
+    if (modelKeys) {
+      if (!modelKeys.has(key)) continue;
+    } else if (!knife && (name.startsWith("★") || base === standard || id === "Vanilla")) continue;
+    const cents = Math.round(min_price * 100);
+    if (!id || cents <= 0 || offers.get(base)?.cents <= cents) continue;
+    offers.set(base, { key, weapon, id, knife, cents, owners: 0 });
+  }
+  return offers;
+}
+
+function countOwnedFinishes(html, offers){
+  const seen = new Set();
+  for (const [, label] of html.matchAll(/class="skin-desc-name">([^<]+)</g)){
+    const base = decodeHtmlEntities(label).trim().replace(/^★\s*/, "").replace(special, "").replace(exterior, "");
+    const offer = offers.get(base);
+    if (offer) seen.add(offer);
+  }
+  for (const offer of seen) offer.owners++;
+}
+
 // Read each full inventory once, before the 14-card preview is made. Private
 // profiles can still have old HTML, so the latest player index is authoritative.
 async function rankTopicHomePlayers(root, prices){
@@ -3733,25 +3792,28 @@ async function rankTopicHomePlayers(root, prices){
     if (enPages.has(slug + ".html") && ruPages.has(slug + ".html")) slugs.add(slug);
   }
 
+  const skinIndex = await safeJsonCached(abs(root, "/code-parts/topics/skin-page-index.json"));
+  const offers = weaponOffers(prices, skinIndex);
   // Bypass textCache for the hundreds of pages that won't be shown.
   const ranked = await mapLimit([...slugs], 8, async slug => {
     const html = await fs.readFile(path.join(dir, slug + ".html"), "utf8");
+    countOwnedFinishes(html, offers);
     const { pricedCents } = seo.priceInventory(html, prices);
     return { slug, pricedCents };
   });
-  return ranked.filter(p => p.pricedCents > 0)
+  const playersByPrice = ranked.filter(p => p.pricedCents > 0)
     .sort((a, b) => b.pricedCents - a.pricedCents || a.slug.localeCompare(b.slug, "en"));
+  return { playersByPrice, offers, sampleSize: slugs.size, skinIndex };
 }
 
 // Both renderers await the same ranking, even when RU and EN run concurrently.
-let homePrices, homeRanking;
+let homePrices, homeRanking, homeCovers;
 async function loadTopicHomePlayer(root, urlToFile, slug, isRu, prices){
   const cleanSlug = topicHomeSlugify(slug);
   const invJsonFile = abs(root, `${TOPIC_HOME_PLAYERS_INV_DIR}/${cleanSlug}.json`);
   const data = await safeJsonCached(invJsonFile) || {};
 
   const nickname = String(data.real_nickname || data.nickname || slug || cleanSlug).trim();
-  const realName = String(data.name || "").trim();
   const team = resolveTopicHomePlayerTeam(data);
   const prefix = isRu ? "/ru" : "";
   const href = `${prefix}/topic/players/inventories/${cleanSlug}`;
@@ -3770,95 +3832,19 @@ async function loadTopicHomePlayer(root, urlToFile, slug, isRu, prices){
     );
   }
 
-  const inventory = extractSkinBlocksFromInventoryHtml(seo.renderInventory(inventoryHtml, prices))
-    .slice(0, Math.max(1, Number(TOPIC_HOME_CONFIG.inventoryLimit) || 14))
-    .map(x => x.html);
-
+  const cards = extractSkinBlocksFromInventoryHtml(seo.renderInventory(inventoryHtml, prices));
   const statusMeta = await playerStatus(root, team);
   const image = `/img/skins/players/${cleanSlug}.webp`;
-  const cropImage = `/img/skins/players/crop/${cleanSlug}.webp`;
-
   return {
     slug: cleanSlug,
     nickname,
-    realName,
-    team,
     href,
     image: await existsPath(abs(root, image)) ? image : "/img/skins/players/unknown.webp",
-    cropImage: await existsPath(abs(root, cropImage)) ? cropImage : "/img/skins/players/crop/unknown.webp",
     statusMeta,
-    inventory,
+    cards,
+    total: Number(data.totalItemsRaw) || 0,
+    updatedAt: data.updatedAt,
   };
-}
-
-function renderTopicHomePlayerThumbnail(player, active, indent, nl){
-  const status = player.statusMeta || {};
-
-  return [
-    `${indent}<a class="player${active ? " active" : ""}" href="${escapeAttrDblNoApos(player.href)}" aria-label="${escapeAttrDblNoApos(player.nickname)}" aria-current="${active}" data-title="${escapeAttrDblNoApos(player.nickname)}" data-player-slug="${escapeAttrDblNoApos(player.slug)}" data-player-nickname="${escapeAttrDblNoApos(player.nickname)}" data-player-name="${escapeAttrDblNoApos(player.realName)}" data-player-team="${escapeAttrDblNoApos(player.team)}" data-player-image="${escapeAttrDblNoApos(player.image)}" data-player-status-wrapper="${escapeAttrDblNoApos(status.wrapperClassName || "player-status")}"${status.className ? ` data-player-status-class="${status.className}"` : ""} data-player-status-src="${escapeAttrDblNoApos(status.src || "")}" data-player-status-alt="${escapeAttrDblNoApos(status.alt || "")}" data-player-href="${escapeAttrDblNoApos(player.href)}">`,
-    `${indent}  <div class="player-photo"><img src="${escapeAttrDblNoApos(player.cropImage)}" alt="${escapeAttrDblNoApos(player.nickname)} Photo"></div>`,
-    `${indent}</a>`,
-  ].join(nl);
-}
-
-function renderTopicHomeInventoryTemplate(player, indent, nl){
-  const lines = [
-    `${indent}<template class="topic-home-player-inventory" data-player-slug="${escapeAttrDblNoApos(player.slug)}">`,
-  ];
-
-  for (const skinHtml of player.inventory){
-    lines.push(reindentBlock(skinHtml, indent + "  ", nl));
-  }
-
-  lines.push(`${indent}</template>`);
-  return lines.join(nl);
-}
-
-function patchTopicHomeCraftAnchor(blockHtml, index, isRu){
-  const trimmed = trimBlankEdges(normalizeNl(blockHtml, "\n"));
-  if (!trimmed) return "";
-
-  const open = readTag(trimmed, 0);
-  let tagText = open.tagText;
-
-  tagText = tagText.replace(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/i, (full, a, b) => {
-    const classes = String(a ?? b ?? "").split(/\s+/).filter(Boolean);
-    const set = new Set(classes);
-    set.add("topic-home-craft-slide");
-    if (index === 0) set.add("visible");
-    else set.delete("visible");
-    return `class="${escapeAttrDblNoApos([...set].join(" "))}"`;
-  });
-
-  if (!/\bclass\s*=/i.test(tagText)){
-    tagText = tagText.replace(/^<a\b/i, '<a class="topic-home-craft-slide' + (index === 0 ? ' visible' : '') + '"');
-  }
-
-  if (/\bdata-home-craft-index\s*=/i.test(tagText)){
-    tagText = tagText.replace(/\bdata-home-craft-index\s*=\s*(?:"[^"]*"|'[^']*')/i, `data-home-craft-index="${index}"`);
-  } else {
-    tagText = tagText.replace(/>$/, ` data-home-craft-index="${index}">`);
-  }
-
-  if (index > 0 && !/\bhidden(?:\s|=|>)/i.test(tagText)){
-    tagText = tagText.replace(/>$/, " hidden>");
-  }
-  if (index === 0){
-    tagText = tagText.replace(/\s+hidden(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/i, "");
-  }
-
-  if (isRu){
-    tagText = tagText.replace(
-      /\bhref\s*=\s*"\/(?!ru\/)(topic\/sticker-crafts\/[^\"]*)"/i,
-      'href="/ru/$1"'
-    );
-    tagText = tagText.replace(
-      /\bhref\s*=\s*'\/(?!ru\/)(topic\/sticker-crafts\/[^\']*)'/i,
-      "href='/ru/$1'"
-    );
-  }
-
-  return tagText + trimmed.slice(open.end);
 }
 
 function getTopicHomeCraftKey(html){
@@ -3900,6 +3886,7 @@ async function collectTopicHomeCrafts(root, urlToFile, isRu){
 
   if (!blocks.length) return [];
 
+  const limit = TOPIC_HOME_CONFIG.craftLimit;
   const configured = Array.isArray(TOPIC_HOME_CONFIG.stickerCrafts)
     ? TOPIC_HOME_CONFIG.stickerCrafts.map(v => String(v || "").trim()).filter(Boolean)
     : [];
@@ -3920,232 +3907,122 @@ async function collectTopicHomeCrafts(root, urlToFile, isRu){
       selected.push(blocks[idx]);
     }
 
-    if (selected.length >= 4) break;
+    if (selected.length >= limit) break;
   }
 
-  for (let i = 0; i < blocks.length && selected.length < 4; i++){
+  for (let i = 0; i < blocks.length && selected.length < limit; i++){
     if (used.has(i)) continue;
     used.add(i);
     selected.push(blocks[i]);
   }
 
-  return selected.slice(0, 4);
+  return selected;
 }
 
-function renderTopicHomeSecondLine({ isRu, indent, nl }){
-  const prefix = isRu ? "/ru" : "";
-  const labels = isRu
-    ? { black:"Черные Скины", red:"Красные Скины", green:"Зеленые Скины" }
-    : { black:"Black Skins", red:"Red Skins", green:"Green Skins" };
+const ACCESSORY_INDEXES = ["sticker-capsules", "autograph-capsules", "tournament-stickers", "charms"];
+const ITEM_CATALOGS = new Map(Object.entries({
+  ...Object.fromEntries(ACCESSORY_INDEXES.map(id => [id, id])),
+  cases:"cases", collections:"collections", knives:"Knives", gloves:"Gloves",
+  pistols:"Pistols", smgs:"SMGs", rifles:"Rifles", "sniper-rifles":"Sniper Rifles",
+  shotguns:"Shotguns", machineguns:"Machineguns",
+}).flatMap(([id, category]) => ["", "/ru"].map(prefix => [prefix + "/topic/items-type/" + id, category])));
+let catalogNames, standardOffers, gloveOffers, accessoryNames, accessoryPrices;
 
-  const colors = [
-    "white", "gray", "silver", "black", "brown", "red", "orange",
-    "golden", "yellow", "green", "cyan", "blue", "purple", "pink",
-  ];
-
-  const lines = [
-    `${indent}<div class="topic-line" data-topic-home-line="colors">`,
-    `${indent}  <a href="${prefix}/topic/skins" class="topic-line-icon skins">`,
-    `${indent}    <img src="/img/icons/gamemodes/palette.png" alt="">`,
-    `${indent}  </a>`,
-    `${indent}  <div class="topic-colorize-list">`,
-    `${indent}    <div class="topic-line-half">`,
-  ];
-
-  for (const color of ["black", "red", "green"]){
-    const cap = color.charAt(0).toUpperCase() + color.slice(1);
-    lines.push(
-      `${indent}      <a href="${prefix}/topic/skins/${color}-skins" class="topic-box">`,
-      `${indent}        <div class="logobg skincolors" data-color="${color}">`,
-      `${indent}          <img src="/img/skins/topics/small/example-${color}.webp" draggable="false" alt="${cap} Skins Preview">`,
-      `${indent}        </div>`,
-      `${indent}        <div class="content">`,
-      `${indent}          <span>${labels[color]}</span>`,
-      `${indent}        </div>`,
-      `${indent}      </a>`
-    );
-  }
-
-  lines.push(
-    `${indent}      <div class="topic-box">`,
-    `${indent}        <div class="topic-line-half colors-list">`
-  );
-
-  for (const color of colors){
-    lines.push(
-      `${indent}          <a href="${prefix}/topic/skins/${color}-skins" class="colors-list-unit singlemod-box ${color}"></a>`
-    );
-  }
-
-  lines.push(
-    `${indent}        </div>`,
-    `${indent}      </div>`,
-    `${indent}    </div>`,
-    `${indent}  </div>`,
-    `${indent}</div>`
-  );
-
-  return lines.join(nl);
-}
-
-const TOPIC_HOME_ITEMS_FALLBACK = [
-  ["items-type/knives", "/img/skins/knives/butterfly-vanilla.webp", "Butterfly Knife | Vanilla", "All Knife Skins", "Все Скины на Ножи"],
-  ["items-type/gloves", "/img/skins/gloves/nocts.webp", "Sport Gloves | Nocts", "All Glove Skins", "Все Скины на Перчатки"],
-  ["items-type/smgs", "/img/skins/mp9/vanilla.webp", "MP9", "All SMG Skins", "Все Скины на ПП"],
-  ["items-type/shotguns", "/img/skins/mag-7/vanilla.webp", "MAG-7", "All Shotgun Skins", "Все Скины на Дробовики"],
-  ["items-type/machineguns", "/img/skins/negev/vanilla.webp", "Negev", "All Machine Gun Skins", "Все Скины на Пулемёты"],
-  ["items-type/pistols", "/img/skins/usp-s/vanilla.webp", "USP-S", "All Pistol Skins", "Все Скины на Пистолеты"],
-  ["items-type/rifles", "/img/skins/m4a4/vanilla.webp", "M4A4", "All Rifle Skins", "Все Скины на Винтовки"],
-  ["items-type/sniper-rifles", "/img/skins/awp/vanilla.webp", "AWP", "All Sniper Rifle Skins", "Все Скины на С. Винтовки"],
-  ["items/agents", "/img/skins/agents/the-professionals/number-k.webp", "Number K | The Professionals", "All Agents", "Все Агенты"],
-  ["items-type/cases", "/img/skins/cases/sealed-dead-hand-terminal.webp", "Sealed Dead Hand Terminal", "All Cases", "Все Кейсы"],
-  ["items-type/charms", "/img/skins/charms/dr-boom-charms.webp", "Dr Boom Charms", "All Charms", "Все Брелоки"],
-  ["items-type/tournament-stickers", "/img/skins/tournament-stickers/cologne-2026.webp", "IEM Cologne 2026", "Tournament Stickers", "Турнирные Стикеры"],
-  ["items-type/sticker-capsules", "/img/skins/sticker-capsules/fruits-and-veggies-stickers.webp", "Fruits And Veggies Collection", "Sticker Capsules", "Капсулы со Стикерами"],
-  ["items-type/autograph-capsules", "/img/skins/sticker-capsules/budapest-2025-champions-autograph-capsule.webp", "Budapest 2025 Legends Autograph Capsule", "Autograph Capsules", "Капсулы с Автографами"],
-  ["items-type/collections", "/img/skins/collections/the-spy-tech-collection.webp", "The Spy Tech Collection", "All Collections", "Все Коллекции"],
-];
-
-function renderTopicHomeItemsFallback({ isRu, indent, nl }){
-  const prefix = isRu ? "/ru" : "";
-  return TOPIC_HOME_ITEMS_FALLBACK.map(([href, img, alt, en, ru]) => [
-    `${indent}<a href="${prefix}/topic/${href}" class="topic-box items">`,
-    `${indent}  <div class="logobg">`,
-    `${indent}    <img src="${escapeAttrDblNoApos(img)}" draggable="false" alt="${escapeAttrDblNoApos(alt)}">`,
-    `${indent}  </div>`,
-    `${indent}  <div class="content">`,
-    `${indent}    <span>${escapeHtml(isRu ? ru : en)}</span>`,
-    `${indent}  </div>`,
-    `${indent}</a>`,
-  ].join(nl)).join(nl);
-}
-
-async function renderTopicHomeThirdLine({ root, urlToFile, isRu, indent, nl }){
-  const prefix = isRu ? "/ru" : "";
-  let source = await readTopicHomeSourceHtml(root, urlToFile, `${prefix}/topic/items`);
-  if (!source && isRu){
-    source = await readTopicHomeSourceHtml(root, urlToFile, "/topic/items");
-  }
-
-  let boxesHtml = "";
-
-  if (source){
-    const masked = maskSegments(source);
-    const holders = findAllTagsByClass(masked, "topic-boxes-holder", ["div", "section"]);
-    const range = holders[0] || { openEnd:0, closeStart:source.length };
-    const boxes = findAllTagsByClass(masked, "topic-box", ["a"], range.openEnd, range.closeStart);
-
-    const rendered = [];
-    for (const box of boxes){
-      const open = readTag(source, box.openStart);
-      let block = source.slice(box.openStart, box.closeEnd);
-      if (isRu && !/^\/ru\//i.test(readHtmlAttr(open.attrs, "href"))){
-        block = block.replace(/\bhref=("|')\/(?!ru\/)/i, `href=$1/ru/`);
+async function accessoryEntries(root, category, ru) {
+  const source = await loadItemsTypeTopics(root, category);
+  return Promise.all(source.map(async record => {
+    const item = normalizeItemsTypeCard(record, category, ru);
+    // London 2018 pages include "-sticker-capsule" in the URL but their presets do not.
+    let topicId = record.id;
+    let preset = await hasPresetForTopic(root, topicId);
+    if (!preset && topicId.endsWith("-sticker-capsule")) {
+      const short = topicId.replace(/-sticker-capsule$/, "");
+      if (await hasPresetForTopic(root, short)) {
+        topicId = short;
+        preset = true;
       }
-      rendered.push(reindentBlock(block, indent, nl));
     }
-
-    boxesHtml = rendered.filter(Boolean).join(nl);
-  }
-
-  if (!boxesHtml){
-    boxesHtml = renderTopicHomeItemsFallback({ isRu, indent, nl });
-  }
-
-  return [
-    `${indent}<div class="topic-line wrap" data-topic-home-line="items">`,
-    `${indent}  <a href="${prefix}/topic/items" class="topic-line-icon items">`,
-    `${indent}    <img src="/img/icons/gamemodes/box-open-full.svg" alt="">`,
-    `${indent}  </a>`,
-    reindentBlock(boxesHtml, indent + "  ", nl),
-    `${indent}</div>`,
-  ].filter(Boolean).join(nl);
+    const items = await collectSkinsForTopic(root, {
+      section:category === "charms" ? "charms" : "stickers", topicId, mode:preset ? 2 : 1,
+    });
+    return { ...item, id:record.id, date:record.date, items };
+  }));
 }
-
-async function renderTopicHomeFirstLine({ root, urlToFile, isRu, indent, nl, leaders, prices }){
-  const players = await Promise.all(leaders.map(({ slug }) => loadTopicHomePlayer(root, urlToFile, slug, isRu, prices)));
-  const defaultPlayer = players[0];
-  const prefix = isRu ? "/ru" : "";
-  const crafts = await collectTopicHomeCrafts(root, urlToFile, isRu);
-
-  const lines = [
-    `${indent}<div class="topic-line" data-topic-home-line="showcase" data-player-interval="${Number(TOPIC_HOME_CONFIG.playerIntervalMs) || 8000}" data-craft-interval="${Number(TOPIC_HOME_CONFIG.craftIntervalMs) || 9000}" data-inventory-limit="${Number(TOPIC_HOME_CONFIG.inventoryLimit) || 14}">`,
-    `${indent}  <a href="${prefix}/topic/players/inventories" class="topic-line-icon inventories" aria-label="${isRu ? "Инвентари игроков" : "Player inventories"}">`,
-    `${indent}    <img src="/img/icons/gamemodes/backpack.webp" alt="">`,
-    `${indent}  </a>`,
-    `${indent}  <div class="topic-box player-box" data-home-player-box data-player-slug="${escapeAttrDblNoApos(defaultPlayer.slug)}">`,
-    `${indent}    <a class="logobg" href="${escapeAttrDblNoApos(defaultPlayer.href)}" data-home-player-link>`,
-    `${indent}      <img alt="" draggable="false" src="${escapeAttrDblNoApos(defaultPlayer.image)}" data-home-player-main-image>`,
-    `${indent}      <span class="player-nickname">${escapeHtml(defaultPlayer.nickname)}</span>`,
-    `${indent}      <div class="player-bio" aria-hidden="true">`,
-    `${indent}        <span class="player-name">${escapeHtml(defaultPlayer.realName)}</span>`,
-    `${indent}        <span class="player-team">${escapeHtml(defaultPlayer.team)}</span>`,
-    `${indent}        <div class="${escapeAttrDblNoApos(defaultPlayer.statusMeta?.wrapperClassName || "player-status")}">`,
-  ];
-
-  if (defaultPlayer.statusMeta?.src){
-    lines.push(
-      `${indent}          <img${defaultPlayer.statusMeta.className ? ` class="${defaultPlayer.statusMeta.className}"` : ""} src="${escapeAttrDblNoApos(defaultPlayer.statusMeta.src)}" alt="${escapeAttrDblNoApos(defaultPlayer.statusMeta.alt || defaultPlayer.team)}">`
-    );
+async function processItemCatalogCtx(ctx){
+  const category = ITEM_CATALOGS.get(ctx.urlPath);
+  const ru = ctx.flags.isRu;
+  const holder = ctx.findByClass("topic-boxes-holder", ["div"])[0];
+  if (!holder) return false;
+  const [nav, groups, index, catalog, originals] = await Promise.all([
+    loadTopicNav(ctx.root), loadTopicNavItems(ctx.root),
+    safeJsonCached(abs(ctx.root, "/code-parts/topics/skin-page-index.json")),
+    safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/pages/catalog-pages.json")),
+    safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/pages/skin-pages.json")),
+  ]);
+  catalogNames ??= new Map([...catalog.pages, ...originals].map(page => [page.slug, page.ru?.name]));
+  if (!ACCESSORY_INDEXES.includes(category)) homePrices ??= seo.loadPrices(ctx.root);
+  const render = require("../topics/item-catalog.cjs");
+  const sets = category === "cases" || category === "collections";
+  let content, search;
+  if (ACCESSORY_INDEXES.includes(category)) {
+    accessoryNames ??= new Map([...catalog.pages, ...originals].map(p => [p.slug, p.en?.name]));
+    // The general price index folds case. Autographs like niko and NiKo are separate items.
+    if (!accessoryPrices) {
+      const feed = await safeJsonCached(abs(ctx.root, "/code-parts/topics/skins-data/skins-prices.json"));
+      accessoryPrices = new Map((feed || []).filter(p => /^(Sticker|Charm) \| /.test(p.name)).map(p => [p.name, p]));
+    }
+    const entries = await accessoryEntries(ctx.root, category, ru);
+    content = render.renderAccessories({section:category, entries, index, names:catalogNames, marketNames:accessoryNames, prices:accessoryPrices, ru});
+    const hints = {
+      "sticker-capsules":["Капсула или наклейка", "Capsule or sticker"],
+      "autograph-capsules":["Игрок или турнир", "Player or event"],
+      "tournament-stickers":["Турнир, команда или игрок", "Event, team or player"],
+      charms:["Брелок или коллекция", "Charm or collection"],
+    };
+    search = hints[category][ru ? 0 : 1];
+  } else if (sets) {
+    const source = await loadItemsTypeTopics(ctx.root, category);
+    const entries = await Promise.all(source.map(async record => {
+      const item = normalizeItemsTypeCard(record, category, ru);
+      const topicId = record.id;
+      const items = await collectSkinsForTopic(ctx.root, {section:category, topicId, mode:2});
+      const detail = await readTextCached(abs(ctx.root, item.href + ".html"));
+      const alias = decodeHtmlEntities(detail.match(/<h1\b[^>]*>([^<]*)<\/h1>/i)?.[1] || "").replace(/^Все Скины из /i, "");
+      return {...item, id:topicId, date:record.date, items, alias};
+    }));
+    content = render.renderSets({section:category, entries, index, names:catalogNames, prices:homePrices, ru});
+    search = category === "cases" ? (ru ? "Кейс или скин" : "Case or skin") : (ru ? "Коллекция или скин" : "Collection or skin");
+  } else {
+    const models = groups.find(group => group.name === category)?.items || [];
+    // Reuse standard offers across categories. Gloves are excluded from home rankings.
+    if (category === "Gloves") {
+      gloveOffers ??= weaponOffers(homePrices, index, new Set(models.map(model => model.link.split("/").pop())));
+    } else {
+      standardOffers ??= homeRanking ? (await homeRanking).offers : weaponOffers(homePrices, index);
+    }
+    content = await render({
+      ru, category, models, index, names: catalogNames, offers: category === "Gloves" ? gloveOffers : standardOffers,
+      wearPrices: homePrices, weapon: key => loadWeaponJson(ctx.root, key),
+    });
+    search = ru
+      ? (category === "Gloves" ? "Поиск перчаток" : category === "Knives" ? "Поиск ножа" : "Поиск скина")
+      : (category === "Gloves" ? "Search gloves" : category === "Knives" ? "Search knives" : "Search skins");
   }
-
-  lines.push(
-    `${indent}        </div>`,
-    `${indent}      </div>`,
-    `${indent}    </a>`,
-    `${indent}    <div class="players-box recs">`
-  );
-
-  for (const player of players){
-    lines.push(renderTopicHomePlayerThumbnail(player, player.slug === defaultPlayer.slug, indent + "      ", nl));
-  }
-
-  lines.push(
-    `${indent}    </div>`,
-    `${indent}  </div>`,
-    `${indent}  <div class="topic-inventory-showcase" data-home-inventory-showcase data-player-slug="${escapeAttrDblNoApos(defaultPlayer.slug)}">`,
-    `${indent}    <div class="box-skins solo">`,
-    `${indent}      <div class="box-skins-list">`
-  );
-
-  for (const skinHtml of defaultPlayer.inventory){
-    lines.push(reindentBlock(skinHtml, indent + "        ", nl));
-  }
-
-  lines.push(
-    `${indent}      </div>`,
-    `${indent}    </div>`
-  );
-
-  for (const player of players){
-    lines.push(renderTopicHomeInventoryTemplate(player, indent + "    ", nl));
-  }
-
-  lines.push(
-    `${indent}  </div>`,
-    `${indent}  <div class="topic-sticker-crafts-block" data-home-crafts-block>`,
-    `${indent}    <a href="${prefix}/topic/sticker-crafts" class="topic-line-icon stickers" aria-label="${isRu ? "Крафты со стикерами" : "Sticker crafts"}">`,
-    `${indent}      <img src="/img/icons/gamemodes/stickers-category.png" alt="">`,
-    `${indent}    </a>`
-  );
-
-  crafts.forEach((craft, index) => {
-    const patched = patchTopicHomeCraftAnchor(craft, index, isRu);
-    if (patched) lines.push(reindentBlock(patched, indent + "    ", nl));
+  const filter = renderTopicFilterHtml({
+    nav, indent: "", nl: "\n", urlPath: ctx.urlPath, isRu: ru,
+    searchControl: `<input class="singlemod-box kc-search" type="search" placeholder="${search}" aria-label="${ru ? search + " по названию" : category === "cases" ? "Find a case or skin" : search}" autocomplete="off">`,
   });
-
-  lines.push(`${indent}    <div class="topic-sticker-crafts-switch">`);
-  for (let i = 0; i < crafts.length; i++){
-    const label = isRu ? "Крафт" : "Craft";
-    lines.push(`${indent}      <button type="button" class="topic-switcher${i === 0 ? " active" : ""}" data-home-craft-switch="${i}" aria-label="${label} ${i + 1}" aria-pressed="${i === 0}">${i + 1}</button>`);
-  }
-  lines.push(
-    `${indent}    </div>`,
-    `${indent}  </div>`,
-    `${indent}</div>`
-  );
-
-  return lines.join(nl);
+  const indent = indentBefore(ctx.html, holder.openStart, ctx.nl);
+  const inner = reindentBlock([
+    filter, content,
+    '<script defer src="/code-parts/topics/item-catalog.js"></script>',
+  ].join("\n"), indent + "  ", ctx.nl);
+  const html = ctx.html.slice(0, holder.openEnd) + ctx.nl + inner + ctx.nl +
+    indent + ctx.html.slice(holder.closeStart);
+  const style = '<link rel="stylesheet" href="/code-parts/topics/item-catalog.css">';
+  if (html.includes(style)) return ctx.replaceHtml(html);
+  return ctx.replaceHtml(html.replace(/^([ \t]*)<link\b[^>]*href="\/style_main\.css"[^>]*>/m,
+    (tag, pad) => tag + ctx.nl + pad + style));
 }
 
 async function processTopicLandingBoxesCtx(ctx){
@@ -4161,63 +4038,28 @@ async function processTopicLandingBoxesCtx(ctx){
   const innerIndent = baseIndent + "  ";
   const isRu = ctx.flags.isRu;
 
-  const filters = findAllTagsByClass(
-    ctx.getMasked(),
-    "topic-filter",
-    ["div"],
-    h.openEnd,
-    h.closeStart
-  );
-
-  let filterHtml = "";
-  if (filters.length){
-    const f = filters[0];
-    // The slice starts at '<'. Its child lines already include their indentation.
-    filterHtml = innerIndent + html.slice(f.openStart, f.closeEnd);
-  } else {
-    const nav = await loadTopicNav(ctx.root);
-    if (nav.length){
-      filterHtml = renderTopicFilterHtml({
-        nav,
-        indent: innerIndent,
-        nl: ctx.nl,
-        urlPath: ctx.urlPath,
-        isRu,
-      });
-    }
-  }
-
   homePrices ??= seo.loadPrices(ctx.root);
   homeRanking ??= rankTopicHomePlayers(ctx.root, homePrices);
-  const leaders = (await homeRanking).slice(0, TOPIC_HOME_CONFIG.playerLimit);
+  homeCovers ??= loadTopicHomeCovers(ctx.root);
+  const [{ playersByPrice, offers, sampleSize, skinIndex }, covers] = await Promise.all([homeRanking, homeCovers]);
+  const leaders = playersByPrice.slice(0, TOPIC_HOME_CONFIG.playerLimit);
   if (!leaders.length) throw new Error("Cannot rank wiki players: no priced public inventories");
-  const firstLine = await renderTopicHomeFirstLine({
-    leaders,
-    prices: homePrices,
-    root: ctx.root,
-    urlToFile: ctx.urlToFile,
-    isRu,
-    indent: innerIndent,
-    nl: ctx.nl,
-  });
-
-  const secondLine = renderTopicHomeSecondLine({
-    isRu,
-    indent: innerIndent,
-    nl: ctx.nl,
-  });
-
-  const thirdLine = await renderTopicHomeThirdLine({
-    root: ctx.root,
-    urlToFile: ctx.urlToFile,
-    isRu,
-    indent: innerIndent,
-    nl: ctx.nl,
-  });
-
-  const content = [filterHtml, firstLine, secondLine, thirdLine]
-    .filter(Boolean)
-    .join(ctx.nl);
+  const renderWiki = require("../topics/wiki-home.cjs");
+  const nav = await loadTopicNav(ctx.root);
+  const players = await Promise.all(leaders.map(async ({slug, pricedCents}) => ({
+    ...await loadTopicHomePlayer(ctx.root, ctx.urlToFile, slug, isRu, homePrices),
+    cents: pricedCents,
+  })));
+  const content = reindentBlock(await renderWiki({
+    root: ctx.root, isRu, players, offers, sampleSize, covers, nav, index: skinIndex,
+    getWeapon: weapon => loadWeaponJson(ctx.root, weapon),
+    crafts: await collectTopicHomeCrafts(ctx.root, ctx.urlToFile, isRu),
+    renderFilter: searchControl => renderTopicFilterHtml({
+      nav, indent: "", nl: "\n", urlPath: ctx.urlPath, isRu, searchControl,
+    }),
+    config: TOPIC_HOME_CONFIG,
+    parse: { attr: readHtmlAttr, decode: decodeHtmlEntities },
+  }), innerIndent, ctx.nl);
 
   const replacementInner = content
     ? (ctx.nl + content + ctx.nl + baseIndent)
@@ -4330,11 +4172,13 @@ function getStage1Processors(ctx){
     out.push(processSkinPlaceholdersCtx);
   }
 
-  if (ctx.flags.isItemsTypePage){
+  if (ctx.flags.isItemsTypePage && !ITEM_CATALOGS.has(ctx.urlPath)){
     out.push(processItemsTypeTopicBoxesPagesCtx);
   }
 
-  if (ctx.flags.isTopicPage && ctx.flags.hasTopicBoxesHolder){
+  if (ITEM_CATALOGS.has(ctx.urlPath)){
+    out.push(processItemCatalogCtx);
+  } else if (ctx.flags.isTopicPage && ctx.flags.hasTopicBoxesHolder && !isTopicLandingPath(ctx.urlPath)){
     out.push(processTopicFiltersCtx);
   }
 
@@ -4376,7 +4220,7 @@ function getStage2Processors(ctx){
   return out;
 }
 
-module.exports = { processTopicNavStaticFill };
+module.exports = { processTopicNavStaticFill, collectSkinsForTopic };
 
 // ---------------- MAIN ----------------
 if (require.main === module) (async function main(){

@@ -18,6 +18,7 @@
     <link rel="preload" href="/fonts/TTNormsPro/TTNormsPro-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/fonts/TTNormsPro.css">
     <link id="main-style" rel="stylesheet" href="/style_main.css">
+    <link rel="stylesheet" href="/code-parts/topics/item-catalog.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.com/topic/items-type/charms">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.com/ru/topic/items-type/charms">
     <meta name="description" content="Погрузитесь в коллекцию брелоков CS2 и откройте для себя десятки уникальных аксессуаров. Изучайте различные брелоки - от классических до редких. Найдите идеальные брелоки, чтобы подчеркнуть стиль и сделать ваш инвентарь по-настоящему уникальным.">
@@ -45,7 +46,7 @@
     <meta name="twitter:image" content="https://csgobroker.com/img/skins/topics/items.png">
     <meta name="twitter:title" content="Все Брелоки CS2">
     <meta name="twitter:description" content="Погрузитесь в коллекцию брелоков CS2 и откройте для себя десятки уникальных аксессуаров. Изучайте различные брелоки - от классических до редких. Найдите идеальные брелоки, чтобы подчеркнуть стиль и сделать ваш инвентарь по-настоящему уникальным.">
-    <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="8b731fde9caec8513b3498654b732360ae10c787">
+    <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="3aec4ff631a83863ad5e1effacf48ec903595f4b">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -78,7 +79,7 @@
           ]
         }
       ],
-      "dateModified": "2026-06-06T19:22:36+03:00"
+      "dateModified": "2026-12-18T20:20:27+03:00"
     },
     {
       "@type": "ImageObject",
@@ -464,7 +465,7 @@
   </div>
   <div class="topic-boxes-holder items-type lang-ru">
     <div class="topic-filter">
-      <input class="singlemod-box topic-filter-tab" type="text" placeholder="" aria-label="Filter Topic" autocomplete="off">
+      <input class="singlemod-box kc-search" type="search" placeholder="Брелок или коллекция" aria-label="Брелок или коллекция по названию" autocomplete="off">
       <div class="singlemod-box" data-title="Все Предметы">
         <a href="/ru/topic/items" class="singlemod-select">
           <img src="/img/icons/gamemodes/box-open-full.svg" alt="All Items">
@@ -566,38 +567,123 @@
         </a>
       </div>
     </div>
-    <a class="topic-box items" href="/ru/topic/charms/dr-boom-charms">
-      <div class="logobg">
-        <img src="/img/skins/charms/dr-boom-charms.webp" draggable="false" alt="Dr Boom Charms">
+    <main class="kc kc-sets kc-accessories" aria-label="Каталог коллекций CS2">
+
+      <section aria-labelledby="kc-heading">
+        <div class="kc-head kc-controls">
+          <div class="kc-view">
+            <h2 id="kc-heading" tabindex="-1"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span class="kc-label" data-items="коллекций">Коллекции</span> <span class="kc-total" aria-live="polite">4</span></h2>
+            <button type="button" class="kc-switch" aria-controls="kc-results"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>Все брелоки</span></button><button type="button" class="kc-reset" data-reset disabled title="Сбросить фильтры" aria-label="Сбросить фильтры"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 7M3 4v7h7"/></svg></button>
+          </div>
+          <div class="kc-tools">
+            <div class="kc-picker">
+        <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-collection" aria-label="Коллекция брелоков" aria-expanded="false">
+          <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span class="kc-current">Все коллекции</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="kc-list" role="listbox" aria-label="Коллекция брелоков" id="kc-list-collection" hidden></div>
+        <select hidden data-kc="collection" aria-label="Коллекция брелоков"><option value="">Все коллекции</option><option value="dr-boom-charms">Dr Boom</option><option value="missing-link-community-charms">Missing Link Community</option><option value="missing-link-charms">Missing Link</option><option value="small-arms-charms">Small Arms</option></select>
       </div>
-      <div class="content">
-        <span>Dr Boom Charms</span>
+            <div class="kc-picker">
+        <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-grade" aria-label="Редкость брелока" aria-expanded="false">
+          <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg><span class="kc-current">Редкость</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="kc-list" role="listbox" aria-label="Редкость брелока" id="kc-list-grade" hidden></div>
+        <select hidden data-kc="grade" aria-label="Редкость брелока"><option value="">Редкость</option><option value="red" data-tint="#eb4b4b">Экстраординарный</option><option value="pink" data-tint="#d32ce6">Экзотический</option><option value="purple" data-tint="#8847ff">Примечательный</option><option value="blue" data-tint="#4b69ff">Высшего класса</option></select>
       </div>
-    </a>
-    <a class="topic-box items" href="/ru/topic/charms/missing-link-community-charms">
-      <div class="logobg">
-        <img src="/img/skins/charms/missing-link-community-charms.webp" draggable="false" alt="Missing Link Community Charms">
+            <div class="kc-picker">
+        <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-max" aria-label="Цена брелока" aria-expanded="false">
+          <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v8l9 9 9-9-9-9H4a1 1 0 0 0-1 1zM8 8h.3"/></svg><span class="kc-current">Любая цена</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="kc-list" role="listbox" aria-label="Цена брелока" id="kc-list-max" hidden></div>
+        <select hidden data-kc="max" aria-label="Цена брелока"><option value="">Любая цена</option><option value="0.1">До $0,1</option><option value="0.5">До $0,5</option><option value="1">До $1</option><option value="2">До $2</option><option value="5">До $5</option><option value="10">До $10</option><option value="20">До $20</option><option value="50">До $50</option><option value="100">До $100</option></select>
       </div>
-      <div class="content">
-        <span>Missing Link Community Charms</span>
+            <div class="kc-picker">
+        <button class="kc-trigger" type="button" role="combobox" aria-controls="kc-list-sort" aria-label="Сортировка" aria-expanded="false">
+          <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 11h9M3 16h6M18 5v15m-4-4 4 4 4-4"/></svg><span class="kc-current">Сначала новые</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="kc-list" role="listbox" aria-label="Сортировка" id="kc-list-sort" hidden></div>
+        <select hidden data-kc="sort" aria-label="Сортировка"><option value="">Сначала новые</option><option value="old">Сначала старые</option><option value="name">По названию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select>
       </div>
-    </a>
-    <a class="topic-box items" href="/ru/topic/charms/missing-link-charms">
-      <div class="logobg">
-        <img src="/img/skins/charms/missing-link-charms.webp" draggable="false" alt="Missing Link Charms">
+          </div>
+        </div>
+        <div class="kc-grid" id="kc-results">
+          <article class="kc-card" data-set="dr-boom-charms">
+          <a class="kc-cover" href="/ru/topic/charms/dr-boom-charms" title="Dr Boom Charms">
+            <div class="kc-art">
+              <span class="kc-count" title="22 · брелоков" aria-label="брелоков · 22"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>22</span>
+              <img src="/img/skins/charms/dr-boom-charms.webp" alt="Dr Boom Charms" decoding="async" draggable="false">
+            </div>
+            <div class="kc-meta"><strong>Dr Boom Charms</strong></div>
+          </a>
+          <div class="kc-set-info"><time datetime="2025-10-01" title="01.10.2025" data-year="2025">01.10.2025</time><a class="kc-price kc-quote" href="/ru/topic/skin/charm-fluffy" title="Пушок"><small>Брелок от</small> <b>$0,10</b><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <div class="kc-samples"></div>
+        </article>
+    <article class="kc-card" data-set="missing-link-community-charms">
+          <a class="kc-cover" href="/ru/topic/charms/missing-link-community-charms" title="Missing Link Community Charms">
+            <div class="kc-art">
+              <span class="kc-count" title="23 · брелоков" aria-label="брелоков · 23"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>23</span>
+              <img src="/img/skins/charms/missing-link-community-charms.webp" alt="Missing Link Community Charms" decoding="async" draggable="false">
+            </div>
+            <div class="kc-meta"><strong>Missing Link Community Charms</strong></div>
+          </a>
+          <div class="kc-set-info"><time datetime="2025-10-01" title="01.10.2025" data-year="2025">01.10.2025</time><a class="kc-price kc-quote" href="/ru/topic/skin/charm-lil-vino" title="Крошка Винодел"><small>Брелок от</small> <b>$0,08</b><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <div class="kc-samples"></div>
+        </article>
+    <article class="kc-card" data-set="missing-link-charms">
+          <a class="kc-cover" href="/ru/topic/charms/missing-link-charms" title="Missing Link Charms">
+            <div class="kc-art">
+              <span class="kc-count" title="17 · брелоков" aria-label="брелоков · 17"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>17</span>
+              <img src="/img/skins/charms/missing-link-charms.webp" alt="Missing Link Charms" decoding="async" draggable="false">
+            </div>
+            <div class="kc-meta"><strong>Missing Link Charms</strong></div>
+          </a>
+          <div class="kc-set-info"><time datetime="2024-10-02" title="02.10.2024" data-year="2024">02.10.2024</time><a class="kc-price kc-quote" href="/ru/topic/skin/charm-lil-ava" title="Крошка Ава"><small>Брелок от</small> <b>$0,09</b><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <div class="kc-samples"></div>
+        </article>
+    <article class="kc-card" data-set="small-arms-charms">
+          <a class="kc-cover" href="/ru/topic/charms/small-arms-charms" title="Small Arms Charms">
+            <div class="kc-art">
+              <span class="kc-count" title="16 · брелоков" aria-label="брелоков · 16"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg>16</span>
+              <img src="/img/skins/charms/small-arms-charms.webp" alt="Small Arms Charms" decoding="async" draggable="false">
+            </div>
+            <div class="kc-meta"><strong>Small Arms Charms</strong></div>
+          </a>
+          <div class="kc-set-info"><time datetime="2024-10-02" title="02.10.2024" data-year="2024">02.10.2024</time><a class="kc-price kc-quote" href="/ru/topic/skin/charm-backsplash" title="Кафель"><small>Брелок от</small> <b>$0,05</b><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+          <div class="kc-samples"></div>
+        </article>
+        </div>
+        <div class="kc-pages" role="navigation" aria-label="Страницы каталога" hidden>
+          <button type="button" class="pagination-button arrow" data-step="-1" aria-label="Предыдущая страница"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <div class="kc-numbers"></div>
+          <button type="button" class="pagination-button arrow" data-step="1" aria-label="Следующая страница"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="kc-empty" hidden>
+          <strong>Нет подходящих коллекций</strong>
+          <button type="button" data-reset>Сбросить фильтры</button>
+        </div>
+      </section>
+      <div class="main-guide" role="region" aria-labelledby="kc-guide">
+        <div class="main-guide-section main-guide-faq">
+        <h2 id="kc-guide">Как выбрать брелок в CS2</h2>
+        <div class="main-guide-accordion faq">
+          <details class="main-guide-details">
+            <summary>Где посмотреть все брелоки коллекции?</summary>
+            <div class="main-guide-details-content"><p>Нажмите на обложку, например <a href="/ru/topic/charms/small-arms-charms">Small Arms</a>. Для сравнения брелоков из разных коллекций нажмите «Все брелоки».</p></div>
+          </details>
+    <details class="main-guide-details">
+            <summary>Как подобрать брелок по редкости?</summary>
+            <div class="main-guide-details-content"><p>Выберите редкость и задайте максимальную цену. Цветная полоска под миниатюрой показывает редкость. Обложка ведёт в коллекцию, миниатюра открывает предложения для конкретного брелока.</p></div>
+          </details>
+    <details class="main-guide-details">
+            <summary>Что означает цена под обложкой?</summary>
+            <div class="main-guide-details-content"><p>Указана минимальная цена одного подходящего брелока. При изменении фильтров минимум пересчитывается.</p></div>
+          </details>
+        </div>
+        </div>
       </div>
-      <div class="content">
-        <span>Missing Link Charms</span>
-      </div>
-    </a>
-    <a class="topic-box items" href="/ru/topic/charms/small-arms-charms">
-      <div class="logobg">
-        <img src="/img/skins/charms/small-arms-charms.webp" draggable="false" alt="Small Arms Charms">
-      </div>
-      <div class="content">
-        <span>Small Arms Charms</span>
-      </div>
-    </a>
+      <script type="application/json" id="kc-data">{"dr-boom-charms":{"title":"Dr Boom Charms","base":"/img/skins/charms/dr-boom-charms/","event":"","localEvent":"","rows":[["8 Ball IGL","Восьмёрка лидера","charm-8-ball-igl","charm-8-ball-igl.png","red",4348],["Butane Buddy","Братан-бутан","charm-butane-buddy","charm-butane-buddy.png","red",14137],["Glitter Bomb","Блестящая бомба","charm-glitter-bomb","charm-glitter-bomb.png","red",2131],["Lil' Ferno","Адский крошка","charm-lil-ferno","charm-lil-ferno.png","red",2378],["Eye of Ball","Всевидящий глаз","charm-eye-of-ball","charm-eye-of-ball.png","pink",512],["Flash Bomb","Вспыхивающая бомба","charm-flash-bomb","charm-flash-bomb.png","pink",513],["Hungry Eyes","Голодные глаза","charm-hungry-eyes","charm-hungry-eyes.png","pink",468],["Lil' Eco","Эко-крошка","charm-lil-eco","charm-lil-eco.png","pink",560],["Lil' Yeti","Крошка Йети","charm-lil-yeti","charm-lil-yeti.png","pink",617],["Big Brain","Мегамозг","charm-big-brain","charm-big-brain.png","purple",58],["Bomb Tag","Бомбезное граффити","charm-bomb-tag","charm-bomb-tag.png","purple",71],["Dr. Brian","Доктор Брайан","charm-dr-brian","charm-dr-brian.png","purple",60],["Lil' Bloody","Чёртов крошка","charm-lil-bloody","charm-lil-bloody.png","purple",104],["Lil' Chomper","Крошка Зубастик","charm-lil-chomper","charm-lil-chomper.png","purple",43],["Lil' Dumplin'","Крошка Пельмень","charm-lil-dumplin","charm-lil-dumplin.png","purple",73],["Lil' Facelift","Крошка с подтяжкой","charm-lil-facelift","charm-lil-facelift.png","purple",51],["Biomech","Биомеханический","charm-biomech","charm-biomech.png","blue",12],["Fluffy","Пушок","charm-fluffy","charm-fluffy.png","blue",10],["Gritty","Жёсткий","charm-gritty","charm-gritty.png","blue",12],["Lil' Zen","Крошка Дзэн","charm-lil-zen","charm-lil-zen.png","blue",31],["Splatter Cat","Взрывкот","charm-splatter-cat","charm-splatter-cat.png","blue",20],["Whittle Guy","Резной","charm-whittle-guy","charm-whittle-guy.png","blue",34]]},"missing-link-community-charms":{"title":"Missing Link Community Charms","base":"/img/skins/charms/missing-link-community-charms/","event":"","localEvent":"","rows":[["Lil' Boo","Крошка Привидение","charm-lil-boo","charm-lil-boo.png","red",11130],["Lil' Eldritch","Зловещий крошка","charm-lil-eldritch","charm-lil-eldritch.png","red",4361],["Lil' Serpent","Крошка Змей","charm-lil-serpent","charm-lil-serpent.png","red",1862],["Quick Silver","Ртутный","charm-quick-silver","charm-quick-silver.png","red",3574],["Lil' Chirp","Крошка Птенчик","charm-lil-chirp","charm-lil-chirp.png","pink",470],["Lil' Happy","Крошка Весельчак","charm-lil-happy","charm-lil-happy.png","pink",749],["Lil' Hero","Крошка Герой","charm-lil-hero","charm-lil-hero.png","pink",641],["Lil' Prick","Колючий крошка","charm-lil-prick","charm-lil-prick.png","pink",232],["Piñatita","Крошка Пиньята","charm-pinatita","charm-pi-atita.png","pink",539],["Hang Loose","Гавайский вайб","charm-hang-loose","charm-hang-loose.png","purple",43],["Lil' Buns","Крошка Бургер","charm-lil-buns","charm-lil-buns.png","purple",86],["Lil' Goop","Крошка Слизь","charm-lil-goop","charm-lil-goop.png","purple",195],["Lil' Moments","Крошка Кадр","charm-lil-moments","charm-lil-moments.png","purple",186],["Magmatude","Магмовый","charm-magmatude","charm-magmatude.png","purple",213],["Pocket Pop","Карманный попсикл","charm-pocket-pop","charm-pocket-pop.png","purple",92],["Dead Weight","Мёртвый груз","charm-dead-weight","charm-dead-weight.png","blue",26],["Lil' Baller","Крошка Баскетболист","charm-lil-baller","charm-lil-baller.png","blue",17],["Lil' Cackle","Крошка Хохотун","charm-lil-cackle","charm-lil-cackle.png","blue",23],["Lil' Curse","Крошка-проклятье","charm-lil-curse","charm-lil-curse.png","blue",15],["Lil' No. 2","Крошка Карандаш","charm-lil-no-2","charm-lil-no-2.png","blue",28],["Lil' Smokey","Крошка Дымок","charm-lil-smokey","charm-lil-smokey.png","blue",11],["Lil' Tusk","Крошка Бивень","charm-lil-tusk","charm-lil-tusk.png","blue",11],["Lil' Vino","Крошка Винодел","charm-lil-vino","charm-lil-vino.png","blue",8]]},"missing-link-charms":{"title":"Missing Link Charms","base":"/img/skins/charms/missing-link-charms/","event":"","localEvent":"","rows":[["Hot Howl","Воющая колбаска","charm-hot-howl","charm-hot-howl.png","red",2000],["Hot Wurst","Колбаска на огне","charm-hot-wurst","charm-hot-wurst.png","red",1169],["Diamond Dog","Бриллиантовая колбаска","charm-diamond-dog","charm-diamond-dog.png","pink",536],["Diner Dog","Закусочная колбаска","charm-diner-dog","charm-diner-dog.png","pink",137],["Lil' Monster","Крошка Монстр","charm-lil-monster","charm-lil-monster.png","pink",260],["Chicken Lil'","Крошка Цыпа","charm-chicken-lil","charm-chicken-lil.png","purple",59],["Lil' Sandy","Крошка Пляжник","charm-lil-sandy","charm-lil-sandy.png","purple",48],["Lil' Squatch","Крошка Спорт-сквоч","charm-lil-squatch","charm-lil-squatch.png","purple",25],["Lil' Teacup","Крошка Чашка","charm-lil-teacup","charm-lil-teacup.png","purple",88],["Lil' Whiskers","Крошка Усатик","charm-lil-whiskers","charm-lil-whiskers.png","purple",71],["That's Bananas","Бешеный банан","charm-that-s-bananas","charm-that-s-bananas.png","purple",50],["Big Kev","Здоровяк Кев","charm-big-kev","charm-big-kev.png","blue",13],["Hot Sauce","Острый соус","charm-hot-sauce","charm-hot-sauce.png","blue",14],["Lil' Ava","Крошка Ава","charm-lil-ava","charm-lil-ava.png","blue",9],["Lil' Crass","Крошка Крэсс","charm-lil-crass","charm-lil-crass.png","blue",11],["Lil' SAS","Крошка SAS","charm-lil-sas","charm-lil-sas.png","blue",18],["Pinch O' Salt","Щепотка соли","charm-pinch-o-salt","charm-pinch-o-salt.png","blue",17]]},"small-arms-charms":{"title":"Small Arms Charms","base":"/img/skins/charms/small-arms-charms/","event":"","localEvent":"","rows":[["Baby Karat CT","Мини-карат (спецназ)","charm-baby-karat-ct","charm-baby-karat-ct.png","red",910],["Baby Karat T","Мини-карат (террорист)","charm-baby-karat-t","charm-baby-karat-t.png","red",1303],["Lil' Squirt","Крошка Пшик","charm-lil-squirt","charm-lil-squirt.png","pink",141],["Semi-Precious","Самоцвет","charm-semi-precious","charm-semi-precious.png","pink",1035],["Titeenium AWP","Титанюсенькая AWP","charm-titeenium-awp","charm-titeenium-awp.png","pink",285],["Die-cast AK","Литой калаш","charm-die-cast-ak","charm-die-cast-ak.png","purple",223],["Disco MAC","Дисколет-пулемёт","charm-disco-mac","charm-disco-mac.png","purple",30],["Glamour Shot","Гламурный стрелок","charm-glamour-shot","charm-glamour-shot.png","purple",60],["Hot Hands","Стреляй, пока горячо","charm-hot-hands","charm-hot-hands.png","purple",38],["POP Art","Поп-арт","charm-pop-art","charm-pop-art.png","purple",46],["Baby's AK","Мини-калаш","charm-baby-s-ak","charm-baby-s-ak.png","blue",15],["Backsplash","Кафель","charm-backsplash","charm-backsplash.png","blue",5],["Lil' Cap Gun","Крошка Пистон","charm-lil-cap-gun","charm-lil-cap-gun.png","blue",5],["Pocket AWP","Карманная AWP","charm-pocket-awp","charm-pocket-awp.png","blue",10],["Stitch-Loaded","Шерстолет","charm-stitch-loaded","charm-stitch-loaded.png","blue",6],["Whittle Knife","Резной резачок","charm-whittle-knife","charm-whittle-knife.png","blue",10]]}}</script>
+    </main>
+    <script defer src="/code-parts/topics/item-catalog.js"></script>
   </div>
   <div class="slider-container">
     <a href="/ru" class="slider-banner" aria-label="Visit Лучшие Гемблинг Сайты CS2"><img src="/img/best-gambling-sites-slide-2026-ru.webp" alt="Лучшие Гемблинг Сайты CS2" draggable="false"></a>

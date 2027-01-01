@@ -16,7 +16,8 @@ for (const {id} of groups) test('Charm cards and localized detail pages: ' + id,
       assert.ok(html.includes('data-weapon="charms" data-charm="1"'));
       assert.ok(html.includes('href="/' + prefix + 'topic/charms/' + id + '.html"'));
       assert.ok(html.includes('src="' + item.image + '"'));
-      assert.ok(!html.includes('data-wear=') && !html.includes('class="rd-versions"'));
+      assert.ok(html.includes('class="rd-from"'));
+      assert.doesNotMatch(html, /id="wears"|data-wear=|class="rd-versions"|rd-prices/);
     }
   }
 });

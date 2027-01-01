@@ -204,6 +204,7 @@ async function listHtmlFiles(root){ const out=[]; async function walk(d){ for (c
   const p=path.join(d,e.name);
   if (e.isDirectory()) {
     // The item generator owns these pages. Their shared menu is built from /topic/items/ak-47.
+    if (e.name === "temp") continue; // Local previews are ignored by Git.
     if (d === root && [".git", "node_modules", "img"].includes(e.name)) continue;
     if (e.name === "skin" && /^(?:ru\/)?topic\/skin$/.test(path.relative(root,p).split(path.sep).join("/"))) continue;
     await walk(p);
@@ -1663,6 +1664,13 @@ function catCategoryKeyFromHref(href){
     .replace(/^\/+/, "");
   const segs = clean.split("/").filter(Boolean);
   return segs[0] || null;
+}
+
+// The wiki FAQ is part of the replaceable topic grid. Keep the site banner
+// outside it and leave review-specific copy off the two wiki homepages.
+function findPageGuide(masked, urlPath){
+  if (catIsTopicCategoryHref(urlPath) && findFirstElementByClass(masked, "main", "wiki-home")) return null;
+  return findFirstElementByClass(masked, "section", "main-guide");
 }
 
 function catIsTopicPage(urlPath){
@@ -4011,11 +4019,11 @@ function upsertMainInfobox(html, urlPath, lang, nl, translations){
   // На обычных страницах main-guide становится приоритетным якорем.
   // Если guide уже есть, инфобокс всегда нормализуем сразу после него —
   // это заодно переносит старые страницы со схемы boxes-holder -> infobox -> guide.
-  const guide = findFirstElementByClass(masked, "section", "main-guide");
+  const guide = findPageGuide(masked, urlPath);
   if (guide) {
     let out = stripAllInfoboxes(html, nl);
     masked = maskSegments(out);
-    const freshGuide = findFirstElementByClass(masked, "section", "main-guide");
+    const freshGuide = findPageGuide(masked, urlPath);
     if (!freshGuide) return out;
 
     const indent = indentBefore(out, freshGuide.openStart, nl);
@@ -4142,7 +4150,7 @@ function upsertSliderBanner(html, urlPath, lang, nl) {
   let masked = maskSegments(html);
   const isReviewLike = /\/(reviews|mirrors)\//.test(pathStr);
   const isTopicLike  = pathStr.includes("/topic/");
-  const guide = findFirstElementByClass(masked, "section", "main-guide");
+  const guide = findPageGuide(masked, urlPath);
 
   // Если main-guide есть, нормализуем позицию slider относительно новой цепочки:
   // boxes-holder -> main-guide -> main-infobox -> slider-container.
@@ -4156,7 +4164,7 @@ function upsertSliderBanner(html, urlPath, lang, nl) {
   // 1) Страницы с boxes-holder.
   const holders = findAllDivByClass(masked, "boxes-holder");
   if (holders.length) {
-    const freshGuide = findFirstElementByClass(masked, "section", "main-guide");
+    const freshGuide = findPageGuide(masked, urlPath);
     const infobox = findFirstByClass(masked, "main-infobox");
 
     // При наличии guide всё, что раньше цеплялось к низу boxes-holder,
@@ -4174,7 +4182,7 @@ function upsertSliderBanner(html, urlPath, lang, nl) {
   }
 
   // 2) .main-guide без boxes-holder -> after .main-guide
-  const standaloneGuide = findFirstElementByClass(masked, "section", "main-guide");
+  const standaloneGuide = findPageGuide(masked, urlPath);
   if (standaloneGuide) {
     const infobox = findFirstByClass(masked, "main-infobox");
     const anchor = (infobox && infobox.openStart > standaloneGuide.closeEnd) ? infobox : standaloneGuide;

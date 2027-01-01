@@ -18,7 +18,8 @@ for (const prefix of ['', 'ru/']) test('Sticker switch '+(prefix||'en'),()=>{
   const html=fs.readFileSync(prefix+'topic/skin/'+page.slug+'.html','utf8');
   assert.ok(html.includes('>Sticker</button>'));
   assert.ok(html.includes('>Sticker Slab</button>'));
-  assert.ok(!html.includes('class="rd-float"'));
+  assert.doesNotMatch(html, /id="wears"|class="rd-float"|data-wear=/);
+  assert.ok(html.includes('class="rd-from"') && html.includes('data-slab-caption'));
   assert.ok(!html.includes('/topic/items/'+page.weapon));
   assert.ok(html.includes('/topic/stickers/'+page.weapon));
   assert.equal((html.match(/data-skin-owners=/g)||[]).length,2);

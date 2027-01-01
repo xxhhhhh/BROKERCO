@@ -4919,21 +4919,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   );
   if (!showcaseLine) return;
 
-  const playerBox = showcaseLine.querySelector(".topic-box.player-box[data-home-player-box]");
-
-  // player-box на главной /topic - это div, поэтому href у него быть не должно.
-  // Удаляем его и из уже сгенерированного HTML старой версии генератора.
-  if (playerBox) {
-    playerBox.removeAttribute("href");
-  }
+  const playerBox = showcaseLine.querySelector("[data-home-player-box]");
 
   const inventoryShowcase = showcaseLine.querySelector(
-    "[data-home-inventory-showcase], .topic-inventory-showcase"
+    "[data-home-inventory-showcase]"
   );
 
-  const inventoryList = inventoryShowcase?.querySelector(".box-skins-list") || null;
+  const inventoryList = inventoryShowcase?.querySelector("[data-home-profile]") || null;
   const playerButtons = Array.from(
-    showcaseLine.querySelectorAll(".players-box.recs .player[data-player-slug]")
+    showcaseLine.querySelectorAll("[data-player-nickname][data-player-slug]")
   );
 
   const craftBlock = showcaseLine.querySelector("[data-home-crafts-block]");
@@ -4957,7 +4951,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const templates = new Map();
   for (const template of showcaseLine.querySelectorAll("template.topic-home-player-inventory")) {
-    if (template.content.querySelector(".skin")) {
+    if (template.content.querySelector(".wh-info")) {
       templates.set(template.dataset.playerSlug, template.content);
     }
   }
@@ -4974,7 +4968,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   function enterItems(list) {
-    list.querySelectorAll(".skin").forEach((item, index) => {
+    list.querySelectorAll(".wh-item, [data-home-item]").forEach((item, index) => {
       enter(item, { opacity: .25, translate: "0 7px", scale: .94 }, index * 14, 260);
     });
   }
@@ -4988,37 +4982,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     inventoryList.replaceChildren(items.cloneNode(true));
     inventoryShowcase.dataset.playerSlug = playerBox.dataset.playerSlug = slug;
     const portrait = playerBox.querySelector("[data-home-player-main-image]");
-    const link = playerBox.querySelector("[data-home-player-link]");
-    const nickname = playerBox.querySelector(".player-nickname");
-    const status = playerBox.querySelector(".player-status");
-
-    if (link) link.href = button.href;
-    if (portrait) {
-      portrait.src = data.playerImage;
-      portrait.alt = link ? "" : data.playerNickname;
-    }
-    if (nickname) nickname.textContent = data.playerNickname;
-    playerBox.querySelector(".player-name").textContent = data.playerName;
-    playerBox.querySelector(".player-team").textContent = data.playerTeam;
-    if (status) {
-      status.className = data.playerStatusWrapper || "player-status";
-      status.replaceChildren();
-      if (data.playerStatusSrc) {
-        const img = new Image();
-        img.alt = data.playerStatusAlt || data.playerTeam;
-        if (data.playerStatusClass) img.className = data.playerStatusClass;
-        img.src = data.playerStatusSrc;
-        status.append(img);
-        watchPlayerLogo(img);
-      }
-    }
-
     for (const other of playerButtons) {
       other.classList.toggle("active", other === button);
       other.setAttribute("aria-current", String(other === button));
     }
     enter(portrait, { opacity: .35, translate: "-12px 0", scale: .97 });
-    enter(nickname, { opacity: .2, translate: "0 5px" }, 45);
+    enter(inventoryList.querySelector(".wh-summary"), { opacity: .2, translate: "0 5px" }, 45);
     enterItems(inventoryList);
   }
 
@@ -5033,8 +5002,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       button.classList.toggle("active", i === index);
       button.setAttribute("aria-pressed", String(i === index));
     });
-    enter(current.querySelector(".logobg img"), { opacity: .25, translate: "18px 0", scale: .92 }, 0, 380);
-    enter(current.querySelector(".section.first"), { opacity: .25, translate: "0 6px" }, 40);
+    enter(current.querySelector("[data-craft-image]"), { opacity: .25, translate: "18px 0", scale: .92 }, 0, 380);
+    enter(current.querySelector("[data-craft-name]"), { opacity: .25, translate: "0 6px" }, 40);
     enterItems(current);
   }
 
@@ -5059,9 +5028,59 @@ document.addEventListener('DOMContentLoaded', async () => {
     schedule();
   }
 
+  const wiki = showcaseLine.closest(".wiki-home");
+  if (wiki) {
+    const openSearch = () => document.querySelector(".search-enabler")?.click();
+    const searchButton = wiki.closest(".topic-boxes-holder").querySelector("[data-wiki-search]");
+    searchButton?.addEventListener("click", openSearch);
+    document.addEventListener("keydown", event => {
+      if (event.key !== "/" || event.repeat || event.ctrlKey || event.altKey || event.metaKey ||
+          event.target.closest?.("input,textarea,select,[contenteditable]") ||
+          document.querySelector('.menu-holder[data-search-menu="1"].active')) return;
+      event.preventDefault();
+      openSearch();
+    });
+    wiki.addEventListener("click", event => {
+      const anchor = event.target.closest(".wh-estimate, .wh-method");
+      const details = anchor && wiki.querySelector(anchor.hash);
+      if (details) details.open = true;
+    });
+
+    const budgets = wiki.querySelector(".wh-budgets");
+    if (budgets) {
+      const filters = [...budgets.querySelectorAll("[data-budget]")];
+      const cards = [...wiki.querySelectorAll(".wh-finish")];
+      for (const button of filters) {
+        button.addEventListener("click", () => {
+          if (button.getAttribute("aria-pressed") === "true") return;
+          filters.forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+          let index = 0;
+          for (const card of cards) {
+            card.hidden = !card.dataset.bands.split(" ").includes(button.dataset.budget);
+            if (!card.hidden) enter(card, { opacity: .4, translate: "0 6px" }, index++ * 24, 230);
+          }
+        });
+      }
+      budgets.hidden = filters.length < 2;
+    }
+
+    // Only the focused control group handles arrows. Enter still follows player links.
+    for (const group of wiki.querySelectorAll(".wh-picks, .wh-dots, .wh-budgets")) {
+      group.addEventListener("keydown", event => {
+        if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (!step) return;
+        const controls = [...group.children];
+        const next = controls[(controls.indexOf(event.target) + step + controls.length) % controls.length];
+        event.preventDefault();
+        next.focus({ preventScroll: true });
+        if (next.matches("button")) next.click();
+        else showPlayer(next);
+      });
+    }
+  }
+
   if (playerBox && inventoryList) {
-    const initialLogo = playerBox.querySelector(".player-status img");
-    if (initialLogo) watchPlayerLogo(initialLogo);
     const available = playerButtons.filter(button => templates.has(button.dataset.playerSlug));
     for (const button of available) {
       button.addEventListener("pointerenter", event => {
@@ -5091,10 +5110,36 @@ document.addEventListener('DOMContentLoaded', async () => {
     craftSwitchers.forEach((button, index) => {
       button.addEventListener("click", () => showCraft(index));
     });
-    rotate([craftBlock], CRAFT_INTERVAL, () => {
-      const index = craftSlides.findIndex(slide => !slide.hidden);
-      showCraft((index + 1) % craftSlides.length);
-    });
+    function stepCraft(step) {
+      const current = craftSlides.findIndex(slide => !slide.hidden);
+      showCraft((current + step + craftSlides.length) % craftSlides.length);
+    }
+    for (const button of craftBlock.querySelectorAll("[data-craft-step]")) {
+      button.addEventListener("click", () => stepCraft(Number(button.dataset.craftStep)));
+    }
+    if (wiki) {
+      let start = null, swiped = false;
+      craftBlock.addEventListener("click", event => {
+        if (swiped && event.detail && event.target.closest(".wh-craft")) event.preventDefault();
+      });
+      craftBlock.addEventListener("pointerdown", event => {
+        swiped = false;
+        start = event.isPrimary && event.pointerType === "touch" && event.target.closest(".wh-craft")
+          ? event : null;
+      });
+      craftBlock.addEventListener("pointercancel", () => { start = null; });
+      craftBlock.addEventListener("pointerup", event => {
+        if (start?.pointerId !== event.pointerId) return;
+        const dx = event.clientX - start.clientX;
+        const dy = event.clientY - start.clientY;
+        start = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+        // A swipe must not follow the link on the slide it just replaced.
+        swiped = true;
+        stepCraft(dx < 0 ? 1 : -1);
+      });
+    }
+    rotate([craftBlock], CRAFT_INTERVAL, () => stepCraft(1));
   }
 })();
 
@@ -5107,7 +5152,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const ru = document.documentElement.lang === 'ru';
   const locale = ru ? 'ru-RU' : 'en-US';
   const prefix = ru ? '/ru' : '';
-  const wearButtons = [...root.querySelectorAll('#wears .wear')];
+  const wearList = root.querySelector('#wears');
+  const wearButtons = [...root.querySelectorAll('#wears button[data-wear]')];
+  const cardPrice = document.querySelector('.rd-card .rd-from');
+  const cardMoney = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const $ = (q) => document.querySelector(q),
     all = (q) => [...document.querySelectorAll(q)],
     money = (v) => '$' + v.toFixed(2);
@@ -5118,6 +5166,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     +b.dataset.from,
     +b.dataset.to,
   ]);
+  // Each edition has one market name and one chart column when there is no wear.
+  if (!variants.length) variants.push(['', '', '', 0, 0]);
   let historyData = [];
   const markets = {
     avanmarket: ['AvanMarket'],
@@ -5137,9 +5187,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     steam: ['Steam'],
     whitemarket: ['White.Market'],
   };
-  const labels = ['', 'StatTrak™ ', 'Souvenir '];
   const knife = marketName.startsWith('★ ');
   const sticker = root.dataset.sticker;
+  const fixedVersions = root.querySelector('.rd-versions');
+  const labels = knife && fixedVersions ? ['', 'StatTrak™ ']
+    : knife || !wearList ? [''] : ['', 'StatTrak™ ', 'Souvenir '];
   // The initial caption is already rendered. Swap nodes only when switching variants.
   const title = $('.rd-name h2');
   const originalName = title.getAttribute('aria-label') || title.textContent;
@@ -5161,7 +5213,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const names = sticker ? [marketName, sticker] : labels.flatMap((p) => variants.map((v) =>
     (knife ? '★ ' + p + marketName.slice(2) : p + marketName) + (v[2] ? ' (' + v[2] + ')' : '')
   ));
-  let wear = 0,
+  // A color-filtered result can refer to a particular exterior on the same skin page.
+  const requestedWear = location.hash.match(/^#wear-(fn|mw|ft|ww|bs)$/i)?.[1]?.toUpperCase();
+  let wear = requestedWear ? Math.max(0, variants.findIndex(([code]) => code === requestedWear)) : 0,
     st = sticker && location.hash === '#slab' ? 1 : 0,
     days = 7,
     fullName,
@@ -5191,13 +5245,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         stats: data.stats?.[name],
       };
     });
-    if (!sticker && !st && !quotes.slice(0,variants.length).some(Boolean)) {
+    if (!sticker && !st && !quotes.slice(0, variants.length).some(Boolean)) {
       const first = quotes.findIndex(Boolean);
-      if (first >= 0) {
-        st = Math.floor(first / variants.length);
-        all('.rd-versions button').forEach((el,i) => el.classList.toggle('active', i===st));
-      }
+      if (first >= 0) st = Math.floor(first / variants.length);
     }
+    if (!fixedVersions && labels.length > 1) showWeaponVersions();
     render();
   }
   function shopUrl(id) {
@@ -5333,7 +5385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         );
       })
       .join('');
-    if (sticker) for (const el of all('#offers .rd-count')) {
+    if (sticker || root.dataset.case) for (const el of all('#offers .rd-count')) {
       if (el.textContent === '—') el.style.visibility = 'hidden';
     }
     $('#offers').scrollTop = 0;
@@ -5398,7 +5450,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     svg.innerHTML = `<defs><linearGradient id="shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--main-color)" stop-opacity=".32"/><stop offset="1" stop-color="var(--main-color)" stop-opacity=".01"/></linearGradient></defs>
  ${[16, 56, 96, 136].map((h) => `<path d="M6 ${h}H${w - 6}" stroke="#ffffff16" stroke-dasharray="4 4"/>`).join('')}
  <circle class="cursor-dot" r="4.5" fill="var(--main-color)"/>
- <polygon points="6,146 ${line} ${w - 6},146" fill="url(#shade)"/>
+ ${n > 1 ? `<polygon points="6,146 ${line} ${w - 6},146" fill="url(#shade)"/>` : ""}
  <polyline points="${line}" stroke="var(--main-color)" stroke-linejoin="round" fill="none" stroke-width="2.5"/>
  ${points.map((a, i) => (n > 35 ? '' : `<circle cx="${x(i)}" cy="${y(values[i])}" r="${i === n - 1 ? 5 : 2.5}" fill="var(--main-color)"/>`)).join('')}
  ${[...ticks]
@@ -5426,6 +5478,25 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (previewGun.getAttribute('src') !== src) previewGun.src = src;
     previewGun.alt = marketName + (variant[2] ? ' (' + variant[2] + ')' : '');
   }
+  // Weapons can have a souvenir edition without StatTrak. Keep the original
+  // quote index, and don't add a selector for a single ordinary version.
+  function showWeaponVersions() {
+    if (root.querySelector('.rd-versions')) return;
+    const available = labels.map((_, i) => i).filter(i =>
+      quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean));
+    if (!available.some(i => i !== 0)) return;
+    const bar = document.createElement('div');
+    bar.className = 'rd-versions';
+    const titles = ru ? ['Обычная', 'StatTrak™', 'Сувенирная'] : ['Normal', 'StatTrak™', 'Souvenir'];
+    for (const i of available) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.version = i;
+      button.textContent = titles[i];
+      bar.append(button);
+    }
+    wearList.before(bar);
+  }
   function render() {
     const order = variants.map((_, i) => i);
     if (!quotes[st * variants.length + wear]) {
@@ -5436,6 +5507,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       quote = quotes[idx];
     fullName = names[idx];
     $('#copy').setAttribute('code', fullName);
+    const prices = quotes.slice(st * variants.length, (st + 1) * variants.length)
+      .filter(Boolean).map(q => q.min_price);
+    if (cardPrice) {
+      cardPrice.hidden = !prices.length;
+      if (prices.length) cardPrice.querySelector('span').textContent = '$' + cardMoney.format(Math.min(...prices));
+    }
+    all('.rd-versions button').forEach(el => {
+      const active = Number(el.dataset.version) === st;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-pressed', String(active));
+    });
     if (sticker) {
       const src = st ? (root.dataset.slabImage || currentSlabImage) : defaultGun;
       previewGun.hidden = !src;
@@ -5452,10 +5534,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       previewGun.alt = fullName;
       showCaption(Boolean(st));
       all('.rd-sticker-description span').forEach((el,i) => el.hidden = i !== st);
-      all('.rd-versions button').forEach((el,i) => {
-        el.classList.toggle('active', i === st);
-        el.setAttribute('aria-pressed', String(i === st));
-      });
       if (timestamps[st]) showUpdateTime(timestamps[st]);
       showOwners();
     } else showWearImage(v);
@@ -5489,9 +5567,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }),
     );
   }
-  group('.rd-versions button', (i) => {
-    st = i;
-    if (sticker) history.replaceState(null, '', location.pathname + location.search + (i ? '#slab' : ''));
+  root.addEventListener('click', event => {
+    const button = event.target.closest('.rd-versions button');
+    if (!button || !quotes.length) return;
+    st = Number(button.dataset.version);
+    if (sticker) history.replaceState(null, '', location.pathname + location.search + (st ? '#slab' : ''));
     render();
   });
   group('.period button', (i) => {
@@ -5528,17 +5608,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
   layout.addEventListener('change', placeProfile);
   placeProfile();
-  const wearList = $('#wears');
-  wearList.addEventListener('pointerover', (event) => {
+  wearList?.addEventListener('pointerover', (event) => {
     if (event.pointerType === 'touch') return;
     const button = event.target.closest('button[data-wear]');
     if (button) showWearImage(variants[Number(button.dataset.wear)]);
   });
-  wearList.addEventListener('pointerout', (event) => {
+  wearList?.addEventListener('pointerout', (event) => {
     const button = event.target.closest('button[data-wear]');
     if (button && !button.contains(event.relatedTarget)) showWearImage(variants[wear]);
   });
-  wearList.addEventListener('click', (event) => {
+  wearList?.addEventListener('click', (event) => {
     const button = event.target.closest('button[data-wear]');
     if (!button || button.disabled) return;
     wear = Number(button.dataset.wear);
@@ -5557,7 +5636,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   function updateSimilar(prices) {
     const byName = new Map();
     for (const [name, offers] of Object.entries(prices)) {
-      const key = sticker || root.dataset.charm || root.dataset.agent ? name : name.replace(/ \([^(]+\)$/, '');
+      const key = sticker || root.dataset.charm || root.dataset.agent || root.dataset.case ? name : name.replace(/ \([^(]+\)$/, '');
       if (!byName.has(key)) byName.set(key, []);
       const min = Math.min(...Object.values(offers).filter((v) => Number.isFinite(v) && v > 0));
       byName.get(key).push({ name, min });
@@ -5599,7 +5678,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       })
       .catch(() => {}); // Keep the generated totals when offline.
   }
-  const versions = all('.rd-versions button');
   function loadQuotes(data, archive) {
     currentSlabImage = data.images?.[sticker] || "";
     timestamps = [data.generated_at, data.slab_at || data.generated_at];
@@ -5621,9 +5699,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       series.push([slabDay,null,values[1]]);
     } else series.push([day, ...values]);
     applyDetail({ ...data, names, history: series });
-    versions.forEach((button, i) => {
-      button.hidden = !sticker && (i !== 0 || quotes.some(Boolean)) && !quotes.slice(i * variants.length, (i + 1) * variants.length).some(Boolean);
-    });
   }
   const archive = load('history/' + weapon).catch(() => null);
   load('prices/' + weapon)

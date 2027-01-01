@@ -6,7 +6,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="/code-parts/jquery-3.7.1.min.js"></script>
-    <title>CS2 Skins and Items Catalog</title>
+    <title>CS2 Skin Catalog - Prices, Crafts and Player Inventories</title>
     <link rel="canonical" href="https://csgobroker.com/topic">
     <link rel="icon" type="image/png" href="/img/favicon.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/img/favicon180px.png" sizes="180x180">
@@ -20,14 +20,14 @@
     <link id="main-style" rel="stylesheet" href="/style_main.css">
     <link rel="alternate" hreflang="en" href="https://csgobroker.com/topic">
     <link rel="alternate" hreflang="ru" href="https://csgobroker.com/ru/topic">
-    <meta name="description" content="On our website, it's easy to find skins organized by color, weapon type, and stickers. Choose from 13 color categories and various weapon types to create unique combinations.">
+    <meta name="description" content="Browse CS2 skins by weapon and color. Explore the most valuable player inventories, see which skins are most popular and compare sticker craft costs.">
     <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large">
     
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://csgobroker.com/topic">
     <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="CS2 Skins and Items Catalog">
-    <meta property="og:description" content="On our website, it's easy to find skins organized by color, weapon type, and stickers. Choose from 13 color categories and various weapon types to create unique combinations.">
+    <meta property="og:title" content="CS2 Skin Catalog - Prices, Crafts and Player Inventories">
+    <meta property="og:description" content="Browse CS2 skins by weapon and color. Explore the most valuable player inventories, see which skins are most popular and compare sticker craft costs.">
     <meta property="og:site_name" content="CSGOBROKER">
     <meta property="og:image" content="https://csgobroker.com/img/banners/defaultbanner.png">
     <meta property="og:image:secure_url" content="https://csgobroker.com/img/banners/defaultbanner.png">
@@ -43,9 +43,9 @@
     <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2d497f228e8d43a6bdfd57fe256a88ba"}'></script>
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://csgobroker.com/img/banners/defaultbanner.png">
-    <meta name="twitter:title" content="CS2 Skins and Items Catalog">
-    <meta name="twitter:description" content="On our website, it's easy to find skins organized by color, weapon type, and stickers. Choose from 13 color categories and various weapon types to create unique combinations.">
-    <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="d1c9157c4367290c0dbc1c775ac43df203635fa3">
+    <meta name="twitter:title" content="CS2 Skin Catalog - Prices, Crafts and Player Inventories">
+    <meta name="twitter:description" content="Browse CS2 skins by weapon and color. Explore the most valuable player inventories, see which skins are most popular and compare sticker craft costs.">
+    <script type="application/ld+json" class="yoast-schema-graph" data-content-hash="b12a5c00294cbd2253d4fec39a9c3864e1397792">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -53,7 +53,7 @@
       "@type": "WebPage",
       "@id": "https://csgobroker.com/topic",
       "url": "https://csgobroker.com/topic",
-      "name": "CS2 Skins and Items Catalog",
+      "name": "CS2 Skin Catalog - Prices, Crafts and Player Inventories",
       "isPartOf": {
         "@id": "https://csgobroker.com/#website"
       },
@@ -65,7 +65,7 @@
       },
       "thumbnailUrl": "https://csgobroker.com/img/banners/defaultbanner.png",
       "datePublished": "2024-05-30T22:36:06+03:00",
-      "description": "On our website, it's easy to find skins organized by color, weapon type, and stickers. Choose from 13 color categories and various weapon types to create unique combinations.",
+      "description": "Browse CS2 skins by weapon and color. Explore the most valuable player inventories, see which skins are most popular and compare sticker craft costs.",
       "breadcrumb": {
         "@id": "https://csgobroker.com/topic#breadcrumb"
       },
@@ -78,7 +78,7 @@
           ]
         }
       ],
-      "dateModified": "2026-12-31T15:13:09+03:00"
+      "dateModified": "2027-01-01T12:03:39Z"
     },
     {
       "@type": "ImageObject",
@@ -444,8 +444,9 @@
           </div>
         </div>
         <div class="topic-boxes-holder no-pagination">
+          <link rel="stylesheet" href="/code-parts/topics/wiki-home.css">
           <div class="topic-filter">
-            <input class="singlemod-box topic-filter-tab" type="text" placeholder="" aria-label="Filter Topic" autocomplete="off">
+            <button type="button" class="singlemod-box topic-filter-tab wh-search" data-wiki-search aria-label="Open search" aria-keyshortcuts="/"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></button>
             <div class="singlemod-box" data-title="All Items">
               <a href="/topic/items" class="singlemod-select">
                 <img src="/img/icons/gamemodes/box-open-full.svg" alt="All Items">
@@ -547,750 +548,760 @@
               </a>
             </div>
           </div>
-          <div class="topic-line" data-topic-home-line="showcase" data-player-interval="8000" data-craft-interval="9000" data-inventory-limit="14">
-            <a href="/topic/players/inventories" class="topic-line-icon inventories" aria-label="Player inventories">
-              <img src="/img/icons/gamemodes/backpack.webp" alt="">
+          <main class="wiki-home">
+            <div class="wh-featured" data-topic-home-line="showcase" data-player-interval="8000" data-craft-interval="9000">
+              <section class="wh-panel wh-players" data-home-player-box data-player-slug="skywhywalker">
+              <div class="wh-head"><h2><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v5c0 5-2.7 8-6 8S6 13 6 8zM6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 16v5m-4 0h8"/></svg>Most valuable inventories</h2><a href="/topic/players/inventories">All players <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
+              <div class="wh-active" data-home-inventory-showcase data-player-slug="skywhywalker">
+                <div class="wh-profile" data-home-profile><a class="wh-portrait" href="/topic/players/inventories/skywhywalker" data-home-player-link aria-label="skywhywalker’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/content-creator.webp" alt="Content Creator" title="Content Creator" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/skywhywalker.webp" alt="" draggable="false">
             </a>
-            <div class="topic-box player-box" data-home-player-box data-player-slug="skywhywalker">
-              <a class="logobg" href="/topic/players/inventories/skywhywalker" data-home-player-link>
-                <img alt="" draggable="false" src="/img/skins/players/skywhywalker.webp" data-home-player-main-image>
-                <span class="player-nickname">skywhywalker</span>
-                <div class="player-bio" aria-hidden="true">
-                  <span class="player-name">Timur Leonov</span>
-                  <span class="player-team">Content Creator</span>
-                  <div class="player-status">
-                    <img class="content-creator" src="/img/skins/teams/content-creator.webp" alt="Content Creator">
-                  </div>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/skywhywalker"><strong>skywhywalker’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">515 items <time datetime="2026-12-29">Updated 2026-12-29</time></div>
                 </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$737,894.43</b><span>Priced 468 of 515 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
+                </a>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/m4a4-howl" title="StatTrak™ M4A4 | Howl (Factory New) · $12,935.84">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="StatTrak™ M4A4 | Howl (Factory New)" draggable="false"><span>$12,935.84</span>
               </a>
-              <div class="players-box recs">
-                <a class="player active" href="/topic/players/inventories/skywhywalker" aria-label="skywhywalker" aria-current="true" data-title="skywhywalker" data-player-slug="skywhywalker" data-player-nickname="skywhywalker" data-player-name="Timur Leonov" data-player-team="Content Creator" data-player-image="/img/skins/players/skywhywalker.webp" data-player-status-wrapper="player-status" data-player-status-class="content-creator" data-player-status-src="/img/skins/teams/content-creator.webp" data-player-status-alt="Content Creator" data-player-href="/topic/players/inventories/skywhywalker">
-                  <div class="player-photo"><img src="/img/skins/players/crop/skywhywalker.webp" alt="skywhywalker Photo"></div>
-                </a>
-                <a class="player" href="/topic/players/inventories/evelone192" aria-label="Evelone192" aria-current="false" data-title="Evelone192" data-player-slug="evelone192" data-player-nickname="Evelone192" data-player-name="Vadim Kozakov" data-player-team="Content Creator" data-player-image="/img/skins/players/evelone192.webp" data-player-status-wrapper="player-status" data-player-status-class="content-creator" data-player-status-src="/img/skins/teams/content-creator.webp" data-player-status-alt="Content Creator" data-player-href="/topic/players/inventories/evelone192">
-                  <div class="player-photo"><img src="/img/skins/players/crop/evelone192.webp" alt="Evelone192 Photo"></div>
-                </a>
-                <a class="player" href="/topic/players/inventories/m3wsu" aria-label="m3wsu" aria-current="false" data-title="m3wsu" data-player-slug="m3wsu" data-player-nickname="m3wsu" data-player-name="Timur Korenev" data-player-team="WW Team" data-player-image="/img/skins/players/unknown.webp" data-player-status-wrapper="player-status" data-player-status-src="/img/skins/teams/ww-team.webp" data-player-status-alt="WW Team" data-player-href="/topic/players/inventories/m3wsu">
-                  <div class="player-photo"><img src="/img/skins/players/crop/unknown.webp" alt="m3wsu Photo"></div>
-                </a>
-                <a class="player" href="/topic/players/inventories/degster" aria-label="degster" aria-current="false" data-title="degster" data-player-slug="degster" data-player-nickname="degster" data-player-name="Abdulkhalik Gasanov" data-player-team="Free Agent" data-player-image="/img/skins/players/degster.webp" data-player-status-wrapper="player-status" data-player-status-class="free-agent" data-player-status-src="/img/skins/teams/free-agent.webp" data-player-status-alt="Free Agent" data-player-href="/topic/players/inventories/degster">
-                  <div class="player-photo"><img src="/img/skins/players/crop/degster.webp" alt="degster Photo"></div>
-                </a>
-              </div>
-            </div>
-            <div class="topic-inventory-showcase" data-home-inventory-showcase data-player-slug="skywhywalker">
-              <div class="box-skins solo">
-                <div class="box-skins-list">
-                  <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                                <img src="/img/skins/m4a4/howl-factory-new.webp" draggable="false" alt="StatTrak™ M4A4 | Howl (Factory New)">
-                                <div class="skin-desc-name">StatTrak™ M4A4 | Howl (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">12935.84$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                                <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                                <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                                <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Doppler Black Pearl" weapon="butterfly-knife">
-                                <img src="/img/skins/knives/butterfly-doppler-black-pearl.webp" draggable="false" alt="Butterfly Knife | Doppler Black Pearl (Factory New)">
-                                <div class="skin-desc-name">Butterfly Knife | Doppler Black Pearl (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">10131.77$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                                <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="AWP | Dragon Lore (Factory New)">
-                                <div class="skin-desc-name">AWP | Dragon Lore (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9354.18$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                                <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="AWP | Dragon Lore (Factory New)">
-                                <div class="skin-desc-name">AWP | Dragon Lore (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9354.18$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                  <div class="skin red" skin-id="Gungnir" weapon="awp">
-                                <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                                <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                                <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                              </div>
-                </div>
-              </div>
-              <template class="topic-home-player-inventory" data-player-slug="skywhywalker">
-                <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                              <img src="/img/skins/m4a4/howl-factory-new.webp" draggable="false" alt="StatTrak™ M4A4 | Howl (Factory New)">
-                              <div class="skin-desc-name">StatTrak™ M4A4 | Howl (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">12935.84$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Black Pearl" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-doppler-black-pearl.webp" draggable="false" alt="Butterfly Knife | Doppler Black Pearl (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Doppler Black Pearl (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">10131.77$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                              <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="AWP | Dragon Lore (Factory New)">
-                              <div class="skin-desc-name">AWP | Dragon Lore (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9354.18$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                              <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="AWP | Dragon Lore (Factory New)">
-                              <div class="skin-desc-name">AWP | Dragon Lore (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9354.18$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-              </template>
-              <template class="topic-home-player-inventory" data-player-slug="evelone192">
-                <div class="skin purple" skin-id="iBUYPOWER (Holo)" weapon="katowice-2014">
-                              <img src="/img/skins/stickers/katowice-2014/ibuypower-holo-katowice-2014.webp" draggable="false" alt="Sticker | iBUYPOWER (Holo) | Katowice 2014">
-                              <div class="skin-desc-name">Sticker | iBUYPOWER (Holo) | Katowice 2014</div>
-                              <div class="skin-price-info"><div class="default-price-info">89999.00$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                              <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="Souvenir AWP | Dragon Lore (Factory New)">
-                              <div class="skin-desc-name">Souvenir AWP | Dragon Lore (Factory New)</div>
-                              <div class="skin-price-info"><div class="souvenir-price-info">9899.99$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Factory New)">
-                              <div class="skin-desc-name">AWP | Gungnir (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9309.81$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Ruby" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9-bayonet-ruby.webp" draggable="false" alt="M9 Bayonet | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6941.59$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-emerald.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6780.04$</div></div>
-                            </div>
-                <div class="skin purple" skin-id="HellRaisers (Holo)" weapon="katowice-2014">
-                              <img src="/img/skins/stickers/katowice-2014/hellraisers-holo-katowice-2014.webp" draggable="false" alt="Sticker | HellRaisers (Holo) | Katowice 2014">
-                              <div class="skin-desc-name">Sticker | HellRaisers (Holo) | Katowice 2014</div>
-                              <div class="skin-price-info"><div class="default-price-info">6380.20$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="karambit">
-                              <img src="/img/skins/knives/karambit-emerald.webp" draggable="false" alt="Karambit | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">Karambit | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6335.26$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
-                              <img src="/img/skins/gloves/hedge-maze-factory-new.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Minimal Wear)">
-                              <div class="skin-desc-name">Sport Gloves | Hedge Maze (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6264.28$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9bayonet-emerald.webp" draggable="false" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">5477.54$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9bayonet-emerald.webp" draggable="false" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">5477.54$</div></div>
-                            </div>
-                <div class="skin purple" skin-id="mousesports (Holo)" weapon="katowice-2014">
-                              <img src="/img/skins/stickers/katowice-2014/mousesports-holo-katowice-2014.webp" draggable="false" alt="Sticker | mousesports (Holo) | Katowice 2014">
-                              <div class="skin-amount">4</div>
-                              <div class="skin-desc-name">Sticker | mousesports (Holo) | Katowice 2014</div>
-                              <div class="skin-price-info"><div class="default-price-info">4954.99$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Pandora's Box" weapon="sport-gloves">
-                              <img src="/img/skins/gloves/pandora-s-box-factory-new.webp" draggable="false" alt="Sport Gloves | Pandora's Box (Minimal Wear)">
-                              <div class="skin-desc-name">Sport Gloves | Pandora's Box (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">4784.48$</div></div>
-                            </div>
-                <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                              <img src="/img/skins/m4a4/howl-factory-new.webp" draggable="false" alt="M4A4 | Howl (Minimal Wear)">
-                              <div class="skin-desc-name">M4A4 | Howl (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">4453.67$</div></div>
-                            </div>
-              </template>
-              <template class="topic-home-player-inventory" data-player-slug="m3wsu">
-                <div class="skin red" skin-id="Doppler Ruby" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-ruby.webp" draggable="false" alt="Butterfly Knife | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9007.83$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Minimal Wear)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">8558.77$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                              <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="AWP | Dragon Lore (Minimal Wear)">
-                              <div class="skin-desc-name">AWP | Dragon Lore (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">7354.43$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Ruby" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9-bayonet-ruby.webp" draggable="false" alt="M9 Bayonet | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6941.59$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-emerald.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6780.04$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Ruby" weapon="karambit">
-                              <img src="/img/skins/knives/karambit-ruby.webp" draggable="false" alt="Karambit | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">Karambit | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6699.00$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="karambit">
-                              <img src="/img/skins/knives/karambit-emerald.webp" draggable="false" alt="Karambit | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">Karambit | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6335.26$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-field-tested.webp" draggable="false" alt="AWP | Gungnir (Field-Tested)">
-                              <div class="skin-desc-name">AWP | Gungnir (Field-Tested)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6285.32$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
-                              <img src="/img/skins/gloves/hedge-maze-factory-new.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Minimal Wear)">
-                              <div class="skin-desc-name">Sport Gloves | Hedge Maze (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6264.28$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-field-tested.webp" draggable="false" alt="AK-47 | Wild Lotus (Field-Tested)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Field-Tested)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6089.19$</div></div>
-                            </div>
-                <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                              <img src="/img/skins/m4a4/howl-factory-new.webp" draggable="false" alt="M4A4 | Howl (Factory New)">
-                              <div class="skin-desc-name">M4A4 | Howl (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">5685.49$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9bayonet-emerald.webp" draggable="false" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">5477.54$</div></div>
-                            </div>
-                <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                              <img src="/img/skins/m4a4/howl-factory-new.webp" draggable="false" alt="M4A4 | Howl (Minimal Wear)">
-                              <div class="skin-desc-name">M4A4 | Howl (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">4453.67$</div></div>
-                            </div>
-                <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                              <img src="/img/skins/m4a4/howl-field-tested.webp" draggable="false" alt="M4A4 | Howl (Field-Tested)">
-                              <div class="skin-desc-name">M4A4 | Howl (Field-Tested)</div>
-                              <div class="skin-price-info"><div class="default-price-info">3988.12$</div></div>
-                            </div>
-              </template>
-              <template class="topic-home-player-inventory" data-player-slug="degster">
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Factory New)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">11671.20$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Ruby" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-ruby.webp" draggable="false" alt="Butterfly Knife | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">9007.83$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Wild Lotus" weapon="ak-47">
-                              <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" draggable="false" alt="AK-47 | Wild Lotus (Minimal Wear)">
-                              <div class="skin-desc-name">AK-47 | Wild Lotus (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">8558.77$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gungnir" weapon="awp">
-                              <img src="/img/skins/awp/gungnir-factory-new.webp" draggable="false" alt="AWP | Gungnir (Minimal Wear)">
-                              <div class="skin-desc-name">AWP | Gungnir (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">7965.93$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Dragon Lore" weapon="awp">
-                              <img src="/img/skins/awp/dragon-lore-factory-new.webp" draggable="false" alt="AWP | Dragon Lore (Minimal Wear)">
-                              <div class="skin-desc-name">AWP | Dragon Lore (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">7354.43$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Ruby" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9-bayonet-ruby.webp" draggable="false" alt="M9 Bayonet | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6941.59$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-emerald.webp" draggable="false" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6780.04$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Ruby" weapon="karambit">
-                              <img src="/img/skins/knives/karambit-ruby.webp" draggable="false" alt="Karambit | Doppler Ruby (Factory New)">
-                              <div class="skin-desc-name">Karambit | Doppler Ruby (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6699.00$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="karambit">
-                              <img src="/img/skins/knives/karambit-emerald.webp" draggable="false" alt="Karambit | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">Karambit | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6335.26$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Hedge Maze" weapon="sport-gloves">
-                              <img src="/img/skins/gloves/hedge-maze-factory-new.webp" draggable="false" alt="Sport Gloves | Hedge Maze (Minimal Wear)">
-                              <div class="skin-desc-name">Sport Gloves | Hedge Maze (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">6264.28$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Sapphire" weapon="butterfly-knife">
-                              <img src="/img/skins/knives/butterfly-doppler-sapphire.webp" draggable="false" alt="Butterfly Knife | Doppler Sapphire (Factory New)">
-                              <div class="skin-desc-name">Butterfly Knife | Doppler Sapphire (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">5507.38$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Gamma Doppler Emerald" weapon="m9-bayonet">
-                              <img src="/img/skins/knives/m9bayonet-emerald.webp" draggable="false" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)">
-                              <div class="skin-desc-name">M9 Bayonet | Gamma Doppler Emerald (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">5477.54$</div></div>
-                            </div>
-                <div class="skin gold" skin-id="Howl" weapon="m4a4">
-                              <img src="/img/skins/m4a4/howl-factory-new.webp" draggable="false" alt="M4A4 | Howl (Minimal Wear)">
-                              <div class="skin-desc-name">M4A4 | Howl (Minimal Wear)</div>
-                              <div class="skin-price-info"><div class="default-price-info">4453.67$</div></div>
-                            </div>
-                <div class="skin red" skin-id="Doppler Sapphire" weapon="karambit">
-                              <img src="/img/skins/knives/karambit-doppler-sapphire.webp" draggable="false" alt="Karambit | Doppler Sapphire (Factory New)">
-                              <div class="skin-desc-name">Karambit | Doppler Sapphire (Factory New)</div>
-                              <div class="skin-price-info"><div class="default-price-info">4108.21$</div></div>
-                            </div>
-              </template>
-            </div>
-            <div class="topic-sticker-crafts-block" data-home-crafts-block>
-              <a href="/topic/sticker-crafts" class="topic-line-icon stickers" aria-label="Sticker crafts">
-                <img src="/img/icons/gamemodes/stickers-category.png" alt="">
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Factory New) · $11,671.20">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Factory New)" draggable="false"><small>×3</small><span>$11,671.20</span>
               </a>
-              <a class="topic-grandbox sticker topic-home-craft-slide visible" href="/topic/sticker-crafts/ak47-gray-dragon" data-home-craft-index="0">
-                          <div class="topic-box">
-                            <div class="best craft-sticker-total">3.65$</div>
-                            <div class="logobg">
-                              <img src="/img/skins/topics/stickers-crafts/ak47-gray-dragon/craft-mini.png" alt="Gray Dragon" draggable="false">
-                            </div>
-                          </div>
-                          <div class="section first">
-                            <span class="craft-name">AK-47 | Slate</span>
-                            <span>(Gray Dragon)</span>
-                          </div>
-                          <div class="section third">
-                            <div class="skin blue" skin-id="Baited" weapon="feral-predators-sticker-capsule">
-                              <img src="/img/skins/stickers/feral-predators/baited.png" draggable="false" alt="Sticker | Baited">
-                              <div class="skin-desc-name">Baited</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="First Blood" weapon="feral-predators-sticker-capsule">
-                              <img src="/img/skins/stickers/feral-predators/first-blood.png" draggable="false" alt="Sticker | First Blood">
-                              <div class="skin-desc-name">First Blood</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Broken Fang" weapon="broken-fang-sticker-capsule">
-                              <img src="/img/skins/stickers/broken-fang/broken-fang.webp" draggable="false" alt="Sticker | Broken Fang">
-                              <div class="skin-desc-name">Broken Fang</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Broken Fang" weapon="broken-fang-sticker-capsule">
-                              <img src="/img/skins/stickers/broken-fang/broken-fang.webp" draggable="false" alt="Sticker | Broken Fang">
-                              <div class="skin-desc-name">Broken Fang</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="B-Day" weapon="10-year-birthday-sticker-capsule">
-                              <img src="/img/skins/stickers/10-year-birthday/b-day.png" draggable="false" alt="Sticker | B-Day">
-                              <div class="skin-desc-name">B-Day</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                          </div>
-                        </a>
-              <a class="topic-grandbox sticker topic-home-craft-slide" href="/topic/sticker-crafts/fake-ibuypower-holo" data-home-craft-index="1" hidden>
-                          <div class="topic-box">
-                            <div class="best craft-sticker-total">8.66$</div>
-                            <div class="logobg">
-                              <img src="/img/skins/topics/stickers-crafts/fake-ibuypower-holo/craft-mini.png" alt="Fake iBUYPOWER (Holo)" draggable="false">
-                            </div>
-                          </div>
-                          <div class="section first">
-                            <span class="craft-name">AK-47 | Slate</span>
-                            <span>(Fake iBUYPOWER (Holo))</span>
-                          </div>
-                          <div class="section third">
-                            <div class="skin purple" skin-id="Lucky (Glitter)" weapon="shanghai-2024-legends-autograph-capsule">
-                              <img src="/img/skins/stickers/shanghai-2024/lucky-glitter-shanghai-2024.webp" draggable="false" alt="Lucky (Glitter) | Shanghai 2024">
-                              <div class="skin-desc-name">Lucky (Glitter) | Shanghai 2024</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin purple" skin-id="NQZ (Glitter)" weapon="shanghai-2024-challengers-autograph-capsule">
-                              <img src="/img/skins/stickers/shanghai-2024/nqz-glitter-shanghai-2024.webp" draggable="false" alt="NQZ (Glitter) | Shanghai 2024">
-                              <div class="skin-desc-name">NQZ (Glitter) | Shanghai 2024</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin purple" skin-id="ropz (Glitter)" weapon="shanghai-2024-legends-autograph-capsule">
-                              <img src="/img/skins/stickers/shanghai-2024/ropz-glitter-shanghai-2024.webp" draggable="false" alt="ropz (Glitter) | Shanghai 2024">
-                              <div class="skin-desc-name">ropz (Glitter) | Shanghai 2024</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin purple" skin-id="3DMAX (Glitter)" weapon="shanghai-2024-legends-sticker-capsule">
-                              <img src="/img/skins/stickers/shanghai-2024/3dmax-glitter-shanghai-2024.webp" draggable="false" alt="3DMAX (Glitter) | Shanghai 2024">
-                              <div class="skin-desc-name">3DMAX (Glitter) | Shanghai 2024</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin purple" skin-id="ropz (Glitter)" weapon="shanghai-2024-legends-autograph-capsule">
-                              <img src="/img/skins/stickers/shanghai-2024/ropz-glitter-shanghai-2024.webp" draggable="false" alt="ropz (Glitter) | Shanghai 2024">
-                              <div class="skin-desc-name">ropz (Glitter) | Shanghai 2024</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                          </div>
-                        </a>
-              <a class="topic-grandbox sticker topic-home-craft-slide" href="/topic/sticker-crafts/galil-ar-eco-hydra" data-home-craft-index="2" hidden>
-                          <div class="topic-box">
-                            <div class="best craft-sticker-total">5.88$</div>
-                            <div class="logobg">
-                              <img src="/img/skins/topics/stickers-crafts/galil-ar-eco-hydra/craft-mini.png" alt="Hydra" draggable="false">
-                            </div>
-                          </div>
-                          <div class="section first">
-                            <span class="craft-name">Galil AR | Eco</span>
-                            <span>(Hydra)</span>
-                          </div>
-                          <div class="section third">
-                            <div class="skin blue" skin-id="Alpha Legion 1" weapon="warhammer-40000-traitor-astartes-sticker-capsule">
-                              <img src="/img/skins/stickers/warhammer-40000/alpha-legion-1.webp" draggable="false" alt="Sticker | Alpha Legion 1">
-                              <div class="skin-desc-name">Alpha Legion 1</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Alpha Legion 2" weapon="warhammer-40000-traitor-astartes-sticker-capsule">
-                              <img src="/img/skins/stickers/warhammer-40000/alpha-legion-2.webp" draggable="false" alt="Sticker | Alpha Legion 2">
-                              <div class="skin-desc-name">Alpha Legion 2</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Alpha Legion 2" weapon="warhammer-40000-traitor-astartes-sticker-capsule">
-                              <img src="/img/skins/stickers/warhammer-40000/alpha-legion-2.webp" draggable="false" alt="Sticker | Alpha Legion 2">
-                              <div class="skin-desc-name">Alpha Legion 2</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Alpha Legion 1" weapon="warhammer-40000-traitor-astartes-sticker-capsule">
-                              <img src="/img/skins/stickers/warhammer-40000/alpha-legion-1.webp" draggable="false" alt="Sticker | Alpha Legion 1">
-                              <div class="skin-desc-name">Alpha Legion 1</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin" weapon="" skin-id=""></div>
-                          </div>
-                        </a>
-              <a class="topic-grandbox sticker topic-home-craft-slide" href="/topic/sticker-crafts/ak47-halo-chief-master" data-home-craft-index="3" hidden>
-                          <div class="topic-box">
-                            <div class="best craft-sticker-total">0.48$</div>
-                            <div class="logobg">
-                              <img src="/img/skins/topics/stickers-crafts/ak47-halo-chief-master/craft-mini.png" alt="Halo Master Chief" draggable="false">
-                            </div>
-                          </div>
-                          <div class="section first">
-                            <span class="craft-name">AK-47 | Safari Mesh</span>
-                            <span>(Halo Master Chief)</span>
-                          </div>
-                          <div class="section third">
-                            <div class="skin blue" skin-id="Chief" weapon="halo-sticker-capsule">
-                              <img src="/img/skins/stickers/halo-stickers/chief.png" draggable="false" alt="Sticker | Chief">
-                              <div class="skin-desc-name">Chief</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Chief" weapon="halo-sticker-capsule">
-                              <img src="/img/skins/stickers/halo-stickers/chief.png" draggable="false" alt="Sticker | Chief">
-                              <div class="skin-desc-name">Chief</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Ancient Beast" weapon="broken-fang-sticker-capsule">
-                              <img src="/img/skins/stickers/broken-fang/ancient-beast.webp" draggable="false" alt="Sticker | Ancient Beast">
-                              <div class="skin-desc-name">Ancient Beast</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin blue" skin-id="Ancient Beast" weapon="broken-fang-sticker-capsule">
-                              <img src="/img/skins/stickers/broken-fang/ancient-beast.webp" draggable="false" alt="Sticker | Ancient Beast">
-                              <div class="skin-desc-name">Ancient Beast</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                            <div class="skin purple" skin-id="Chief (Holo)" weapon="halo-sticker-capsule">
-                              <img src="/img/skins/stickers/halo-stickers/chief-holo.png" draggable="false" alt="Sticker | Chief (Holo)">
-                              <div class="skin-desc-name">Chief (Holo)</div>
-                              <div class="skin-price-info loading"></div>
-                            </div>
-                          </div>
-                        </a>
-              <div class="topic-sticker-crafts-switch">
-                <button type="button" class="topic-switcher active" data-home-craft-switch="0" aria-label="Craft 1" aria-pressed="true">1</button>
-                <button type="button" class="topic-switcher" data-home-craft-switch="1" aria-label="Craft 2" aria-pressed="false">2</button>
-                <button type="button" class="topic-switcher" data-home-craft-switch="2" aria-label="Craft 3" aria-pressed="false">3</button>
-                <button type="button" class="topic-switcher" data-home-craft-switch="3" aria-label="Craft 4" aria-pressed="false">4</button>
-              </div>
-            </div>
-          </div>
-          <div class="topic-line" data-topic-home-line="colors">
-            <a href="/topic/skins" class="topic-line-icon skins">
-              <img src="/img/icons/gamemodes/palette.png" alt="">
+          <a class="wh-item" href="/topic/skin/butterfly-knife-doppler-black-pearl" title="Butterfly Knife | Doppler Black Pearl (Factory New) · $10,131.77">
+                <img src="/img/skins/knives/butterfly-doppler-black-pearl.webp" alt="Butterfly Knife | Doppler Black Pearl (Factory New)" draggable="false"><span>$10,131.77</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Factory New) · $9,672.81">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Factory New)" draggable="false"><small>×7</small><span>$9,672.81</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-doppler-ruby" title="Butterfly Knife | Doppler Ruby (Factory New) · $9,306.41">
+                <img src="/img/skins/knives/butterfly-ruby.webp" alt="Butterfly Knife | Doppler Ruby (Factory New)" draggable="false"><small>×3</small><span>$9,306.41</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Factory New) · $8,798.18">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="AWP | Dragon Lore (Factory New)" draggable="false"><small>×2</small><span>$8,798.18</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Minimal Wear) · $8,558.47">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Minimal Wear)" draggable="false"><small>×3</small><span>$8,558.47</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Minimal Wear) · $7,965.93">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Minimal Wear)" draggable="false"><span>$7,965.93</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-black-pearl" title="Karambit | Doppler Black Pearl (Factory New) · $7,355.22">
+                <img src="/img/skins/knives/karambit-doppler-black-pearl.webp" alt="Karambit | Doppler Black Pearl (Factory New)" draggable="false"><span>$7,355.22</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Minimal Wear) · $7,354.29">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="AWP | Dragon Lore (Minimal Wear)" draggable="false"><small>×4</small><span>$7,354.29</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-ruby" title="M9 Bayonet | Doppler Ruby (Factory New) · $6,941.59">
+                <img src="/img/skins/knives/m9-bayonet-ruby.webp" alt="M9 Bayonet | Doppler Ruby (Factory New)" draggable="false"><span>$6,941.59</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-ruby" title="Karambit | Doppler Ruby (Factory New) · $6,694.84">
+                <img src="/img/skins/knives/karambit-ruby.webp" alt="Karambit | Doppler Ruby (Factory New)" draggable="false"><span>$6,694.84</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-gamma-doppler-emerald" title="Butterfly Knife | Gamma Doppler Emerald (Factory New) · $6,619.23">
+                <img src="/img/skins/knives/butterfly-emerald.webp" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)" draggable="false"><small>×3</small><span>$6,619.23</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-black-pearl" title="M9 Bayonet | Doppler Black Pearl (Factory New) · $6,330.80">
+                <img src="/img/skins/knives/m9-doppler-black-pearl.webp" alt="M9 Bayonet | Doppler Black Pearl (Factory New)" draggable="false"><span>$6,330.80</span>
+              </a></div>
+            </div></div>
+                <template class="topic-home-player-inventory" data-player-slug="skywhywalker"><a class="wh-portrait" href="/topic/players/inventories/skywhywalker" data-home-player-link aria-label="skywhywalker’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/content-creator.webp" alt="Content Creator" title="Content Creator" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/skywhywalker.webp" alt="" draggable="false">
             </a>
-            <div class="topic-colorize-list">
-              <div class="topic-line-half">
-                <a href="/topic/skins/black-skins" class="topic-box">
-                  <div class="logobg skincolors" data-color="black">
-                    <img src="/img/skins/topics/small/example-black.webp" draggable="false" alt="Black Skins Preview">
-                  </div>
-                  <div class="content">
-                    <span>Black Skins</span>
-                  </div>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/skywhywalker"><strong>skywhywalker’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">515 items <time datetime="2026-12-29">Updated 2026-12-29</time></div>
+                </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$737,894.43</b><span>Priced 468 of 515 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
                 </a>
-                <a href="/topic/skins/red-skins" class="topic-box">
-                  <div class="logobg skincolors" data-color="red">
-                    <img src="/img/skins/topics/small/example-red.webp" draggable="false" alt="Red Skins Preview">
-                  </div>
-                  <div class="content">
-                    <span>Red Skins</span>
-                  </div>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/m4a4-howl" title="StatTrak™ M4A4 | Howl (Factory New) · $12,935.84">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="StatTrak™ M4A4 | Howl (Factory New)" draggable="false"><span>$12,935.84</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Factory New) · $11,671.20">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Factory New)" draggable="false"><small>×3</small><span>$11,671.20</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-doppler-black-pearl" title="Butterfly Knife | Doppler Black Pearl (Factory New) · $10,131.77">
+                <img src="/img/skins/knives/butterfly-doppler-black-pearl.webp" alt="Butterfly Knife | Doppler Black Pearl (Factory New)" draggable="false"><span>$10,131.77</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Factory New) · $9,672.81">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Factory New)" draggable="false"><small>×7</small><span>$9,672.81</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-doppler-ruby" title="Butterfly Knife | Doppler Ruby (Factory New) · $9,306.41">
+                <img src="/img/skins/knives/butterfly-ruby.webp" alt="Butterfly Knife | Doppler Ruby (Factory New)" draggable="false"><small>×3</small><span>$9,306.41</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Factory New) · $8,798.18">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="AWP | Dragon Lore (Factory New)" draggable="false"><small>×2</small><span>$8,798.18</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Minimal Wear) · $8,558.47">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Minimal Wear)" draggable="false"><small>×3</small><span>$8,558.47</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Minimal Wear) · $7,965.93">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Minimal Wear)" draggable="false"><span>$7,965.93</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-black-pearl" title="Karambit | Doppler Black Pearl (Factory New) · $7,355.22">
+                <img src="/img/skins/knives/karambit-doppler-black-pearl.webp" alt="Karambit | Doppler Black Pearl (Factory New)" draggable="false"><span>$7,355.22</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Minimal Wear) · $7,354.29">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="AWP | Dragon Lore (Minimal Wear)" draggable="false"><small>×4</small><span>$7,354.29</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-ruby" title="M9 Bayonet | Doppler Ruby (Factory New) · $6,941.59">
+                <img src="/img/skins/knives/m9-bayonet-ruby.webp" alt="M9 Bayonet | Doppler Ruby (Factory New)" draggable="false"><span>$6,941.59</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-ruby" title="Karambit | Doppler Ruby (Factory New) · $6,694.84">
+                <img src="/img/skins/knives/karambit-ruby.webp" alt="Karambit | Doppler Ruby (Factory New)" draggable="false"><span>$6,694.84</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-gamma-doppler-emerald" title="Butterfly Knife | Gamma Doppler Emerald (Factory New) · $6,619.23">
+                <img src="/img/skins/knives/butterfly-emerald.webp" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)" draggable="false"><small>×3</small><span>$6,619.23</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-black-pearl" title="M9 Bayonet | Doppler Black Pearl (Factory New) · $6,330.80">
+                <img src="/img/skins/knives/m9-doppler-black-pearl.webp" alt="M9 Bayonet | Doppler Black Pearl (Factory New)" draggable="false"><span>$6,330.80</span>
+              </a></div>
+            </div></template>
+          <template class="topic-home-player-inventory" data-player-slug="evelone192"><a class="wh-portrait" href="/topic/players/inventories/evelone192" data-home-player-link aria-label="Evelone192’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/content-creator.webp" alt="Content Creator" title="Content Creator" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/evelone192.webp" alt="" draggable="false">
+            </a>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/evelone192"><strong>Evelone192’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">107 items <time datetime="2026-12-30">Updated 2026-12-30</time></div>
+                </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$236,765.10</b><span>Priced 92 of 107 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
                 </a>
-                <a href="/topic/skins/green-skins" class="topic-box">
-                  <div class="logobg skincolors" data-color="green">
-                    <img src="/img/skins/topics/small/example-green.webp" draggable="false" alt="Green Skins Preview">
-                  </div>
-                  <div class="content">
-                    <span>Green Skins</span>
-                  </div>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/sticker-ibuypower-holo-katowice-2014" title="Sticker | iBUYPOWER (Holo) | Katowice 2014 · $89,999.00">
+                <img src="/img/skins/stickers/katowice-2014/ibuypower-holo-katowice-2014.webp" alt="Sticker | iBUYPOWER (Holo) | Katowice 2014" draggable="false"><span>$89,999.00</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Factory New) · $11,671.20">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Factory New)" draggable="false"><span>$11,671.20</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="Souvenir AWP | Dragon Lore (Factory New) · $9,899.99">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="Souvenir AWP | Dragon Lore (Factory New)" draggable="false"><span>$9,899.99</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Factory New) · $9,672.81">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Factory New)" draggable="false"><span>$9,672.81</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-ruby" title="M9 Bayonet | Doppler Ruby (Factory New) · $6,941.59">
+                <img src="/img/skins/knives/m9-bayonet-ruby.webp" alt="M9 Bayonet | Doppler Ruby (Factory New)" draggable="false"><span>$6,941.59</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-gamma-doppler-emerald" title="Butterfly Knife | Gamma Doppler Emerald (Factory New) · $6,619.23">
+                <img src="/img/skins/knives/butterfly-emerald.webp" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$6,619.23</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-hellraisers-holo-katowice-2014" title="Sticker | HellRaisers (Holo) | Katowice 2014 · $6,380.20">
+                <img src="/img/skins/stickers/katowice-2014/hellraisers-holo-katowice-2014.webp" alt="Sticker | HellRaisers (Holo) | Katowice 2014" draggable="false"><span>$6,380.20</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-gamma-doppler-emerald" title="Karambit | Gamma Doppler Emerald (Factory New) · $6,251.46">
+                <img src="/img/skins/knives/karambit-emerald.webp" alt="Karambit | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$6,251.46</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sport-gloves-hedge-maze" title="Sport Gloves | Hedge Maze (Minimal Wear) · $6,213.17">
+                <img src="/img/skins/gloves/hedge-maze-factory-new.webp" alt="Sport Gloves | Hedge Maze (Minimal Wear)" draggable="false"><span>$6,213.17</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-gamma-doppler-emerald" title="M9 Bayonet | Gamma Doppler Emerald (Factory New) · $5,669.63">
+                <img src="/img/skins/knives/m9bayonet-emerald.webp" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)" draggable="false"><small>×2</small><span>$5,669.63</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-mousesports-holo-katowice-2014" title="Sticker | mousesports (Holo) | Katowice 2014 · $4,640.30">
+                <img src="/img/skins/stickers/katowice-2014/mousesports-holo-katowice-2014.webp" alt="Sticker | mousesports (Holo) | Katowice 2014" draggable="false"><small>×4</small><span>$4,640.30</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sport-gloves-pandora-s-box" title="Sport Gloves | Pandora's Box (Minimal Wear) · $4,528.80">
+                <img src="/img/skins/gloves/pandora-s-box-factory-new.webp" alt="Sport Gloves | Pandora's Box (Minimal Wear)" draggable="false"><span>$4,528.80</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Minimal Wear) · $4,453.67">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="M4A4 | Howl (Minimal Wear)" draggable="false"><span>$4,453.67</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-sapphire" title="M9 Bayonet | Doppler Sapphire (Factory New) · $3,727.34">
+                <img src="/img/skins/knives/m9-doppler-sapphire.webp" alt="M9 Bayonet | Doppler Sapphire (Factory New)" draggable="false"><small>×2</small><span>$3,727.34</span>
+              </a></div>
+            </div></template>
+          <template class="topic-home-player-inventory" data-player-slug="m3wsu"><a class="wh-portrait" href="/topic/players/inventories/m3wsu" data-home-player-link aria-label="m3wsu’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/ww-team.webp" alt="WW Team" title="WW Team" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/unknown.webp" alt="" draggable="false">
+            </a>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/m3wsu"><strong>m3wsu’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">772 items <time datetime="2026-12-31">Updated 2026-12-31</time></div>
+                </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$149,559.82</b><span>Priced 576 of 772 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
                 </a>
-                <div class="topic-box">
-                  <div class="topic-line-half colors-list">
-                    <a href="/topic/skins/white-skins" class="colors-list-unit singlemod-box white"></a>
-                    <a href="/topic/skins/gray-skins" class="colors-list-unit singlemod-box gray"></a>
-                    <a href="/topic/skins/silver-skins" class="colors-list-unit singlemod-box silver"></a>
-                    <a href="/topic/skins/black-skins" class="colors-list-unit singlemod-box black"></a>
-                    <a href="/topic/skins/brown-skins" class="colors-list-unit singlemod-box brown"></a>
-                    <a href="/topic/skins/red-skins" class="colors-list-unit singlemod-box red"></a>
-                    <a href="/topic/skins/orange-skins" class="colors-list-unit singlemod-box orange"></a>
-                    <a href="/topic/skins/golden-skins" class="colors-list-unit singlemod-box golden"></a>
-                    <a href="/topic/skins/yellow-skins" class="colors-list-unit singlemod-box yellow"></a>
-                    <a href="/topic/skins/green-skins" class="colors-list-unit singlemod-box green"></a>
-                    <a href="/topic/skins/cyan-skins" class="colors-list-unit singlemod-box cyan"></a>
-                    <a href="/topic/skins/blue-skins" class="colors-list-unit singlemod-box blue"></a>
-                    <a href="/topic/skins/purple-skins" class="colors-list-unit singlemod-box purple"></a>
-                    <a href="/topic/skins/pink-skins" class="colors-list-unit singlemod-box pink"></a>
-                  </div>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/butterfly-knife-doppler-ruby" title="Butterfly Knife | Doppler Ruby (Factory New) · $9,306.41">
+                <img src="/img/skins/knives/butterfly-ruby.webp" alt="Butterfly Knife | Doppler Ruby (Factory New)" draggable="false"><span>$9,306.41</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Minimal Wear) · $8,558.47">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Minimal Wear)" draggable="false"><span>$8,558.47</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Minimal Wear) · $7,354.29">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="AWP | Dragon Lore (Minimal Wear)" draggable="false"><span>$7,354.29</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-ruby" title="M9 Bayonet | Doppler Ruby (Factory New) · $6,941.59">
+                <img src="/img/skins/knives/m9-bayonet-ruby.webp" alt="M9 Bayonet | Doppler Ruby (Factory New)" draggable="false"><span>$6,941.59</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-ruby" title="Karambit | Doppler Ruby (Factory New) · $6,694.84">
+                <img src="/img/skins/knives/karambit-ruby.webp" alt="Karambit | Doppler Ruby (Factory New)" draggable="false"><span>$6,694.84</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-gamma-doppler-emerald" title="Butterfly Knife | Gamma Doppler Emerald (Factory New) · $6,619.23">
+                <img src="/img/skins/knives/butterfly-emerald.webp" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$6,619.23</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-gamma-doppler-emerald" title="Karambit | Gamma Doppler Emerald (Factory New) · $6,251.46">
+                <img src="/img/skins/knives/karambit-emerald.webp" alt="Karambit | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$6,251.46</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sport-gloves-hedge-maze" title="Sport Gloves | Hedge Maze (Minimal Wear) · $6,213.17">
+                <img src="/img/skins/gloves/hedge-maze-factory-new.webp" alt="Sport Gloves | Hedge Maze (Minimal Wear)" draggable="false"><span>$6,213.17</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Field-Tested) · $6,102.77">
+                <img src="/img/skins/awp/gungnir-field-tested.webp" alt="AWP | Gungnir (Field-Tested)" draggable="false"><span>$6,102.77</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Field-Tested) · $6,089.19">
+                <img src="/img/skins/ak-47/wild-lotus-field-tested.webp" alt="AK-47 | Wild Lotus (Field-Tested)" draggable="false"><span>$6,089.19</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Factory New) · $5,829.82">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="M4A4 | Howl (Factory New)" draggable="false"><span>$5,829.82</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-gamma-doppler-emerald" title="M9 Bayonet | Gamma Doppler Emerald (Factory New) · $5,669.63">
+                <img src="/img/skins/knives/m9bayonet-emerald.webp" alt="M9 Bayonet | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$5,669.63</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Minimal Wear) · $4,453.67">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="M4A4 | Howl (Minimal Wear)" draggable="false"><span>$4,453.67</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Field-Tested) · $4,069.00">
+                <img src="/img/skins/m4a4/howl-field-tested.webp" alt="M4A4 | Howl (Field-Tested)" draggable="false"><small>×2</small><span>$4,069.00</span>
+              </a></div>
+            </div></template>
+          <template class="topic-home-player-inventory" data-player-slug="degster"><a class="wh-portrait" href="/topic/players/inventories/degster" data-home-player-link aria-label="degster’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/free-agent.webp" alt="Free Agent" title="Free Agent" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/degster.webp" alt="" draggable="false">
+            </a>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/degster"><strong>degster’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">805 items <time datetime="2027-01-01">Updated 2027-01-01</time></div>
+                </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$137,653.20</b><span>Priced 708 of 805 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
+                </a>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Factory New) · $11,671.20">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Factory New)" draggable="false"><span>$11,671.20</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-doppler-ruby" title="Butterfly Knife | Doppler Ruby (Factory New) · $9,306.41">
+                <img src="/img/skins/knives/butterfly-ruby.webp" alt="Butterfly Knife | Doppler Ruby (Factory New)" draggable="false"><span>$9,306.41</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Minimal Wear) · $8,558.47">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Minimal Wear)" draggable="false"><span>$8,558.47</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Minimal Wear) · $7,965.93">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Minimal Wear)" draggable="false"><span>$7,965.93</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Minimal Wear) · $7,354.29">
+                <img src="/img/skins/awp/dragon-lore-factory-new.webp" alt="AWP | Dragon Lore (Minimal Wear)" draggable="false"><span>$7,354.29</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-ruby" title="M9 Bayonet | Doppler Ruby (Factory New) · $6,941.59">
+                <img src="/img/skins/knives/m9-bayonet-ruby.webp" alt="M9 Bayonet | Doppler Ruby (Factory New)" draggable="false"><span>$6,941.59</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-ruby" title="Karambit | Doppler Ruby (Factory New) · $6,694.84">
+                <img src="/img/skins/knives/karambit-ruby.webp" alt="Karambit | Doppler Ruby (Factory New)" draggable="false"><span>$6,694.84</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-gamma-doppler-emerald" title="Butterfly Knife | Gamma Doppler Emerald (Factory New) · $6,619.23">
+                <img src="/img/skins/knives/butterfly-emerald.webp" alt="Butterfly Knife | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$6,619.23</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-gamma-doppler-emerald" title="Karambit | Gamma Doppler Emerald (Factory New) · $6,251.46">
+                <img src="/img/skins/knives/karambit-emerald.webp" alt="Karambit | Gamma Doppler Emerald (Factory New)" draggable="false"><span>$6,251.46</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sport-gloves-hedge-maze" title="Sport Gloves | Hedge Maze (Minimal Wear) · $6,213.17">
+                <img src="/img/skins/gloves/hedge-maze-factory-new.webp" alt="Sport Gloves | Hedge Maze (Minimal Wear)" draggable="false"><span>$6,213.17</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-doppler-sapphire" title="Butterfly Knife | Doppler Sapphire (Factory New) · $5,504.95">
+                <img src="/img/skins/knives/butterfly-doppler-sapphire.webp" alt="Butterfly Knife | Doppler Sapphire (Factory New)" draggable="false"><span>$5,504.95</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Minimal Wear) · $4,453.67">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="M4A4 | Howl (Minimal Wear)" draggable="false"><span>$4,453.67</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-doppler-sapphire" title="Karambit | Doppler Sapphire (Factory New) · $4,108.21">
+                <img src="/img/skins/knives/karambit-doppler-sapphire.webp" alt="Karambit | Doppler Sapphire (Factory New)" draggable="false"><span>$4,108.21</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m9-bayonet-doppler-sapphire" title="M9 Bayonet | Doppler Sapphire (Factory New) · $3,727.34">
+                <img src="/img/skins/knives/m9-doppler-sapphire.webp" alt="M9 Bayonet | Doppler Sapphire (Factory New)" draggable="false"><span>$3,727.34</span>
+              </a></div>
+            </div></template>
+          <template class="topic-home-player-inventory" data-player-slug="strogo"><a class="wh-portrait" href="/topic/players/inventories/strogo" data-home-player-link aria-label="StRoGo’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/ww-team.webp" alt="WW Team" title="WW Team" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/strogo.webp" alt="" draggable="false">
+            </a>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/strogo"><strong>StRoGo’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">257 items <time datetime="2026-12-30">Updated 2026-12-30</time></div>
+                </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$127,882.98</b><span>Priced 198 of 257 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
+                </a>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Factory New) · $9,672.81">
+                <img src="/img/skins/awp/gungnir-factory-new.webp" alt="AWP | Gungnir (Factory New)" draggable="false"><span>$9,672.81</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/ak47-wild-lotus" title="AK-47 | Wild Lotus (Minimal Wear) · $8,558.47">
+                <img src="/img/skins/ak-47/wild-lotus-factory-new.webp" alt="AK-47 | Wild Lotus (Minimal Wear)" draggable="false"><span>$8,558.47</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-gungnir" title="AWP | Gungnir (Well-Worn) · $6,604.42">
+                <img src="/img/skins/awp/gungnir-field-tested.webp" alt="AWP | Gungnir (Well-Worn)" draggable="false"><span>$6,604.42</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Factory New) · $5,829.82">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="M4A4 | Howl (Factory New)" draggable="false"><span>$5,829.82</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Field-Tested) · $5,350.17">
+                <img src="/img/skins/awp/dragon-lore-field-tested.webp" alt="AWP | Dragon Lore (Field-Tested)" draggable="false"><span>$5,350.17</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Minimal Wear) · $4,453.67">
+                <img src="/img/skins/m4a4/howl-factory-new.webp" alt="M4A4 | Howl (Minimal Wear)" draggable="false"><span>$4,453.67</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a4-howl" title="M4A4 | Howl (Field-Tested) · $4,069.00">
+                <img src="/img/skins/m4a4/howl-field-tested.webp" alt="M4A4 | Howl (Field-Tested)" draggable="false"><small>×9</small><span>$4,069.00</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sport-gloves-nocts" title="Sport Gloves | Nocts (Factory New) · $2,391.57">
+                <img src="/img/skins/gloves/nocts-factory-new.webp" alt="Sport Gloves | Nocts (Factory New)" draggable="false"><span>$2,391.57</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-the-prince" title="AWP | The Prince (Minimal Wear) · $1,851.28">
+                <img src="/img/skins/awp/prince-factory-new.webp" alt="AWP | The Prince (Minimal Wear)" draggable="false"><span>$1,851.28</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/glock-18-fade" title="Glock-18 | Fade (Minimal Wear) · $1,700.00">
+                <img src="/img/skins/glock-18/fade-factory-new.webp" alt="Glock-18 | Fade (Minimal Wear)" draggable="false"><span>$1,700.00</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-ultraviolet" title="Butterfly Knife | Ultraviolet (Factory New) · $1,485.98">
+                <img src="/img/skins/knives/butterfly-ultraviolet-factory-new.webp" alt="Butterfly Knife | Ultraviolet (Factory New)" draggable="false"><span>$1,485.98</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-desert-hydra" title="AWP | Desert Hydra (Factory New) · $1,327.85">
+                <img src="/img/skins/awp/desert-hydra-factory-new.webp" alt="AWP | Desert Hydra (Factory New)" draggable="false"><small>×2</small><span>$1,327.85</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/specialist-gloves-pillow-punchers" title="Specialist Gloves | Pillow Punchers (Minimal Wear) · $1,174.99">
+                <img src="/img/skins/gloves/pillow-punchers-factory-new.webp" alt="Specialist Gloves | Pillow Punchers (Minimal Wear)" draggable="false"><span>$1,174.99</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/butterfly-knife-marble-fade" title="Butterfly Knife | Marble Fade (Factory New) · $1,153.06">
+                <img src="/img/skins/knives/butterfly-marble-fade-factory-new.webp" alt="Butterfly Knife | Marble Fade (Factory New)" draggable="false"><span>$1,153.06</span>
+              </a></div>
+            </div></template>
+          <template class="topic-home-player-inventory" data-player-slug="ohnepixel"><a class="wh-portrait" href="/topic/players/inventories/ohnepixel" data-home-player-link aria-label="ohnePixel’s inventory">
+              <img class="wh-team-mark" src="/img/skins/teams/content-creator.webp" alt="Content Creator" title="Content Creator" draggable="false">
+              <img data-home-player-main-image src="/img/skins/players/ohnepixel.webp" alt="" draggable="false">
+            </a>
+            <div class="wh-info">
+              <div class="wh-summary">
+                <div>
+                  <h3><a href="/topic/players/inventories/ohnepixel"><strong>ohnePixel’s</strong> inventory<svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></h3>
+                  <div class="wh-note">747 items <time datetime="2026-12-23">Updated 2026-12-23</time></div>
+                </div>
+                <a class="wh-estimate notupdt" href="#wiki-valuation" title="How inventory value is calculated">
+                  <b>$124,515.79</b><span>Priced 650 of 747 <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></span>
+                </a>
+              </div>
+              <div class="wh-grid" aria-label="Most valuable items"><a class="wh-item" href="/topic/skin/butterfly-knife-doppler-black-pearl" title="Butterfly Knife | Doppler Black Pearl (Factory New) · $10,131.77">
+                <img src="/img/skins/knives/butterfly-doppler-black-pearl.webp" alt="Butterfly Knife | Doppler Black Pearl (Factory New)" draggable="false"><span>$10,131.77</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="Souvenir AWP | Dragon Lore (Field-Tested) · $5,563.88">
+                <img src="/img/skins/awp/dragon-lore-field-tested.webp" alt="Souvenir AWP | Dragon Lore (Field-Tested)" draggable="false"><span>$5,563.88</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-reason-gaming-katowice-2014" title="Sticker | Reason Gaming | Katowice 2014 · $5,427.73">
+                <img src="/img/skins/stickers/katowice-2014/reason-gaming-katowice-2014.webp" alt="Sticker | Reason Gaming | Katowice 2014" draggable="false"><small>×4</small><span>$5,427.73</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-mousesports-holo-katowice-2014" title="Sticker | mousesports (Holo) | Katowice 2014 · $4,640.30">
+                <img src="/img/skins/stickers/katowice-2014/mousesports-holo-katowice-2014.webp" alt="Sticker | mousesports (Holo) | Katowice 2014" draggable="false"><span>$4,640.30</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-virtus-pro-holo-katowice-2014" title="Sticker | Virtus.Pro (Holo) | Katowice 2014 · $4,439.40">
+                <img src="/img/skins/stickers/katowice-2014/virtus-pro-holo-katowice-2014.webp" alt="Sticker | Virtus.Pro (Holo) | Katowice 2014" draggable="false"><small>×3</small><span>$4,439.40</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-dragon-lore" title="AWP | Dragon Lore (Battle-Scarred) · $4,079.97">
+                <img src="/img/skins/awp/dragon-lore-battle-scarred.webp" alt="AWP | Dragon Lore (Battle-Scarred)" draggable="false"><span>$4,079.97</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-clan-mystik-holo-katowice-2014" title="Sticker | Clan-Mystik (Holo) | Katowice 2014 · $3,714.20">
+                <img src="/img/skins/stickers/katowice-2014/clan-mystik-holo-katowice-2014.webp" alt="Sticker | Clan-Mystik (Holo) | Katowice 2014" draggable="false"><small>×2</small><span>$3,714.20</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-3dmax-holo-katowice-2014" title="Sticker | 3DMAX (Holo) | Katowice 2014 · $3,266.68">
+                <img src="/img/skins/stickers/katowice-2014/3dmax-holo-katowice-2014.webp" alt="Sticker | 3DMAX (Holo) | Katowice 2014" draggable="false"><small>×4</small><span>$3,266.68</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/talon-knife-doppler-black-pearl" title="Talon Knife | Doppler Black Pearl (Factory New) · $2,443.07">
+                <img src="/img/skins/knives/talon-doppler-black-pearl.webp" alt="Talon Knife | Doppler Black Pearl (Factory New)" draggable="false"><span>$2,443.07</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/m4a1-s-knight" title="M4A1-S | Knight (Factory New) · $2,396.21">
+                <img src="/img/skins/m4a1-s/knight-factory-new.webp" alt="M4A1-S | Knight (Factory New)" draggable="false"><span>$2,396.21</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/sticker-complexity-gaming-holo-katowice-2014" title="Sticker | compLexity Gaming (Holo) | Katowice 2014 · $2,195.00">
+                <img src="/img/skins/stickers/katowice-2014/complexity-gaming-holo-katowice-2014.webp" alt="Sticker | compLexity Gaming (Holo) | Katowice 2014" draggable="false"><small>×2</small><span>$2,195.00</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/awp-medusa" title="AWP | Medusa (Well-Worn) · $1,566.46">
+                <img src="/img/skins/awp/medusa-field-tested.webp" alt="AWP | Medusa (Well-Worn)" draggable="false"><span>$1,566.46</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/specialist-gloves-crimson-kimono" title="Specialist Gloves | Crimson Kimono (Field-Tested) · $1,426.65">
+                <img src="/img/skins/gloves/crimson-kimono-field-tested.webp" alt="Specialist Gloves | Crimson Kimono (Field-Tested)" draggable="false"><span>$1,426.65</span>
+              </a>
+          <a class="wh-item" href="/topic/skin/karambit-marble-fade" title="Karambit | Marble Fade (Factory New) · $900.63">
+                <img src="/img/skins/knives/karambit-marble-fade-factory-new.webp" alt="Karambit | Marble Fade (Factory New)" draggable="false"><span>$900.63</span>
+              </a></div>
+            </div></template>
+              </div>
+              <div class="wh-picks" role="group" aria-label="Players by inventory value"><a class="wh-pick active" href="/topic/players/inventories/skywhywalker" data-player-slug="skywhywalker" data-player-nickname="skywhywalker" data-player-image="/img/skins/players/skywhywalker.webp" aria-current="true">
+                <small>1</small><span>skywhywalker</span>
+              </a>
+          <a class="wh-pick" href="/topic/players/inventories/evelone192" data-player-slug="evelone192" data-player-nickname="Evelone192" data-player-image="/img/skins/players/evelone192.webp" aria-current="false">
+                <small>2</small><span>Evelone192</span>
+              </a>
+          <a class="wh-pick" href="/topic/players/inventories/m3wsu" data-player-slug="m3wsu" data-player-nickname="m3wsu" data-player-image="/img/skins/players/unknown.webp" aria-current="false">
+                <small>3</small><span>m3wsu</span>
+              </a>
+          <a class="wh-pick" href="/topic/players/inventories/degster" data-player-slug="degster" data-player-nickname="degster" data-player-image="/img/skins/players/degster.webp" aria-current="false">
+                <small>4</small><span>degster</span>
+              </a>
+          <a class="wh-pick" href="/topic/players/inventories/strogo" data-player-slug="strogo" data-player-nickname="StRoGo" data-player-image="/img/skins/players/strogo.webp" aria-current="false">
+                <small>5</small><span>StRoGo</span>
+              </a>
+          <a class="wh-pick" href="/topic/players/inventories/ohnepixel" data-player-slug="ohnepixel" data-player-nickname="ohnePixel" data-player-image="/img/skins/players/ohnepixel.webp" aria-current="false">
+                <small>6</small><span>ohnePixel</span>
+              </a></div>
+            </section>
+              <section class="wh-panel wh-crafts" data-home-crafts-block>
+              <div class="wh-head"><h2><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 0 20l10-10A10 10 0 0 0 12 2Zm0 20v-6a4 4 0 0 1 4-4h6"/><path d="M7 10a5 5 0 0 1 4-4"/></svg>Sticker crafts</h2><a href="/topic/sticker-crafts">All crafts <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
+              <a href="/topic/sticker-crafts/ak47-gray-dragon" class="topic-home-craft-slide wh-craft visible" data-home-craft-index="0">
+                <div class="wh-gun"><img data-craft-image src="/img/skins/topics/stickers-crafts/ak47-gray-dragon/craft.png" alt="Gray Dragon"></div>
+                <h3 data-craft-name>AK-47 | Slate <span>Gray Dragon</span></h3>
+                <div class="wh-recipe"><div><img src="/img/skins/stickers/feral-predators/baited.png" alt="Sticker | Baited" title="Sticker | Baited" data-home-item><img src="/img/skins/stickers/feral-predators/first-blood.png" alt="Sticker | First Blood" title="Sticker | First Blood" data-home-item><img src="/img/skins/stickers/broken-fang/broken-fang.webp" alt="Sticker | Broken Fang" title="Sticker | Broken Fang" data-home-item><img src="/img/skins/stickers/broken-fang/broken-fang.webp" alt="Sticker | Broken Fang" title="Sticker | Broken Fang" data-home-item><img src="/img/skins/stickers/10-year-birthday/b-day.png" alt="Sticker | B-Day" title="Sticker | B-Day" data-home-item></div><div class="wh-cost">
+                <span>Stickers <b>$3.61</b></span>
+                <span>Total from <b>$6.86</b></span>
+              </div></div>
+              </a>
+          <a href="/topic/sticker-crafts/fake-ibuypower-holo" class="topic-home-craft-slide wh-craft" data-home-craft-index="1" hidden>
+                <div class="wh-gun"><img data-craft-image src="/img/skins/topics/stickers-crafts/fake-ibuypower-holo/craft.png" fetchpriority="low" alt="Fake iBUYPOWER (Holo)"></div>
+                <h3 data-craft-name>AK-47 | Slate <span>Fake iBUYPOWER (Holo)</span></h3>
+                <div class="wh-recipe"><div><img src="/img/skins/stickers/shanghai-2024/lucky-glitter-shanghai-2024.webp" alt="Lucky (Glitter) | Shanghai 2024" title="Lucky (Glitter) | Shanghai 2024" data-home-item><img src="/img/skins/stickers/shanghai-2024/nqz-glitter-shanghai-2024.webp" alt="NQZ (Glitter) | Shanghai 2024" title="NQZ (Glitter) | Shanghai 2024" data-home-item><img src="/img/skins/stickers/shanghai-2024/ropz-glitter-shanghai-2024.webp" alt="ropz (Glitter) | Shanghai 2024" title="ropz (Glitter) | Shanghai 2024" data-home-item><img src="/img/skins/stickers/shanghai-2024/3dmax-glitter-shanghai-2024.webp" alt="3DMAX (Glitter) | Shanghai 2024" title="3DMAX (Glitter) | Shanghai 2024" data-home-item><img src="/img/skins/stickers/shanghai-2024/ropz-glitter-shanghai-2024.webp" alt="ropz (Glitter) | Shanghai 2024" title="ropz (Glitter) | Shanghai 2024" data-home-item></div><div class="wh-cost">
+                <span>Stickers <b>$8.24</b></span>
+                <span>Total from <b>$11.49</b></span>
+              </div></div>
+              </a>
+          <a href="/topic/sticker-crafts/galil-ar-eco-hydra" class="topic-home-craft-slide wh-craft" data-home-craft-index="2" hidden>
+                <div class="wh-gun"><img data-craft-image src="/img/skins/topics/stickers-crafts/galil-ar-eco-hydra/craft.png" fetchpriority="low" alt="Hydra"></div>
+                <h3 data-craft-name>Galil AR | Eco <span>Hydra</span></h3>
+                <div class="wh-recipe"><div><img src="/img/skins/stickers/warhammer-40000/alpha-legion-1.webp" alt="Sticker | Alpha Legion 1" title="Sticker | Alpha Legion 1" data-home-item><img src="/img/skins/stickers/warhammer-40000/alpha-legion-2.webp" alt="Sticker | Alpha Legion 2" title="Sticker | Alpha Legion 2" data-home-item><img src="/img/skins/stickers/warhammer-40000/alpha-legion-2.webp" alt="Sticker | Alpha Legion 2" title="Sticker | Alpha Legion 2" data-home-item><img src="/img/skins/stickers/warhammer-40000/alpha-legion-1.webp" alt="Sticker | Alpha Legion 1" title="Sticker | Alpha Legion 1" data-home-item></div><div class="wh-cost">
+                <span>Stickers <b>$5.88</b></span>
+                <span>Total from <b>$14.85</b></span>
+              </div></div>
+              </a>
+          <a href="/topic/sticker-crafts/ak47-halo-chief-master" class="topic-home-craft-slide wh-craft" data-home-craft-index="3" hidden>
+                <div class="wh-gun"><img data-craft-image src="/img/skins/topics/stickers-crafts/ak47-halo-chief-master/craft.png" fetchpriority="low" alt="Halo Master Chief"></div>
+                <h3 data-craft-name>AK-47 | Safari Mesh <span>Halo Master Chief</span></h3>
+                <div class="wh-recipe"><div><img src="/img/skins/stickers/halo-stickers/chief.png" alt="Sticker | Chief" title="Sticker | Chief" data-home-item><img src="/img/skins/stickers/halo-stickers/chief.png" alt="Sticker | Chief" title="Sticker | Chief" data-home-item><img src="/img/skins/stickers/broken-fang/ancient-beast.webp" alt="Sticker | Ancient Beast" title="Sticker | Ancient Beast" data-home-item><img src="/img/skins/stickers/broken-fang/ancient-beast.webp" alt="Sticker | Ancient Beast" title="Sticker | Ancient Beast" data-home-item><img src="/img/skins/stickers/halo-stickers/chief-holo.png" alt="Sticker | Chief (Holo)" title="Sticker | Chief (Holo)" data-home-item></div><div class="wh-cost">
+                <span>Stickers <b>$0.48</b></span>
+                <span>Total from <b>$0.52</b></span>
+              </div></div>
+              </a>
+          <a href="/topic/sticker-crafts/m4a4-converter-howl" class="topic-home-craft-slide wh-craft" data-home-craft-index="4" hidden>
+                <div class="wh-gun"><img data-craft-image src="/img/skins/topics/stickers-crafts/m4a4-converter-howl/craft.png" fetchpriority="low" alt="Howl"></div>
+                <h3 data-craft-name>M4A4 | Converter <span>Howl</span></h3>
+                <div class="wh-recipe"><div><img src="/img/skins/stickers/elemental-craft-stickers/boom-trail.png" alt="Sticker | Boom Trail" title="Sticker | Boom Trail" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/high-heat.png" alt="Sticker | High Heat" title="Sticker | High Heat" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/high-heat.png" alt="Sticker | High Heat" title="Sticker | High Heat" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/scorch-loop.png" alt="Sticker | Scorch Loop" title="Sticker | Scorch Loop" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/winding-scorch.png" alt="Sticker | Winding Scorch" title="Sticker | Winding Scorch" data-home-item></div><div class="wh-cost">
+                <span>Stickers <b>$1.14</b></span>
+                <span>Total from <b>$1.69</b></span>
+              </div></div>
+              </a>
+          <a href="/topic/sticker-crafts/ak47-purple-lightning" class="topic-home-craft-slide wh-craft" data-home-craft-index="5" hidden>
+                <div class="wh-gun"><img data-craft-image src="/img/skins/topics/stickers-crafts/ak47-purple-lightning/craft.png" fetchpriority="low" alt="Purple Lightning"></div>
+                <h3 data-craft-name>AK-47 | Slate <span>Purple Lightning</span></h3>
+                <div class="wh-recipe"><div><img src="/img/skins/stickers/elemental-craft-stickers/bolt-charge-foil.png" alt="Sticker | Bolt Charge (Foil)" title="Sticker | Bolt Charge (Foil)" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/bolt-strike-foil.png" alt="Sticker | Bolt Strike (Foil)" title="Sticker | Bolt Strike (Foil)" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/bolt-strike-foil.png" alt="Sticker | Bolt Strike (Foil)" title="Sticker | Bolt Strike (Foil)" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/bolt-charge-foil.png" alt="Sticker | Bolt Charge (Foil)" title="Sticker | Bolt Charge (Foil)" data-home-item><img src="/img/skins/stickers/elemental-craft-stickers/bolt-energy-foil.png" alt="Sticker | Bolt Energy (Foil)" title="Sticker | Bolt Energy (Foil)" data-home-item></div><div class="wh-cost">
+                <span>Stickers <b>$5.87</b></span>
+                <span>Total from <b>$9.12</b></span>
+              </div></div>
+              </a>
+              <div class="wh-dots"><button type="button" class="wh-dot active" data-home-craft-switch="0" aria-label="Craft Gray Dragon" aria-pressed="true"></button><button type="button" class="wh-dot" data-home-craft-switch="1" aria-label="Craft Fake iBUYPOWER (Holo)" aria-pressed="false"></button><button type="button" class="wh-dot" data-home-craft-switch="2" aria-label="Craft Hydra" aria-pressed="false"></button><button type="button" class="wh-dot" data-home-craft-switch="3" aria-label="Craft Halo Master Chief" aria-pressed="false"></button><button type="button" class="wh-dot" data-home-craft-switch="4" aria-label="Craft Howl" aria-pressed="false"></button><button type="button" class="wh-dot" data-home-craft-switch="5" aria-label="Craft Purple Lightning" aria-pressed="false"></button></div>
+              <button class="wh-step wh-back" type="button" data-craft-step="-1" aria-label="Previous craft"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+              <button class="wh-step wh-next" type="button" data-craft-step="1" aria-label="Next craft"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+            </section>
+            </div>
+            <section class="wh-section">
+              <div class="wh-head"><h2><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>CS2 weapons and items</h2><a href="/topic/items">All items <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
+              <div class="wh-categories"><a href="/topic/items-type/knives"><img src="/img/skins/knives/butterfly-fade.webp" alt="" loading="lazy" decoding="async"><span>Knives</span></a>
+          <a href="/topic/items-type/gloves"><img src="/img/skins/gloves/vice.webp" alt="" loading="lazy" decoding="async"><span>Gloves</span></a>
+          <a href="/topic/items-type/rifles"><img src="/img/skins/ak-47/wild-lotus.webp" alt="" loading="lazy" decoding="async"><span>Rifles</span></a>
+          <a href="/topic/items-type/sniper-rifles"><img src="/img/skins/awp/dragon-lore.webp" alt="" loading="lazy" decoding="async"><span>Sniper rifles</span></a>
+          <a href="/topic/items-type/pistols"><img src="/img/skins/glock-18/vogue.webp" alt="" loading="lazy" decoding="async"><span>Pistols</span></a>
+          <a href="/topic/items-type/smgs"><img src="/img/skins/mp9/starlight-protector.webp" alt="" loading="lazy" decoding="async"><span>SMGs</span></a>
+          <a href="/topic/items-type/shotguns"><img src="/img/skins/mag-7/justice.webp" alt="" loading="lazy" decoding="async"><span>Shotguns</span></a>
+          <a href="/topic/items-type/machineguns"><img src="/img/skins/negev/power-loader.webp" alt="" loading="lazy" decoding="async"><span>Machine guns</span></a>
+          <a href="/topic/items/pets"><img src="/img/skins/pets/pet-chick.webp" alt="" loading="lazy" decoding="async"><span>Pets</span></a>
+          <a href="/topic/items/agents"><img src="/img/skins/agents/the-professionals/number-k.webp" alt="" loading="lazy" decoding="async"><span>Agents</span></a>
+          <a href="/topic/items-type/cases"><img src="/img/skins/cases/sealed-dead-hand-terminal.webp" alt="" loading="lazy" decoding="async"><span>Cases</span></a>
+          <a href="/topic/items-type/collections"><img src="/img/skins/collections/the-spy-tech-collection.webp" alt="" loading="lazy" decoding="async"><span>Collections</span></a>
+          <a href="/topic/items-type/tournament-stickers"><img src="/img/skins/tournament-stickers/2026-pgl-singapore.webp" alt="" loading="lazy" decoding="async"><span>Tournament stickers</span></a>
+          <a href="/topic/items-type/sticker-capsules"><img src="/img/skins/sticker-capsules/fruits-and-veggies-stickers.webp" alt="" loading="lazy" decoding="async"><span>Sticker capsules</span></a>
+          <a href="/topic/items-type/autograph-capsules"><img src="/img/skins/sticker-capsules/budapest-2025-champions-autograph-capsule.webp" alt="" loading="lazy" decoding="async"><span>Autograph capsules</span></a>
+          <a href="/topic/items-type/charms"><img src="/img/skins/charms/dr-boom-charms.webp" alt="" loading="lazy" decoding="async"><span>Charms</span></a></div>
+            </section>
+            <section class="wh-section wh-popular">
+              <div class="wh-head">
+                <div class="wh-label">
+                  <h2><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>Popular skins in player inventories</h2>
+                  <a href="#wiki-popularity" class="wh-method notupdt" aria-label="310 inventories. How the rankings work" title="How the rankings work">
+                    <span>310 inventories</span><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>
+                  </a>
+                </div>
+                <div class="wh-budgets" role="group" aria-label="Skin rankings" hidden><button type="button" aria-pressed="true" data-budget="all">All</button>
+          <button type="button" aria-pressed="false" data-budget="mid">$10–50</button>
+          <button type="button" aria-pressed="false" data-budget="high">$50–200</button>
+          <button type="button" aria-pressed="false" data-budget="premium">$200+</button>
+          <button type="button" aria-pressed="false" data-budget="knives">Knives</button></div>
+              </div>
+              <div class="wh-finishes"><a class="wh-finish" href="/topic/skin/usp-s-kill-confirmed" data-bands="all high">
+                <div class="wh-stats">
+                  <span role="img" aria-label="119 players" title="119 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>119</span>
+                  <b>from $51.00</b>
+                </div>
+                <img src="/img/skins/usp-s/kill-confirmed.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Kill Confirmed</strong><span>USP-S</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/desert-eagle-printstream" data-bands="all mid">
+                <div class="wh-stats">
+                  <span role="img" aria-label="98 players" title="98 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>98</span>
+                  <b>from $28.56</b>
+                </div>
+                <img src="/img/skins/desert-eagle/printstream.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Printstream</strong><span>Desert Eagle</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/desert-eagle-blaze" data-bands="all premium">
+                <div class="wh-stats">
+                  <span role="img" aria-label="83 players" title="83 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>83</span>
+                  <b>from $522.13</b>
+                </div>
+                <img src="/img/skins/desert-eagle/blaze.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Blaze</strong><span>Desert Eagle</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/ak47-redline" data-bands="all mid">
+                <div class="wh-stats">
+                  <span role="img" aria-label="75 players" title="75 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>75</span>
+                  <b>from $17.48</b>
+                </div>
+                <img src="/img/skins/ak-47/redline.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Redline</strong><span>AK-47</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/awp-asiimov" data-bands="all high">
+                <div class="wh-stats">
+                  <span role="img" aria-label="74 players" title="74 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>74</span>
+                  <b>from $71.29</b>
+                </div>
+                <img src="/img/skins/awp/asiimov.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Asiimov</strong><span>AWP</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/m4a1-s-printstream" data-bands="all high">
+                <div class="wh-stats">
+                  <span role="img" aria-label="73 players" title="73 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>73</span>
+                  <b>from $116.04</b>
+                </div>
+                <img src="/img/skins/m4a1-s/printstream.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Printstream</strong><span>M4A1-S</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/usp-s-printstream" data-bands="mid" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="68 players" title="68 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>68</span>
+                  <b>from $27.17</b>
+                </div>
+                <img src="/img/skins/usp-s/printstream.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Printstream</strong><span>USP-S</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/ak47-inheritance" data-bands="mid" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="63 players" title="63 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>63</span>
+                  <b>from $25.67</b>
+                </div>
+                <img src="/img/skins/ak-47/inheritance.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Inheritance</strong><span>AK-47</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/glock-18-water-elemental" data-bands="mid" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="57 players" title="57 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>57</span>
+                  <b>from $16.43</b>
+                </div>
+                <img src="/img/skins/glock-18/water-elemental.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Water Elemental</strong><span>Glock-18</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/m4a4-temukau" data-bands="mid" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="50 players" title="50 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>50</span>
+                  <b>from $24.39</b>
+                </div>
+                <img src="/img/skins/m4a4/temukau.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Temukau</strong><span>M4A4</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/m4a1-s-fade" data-bands="high" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="49 players" title="49 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>49</span>
+                  <b>from $156.00</b>
+                </div>
+                <img src="/img/skins/m4a1-s/fade.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Fade</strong><span>M4A1-S</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/ak47-bloodsport" data-bands="high" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="45 players" title="45 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>45</span>
+                  <b>from $105.34</b>
+                </div>
+                <img src="/img/skins/ak-47/bloodsport.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Bloodsport</strong><span>AK-47</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/ak47-fire-serpent" data-bands="premium" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="44 players" title="44 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>44</span>
+                  <b>from $403.40</b>
+                </div>
+                <img src="/img/skins/ak-47/fire-serpent.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Fire Serpent</strong><span>AK-47</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/butterfly-knife-fade" data-bands="knives" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="43 players" title="43 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>43</span>
+                  <b>from $1,885.77</b>
+                </div>
+                <img src="/img/skins/knives/butterfly-fade.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Fade</strong><span>Butterfly Knife</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/ak47-vulcan" data-bands="high" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="42 players" title="42 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>42</span>
+                  <b>from $81.03</b>
+                </div>
+                <img src="/img/skins/ak-47/vulcan.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Vulcan</strong><span>AK-47</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/m4a1-s-blue-phosphor" data-bands="premium" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="42 players" title="42 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>42</span>
+                  <b>from $474.54</b>
+                </div>
+                <img src="/img/skins/m4a1-s/blue-phosphor.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Blue Phosphor</strong><span>M4A1-S</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/glock-18-fade" data-bands="premium" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="41 players" title="41 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>41</span>
+                  <b>from $1,475.79</b>
+                </div>
+                <img src="/img/skins/glock-18/fade.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Fade</strong><span>Glock-18</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/m4a1-s-hot-rod" data-bands="premium" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="35 players" title="35 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>35</span>
+                  <b>from $1,295.40</b>
+                </div>
+                <img src="/img/skins/m4a1-s/hot-rod.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Hot Rod</strong><span>M4A1-S</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/m4a4-howl" data-bands="premium" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="35 players" title="35 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>35</span>
+                  <b>from $4,069.00</b>
+                </div>
+                <img src="/img/skins/m4a4/howl.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Howl</strong><span>M4A4</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/butterfly-knife-gamma-doppler-emerald" data-bands="knives" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="26 players" title="26 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>26</span>
+                  <b>from $5,768.78</b>
+                </div>
+                <img src="/img/skins/knives/butterfly-emerald.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong class="wh-long">Gamma Doppler Emerald</strong><span>Butterfly Knife</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/butterfly-knife-doppler-ruby" data-bands="knives" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="21 players" title="21 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>21</span>
+                  <b>from $9,306.41</b>
+                </div>
+                <img src="/img/skins/knives/butterfly-ruby.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Doppler Ruby</strong><span>Butterfly Knife</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/karambit-gamma-doppler-emerald" data-bands="knives" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="21 players" title="21 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>21</span>
+                  <b>from $5,756.55</b>
+                </div>
+                <img src="/img/skins/knives/karambit-emerald.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong class="wh-long">Gamma Doppler Emerald</strong><span>Karambit</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/butterfly-knife-slaughter" data-bands="knives" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="20 players" title="20 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>20</span>
+                  <b>from $939.36</b>
+                </div>
+                <img src="/img/skins/knives/butterfly-knife-slaughter.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Slaughter</strong><span>Butterfly Knife</span></div>
+              </a>
+          <a class="wh-finish" href="/topic/skin/karambit-doppler-ruby" data-bands="knives" hidden>
+                <div class="wh-stats">
+                  <span role="img" aria-label="20 players" title="20 players in the catalog"><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2m1-17a4 4 0 0 1 0 8m1 3q4 1 4 5v1"/></svg>20</span>
+                  <b>from $6,694.84</b>
+                </div>
+                <img src="/img/skins/knives/karambit-ruby.webp" alt="" loading="lazy" decoding="async">
+                <div class="wh-caption"><strong>Doppler Ruby</strong><span>Karambit</span></div>
+              </a></div>
+            </section>
+            <section class="wh-section">
+              <div class="wh-head"><h2><svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M13 21a9.5 9.5 0 1 1 8.5-10c0 5-3 5-6 5-4 0 2 5-2.5 5Z"/><circle cx="7" cy="11" r=".7"/><circle cx="11" cy="7" r=".7"/><circle cx="16" cy="9" r=".7"/></svg>Skins by color</h2><a href="/topic/skins">All colors <svg class="wh-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></a></div>
+              <div class="wh-colors"><a href="/topic/skins/red-skins" style="--tint:#ef4552"><img src="/img/skins/m4a4/howl.webp" alt="" loading="lazy" decoding="async"><span>Red</span></a>
+          <a href="/topic/skins/orange-skins" style="--tint:#fc8a3d"><img src="/img/skins/awp/boom.webp" alt="" loading="lazy" decoding="async"><span>Orange</span></a>
+          <a href="/topic/skins/yellow-skins" style="--tint:#ffda41"><img src="/img/skins/glock-18/bullet-queen.webp" alt="" loading="lazy" decoding="async"><span>Yellow</span></a>
+          <a href="/topic/skins/green-skins" style="--tint:#67d765"><img src="/img/skins/ak-47/wintergreen.webp" alt="" loading="lazy" decoding="async"><span>Green</span></a>
+          <a href="/topic/skins/cyan-skins" style="--tint:#4bddde"><img src="/img/skins/ak-47/ice-coaled.webp" alt="" loading="lazy" decoding="async"><span>Cyan</span></a>
+          <a href="/topic/skins/blue-skins" style="--tint:#4080ff"><img src="/img/skins/awp/medusa.webp" alt="" loading="lazy" decoding="async"><span>Blue</span></a>
+          <a href="/topic/skins/purple-skins" style="--tint:#a274f5"><img src="/img/skins/awp/lightning-strike-cs2.webp" alt="" loading="lazy" decoding="async"><span>Purple</span></a>
+          <a href="/topic/skins/pink-skins" style="--tint:#ff70c2"><img src="/img/skins/gloves/vice.webp" alt="" loading="lazy" decoding="async"><span>Pink</span></a>
+          <a href="/topic/skins/golden-skins" style="--tint:#e7b357"><img src="/img/skins/ak-47/gold-arabesque.webp" alt="" loading="lazy" decoding="async"><span>Gold</span></a>
+          <a href="/topic/skins/brown-skins" style="--tint:#9d6841"><img src="/img/skins/ak-47/uncharted.webp" alt="" loading="lazy" decoding="async"><span>Brown</span></a>
+          <a href="/topic/skins/black-skins" style="--tint:#424248"><img src="/img/skins/ak-47/slate.webp" alt="" loading="lazy" decoding="async"><span>Black</span></a>
+          <a href="/topic/skins/gray-skins" style="--tint:#858795"><img src="/img/skins/awp/black-nile.webp" alt="" loading="lazy" decoding="async"><span>Gray</span></a>
+          <a href="/topic/skins/silver-skins" style="--tint:#bdcbd7"><img src="/img/skins/usp-s/stainless.webp" alt="" loading="lazy" decoding="async"><span>Silver</span></a>
+          <a href="/topic/skins/white-skins" style="--tint:#f2f1f0"><img src="/img/skins/m4a1-s/printstream.webp" alt="" loading="lazy" decoding="async"><span>White</span></a></div>
+            </section>
+            <section class="main-guide" aria-labelledby="wiki-guide-title">
+              <div class="main-guide-section main-guide-faq">
+                <h2 id="wiki-guide-title">How to use the catalog</h2>
+                <div class="main-guide-accordion faq">
+                  <details class="main-guide-details" id="wiki-valuation">
+                    <summary>How is inventory value calculated?</summary>
+                    <div class="main-guide-details-content"><p>We use the lowest price we have for each item’s wear and edition. A tile marked ×3 means the player owns three copies and all three count toward the total. We leave out items without a price. The line below the total shows how many items we could price.</p></div>
+                  </details>
+          <details class="main-guide-details">
+                    <summary>How are inventories ranked?</summary>
+                    <div class="main-guide-details-content"><p>We rank public <a href="/topic/players/inventories">player inventories</a> in our catalog by their estimated value. The date by the player’s name shows when we last updated the item list. A change in market prices alone can move a player up or down the list.</p></div>
+                  </details>
+          <details class="main-guide-details">
+                    <summary>How do I check prices for a specific wear?</summary>
+                    <div class="main-guide-details-content"><p>Pick a weapon such as the <a href="/topic/items/ak-47">AK-47</a> and open a skin. On the <a href="/topic/skin/ak47-redline">AK-47 | Redline</a> page, choose a wear level to compare marketplace offers and check price history.</p></div>
+                  </details>
+          <details class="main-guide-details">
+                    <summary>What does a sticker craft cost?</summary>
+                    <div class="main-guide-details-content"><p>If you own the skin, use the Stickers price. It covers every sticker, including duplicates. Total from adds the lowest listed price of the standard skin across all wear levels. Open the <a href="/topic/sticker-crafts">craft catalog</a> to see where each sticker goes.</p></div>
+                  </details>
+          <details class="main-guide-details" id="wiki-popularity">
+                    <summary>How do you rank popular skins?</summary>
+                    <div class="main-guide-details-content"><p>We checked 310 public inventories. The number beside the players icon tells you how many people own the skin. Each player counts once, even if they have multiple copies, wear levels, StatTrak™ or Souvenir editions.</p><p>Each list shows up to six of the most widely owned skins. The price ranges group gun skins by the lowest current price of the standard edition. The Knives tab ranks knife finishes, with a separate entry for each Doppler phase.</p></div>
+                  </details>
+          <details class="main-guide-details">
+                    <summary>How can I build a matching loadout?</summary>
+                    <div class="main-guide-details-content"><p>Start with <a href="/topic/skins">skins by color</a>. For a red loadout, compare <a href="/topic/skins/cheapest-red-skins">budget red skins</a> with <a href="/topic/skins/best-red-skins">our favorite red skins</a> for each weapon.</p></div>
+                  </details>
                 </div>
               </div>
-            </div>
-          </div>
-          <div class="topic-line wrap" data-topic-home-line="items">
-            <a href="/topic/items" class="topic-line-icon items">
-              <img src="/img/icons/gamemodes/box-open-full.svg" alt="">
-            </a>
-            <a href="/topic/items-type/knives" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/knives/butterfly-vanilla.webp" draggable="false" alt="Butterfly Knife | Vanilla">
-                        </div>
-                        <div class="content">
-                            <span>All Knife Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/gloves" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/gloves/nocts.webp" draggable="false" alt="Sport Gloves | Nocts">
-                        </div>
-                        <div class="content">
-                            <span>All Gloves Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/smgs" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/mp9/vanilla.webp" draggable="false" alt="MP9">
-                        </div>
-                        <div class="content">
-                            <span>All SMGs Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/shotguns" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/mag-7/vanilla.webp" draggable="false" alt="MAG-7">
-                        </div>
-                        <div class="content">
-                            <span>All Shotguns Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/machineguns" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/negev/vanilla.webp" draggable="false" alt="Negev">
-                        </div>
-                        <div class="content">
-                            <span>All Machineguns Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/pistols" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/usp-s/vanilla.webp" draggable="false" alt="USP-S">
-                        </div>
-                        <div class="content">
-                            <span>All Pistols Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/rifles" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/m4a4/vanilla.webp" draggable="false" alt="M4A4">
-                        </div>
-                        <div class="content">
-                            <span>All Rifles Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/sniper-rifles" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/awp/vanilla.webp" draggable="false" alt="AWP">
-                        </div>
-                        <div class="content">
-                            <span>All Sniper Rifles Skins</span>
-                        </div>
-                    </a>
-            <a href="/topic/items/pets" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/pets/pet-chick.webp" draggable="false" alt="Pet Chick">
-                        </div>
-                        <div class="content">
-                            <span>All Pets</span>
-                        </div>
-                    </a>
-            <a href="/topic/items/agents" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/agents/the-professionals/number-k.webp" draggable="false" alt="Number K | The Professionals">
-                        </div>
-                        <div class="content">
-                            <span>All Agents</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/cases" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/cases/sealed-dead-hand-terminal.webp" draggable="false" alt="Sealed Dead Hand Terminal">
-                        </div>
-                        <div class="content">
-                            <span>All Cases</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/charms" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/charms/dr-boom-charms.webp" draggable="false" alt="«Dr Boom Charms»">
-                        </div>
-                        <div class="content">
-                            <span>All Charms</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/tournament-stickers" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/tournament-stickers/2026-pgl-singapore.webp" draggable="false" alt="Singapore 2026">
-                        </div>
-                        <div class="content">
-                            <span>Tournament Stickers</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/sticker-capsules" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/sticker-capsules/fruits-and-veggies-stickers.webp" draggable="false" alt="Fruits And Veggies Collection">
-                        </div>
-                        <div class="content">
-                            <span>Sticker Capsules</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/autograph-capsules" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/sticker-capsules/budapest-2025-champions-autograph-capsule.webp" draggable="false" alt="Budapest 2025 Legends Autograph Capsule">
-                        </div>
-                        <div class="content">
-                            <span>Autograph Capsules</span>
-                        </div>
-                    </a>
-            <a href="/topic/items-type/collections" class="topic-box items">
-                        <div class="logobg">
-                            <img src="/img/skins/collections/the-spy-tech-collection.webp" draggable="false" alt="The Spy Tech Collection">
-                        </div>
-                        <div class="content">
-                            <span>All Collections</span>
-                        </div>
-                    </a>
-          </div>
+            </section>
+          </main>
         </div>
     <div class="slider-container">
       <a href="/" class="slider-banner" aria-label="Visit Best Gambling Sites"><img src="/img/best-gambling-sites-slide-2026.webp" alt="Best Gambling Sites" draggable="false"></a>

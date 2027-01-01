@@ -21,6 +21,8 @@ const { spawn } = require("child_process");
 
 const ORDER = [
   "static-players-fill.js", // /topic reads these inventories
+  "build-craft-totals.mjs", // refresh both sticker catalogs before rendering the wiki
+  "build-skin-pages.mjs", // only cases, for catalog links and prices
   "static-topics-fill.js",
   "freebies-fill.js",
   "generate-go-redirects.js",
@@ -106,10 +108,10 @@ function exists(filePath) {
   }
 }
 
-function runNodeScript(absPath, timeoutMs) {
+function runNodeScript(absPath, timeoutMs, args = []) {
   return new Promise((resolve) => {
     const started = Date.now();
-    const child = spawn(process.execPath, [absPath], {
+    const child = spawn(process.execPath, [absPath, ...args], {
       cwd: __dirname,
       stdio: "inherit",
       env: process.env,
@@ -164,6 +166,9 @@ async function main() {
   const startFrom = args.get("--start");
 
   const runList = filterOrder(ORDER, { onlyList, startFrom });
+  const scriptPath = name => ["build-craft-totals.mjs", "build-skin-pages.mjs"].includes(name)
+    ? path.resolve(dir, "../topics/skins-data/pages", name)
+    : path.join(dir, name);
 
   console.log(`Directory: ${dir}`);
   console.log(`Plan: ${runList.join(" → ")}`);
@@ -176,14 +181,14 @@ async function main() {
   console.log("");
 
   if (!continueOnError) {
-    const missing = runList.filter(name => !exists(path.join(dir, name)));
+    const missing = runList.filter(name => !exists(scriptPath(name)));
     if (missing.length) throw Error("Missing scripts: " + missing.join(", "));
   }
   let finalExitCode = 0;
   const summary = [];
 
   for (const name of runList) {
-    const abs = path.join(dir, name);
+    const abs = scriptPath(name);
 
     if (!exists(abs)) {
       console.error(`✖ Файл не найден: ${abs}`);
@@ -196,7 +201,8 @@ async function main() {
     console.log(`▶ ${name}`);
     const { code, signal, durationMs, error } = await runNodeScript(
       abs,
-      timeoutMs
+      timeoutMs,
+      name === "build-skin-pages.mjs" ? ["cases"] : []
     );
 
     if (error) {
